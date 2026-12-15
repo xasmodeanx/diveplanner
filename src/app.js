@@ -774,7 +774,8 @@
       copyNotice();
       const result = await operation;
       if (result === 'blocked') return;
-      const same = session.active === owner && $('modal').open && !$('edition-view').hidden;
+      const same =
+        session.active === owner && $('modal').open && !$('edition-view').hidden && !$('transfer').open;
       if (!same) {
         const message =
           (result === 'copied' ? 'Earlier link copied. Check before pasting.' : 'Earlier copy failed.') +
@@ -791,7 +792,7 @@
         return;
       }
       if (result === 'copied') {
-        copyNotice('Link copied · ' + e.status + ' · ' + e.code);
+        copyNotice('Link copied · ' + activeHeading(owner));
       } else {
         copyNotice('Automatic copy failed. Copy the selected link manually.');
         show('manual', true);
@@ -992,6 +993,12 @@
     $('transfer').open = false;
   }
   $('modal').addEventListener('close', resetTransfer);
+  $('transfer').ontoggle = () => {
+    if ($('transfer').open && !$('manual').hidden) {
+      resetManual();
+      copyNotice();
+    }
+  };
   $('load-invite').onchange = async () => {
     const file = $('load-invite').files[0];
     const token = ++selection;
@@ -1008,12 +1015,7 @@
       if (!current()) return;
       const next = Outing.decode(raw);
       status.textContent =
-        'Ready to review · ' +
-        next.status +
-        ' · ' +
-        next.date +
-        ' · ' +
-        next.code +
+        activeHeading({ source: 'Ready to review', edition: next }) +
         (next.host ? ' · From ' + next.host + ' (sender supplied)' : ' · No sender name');
       $('review-file').onclick = () => {
         if (current()) reviewLink(raw, false);

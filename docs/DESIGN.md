@@ -159,3 +159,5 @@ A guest with a saved guide can open and compare a dated invitation without a con
 ### JB-051 · Read and rehearse on shore (S3, S5, S6)
 
 A guide can enlarge the prompts without losing the current card or exposing private work. The reading size belongs to this page only. Testers can give a first-time guest just the first page of the [shore exercise](shore.html) and record the guest’s first interpretation before prompting. Browser layout checks support a physical trial. V51 cannot supply human acceptance.
+
+**JB-050 · Copy visibility.** File review is a separate view even when the active group remains selected. A delayed copy result must identify the actual edition by issue time and offer manual selection only while that edition is visible. See the V50 overlap case.

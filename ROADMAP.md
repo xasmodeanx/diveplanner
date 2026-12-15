@@ -173,3 +173,7 @@ Work through the entire workflow before releasing operational guidance. Restore 
 
 - [x] Add larger guide cards and a printable [guest and guide exercise](docs/shore.html). Check phone reflow and both page palettes.
 - [ ] Run with people on physical devices. Record first interpretations, hands-on accessibility and delivery failures, then repeat affected tasks after changes.
+
+### Phase 8A · Overlapping invitation actions
+
+- [x] Distinguish a delayed link result from the file under review, including two editions of the same outing. Clear a hidden manual selection and allow retry.

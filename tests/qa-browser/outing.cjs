@@ -2466,3 +2466,40 @@ test('V51 guest and facilitator print on separate sheets', async (t) => {
     await p.screenshot({ path: join(process.env.CAPTURES, 'guest.png') });
   }
 });
+
+test('V50 distinguish a delayed copy while reviewing another file for the same outing', async (t) => {
+  const p = await open(t, { missing: 'vendor/three.min.js', phone: true, url: hash });
+  const clip = await delayedClipboard(p);
+  await dismiss(p);
+  await p.click('#share');
+  for (const ok of [false, true]) {
+    await p.click('#copyLink');
+    const index = Number(ok);
+    assert.deepEqual(await clip.write(index), received);
+    await p.click('#transfer summary');
+    await loadInvite(p, O.encode({ ...received, meet: 'Bay B', issued: '2027-06-14T19:20:21.000Z' }));
+    await p.waitForSelector('#review-file');
+    assert.match(await p.innerText('#copy-state'), /progress/);
+    await clip.finish(index, ok);
+    assert.match(await p.innerText('#file-status'), /2027-06-14 19:20:21.000 UTC/);
+    const message = await p.innerText('#copy-state');
+    assert.match(message, ok ? /Earlier link copied/ : /Earlier copy failed/);
+    assert.match(message, /2027-05-05 22:02:01.000 UTC/);
+    assert.doesNotMatch(message, /selected link/);
+    assert.equal(await p.inputValue('#url'), '');
+    if (ok) assert.deepEqual(await clip.read(), received);
+    await p.snap(ok ? 'earlier-success' : 'earlier-failure');
+    await p.click('#transfer summary');
+  }
+  await p.click('#copyLink');
+  await clip.finish(2, false);
+  await p.waitForSelector('#manual');
+  await p.click('#transfer summary');
+  await p.waitForFunction(() => !document.querySelector('#url').value);
+  assert.doesNotMatch(await p.innerText('#copy-state'), /selected link/);
+  await p.click('#transfer summary');
+  await p.click('#copyLink');
+  await clip.finish(3, false);
+  await p.waitForSelector('#manual');
+  assert.deepEqual(O.decode(new URL(await p.inputValue('#url')).hash), received);
+});
