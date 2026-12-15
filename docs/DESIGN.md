@@ -169,3 +169,5 @@ A maintainer can reproduce an exact application inventory, detect stale files, a
 ### JB-053 · Recognize a test visit (S1, S6)
 
 A guest can distinguish practice from an actual outing even on cancellation or in a saved copy. A guest can write feedback, leave and reopen the panel in the same page and save a text file containing only the build label and their own words. Sending it is a separate decision. See V53.
+
+See [the guided visit](ADVENTURE.md) for the next guest experience and acceptance criteria.
