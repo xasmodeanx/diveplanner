@@ -163,3 +163,8 @@ Work through the entire workflow before releasing operational guidance. Restore 
 
 - [x] Rehearse changes and team handoffs. Save a dated personal log even after an early return or a missed wreck. Protect the cards from a late file read.
 - [ ] Walk through actual roles, emergency arrangements and verified limits with a local guide. Check coaching with an evaluator. Rehearsal prompts convey no sign-off.
+
+### Phase 8 · Carry a copy
+
+- [x] Carry a dated invitation between offline guides and review it before switching. Keep readable text, private drafts and log entries separate.
+- [ ] Test file handling with actual guest devices. Preserve older links as explicit unsupported cases pending migration. Revisit reusable site data, preference profiles, identity consent and MySSI interoperability separately.

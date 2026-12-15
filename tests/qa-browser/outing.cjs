@@ -2301,3 +2301,108 @@ test('V49 separate account, changed plan and early return work offline', async (
   assert.equal(await p.inputValue('#log-date'), '');
   assert.equal(await p.inputValue('#after'), 'SCRATCH');
 });
+
+async function loadInvite(p, data) {
+  await p.setInputFiles('#load-invite', {
+    name: 'juniper-invite-example.txt',
+    mimeType: 'text/plain',
+    buffer: Buffer.from(data),
+  });
+}
+test('V50 carry a dated file between offline guides and review a conflicting copy', async (t) => {
+  const a = await open(t, { phone: true, url: hash, offline: !!process.env.PORTABLE });
+  await dismiss(a);
+  await a.click('#share');
+  await a.click('#pack summary');
+  const file = await textDownload(a, '#pack-invite');
+  assert.equal(file, hash);
+  await a.snap('pack');
+  const p = await open(t, { phone: true, offline: !!process.env.PORTABLE });
+  await dismiss(p);
+  await switchTo(p, 'plan');
+  await p.fill('#depth', '42');
+  await p.click('#share');
+  await p.fill('#meet', 'UNSENT');
+  await p.click('#transfer summary');
+  for (const broken of ['not a file', hash + hash, 'x'.repeat(2601), hash.slice(0, -2)]) {
+    await loadInvite(p, broken);
+    await p.waitForFunction(() => document.getElementById('file-status').textContent.includes('didn’t open'));
+    assert.ok(await p.isHidden('#review-file'));
+  }
+  await loadInvite(p, file);
+  await p.waitForSelector('#review-file');
+  assert.ok(await p.isHidden('#received'));
+  assert.ok(await p.isHidden('#meet'));
+  assert.match(await p.inputValue('#load-invite'), /juniper-invite-example/);
+  assert.match(await p.innerText('#file-status'), /Guide A/);
+  await p.snap('file');
+  p.once('dialog', (d) => d.dismiss());
+  await p.click('#review-file');
+  assert.equal(await p.inputValue('#meet'), 'UNSENT');
+  for (const status of ['Invitation', 'Canceled']) {
+    if (status === 'Canceled') {
+      await p.click('#transfer summary');
+      await loadInvite(p, O.encode({ ...received, status, issued: '2027-06-01T22:02:01.000Z' }));
+    }
+    p.once('dialog', (d) => d.accept());
+    await p.click('#review-file');
+    assert.match(await p.innerText('#edition-text'), new RegExp(status));
+    assert.equal(await p.inputValue('#depth'), '42');
+  }
+  await p.click('#transfer summary');
+  await loadInvite(p, file);
+  let warning = '';
+  p.once('dialog', (d) => {
+    warning = d.message();
+    return d.dismiss();
+  });
+  await p.click('#review-file');
+  assert.match(warning, /older or conflict/);
+  await p.click('#transfer summary');
+  assert.match(await p.innerText('#edition-text'), /Canceled/);
+  await p.click('#pack summary');
+  assert.deepEqual(O.decode(await textDownload(p, '#pack-invite')).profile, {});
+  assert.doesNotMatch(await textDownload(p, '#saveEdition'), /#jb1|UNSENT|Bay A/);
+});
+
+test('V50 late file reads cannot compete with a new choice, close or cancellation', async (t) => {
+  const p = await open(t, { missing: 'webgl' });
+  await dismiss(p);
+  await p.click('#share');
+  await p.evaluate(() => {
+    const native = File.prototype.text;
+    File.prototype.text = async function () {
+      const text = await native.call(this);
+      if (text.length === 0) return text;
+      if (window.holdFile) await new Promise((resolve) => (window.releaseFile = resolve));
+      return text;
+    };
+  });
+  for (const action of ['replace', 'close', 'cancel']) {
+    await p.click('#transfer summary');
+    await p.evaluate(() => {
+      window.holdFile = true;
+      window.releaseFile = null;
+    });
+    await loadInvite(p, hash);
+    await p.waitForFunction(() => !!window.releaseFile);
+    await p.evaluate(() => (window.holdFile = false));
+    if (action === 'replace') {
+      await loadInvite(p, O.encode({ ...received, code: 'XYZ123' }));
+      await p.waitForSelector('#review-file');
+    } else if (action === 'close') {
+      await p.click('#close');
+      await p.click('#share');
+    } else {
+      p.once('dialog', (d) => d.accept());
+      await p.evaluate((h) => (location.hash = h), O.encode({ ...received, status: 'Canceled' }));
+      await p.waitForSelector('#edition-text');
+    }
+    await p.evaluate(() => window.releaseFile());
+    if (action === 'replace') {
+      assert.match(await p.innerText('#file-status'), /XYZ123/);
+      await p.click('#transfer summary');
+    } else assert.equal(await p.textContent('#file-status'), '');
+  }
+  assert.match(await p.innerText('#edition-text'), /Canceled/);
+});

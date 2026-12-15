@@ -343,7 +343,15 @@
   <h2 id="title"></h2>
   <div id="other-copy" class="notice" role="status" hidden></div>
   <div id="content"></div>
+  <details id="transfer" hidden>
+    <summary>Open an invitation file</summary>
+    <p class="fine">Choose a juniper-invite file from your guide. Check the date and sender before switching outings.</p>
+    <label>Invitation file<input type="file" id="load-invite" accept=".txt,text/plain"></label>
+    <p role="status" id="file-status"></p>
+    <button class="outline wide" id="review-file" hidden>Review this invitation</button>
+  </details>
   <div id="composer" hidden>
+    <h3>Invite your group</h3>
     <div id="compose-state" role="status" hidden></div>
     <div class="grid"><label>Outing date<input id="date" type="date" required></label>
       <label>Outing status<select id="edition"></select></label></div>
@@ -365,7 +373,12 @@
     <div id="copy-state" role="status" hidden></div>
     <button class="primary wide" id="copyLink"><span data-i="Copy"></span>Copy link</button>
     <label hidden id="manual">Copy this link<input id="url" readonly></label>
-    <button class="outline wide" id="saveEdition"><span data-i="Download"></span>Save offline copy</button>
+    <button class="outline wide" id="saveEdition"><span data-i="Download"></span>Save readable text</button>
+    <details id="pack">
+      <summary>Take this invitation offline</summary>
+      <p class="fine">Anyone with this file can read or change the invitation. In a saved guide, choose Invite → Open an invitation file.</p>
+      <button class="outline wide" id="pack-invite"><span data-i="Download"></span>Save invitation file</button>
+    </details>
     <button class="text" id="editInvite">Edit invitation</button>
     <button class="text" id="revise">Prepare a replacement</button>
     <button class="text" id="resumeInvite" hidden>Resume invitation form</button>

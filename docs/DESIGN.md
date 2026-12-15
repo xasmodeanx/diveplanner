@@ -151,3 +151,7 @@ Before adopting a group proposal, a guest can compare objectives and all seven e
 A guide can ask the group to explain a changed plan and rehearse an early return with or without a sweep. Each diver can record an independent dated account, including a missed wreck. Cards and script share prompts. The private log exports only the visitor’s own form as text. Date and outcome are required. Measurements stay verbatim with user-supplied units. A download leaves the form intact. Closing the page discards it. Neither invitation, shared personal scratch notes, worksheet backup nor rehearsal supplies log data. The personal notes stay labeled across outings.
 
 The file reader captures the draft revision and edition before awaiting bytes. It must still be in the uninterrupted editor with no open dialog before asking to replace a draft. Otherwise the user can start a new read. See V49.
+
+### JB-050 · Bring an invitation offline (S1, S6)
+
+A guest with a saved guide can open and compare a dated invitation without a connection. The readable text remains human-only. A separate invitation file holds one canonical jb1 fragment from the selected edition. It is readable and editable by anyone. A bounded local file read may identify a candidate only. On explicit review, the ordinary confirmation compares the candidate with the active copy. A later selection, incoming link, dialog change or closure invalidates the read. The private draft and unsent form stay separate. Nothing automatically opens a file or sends data. See V50.

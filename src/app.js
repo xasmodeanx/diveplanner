@@ -106,6 +106,9 @@
     $('modal-status').textContent = '';
     show('other-copy', false);
     $('content').replaceChildren();
+    resetTransfer();
+    show('transfer', false);
+    $('pack').open = false;
     show('composer', false);
     show('edition-view', false);
     resetManual();
@@ -157,7 +160,7 @@
     el('h3', 'Taking it with you', dest);
     el(
       'p',
-      'Save the invitation as text while you have service. The link needs the site to load. Save personal notes from Briefing.',
+      'Save readable text for a quick look. To open an invitation offline, take both the invitation file and a saved guide. Choose Invite in the guide to open the file.',
       dest,
     );
   }
@@ -631,7 +634,8 @@
   }
   $('code').textContent = identifier();
   function compose() {
-    modal('Invite your group');
+    modal('Invitations');
+    show('transfer', true);
     show('composer', true);
     copyNotice();
     const cancel = $('edition').value === 'Canceled';
@@ -719,6 +723,7 @@
     const e = owner.edition;
     const editing = owner.source === 'Your preview';
     modal(editing ? 'Preview invitation' : 'Your invitation');
+    show('transfer', true);
     show('edition-view', true);
     $('edition-text').textContent = Outing.describe(e);
     $('copyAdvice').textContent =
@@ -735,7 +740,18 @@
     show('resumeInvite', !editing && formInUse);
     $('resumeInvite').textContent = 'Resume invitation form · ' + $('code').textContent;
     $('copyLink').hidden = location.protocol === 'file:';
-    if (location.protocol === 'file:') $('copyAdvice').textContent += ' In a local file, use the text copy.';
+    $('pack-invite').onclick = () => {
+      if (session.active !== owner) return;
+      download(
+        'juniper-invite-' +
+          e.code +
+          '-' +
+          e.status.replaceAll(' ', '-') +
+          '-' +
+          e.issued.replace(/[:.]/g, '-'),
+        Outing.encode(e),
+      );
+    };
     const link = location.origin + location.pathname + Outing.encode(e);
     copyNotice();
     $('copyLink').onclick = async () => {
@@ -954,7 +970,54 @@
     session.activate(e, 'Received');
     activeBanner();
   }
+  // Only a deliberate review can hand a file to the same confirmation as
+  // a new link. Supersede reads across navigation, close and reselection.
+  let selection = 0;
+  function resetTransfer() {
+    selection++;
+    $('load-invite').value = '';
+    $('file-status').textContent = '';
+    $('review-file').onclick = null;
+    show('review-file', false);
+    $('transfer').open = false;
+  }
+  $('modal').addEventListener('close', resetTransfer);
+  $('load-invite').onchange = async () => {
+    const file = $('load-invite').files[0];
+    const token = ++selection;
+    const owner = session.active;
+    const current = () => selection === token && owner === session.active && $('modal').open;
+    const status = $('file-status');
+    $('review-file').onclick = null;
+    show('review-file', false);
+    status.textContent = file ? 'Reading invitation…' : '';
+    if (!file) return;
+    try {
+      if (file.size > 2600) throw Error();
+      const raw = await file.text();
+      if (!current()) return;
+      const next = Outing.decode(raw);
+      status.textContent =
+        'Ready to review · ' +
+        next.status +
+        ' · ' +
+        next.date +
+        ' · ' +
+        next.code +
+        (next.host ? ' · From ' + next.host + ' (sender supplied)' : ' · No sender name');
+      $('review-file').onclick = () => {
+        if (current()) reviewLink(raw, false);
+      };
+      show('review-file', true);
+    } catch {
+      if (current())
+        status.textContent =
+          'This file didn’t open. Choose a juniper-invite file. Your outing stayed the same.';
+      if (current()) $('load-invite').value = '';
+    }
+  };
   function incoming() {
+    resetTransfer();
     journey?.exit();
     journal?.pause();
     const raw = location.hash;

@@ -1763,3 +1763,12 @@ body:not(.interactive) aside {
 #proposals td:first-of-type {
   background: var(--foam);
 }
+
+/* Keep a file under review apart from a different outing. Preserve copy warnings. */
+#transfer[open] ~ #composer > :not(#compose-state),
+#transfer[open] ~ #edition-view > :not(#copy-state) {
+  display: none;
+}
+#file-status {
+  overflow-wrap: anywhere;
+}
