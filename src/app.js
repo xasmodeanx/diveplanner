@@ -336,6 +336,10 @@
     };
     $('cue-heading').focus();
   }
+  click('size-cards', () => {
+    const large = $('cards').classList.toggle('large');
+    $('size-cards').setAttribute('aria-pressed', String(large));
+  });
   click('end-cards', () => coverCards());
   $('cards').oncancel = (e) => {
     e.preventDefault();
@@ -436,7 +440,7 @@
       ]);
       if (state === 'Changed') {
         prompts('What’s different?', [
-          'Which part of the earlier plan should people set aside?',
+          'Put the two versions side by side. Which part of the earlier plan should people set aside?',
           'Ask a buddy pair to talk through the new plan. Who still needs the update?',
         ]);
       }
@@ -491,7 +495,13 @@
     }
     const label = group ? activeHeading(owner) : 'Personal rehearsal · Independent of any group copy';
     $('present').onclick = () =>
-      present(cards, label + '\n' + state + (prep ? '\nPractice setup · ' + team : ''));
+      present(
+        cards,
+        label +
+          '\nYour rehearsal · ' +
+          state +
+          (prep ? ' · ' + (team === 'To discuss' ? 'Sweep undecided' : team) : ''),
+      );
   }
   $('sweep').onchange = $('outcome').onchange = () => {
     session.briefing.team = $('sweep').value;

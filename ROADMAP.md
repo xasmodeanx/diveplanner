@@ -168,3 +168,8 @@ Work through the entire workflow before releasing operational guidance. Restore 
 
 - [x] Carry a dated invitation between offline guides and review it before switching. Keep readable text, private drafts and log entries separate.
 - [ ] Test file handling with actual guest devices. Preserve older links as explicit unsupported cases pending migration. Revisit reusable site data, preference profiles, identity consent and MySSI interoperability separately.
+
+### Phase 9 · Shore rehearsal
+
+- [x] Add larger guide cards and a printable [guest and guide exercise](docs/shore.html). Check phone reflow and both page palettes.
+- [ ] Run with people on physical devices. Record first interpretations, hands-on accessibility and delivery failures, then repeat affected tasks after changes.

@@ -155,3 +155,7 @@ The file reader captures the draft revision and edition before awaiting bytes. I
 ### JB-050 · Bring an invitation offline (S1, S6)
 
 A guest with a saved guide can open and compare a dated invitation without a connection. The readable text remains human-only. A separate invitation file holds one canonical jb1 fragment from the selected edition. It is readable and editable by anyone. A bounded local file read may identify a candidate only. On explicit review, the ordinary confirmation compares the candidate with the active copy. A later selection, incoming link, dialog change or closure invalidates the read. The private draft and unsent form stay separate. Nothing automatically opens a file or sends data. See V50.
+
+### JB-051 · Read and rehearse on shore (S3, S5, S6)
+
+A guide can enlarge the prompts without losing the current card or exposing private work. The reading size belongs to this page only. Testers can give a first-time guest just the first page of the [shore exercise](shore.html) and record the guest’s first interpretation before prompting. Browser layout checks support a physical trial. V51 cannot supply human acceptance.

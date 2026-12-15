@@ -2264,7 +2264,7 @@ test('V49 separate account, changed plan and early return work offline', async (
   await p.click('#cue-next');
   await p.click('#cue-next');
   assert.match(await p.innerText('#cards'), /earlier plan/);
-  assert.match(await p.innerText('#cue-source'), /Practice setup · With a sweep/);
+  assert.match(await p.innerText('#cue-source'), /Your rehearsal · Changed · With a sweep/);
   await p.snap('changed');
   await p.click('#end-cards');
   await p.click('#return-private');
@@ -2405,4 +2405,64 @@ test('V50 late file reads cannot compete with a new choice, close or cancellatio
     } else assert.equal(await p.textContent('#file-status'), '');
   }
   assert.match(await p.innerText('#edition-text'), /Canceled/);
+});
+
+test('V51 read larger guide cards in both palettes without losing the current question', async (t) => {
+  const p = await open(t, { phone: true, missing: 'webgl', url: hash });
+  await dismiss(p);
+  await switchTo(p, 'brief');
+  await p.fill('#before', 'PRIVATE');
+  await p.click('#present');
+  await p.click('#cue-next');
+  const card = p.locator('#cue-lines');
+  const font = () =>
+    card
+      .locator('p')
+      .first()
+      .evaluate((n) => parseFloat(getComputedStyle(n).fontSize));
+  const original = await font(),
+    question = await card.innerText();
+  await p.focus('#size-cards');
+  await p.keyboard.press('Space');
+  assert.ok((await font()) > original * 1.25);
+  assert.equal(await card.innerText(), question);
+  await contrast(p, '#size-cards');
+  await contrast(p, '#cue-lines p');
+  await p.snap('large-dark');
+  await p.click('#end-cards');
+  await p.click('#return-private');
+  await p.click('#theme');
+  await p.click('#present');
+  await p.click('#cue-next');
+  assert.equal(await p.getAttribute('#size-cards', 'aria-pressed'), 'true');
+  await contrast(p, '#size-cards');
+  await contrast(p, '#cue-lines p');
+  await p.snap('large-light');
+  await p.setViewportSize({ width: 320, height: 510 });
+  await p.addStyleTag({ content: ':root{font-size:20px}' });
+  for (let i = 0; i < 3; i++) {
+    assert.ok(await p.locator('#cards').evaluate((n) => n.scrollWidth <= n.clientWidth + 1));
+    await p.click('#cue-next');
+  }
+  await p.keyboard.press('Escape');
+  assert.doesNotMatch(await p.innerText('#cards'), /PRIVATE/);
+  await p.click('#return-private');
+  assert.equal(await p.inputValue('#before'), 'PRIVATE');
+  await p.click('#present');
+  await p.click('#size-cards');
+  assert.equal(await p.getAttribute('#size-cards', 'aria-pressed'), 'false');
+});
+
+test('V51 guest and facilitator print on separate sheets', async (t) => {
+  const p = await browser.newPage({ viewport: { width: 320, height: 710 }, offline: true });
+  t.after(() => p.close());
+  await p.goto(pathToFileURL(join(root, 'docs/shore.html')).href);
+  assert.equal(await p.locator('section').count(), 2);
+  assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  const pdf = await p.pdf({ preferCSSPageSize: true });
+  assert.equal((pdf.toString('latin1').match(/\/Type\s*\/Page\b/g) || []).length, 2);
+  if (process.env.CAPTURES) {
+    require('node:fs').writeFileSync(join(process.env.CAPTURES, 'shore.pdf'), pdf);
+    await p.screenshot({ path: join(process.env.CAPTURES, 'guest.png') });
+  }
 });
