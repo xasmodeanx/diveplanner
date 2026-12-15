@@ -1277,6 +1277,7 @@
       $('step').textContent = index + 1 + ' / ' + Site.stops.length + '  ·  ' + name;
       $('place').textContent = title;
       $('storytext').textContent = description;
+      show('directions', index === 0);
       $('bubble-line').textContent = line;
       $('next').textContent = index === Site.stops.length - 1 ? 'Debrief' : 'Next stop →';
       $('previous').disabled = index === 0;
@@ -1298,7 +1299,7 @@
     const label = el('div', name, b);
     el('em', title, label);
     icon(el('span', '', b), 'ChevronRight');
-    if (i === Site.stops.length - 1) return;
+
     const pin = place('pins');
     pin.firstChild.className = '';
     pin.firstChild.dataset.i = symbol;

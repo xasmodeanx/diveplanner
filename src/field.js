@@ -97,7 +97,7 @@ const FieldBook = (() => {
       source: ['Park activities', park + '/lake-pueblo-state-park-park-highlights'],
     },
     {
-      stop: 5,
+      stop: 0,
       art: 5,
       title: 'The road home',
       text: 'On the ride home, which story will you tell first? Before the outing, ask your guide about any high passes on your route home.',

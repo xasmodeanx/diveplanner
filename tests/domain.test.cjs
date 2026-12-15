@@ -188,7 +188,7 @@ test('V17 static assets and scripts are local and parse independently', () => {
 require('../src/geography.js');
 require('../src/shore.js');
 const geography = JuniperGeography;
-test('V30 road, apron and returning tour stop agree in world feet', () => {
+test('V30 road, apron and distinct wet and dry landmarks agree in world feet', () => {
   const T = (global.THREE = require('../vendor/three.min.js'));
   const scene = new T.Scene();
   const drive = createShore(scene, terrain, geography);
@@ -196,7 +196,9 @@ test('V30 road, apron and returning tour stop agree in world feet', () => {
   scene.updateMatrixWorld(true);
   const marks = geography.landmarks(terrain, Site, Site.level.reference);
   assert.equal(Site.stops[0][3], 'parking');
-  assert.equal(Site.stops.at(-1)[3], 'parking');
+  assert.equal(Site.stops[5][3], 'wall');
+  assert.ok(terrain.surface(marks.wall.x, marks.wall.z) + 3 < Site.level.min - Site.level.origin);
+  assert.ok(terrain.surface(marks.bluff.x, marks.bluff.z) > Site.level.max - Site.level.origin);
   assert.equal(Site.stops[1][3], 'inlet');
   assert.equal(Site.stops[2][3], 'bluff');
   // Independent controls from the original coordinate projection and

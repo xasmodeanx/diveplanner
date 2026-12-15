@@ -249,10 +249,10 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
     const offset = [
       [25, 142, 138],
       [32, 104, 125],
-      [-46, 38, 78],
+      [-36, 3, 74],
       [4, 5, 21],
       [32, 7, 21],
-      [-35, 85, 124],
+      [-14, 3, 29],
     ][i];
     const floating = getComputedStyle(document.getElementById('player')).position === 'absolute';
     const delta = v(...offset).multiplyScalar(Math.max(1, 0.94 / camera.aspect));
@@ -331,9 +331,9 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
       .map((node) => node.getBoundingClientRect())
       .filter((b) => b.width && b.height);
     const sizes = pins.map((pin) => [pin.offsetWidth, pin.offsetHeight]);
-    for (const i of [4, 1, 0, 2, 3]) {
+    for (const i of [4, 1, 0, 2, 5, 3]) {
       const p = stopPoint(i);
-      p.y += i === 4 ? 5 : 3;
+      p.y += i === 4 ? 5 : i === 2 ? 0 : 3;
       p.project(camera);
       const x = Math.round(((p.x + 1) * w) / 2),
         y = Math.round(((1 - p.y) * h) / 2) - 15;
@@ -343,7 +343,7 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
       const top = bounds.top + y - height,
         bottom = bounds.top + y + 21;
       const hidden =
-        focusIndex >= 0 ||
+        (focusIndex >= 0 && focusIndex !== i) ||
         (i === 4 && !flags.wreck) ||
         Math.abs(p.z) > 1 ||
         left < bounds.left + 3 ||
