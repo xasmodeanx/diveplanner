@@ -65,6 +65,8 @@ Stable IDs. A change to a requirement reopens its linked checks and any dependen
 | JB-029 | S1, S5 | Guests can tell whether a briefing is for a group, an independent proposal or a past event. | Brief | V29 Compare sending, receiving and reopening a cancellation, replacement and independent rehearsal. Check for stale meeting details and unsupported assertions. |
 | JB-030 | S2, S3, S7 | Guests can recognize the fixed approach landmarks relative to the changing inlet. | Site | V30 Compare rendered road and apron against independent controls, verify shoreline tracking through the display range and inject a displaced lot. |
 | JB-031 | S2, S3 | A visitor can tell which way north lies and recover a north-up overview without losing their place. | Scene | V31 Orbit, reset by touch and keyboard, compare projected landmarks, camera image, waterline, draft and paused cursor. |
+| JB-032 | S2, S3 | Visitors can recognize the approach and underwater landmarks amid the illustrated scenery. | Scene | V32 Check occupied space and scale in world feet, compare shore and rock garden with the previous preview and ask guests to locate the landmarks. |
+| JB-033 | S2, S3 | Visitors can inspect the site goal and profile without distracting water effects or motion. | Scene | V33 Check submerged and above-water boundaries, suppressed and enabled motion, and return to the same clear wreck view on a narrow screen. |
 
 ## Architecture decisions
 
@@ -86,7 +88,7 @@ The deployment target remains a static GitHub Pages subpath with local assets, a
 | [Site](../src/site.js) | Normalized progress and a visual level | Stop content, illustrative feet, camera trajectory and chapters | Text guide, profile and scene |
 | [Grid](../src/grid.js) and [terrain](../src/terrain.js) | Survey payload and proposed wreck center | Checked elevation samples, optional modeled bed and triangle heights | Lake, scenery, vehicle seating and tests |
 | [Geography](../src/geography.js) and [shore](../src/shore.js) | Aerial traces, survey, visual level and named stop keys | Fixed reference points, shoreline crossing, geographic north, curved road and footpaths | Tour cameras, compass, scenery and tests |
-| [Lake](../src/lake.js), [wreck](../src/wreck.js), [scenery](../src/scenery.js) | Geometry, visual state and common lighting | Meshes, placement and appearance | [Scene](../src/scene.js) only |
+| [Lake](../src/lake.js), [wreck](../src/wreck.js), [scenery](../src/scenery.js) | Geometry, visual level, eye height, common lighting and motion time | Meshes, illustration and visibility of underwater effects | [Scene](../src/scene.js) and regression tests |
 | Scene | Camera, cursor, level, layer flags, pause and loss callbacks | Rendering, framing and projected labels | UI requests a view and receives no planning quantities |
 | [Portable tool](../tools/portable.py) | Public HTML, styles, scripts, icons and license notices | An external, single-file snapshot | Offline reader and review suite |
 

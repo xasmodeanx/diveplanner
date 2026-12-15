@@ -177,16 +177,24 @@ globalThis.buildWreck = function buildWreck(T, { uniforms, lamp }, floorAt, { x:
  attribute vec3 tint; varying vec3 P,N,C;
  void main(){P=(modelMatrix*vec4(position,1.)).xyz;N=mat3(modelMatrix)*normal;C=tint;gl_Position=projectionMatrix*viewMatrix*vec4(P,1.);}`,
     fragmentShader: `
- varying vec3 P,N,C; uniform sampler2D grain;uniform float water,natural; ${lamp}
+ varying vec3 P,N,C; uniform float water,natural,cutaway; ${lamp}
  void main(){
  vec3 n=normalize(N);
  float a=texture2D(grain,P.xz*.043+P.y*.034).r;
  float b=texture2D(grain,P.xz*.013-P.y*.014).r;
  float s=clamp(.36+.66*max(0.,dot(n,normalize(vec3(.25,1.,.45))))+.14*n.y,.25,1.1);
- vec3 col=mix(C,vec3(.55,.469,.30),.4*smoothstep(.52,.88,a*.51+b*.49));
+ // Speckled oxide on exposed metal, soft sediment on upward faces.
+ // Keep the dark tire rubber legible against the lighter trailer rails.
+ float metal=smoothstep(.245,.39,C.r);
+ float patina=texture2D(grain,P.xz*.003+P.y*vec2(-.004,.003)).b;
+ float rust=metal*smoothstep(.46,.71,.55*patina+.27*b+.18*a);
+ vec3 col=mix(C,vec3(.46,.194,.075),rust*.85);
+ float silt=smoothstep(.17,.92,n.y)*smoothstep(.28,.83,.24*a+.4*b+.36*patina);
+ col=mix(col,vec3(.69,.61,.41),silt*(.19+.55*metal));
  col=col*(.70+.49*a+.16*b)*s+vec3(.036,.047,.051);
+ col+=vec3(.32,.35,.22)*caustic(P,water-P.y)*(1.-cutaway)*s;
  float haze=step(P.y,water)*natural;
- col=mix(col,vec3(.071,.37,.322),haze*min(.93,length(cameraPosition-P)*.029));
+ col=mix(col,vec3(.096,.35,.286),haze*min(.93,length(cameraPosition-P)*.024));
  gl_FragColor=vec4(illuminate(col,P),1.);}`,
   });
   model.add(new T.Mesh(geo, mat));

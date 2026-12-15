@@ -6,6 +6,20 @@ globalThis.createLake = function createLake(T, scene, grid, site) {
   const lamp = `
 uniform float night;
 uniform vec3 beam;
+uniform float elapsed;
+uniform sampler2D grain;
+// A refracted light pattern shared by the bottom and the wreck. Its
+// strength is artistic and independent of the profile and human visibility.
+float caustic(vec3 p,float depth){
+  vec2 q=(p.xz+p.y*vec2(.32,-.24))*.00081;
+  vec2 t=elapsed*vec2(.00022,-.00016);
+  vec2 warp=texture2D(grain,q*.45+t).gb*.004;
+  float a=texture2D(grain,q+warp-t).g;
+  float b=texture2D(grain,q*1.37-warp+t.yx).b;
+  float thread=1.-smoothstep(.01,.135,abs(a-b));
+  return thread*thread*(1.-night)*smoothstep(0.,1.4,depth)*exp(-.037*max(depth,0.));
+}
+
 vec3 illuminate(vec3 color,vec3 point){
   vec3 ray=point-cameraPosition;
   float spot=smoothstep(.88,.992,dot(normalize(ray),beam));
@@ -29,6 +43,7 @@ vec3 illuminate(vec3 color,vec3 point){
   grain.needsUpdate = true;
   const uniforms = {
     grain: { value: grain },
+    elapsed: { value: 0 },
     water: { value: level - 4800 },
     cutaway: { value: 0 },
     natural: { value: 0 },
@@ -61,7 +76,7 @@ uniform float contours;
 uniform float fade,cutaway;
 ${lamp}
 
-uniform sampler2D grain;
+
 float noise2(vec2 p){return texture2D(grain,p).r;}
 float iso(float h,float stepSize){
   float d=abs(fract(h/stepSize+.5)-.5)*stepSize;
@@ -93,8 +108,21 @@ void main(){
   earth=mix(earth,vec3(.405,.431,.245),smoothstep(63.,86.,pos.y)*smoothstep(.33,.81,scrub)*.9);
   earth=mix(earth,vec3(.44,.33,.27),.15+.37*smoothstep(.0,70.,46.-pos.y));
   earth*=.81+.32*noise2(uv*.11)+.13*(shale-.5);
-  vec3 rock=mix(vec3(.39,.25,.19),vec3(.91,.719,.505),.05+.9*shale);
-  earth=mix(earth,rock,ledge*.86);
+  // Stagger buff shelves across the exposed banks. Bed seams break up
+  // laterally, so they stay distinct from continuous elevation lines.
+  float strata=band+.48*noise2(uv*.23)+.14*shale;
+  float course=fract(strata*.56);
+  float seam=1.-smoothstep(.018,.098,abs(course-.5));
+  float relief=smoothstep(.11,.48,1.-normal.y);
+  float bench=(1.-smoothstep(74.,82.,pos.y+3.*a))*(.49+.51*relief);
+  float closeUp=1.-smoothstep(.24,1.45,fwidth(strata));
+  float weather=seam*closeUp*smoothstep(.27,.72,b)*mix(.25,1.,relief);
+  float chalk=clamp(.22+.63*shale+.25*c-.37*weather,0.,1.);
+  vec3 slab=mix(vec3(.49,.36,.255),vec3(.97,.90,.77),chalk);
+  slab*=.94+.18*(d-.5)+.115*step(.5,course)*closeUp*relief-.31*weather;
+  float turf=smoothstep(.31,.80,scrub)*smoothstep(72.,85.,pos.y+3.*b);
+  earth=mix(earth,vec3(.33,.37,.202),turf*.55);
+  earth=mix(earth,slab,clamp(bench+ledge*.48,0.,1.));
   earth*=.77+.46*f+.15*(d-.5)+ledge*.15*(shale-.5);
   earth*=occl;
   float depth=water-pos.y;
@@ -106,11 +134,11 @@ void main(){
   float grainLight=.83+.31*f+.12*(c-.5);
   sea*=grainLight*(.28+.86*occl);
   sea+=vec3(.02,.032,.017)*ledge;
+  sea*=1.-.16*weather*relief;
   float shore=max(fwidth(depth),.045);
   vec3 color=mix(earth,sea,smoothstep(-shore*.65,shore*.35,depth));
-  // A pale band on exposed reservoir banks, independent of the selected pool.
-  color=mix(color,earth*vec3(1.08,1.04,.99)+vec3(.09,.085,.083),
-    smoothstep(0.,3.,depth*-1.)*(1.-smoothstep(72.,83.,pos.y))*.87);
+  // A darker wet margin moves with the water.
+  color*=1.-.28*smoothstep(-1.6,-.25,depth)*(1.-smoothstep(.0,.3,depth));
   color=mix(color,vec3(.911,.967,.805),1.-smoothstep(.08,shore*1.36+.17,abs(depth)));
   if(side>.5){
     float bottom=smoothstep(-109.,-57.,pos.y);
@@ -119,21 +147,32 @@ void main(){
     color+=vec3(.028,.041,.037)*iso(pos.y,10.);
   }else{
     color=mix(color,earth,cutaway*.88*smoothstep(.2,1.,depth));
+    color=mix(color,earth,fade*mix(.45,.24,natural)*(1.-cutaway)*smoothstep(.2,1.,depth));
+    color+=vec3(.29,.34,.21)*caustic(pos,depth)*(1.-cutaway)
+       *mix(.25,1.,fade)*(.35+.65*sun);
     vec3 tracing=depth>0.?vec3(.6,.96,1.):vec3(.205,.11,.024);
     color=mix(color,tracing,contours*iso(pos.y+4800.,10.)*.68);
-    color=mix(color,earth,fade*mix(.46,.22,natural)*smoothstep(.2,1.,depth));
+
     vec2 offset=pos.xz-wreckCenter;
     vec2 box=max(abs(offset-vec2(1.,.1))-vec2(2.95,6.3),vec2(0.));
     float shadow=(1.-smoothstep(0.,3.2,length(box)));
     color*=1.-.61*shadow*showTruck;
     if(fade>.05){
       float fog=1.-exp(-dist*.045);
-      color=mix(color,vec3(.035,.33,.30),fog*natural*fade);
-      vec3 distanceTint=mix(vec3(.208,.526,.592),vec3(.286,.431,.376),natural);
-      color=mix(color,distanceTint,smoothstep(42.,155.,dist)*fade);
+      color=mix(color,vec3(.106,.345,.283),fog*natural*fade);
+      vec3 distanceTint=mix(vec3(.208,.526,.592),vec3(.20,.386,.33),natural);
+      color=mix(color,distanceTint,smoothstep(38.,112.,dist)*fade);
     }
   }
-  gl_FragColor=vec4(illuminate(color,pos),1.);
+  vec3 lit=illuminate(color,pos);
+  if(fade>.99){
+    // Soften the edge of the finite survey as the diver looks downhill.
+    vec3 farColor=mix(vec3(.208,.526,.592),vec3(.20,.386,.33),natural);
+    vec2 edge=min(pos.xz-vec2(${x0},${z0}),vec2(${x1},${z1})-pos.xz);
+    float blend=1.-smoothstep(0.,32.,min(edge.x,edge.y));
+    lit=mix(lit,mix(farColor,vec3(.016,.078,.149),night),blend);
+  }
+  gl_FragColor=vec4(lit,1.);
 }`;
   const waterShader =
     commonSource +
@@ -143,7 +182,7 @@ void main(){
  vec3 V=normalize(cameraPosition-pos);
  float fresnel=pow(1.-abs(V.y),3.);
  vec2 p=pos.xz*vec2(.0012,.0037);
- float sh=noise2(p*2.+noise2(p)*.016);
+ float sh=noise2(p*2.+noise2(p+elapsed*.00037)*.016+vec2(.00027,-.0006)*elapsed);
  float spec=pow(sh,5.);
  float swell=noise2(p*.22);
  float glint=pow(clamp(.52+.42*cos(pos.x*.009+pos.z*.003),.0,1.),3.);
@@ -240,6 +279,55 @@ void main(){
     return geo;
   }
 
+  // Repeat a sparse volume in world space around the moving camera. Fade
+  // before the wrap boundary. Depth testing keeps specks behind solid objects.
+  const dust = new T.BufferGeometry();
+  dust.setAttribute(
+    'position',
+    new T.Float32BufferAttribute(
+      Float32Array.from({ length: 2400 * 3 }, () => noise() * 48 - 24),
+      3,
+    ),
+  );
+  const motes = new T.Points(
+    dust,
+    new T.ShaderMaterial({
+      uniforms,
+      transparent: true,
+      depthWrite: false,
+      vertexShader: `
+      uniform float elapsed,water,night;
+      uniform vec3 beam;
+      varying float alpha;
+      void main(){
+        vec3 drift=vec3(.12*elapsed,.23*sin(.43*elapsed+position.x),-.046*elapsed);
+        vec3 delta=mod(position+drift-cameraPosition+24.,48.)-24.;
+        float range=length(delta);
+        vec3 world=cameraPosition+delta;
+        float shaft=smoothstep(.88,.99,dot(beam,normalize(delta)));
+        alpha=(1.-smoothstep(9.,23.,range))*smoothstep(.8,3.,range)
+          *smoothstep(.0,.6,water-world.y)*mix(.52,.06+shaft*.8,night);
+        gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
+        gl_PointSize=clamp((22.+position.z*.45)/max(range,1.),1.3,6.);
+      }`,
+      fragmentShader: `
+      varying float alpha;
+      void main(){
+        float r=length(gl_PointCoord-.5);
+        gl_FragColor=vec4(.91,.97,.76,alpha*(1.-smoothstep(.08,.5,r)));
+      }`,
+    }),
+  );
+  motes.name = 'Suspended particles';
+  motes.frustumCulled = false;
+  motes.visible = false;
+  scene.add(motes);
+  function update(time, eyeHeight) {
+    uniforms.elapsed.value = time;
+    motes.visible =
+      uniforms.natural.value === 1 && uniforms.fade.value > 0 && eyeHeight < uniforms.water.value;
+  }
+
   const geo = surfaceGeometry();
   addMesh(geo, terrainMat(0));
   addMesh(sides(false), terrainMat(1));
@@ -279,5 +367,5 @@ void main(){
     uniforms.fade.value = first ? 1 : close ? 0.7 : 0;
   }
   pool(level);
-  return { uniforms, lamp, pool, light, reconstruction };
+  return { uniforms, lamp, pool, light, update, reconstruction };
 };

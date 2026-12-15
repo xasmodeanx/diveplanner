@@ -75,23 +75,30 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
   scene.add(path, pair);
   // Each mark samples the same path as the profile and viewpoint.
   const dashes = new THREE.InstancedMesh(
-    new THREE.CylinderGeometry(0.42, 0.42, 1, 7),
-    new THREE.MeshBasicMaterial(),
+    new THREE.CylinderGeometry(1, 1, 1, 7),
+    new THREE.MeshBasicMaterial({ fog: false }),
     96,
   );
+  dashes.setColorAt(0, color(0xffffff));
   path.add(dashes);
+  // Use longer, wider marks when the full cove fits on a phone. Only
+  // the illustration changes. Each endpoint still comes from the swim.
   function trace() {
-    for (let i = 0; i < 96; i++) {
-      const a = v(...sample(i / 96)),
-        b = v(...sample((i + 0.62) / 96));
-      tmp.scale.set(1, a.distanceTo(b), 1);
+    const compact = container.clientWidth < 540 || container.clientHeight < 420;
+    const radius = compact ? 1.8 : 1.05;
+    const count = (dashes.count = compact ? 48 : 96);
+    for (let i = 0; i < count; i++) {
+      const a = v(...sample(i / count)),
+        b = v(...sample((i + 0.67) / count));
+      tmp.scale.set(radius, a.distanceTo(b), radius);
       tmp.quaternion.setFromUnitVectors(v(0, 1, 0), b.clone().sub(a).normalize());
       tmp.position.lerpVectors(a, b, 0.5);
       tmp.updateMatrix();
       dashes.setMatrixAt(i, tmp.matrix);
-      dashes.setColorAt(i, color(i < 53 ? 0xffdf75 : 0xd2ffed));
+      dashes.setColorAt(i, color(i / count < 0.55 ? 0xffcb45 : 0xf0fff8));
     }
     dashes.instanceMatrix.needsUpdate = true;
+    dashes.instanceColor.needsUpdate = true;
   }
   trace();
   const ring = new THREE.Mesh(
@@ -134,7 +141,7 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
   }
   function tint() {
     const murky = waterMode === 1;
-    const bg = night ? 0x041426 : murky ? 0x496e60 : 0x358697;
+    const bg = night ? 0x041426 : murky ? 0x336254 : 0x358697;
     scene.fog.color.setHex(bg);
     scene.background.setHex(bg);
     scene.fog.density = first ? (murky ? 0.061 : 0.009) : 0.0009;
@@ -215,7 +222,7 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
       [25, 142, 138],
       [32, 104, 125],
       [-46, 38, 78],
-      [9, 11, 40],
+      [4, 5, 21],
       [32, 7, 21],
       [-35, 85, 124],
     ][i];
@@ -265,6 +272,7 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
     frameView();
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
+    trace();
     if (!first) {
       if (focusIndex < 0) overview(true, overhead);
       else focus(focusIndex, true);
@@ -342,11 +350,19 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
       if (f === 1) flight = null;
     }
     if (!first) controls.update();
+    // A longer near distance in wide views prevents depth flicker
+    // between the terrain and the thin road surface on the far bank.
+    const near = first ? 0.16 : Math.max(0.16, camera.position.distanceTo(controls.target) * 0.004);
+    if (camera.near !== near) {
+      camera.near = near;
+      camera.updateProjectionMatrix();
+    }
     if (night) {
       torch.position.copy(camera.position);
       torch.target.position.copy(controls.target);
     }
     camera.getWorldDirection(lake.uniforms.beam.value);
+    lake.update(time, camera.position.y);
     drive(time);
     scenery.update(time, pool - Site.level.origin);
     if (project) {

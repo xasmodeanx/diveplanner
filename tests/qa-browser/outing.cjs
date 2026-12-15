@@ -670,3 +670,51 @@ test('V30 V31 north reset after orbit preserves plan, cursor and water level', a
   await switchTo(p, 'plan');
   assert.equal(await p.inputValue('#depth'), '37.5');
 });
+
+test('V32 V33 rock garden wildlife and underwater motion on a reduced-motion phone', async (t) => {
+  const p = await open(t, { phone: true });
+  await dismiss(p);
+  await p.waitForSelector('body.ready');
+  async function layer(name, on) {
+    await p.click('#layers');
+    await p.setChecked('#layer-' + name, on);
+    await p.keyboard.press('Escape');
+  }
+  assert.equal(await p.isChecked('#layer-motion'), false);
+  await p.click('#stops button:nth-child(4)');
+  const garden = await sampleFrame(p);
+  await p.snap('phone-garden');
+  await layer('animals', false);
+  assert.ok(
+    !garden.equals(await sampleFrame(p)),
+    'hiding wildlife must affect the center of the rock garden',
+  );
+  await layer('animals', true);
+  assert.ok(garden.equals(await sampleFrame(p)));
+  await layer('motion', true);
+  const swim = await sampleFrame(p);
+  await p.snap('moving-fish');
+  assert.ok(!swim.equals(await sampleFrame(p)));
+  await layer('motion', false);
+  assert.ok(garden.equals(await sampleFrame(p)));
+  await p.click('#next');
+  await p.click('#jump');
+  const clear = await sampleFrame(p);
+  const profile = await p.getAttribute('#profile', 'd');
+  await p.snap('phone-clear');
+  await p.click('#water');
+  const lake = await sampleFrame(p);
+  await p.snap('phone-lake');
+  assert.ok(!clear.equals(lake));
+  assert.ok(lake.equals(await sampleFrame(p)));
+  await layer('motion', true);
+  const moving = await sampleFrame(p);
+  assert.ok(!moving.equals(await sampleFrame(p)));
+  await layer('motion', false);
+  assert.ok(lake.equals(await sampleFrame(p)));
+  await p.click('#water');
+  await p.click('#water');
+  assert.ok(clear.equals(await sampleFrame(p)));
+  assert.equal(await p.inputValue('#progress'), '535');
+  assert.equal(await p.getAttribute('#profile', 'd'), profile);
+});

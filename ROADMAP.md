@@ -13,6 +13,12 @@ This is a restoration list for features in [the original planner](https://github
 5. **Operational planning.** Validate the entire planning chain and its consumers independently. Reintroduce capabilities only within reviewed methods and conditions. Require a separate operational decision even if the preview passes.
 6. **Release.** Rehearse the Pages subpath, offline files, old links, upgrades and rollback. Seek explicit approval for an exact reviewed revision before publication. Recheck any part changed after review.
 
+### Phase 2B · Environmental realism
+
+Continue the cove work with dry banks, vegetation, underwater light, wildlife and weathering. Preserve recognizable landmarks, a clear inspection view and an uninterrupted sample profile. Check the same stops with motion suppressed and on narrow screens. The owner recognized the corrected approach and cove in the preceding preview. The new artwork still needs guest feedback and physical phone checks.
+
+Phase 3 remains outing integrity. Resolve late delivery and the other [open findings](docs/VERIFICATION.md) before real invitations.
+
 ## Current development preview
 
 Use the [scenarios and requirements](docs/DESIGN.md) to judge alternatives. The feature tables below preserve the original inventory, including legacy presentation ideas. They describe the scope we must reconcile. They do not require the same window layout, algorithms or order of work. Nothing is retired by omission. Checkmarks describe implemented paths only. See the open failure cases in the verification record.

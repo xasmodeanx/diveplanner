@@ -244,3 +244,81 @@ test('V30 inlet follows the shoreline while the pullout, cliff and wreck stay fi
     if (pool === reference) assert.ok(Math.hypot(inlet.x + 211, inlet.z + 82) < 3);
   }
 });
+
+require('../src/scenery.js');
+require('../src/lake.js');
+test('V32 vegetation has complete colors and stays off roads, parking and trails', () => {
+  const T = (global.THREE = require('../vendor/three.min.js'));
+  const scene = new T.Scene();
+  createShore(scene, terrain, geography);
+  const { treesLayerGroup } = createScenery(scene, terrain, geography);
+  scene.updateMatrixWorld(true);
+  // Sample the actual draped meshes, independent of the placement filter.
+  const pavement = [];
+  scene.traverse((obj) => {
+    if (!['Parking bays', 'Shoulders', 'Visible trail'].includes(obj.name)) return;
+    const points = obj.geometry.attributes.position;
+    for (let i = 0; i < points.count; i++) pavement.push([points.getX(i), points.getZ(i)]);
+  });
+  assert.ok(pavement.length > 1000);
+  for (const mesh of treesLayerGroup.children) {
+    assert.ok(mesh.count > 0 && mesh.instanceColor.count >= mesh.count, mesh.name + ' color coverage');
+    const matrix = new T.Matrix4();
+    for (let i = 0; i < mesh.count; i++) {
+      mesh.getMatrixAt(i, matrix);
+      matrix.premultiply(mesh.matrixWorld);
+      const { x, y, z } = new T.Vector3().setFromMatrixPosition(matrix);
+      assert.ok(y > Site.level.max - Site.level.origin);
+      if (mesh.name === 'Plant shade') continue;
+      const r = matrix.getMaxScaleOnAxis();
+      assert.ok(
+        !pavement.some(([a, b]) => Math.abs(x - a) < r && (x - a) ** 2 + (z - b) ** 2 < r * r),
+        mesh.name + ' obstructs a traced feature',
+      );
+    }
+  }
+});
+test('V32 fish size, motion and clearance use world feet', () => {
+  const T = (global.THREE = require('../vendor/three.min.js'));
+  const { animals, update } = createScenery(new T.Scene(), terrain, geography);
+  const fish = animals.getObjectByName('Catfish');
+  const pool = Site.level.min - Site.level.origin;
+  update(0, pool);
+  const size = new T.Box3().setFromObject(fish).getSize(new T.Vector3());
+  assert.ok(size.x > 2 && size.x < 4, 'illustrative catfish includes whiskers and forked tail');
+  const start = fish.position.clone();
+  for (let i = 0; i < 160; i++) {
+    update(i / 4, pool);
+    animals.updateMatrixWorld(true);
+    for (const animal of animals.children) {
+      const { x, y, z } = animal.getWorldPosition(new T.Vector3());
+      assert.ok(y + 2 < pool && y - 2 > terrain.surface(x, z));
+    }
+  }
+  assert.ok(fish.position.distanceTo(start) > 1);
+  update(0, pool);
+  assert.deepEqual(fish.position, start);
+});
+test('V33 suspended particles require submerged lake viewing and respect the current level', () => {
+  const T = require('../vendor/three.min.js');
+  const scene = new T.Scene(),
+    lake = createLake(T, scene, terrain, Site);
+  const dust = scene.getObjectByName('Suspended particles');
+  assert.ok(dust.geometry.attributes.position.count > 0);
+  for (const mode of [0, 1, 2]) {
+    for (const [first, close] of [
+      [true, false],
+      [false, true],
+      [false, false],
+    ]) {
+      lake.light(mode, false, first, close);
+      for (const level of [Site.level.min, Site.level.reference, Site.level.max]) {
+        lake.pool(level);
+        for (const offset of [-1, 0, 1]) {
+          lake.update(0, level - Site.level.origin + offset);
+          assert.equal(dust.visible, mode === 1 && (first || close) && offset < 0);
+        }
+      }
+    }
+  }
+});

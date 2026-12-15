@@ -29,6 +29,12 @@ The active scene tests disable ambient motion, measure central image changes, te
 
 Compare the angled overview and compass reset against the [terrain sources](../../docs/TERRAIN.md). The pullout should be northwest of the waterline marker. Check the parking bays themselves as well as the label. Recheck on the phone and short landscape captures. Changing the lake level moves the inlet, while the road and wreck stay fixed. A simulated control point or a matching camera cannot validate an actual entry.
 
+## Environmental checks
+
+Inspect the pullout, inlet, east wall and rock garden in the local file and portable preview. Look for discolored or missing vegetation, blocked paths, vegetation in the water and interference between the rock strata and continuous contours. Check the catfish and whiskers with wildlife both visible and hidden. Compare the same paused camera in clear, lake, cutaway and night views. At both ends of the lake slider, orbit above the surface and look for stray particles. The V33 automated test checks the effect gates separately.
+
+On a phone with reduced motion, compare still frames, explicitly opt into motion, then switch it off again. Require visible changes in the scene and an exact return to the previous still. Verify the wheels, folded rails, profile and progress are readable with the controls visible. Keep device performance and field acceptance open until checked by people on physical phones.
+
 ## Historical suite
 
 The [containment replay](containment/QA_PLAN.md) explicitly reads the HTML from checkpoint `141ddd5` via Git. It requires that commit locally. The two static checks or all eleven historical checks describe that build alone. Do not run them as a substitute for the active tests.

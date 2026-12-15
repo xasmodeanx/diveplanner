@@ -8,10 +8,10 @@ globalThis.createScenery = function createScenery(scene, grid, geography) {
     boats = new THREE.Group(),
     animals = new THREE.Group();
   scene.add(siteGroup, treesLayerGroup, boats, animals);
-  let boat1Group, jetSkiGroup, wavingGrassMeshes;
+  let boat1Group, jetSkiGroup;
 
   const ground = (x, z) => grid.surface(4 * x - 90, 4 * z - 20) / 4;
-  for (const group of [siteGroup, treesLayerGroup, boats, animals]) {
+  for (const group of [siteGroup, boats]) {
     group.scale.setScalar(4);
     group.position.set(-90, 0, -20);
   }
@@ -76,9 +76,30 @@ globalThis.createScenery = function createScenery(scene, grid, geography) {
     jetSkiGroup.add(skiHull, skiNose, skiSeat, handlebars, rider, skiWake);
     jetSkiGroup.position.set(0, 0, 40);
     boats.add(jetSkiGroup);
-    const boulderGroup = new THREE.Group(),
-      rockMat1 = new THREE.MeshLambertMaterial({ color: 0x706f59 }),
-      rockMat2 = new THREE.MeshLambertMaterial({ color: 0x477875 });
+    const boulderGroup = new THREE.Group();
+    const stone = new THREE.MeshLambertMaterial({ vertexColors: true });
+    function boulder(radius, i) {
+      const shape = new THREE.IcosahedronGeometry(1, 3);
+      const pos = shape.attributes.position,
+        tones = [];
+      for (let k = 0; k < pos.count; k++) {
+        const x = pos.getX(k),
+          y = pos.getY(k),
+          z = pos.getZ(k);
+        const ridge = Math.cos(y * 14 + z * 2 + i);
+        const scale = radius * (1 + 0.12 * Math.sin(x * 6 + z * 4 + i) + 0.068 * ridge);
+        pos.setXYZ(k, x * scale, Math.min(0.7, y) * scale, z * scale);
+        const tint = color(i % 2 ? 0x365852 : 0x505445).lerp(
+          color(0x869477),
+          THREE.MathUtils.smoothstep(y + 0.18 * ridge, -0.5, 1),
+        );
+        tint.multiplyScalar(0.91 + 0.12 * ridge + 0.1 * Math.cos(x * 34 + z * 26));
+        tones.push(tint.r, tint.g, tint.b);
+      }
+      shape.setAttribute('color', new THREE.Float32BufferAttribute(tones, 3));
+      shape.computeVertexNormals();
+      return new THREE.Mesh(shape, stone);
+    }
     [
       [-8, -10, 0.9],
       [-6, -7, 1.4],
@@ -100,94 +121,157 @@ globalThis.createScenery = function createScenery(scene, grid, geography) {
       b[1] = b[1] * 0.45 + 8;
       b[2] *= 0.6;
       const by = ground(b[0], b[1]),
-        rock = new THREE.Mesh(new THREE.DodecahedronGeometry(b[2], 1), idx % 2 === 0 ? rockMat1 : rockMat2);
+        rock = boulder(b[2], idx);
       rock.scale.set(1.2, 0.72, 1.0);
-      rock.rotation.set(idx * 0.4, idx * 0.9, 0);
+      rock.rotation.set(Math.sin(idx) * 0.24, idx * 0.9, 0);
       rock.position.set(b[0], by + b[2] * 0.35, b[1]);
       boulderGroup.add(rock);
     });
     siteGroup.add(boulderGroup);
   }
-  // Irregular low brush, concentrated around the visible central headland.
-  let seed = 7701;
-  const random = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
-  function scrubSpot() {
-    const angle = random() * Math.PI * 2;
-    const radius = Math.sqrt(random());
-    const [cx, cz, w, h] = [
-      [-281, -235, 55, 44],
-      [-140, -210, 62, 35],
-      [-18, -202, 67, 39],
-      [-194, -181, 46, 41],
-      [-73, -165, 47, 29],
-      [-390, -104, 35, 36],
-      [-514, -181, 33, 67],
-    ][Math.floor(random() * 7)];
-    return [(cx + w * radius * Math.cos(angle) + 90) / 4, (cz + h * radius * Math.sin(angle) + 20) / 4];
-  }
-  function buildDryLandJunipersAndWavingGrass() {
-    wavingGrassMeshes = [];
-    const vegContainer = new THREE.Group(),
-      trunkMat = new THREE.MeshLambertMaterial({ color: 0x674833 }),
-      juniperMat = new THREE.MeshPhongMaterial({ color: 0x335d43, shininess: 15 }),
-      cottonwoodMat = new THREE.MeshPhongMaterial({ color: 0x527946, shininess: 20 }),
-      grassMat = new THREE.MeshLambertMaterial({ color: 0x9c8b4b });
-    geography.trees.forEach(({ x, z }, i) => {
-      const ct = [(x + 90) / 4, (z + 20) / 4, 0.65 + (i % 5) * 0.12];
-      const gy = ground(ct[0], ct[1]),
-        tree = new THREE.Group();
-      if (gy < 17.7) return;
-      tree.position.set(ct[0], gy, ct[1]);
-      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.35, 1.6, 8), trunkMat);
-      trunk.position.y = 0.8;
-      const canopy1 = new THREE.Mesh(new THREE.DodecahedronGeometry(1.5 * ct[2], 1), cottonwoodMat);
-      canopy1.position.set(0, 2.2, 0);
-      const canopy2 = new THREE.Mesh(new THREE.DodecahedronGeometry(1.1 * ct[2], 1), cottonwoodMat);
-      canopy2.position.set(0.8, 1.9, 0.5);
-      tree.add(trunk, canopy1, canopy2);
-      vegContainer.add(tree);
-    });
-    for (let i = 0; i < 28; i++) {
-      const [x, z] = scrubSpot();
-      const gy = ground(x, z);
-      if (gy < 17.7) continue;
-      const jTree = new THREE.Group();
-      jTree.position.set(x, gy, z);
-      const scale = 0.65 + (i % 4) * 0.22,
-        stem = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.12 * scale, 0.22 * scale, 0.8 * scale, 6),
-          trunkMat,
+  // Everything here uses world feet. Keep the plants clear of the same
+  // curved road and trails drawn by the shore layer, including the crowns.
+  function plantBanks() {
+    let seed = 7701;
+    const random = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
+    const corridors = [];
+    function reserve(points, width) {
+      const curve = new THREE.CatmullRomCurve3(points.map(({ x, z }) => v(x, 0, z)));
+      for (const p of curve.getSpacedPoints(Math.ceil(curve.getLength() / 3)))
+        corridors.push({ x: p.x, z: p.z, width: width + 1.6 });
+    }
+    reserve(geography.road, 14);
+    reserve(
+      geography.bays.map(([, edge]) => edge),
+      26,
+    );
+    for (const path of geography.paths) reserve(path, 1.7);
+    function clear(x, z, r) {
+      return !corridors.some((p) => (p.x - x) ** 2 + (p.z - z) ** 2 < (r + p.width) ** 2);
+    }
+    // One draw per material, including clusters of individual seed heads.
+    const bunch = new THREE.BufferGeometry();
+    const blades = [];
+    for (let i = 0; i < 14; i++) {
+      const angle = i * 2.4,
+        x = Math.cos(angle),
+        z = Math.sin(angle);
+      const spread = 0.28 + random() * 0.68;
+      blades.push(
+        x * 0.2 - z * 0.1,
+        -0.16,
+        z * 0.2 + x * 0.1,
+        x * spread,
+        1.6 - spread,
+        z * spread,
+        x * 0.2 + z * 0.1,
+        -0.16,
+        z * 0.2 - x * 0.1,
+      );
+    }
+    bunch.setAttribute('position', new THREE.Float32BufferAttribute(blades, 3));
+    bunch.computeVertexNormals();
+    const tmp = new THREE.Object3D();
+    function batch(name, geometry, material, capacity) {
+      const mesh = new THREE.InstancedMesh(geometry, material, capacity);
+      mesh.name = name;
+      // This Three.js build allocates instance colors from the current
+      // count on the first setColorAt call. Reserve all slots first.
+      mesh.setColorAt(0, color(0xffffff));
+      mesh.count = 0;
+      treesLayerGroup.add(mesh);
+      return (x, y, z, w, h, d, tint, pitch = 0, yaw = 0, roll = 0) => {
+        if (mesh.count >= capacity) throw Error(name + ' batch is full');
+        tmp.position.set(x, y, z);
+        tmp.scale.set(w, h, d);
+        tmp.rotation.set(pitch, yaw, roll);
+        tmp.updateMatrix();
+        mesh.setMatrixAt(mesh.count, tmp.matrix);
+        mesh.setColorAt(mesh.count++, color(tint));
+      };
+    }
+    const leaf = batch(
+      'Juniper crowns',
+      new THREE.IcosahedronGeometry(1, 0),
+      new THREE.MeshLambertMaterial(),
+      4600,
+    );
+    const wood = batch(
+      'Juniper stems',
+      new THREE.CylinderGeometry(0.48, 1, 1, 5),
+      new THREE.MeshLambertMaterial(),
+      400,
+    );
+    const grass = batch('Bunchgrass', bunch, new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }), 5750);
+    const shadow = batch(
+      'Plant shade',
+      new THREE.CircleGeometry(1, 9).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial({ transparent: true, opacity: 0.38, depthWrite: false }),
+      1600,
+    );
+    function plant(x, z, radius, tall) {
+      const y = grid.surface(x, z);
+      if (y < 72 || !clear(x, z, radius * 1.32)) return;
+      const slopeX = (grid.surface(x + radius, z) - grid.surface(x - radius, z)) / (2 * radius);
+      const slopeZ = (grid.surface(x, z + radius) - grid.surface(x, z - radius)) / (2 * radius);
+      if (Math.hypot(slopeX, slopeZ) > 0.55) return;
+      shadow(
+        x + radius * 0.37,
+        y + 0.12 + radius * (0.37 * slopeX - 0.24 * slopeZ),
+        z - radius * 0.24,
+        radius * 1.21,
+        1,
+        radius,
+        0x211b12,
+        -Math.atan(slopeZ),
+        0,
+        Math.atan(slopeX),
+      );
+      if (tall) wood(x, y + radius * 0.44, z, radius * 0.15, radius * 1.16, radius * 0.15, 0x61402d);
+      const palette = tall
+        ? [0x203f38, 0x294a38, 0x365a40, 0x496641]
+        : [0x565b35, 0x737642, 0x96904f, 0x657347];
+      const limbs = tall ? 11 : 3;
+      for (let j = 0; j < limbs; j++) {
+        const a = j * 2.4 + random() * 0.55;
+        const r = radius * (0.42 + random() * 0.27);
+        const u = j / limbs,
+          reach = radius * (0.63 - u * 0.54);
+        const height = tall ? 0.66 + u * 1.26 : 0.24 + u * 0.45;
+        leaf(
+          x + reach * Math.cos(a),
+          y + radius * height,
+          z + reach * Math.sin(a),
+          r,
+          r * (tall ? 1.35 : 0.9),
+          r,
+          palette[Math.floor(3 * u + random())],
+          0.2,
+          a,
+          0.22,
         );
-      stem.position.y = 0.4 * scale;
-      const bush1 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.95 * scale, 1), juniperMat);
-      bush1.scale.y = 0.82;
-      bush1.position.y = 0.95 * scale;
-      const bush2 = new THREE.Mesh(new THREE.ConeGeometry(0.85 * scale, 1.4 * scale, 7), juniperMat);
-      bush2.position.set(0.25 * scale, 1.35 * scale, 0);
-      jTree.add(stem, bush1, bush2);
-      vegContainer.add(jTree);
-    }
-    for (let g = 0; g < 85; g++) {
-      const [gx, gz] = scrubSpot();
-      const gy = ground(gx, gz);
-      if (gy < 17.7) continue;
-      const tuft = new THREE.Group();
-      tuft.position.set(gx, gy, gz);
-      for (let b = 0; b < 4; b++) {
-        const blade = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.85 + (b % 2) * 0.25, 4), grassMat);
-        blade.position.set((b - 1.5) * 0.14, 0.4, (b % 2) * 0.12);
-        blade.rotation.z = (b - 1.5) * 0.22;
-        tuft.add(blade);
       }
-      tuft.userData = { phase: g * 0.35 };
-      vegContainer.add(tuft);
-      wavingGrassMeshes.push(tuft);
     }
-    treesLayerGroup.add(vegContainer);
+    for (const { x, z } of geography.trees) plant(x, z, 4 + random() * 3, true);
+    for (let i = 0; i < 1150; i++) {
+      const x = -570 + random() * 664,
+        z = -453 + random() * 490;
+      const patch = Math.sin(x * 0.045 + z * 0.022) + Math.cos(z * 0.077 - x * 0.039);
+      if (patch > 0.38 || random() < 0.16) {
+        const tall = patch > 0.64 && random() < 0.13;
+        plant(x, z, tall ? 3 + random() * 2.6 : 0.7 + random() * 2.1, tall);
+      }
+      for (let j = 0; j < 5; j++) {
+        const a = x + random() * 12,
+          b = z + random() * 10,
+          y = grid.surface(a, b);
+        if (y <= 71 || !clear(a, b, 1)) continue;
+        const r = 0.38 + random() * 0.61;
+        grass(a, y, b, r, r * 1.35, r, [0xd6a451, 0xf1cc7f, 0xb19850][j % 3], 0, i);
+      }
+    }
   }
-
-  buildDryLandJunipersAndWavingGrass();
-
+  plantBanks();
   buildBoatsAndBoulders();
   function solid(parent, geo, tint, x, y, z) {
     const obj = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: tint }));
@@ -200,59 +284,69 @@ globalThis.createScenery = function createScenery(scene, grid, geography) {
     obj.scale.set(w, h, d);
     return obj;
   }
-  // Deterministic scrub and small contact shadows give the bluff scale.
-  const plants = new THREE.InstancedMesh(
-    new THREE.DodecahedronGeometry(1, 0),
-    new THREE.MeshLambertMaterial(),
-    600,
-  );
-  const shade = new THREE.InstancedMesh(
-    new THREE.CircleGeometry(1, 10),
-    new THREE.MeshBasicMaterial({ color: 0x3a3921, transparent: true, opacity: 0.26 }),
-    600,
-  );
-  let count = 0;
-  const tmp = new THREE.Object3D();
-  for (let i = 1; i <= 600; i++) {
-    const [x, z] = scrubSpot();
-    const y = ground(x, z);
-    if (y < 17.7) continue;
-    const r = 0.15 + random() * 0.54;
-    tmp.position.set(x, y + r * 0.5, z);
-    tmp.scale.set(r, r * 0.84, r);
-    tmp.rotation.set(0.3, i, 0.4);
-    tmp.updateMatrix();
-    plants.setMatrixAt(count, tmp.matrix);
-    plants.setColorAt(count, color([0x687037, 0x828044, 0x9e903f, 0x5b6b42][i % 4]));
-    tmp.position.set(x + 0.39 * r, y + 0.12, z - 0.45 * r);
-    tmp.scale.set(r * 1.35, r, 1);
-    tmp.rotation.set(-Math.PI / 2, 0, -0.5);
-    tmp.updateMatrix();
-    shade.setMatrixAt(count++, tmp.matrix);
-  }
-  plants.count = shade.count = count;
-  treesLayerGroup.add(plants, shade);
+  // A whiskered fish and a loose school, built nose-first along +X.
+  // The forked tail pivots at the narrow end of the body.
   const school = [];
-  for (let i = 0; i < 12; i++) {
+  function makeFish(catfish) {
     const fish = new THREE.Group();
-    oval(fish, i === 0 ? 0x58737d : 0xa5a950, 0, 0, 0, 1, 0.32, 0.23);
-    const fin = solid(fish, new THREE.ConeGeometry(0.4, 0.65, 3), 0x718044, -1, 0, 0);
-    fin.rotation.z = -Math.PI / 2;
-    for (const side of [-1, 1]) {
-      oval(fish, 0x111d20, 0.63, 0.09, side * 0.16, 0.065, 0.065, 0.065);
-      if (!i) {
-        const line = new THREE.BufferGeometry().setFromPoints([
-          v(0.8, 0, side * 0.12),
-          v(1.3, -0.12, side * 0.45),
-          v(1.4, -0.44, side * 0.58),
-        ]);
-        fish.add(new THREE.Line(line, new THREE.LineBasicMaterial({ color: 0xebd3aa })));
+    const body = new THREE.SphereGeometry(1, 24, 12);
+    const pos = body.attributes.position,
+      colors = [];
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i),
+        y = pos.getY(i),
+        z = pos.getZ(i);
+      const width = 0.76 + 0.41 * x;
+      pos.setXYZ(i, x, y * width * (catfish ? 0.29 : 0.38), z * width * (catfish ? 0.32 : 0.2));
+      const tint = color(0xe2dab5).lerp(
+        color(catfish ? 0x263739 : 0x4f5726),
+        THREE.MathUtils.smoothstep(y, -0.75, 0.68),
+      );
+      if (!catfish) tint.multiplyScalar(0.9 + 0.1 * Math.cos(x * 24));
+      colors.push(tint.r, tint.g, tint.b);
+    }
+    body.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+    body.computeVertexNormals();
+    fish.add(new THREE.Mesh(body, new THREE.MeshLambertMaterial({ vertexColors: true })));
+    const finMat = new THREE.MeshLambertMaterial({
+      color: catfish ? 0x3a5152 : 0x947439,
+      side: THREE.DoubleSide,
+    });
+    function fin(points) {
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+      geo.computeVertexNormals();
+      const mesh = new THREE.Mesh(geo, finMat);
+      fish.add(mesh);
+      return mesh;
+    }
+    const tail = fin([
+      0, 0, 0, -0.59, 0.37, 0, -0.41, 0, 0, 0, 0, 0, -0.41, 0, 0, -0.59, -0.37, 0, 0, 0.086, 0, -0.59, 0.37,
+      0, 0, 0, 0, 0, -0.086, 0, 0, 0, 0, -0.59, -0.37, 0,
+    ]);
+    tail.position.x = -0.91;
+    fin([0.39, 0.21, 0, -0.14, 0.49, 0, -0.39, 0.12, 0]);
+    for (const s of [-1, 1]) {
+      fin([0.43, 0, 0.12 * s, -0.08, -0.19, 0.45 * s, 0.04, -0.15, 0.11 * s]);
+      oval(fish, 0xcaa64b, 0.7, 0.06, s * (catfish ? 0.196 : 0.13), 0.066, 0.068, 0.048);
+      oval(fish, 0x101819, 0.71, 0.06, s * (catfish ? 0.227 : 0.16), 0.045, 0.046, 0.032);
+      if (catfish) {
+        for (const k of [0.58, 1]) {
+          const arc = new THREE.QuadraticBezierCurve3(
+            v(0.89, -0.05, s * 0.09),
+            v(1.47, -0.03, s * 0.44 * k),
+            v(1.08, -0.56 * k, s * 0.85 * k),
+          );
+          solid(fish, new THREE.TubeGeometry(arc, 9, 0.012, 4, false), 0xe0ce9b, 0, 0, 0);
+        }
       }
     }
-    fish.scale.setScalar(i === 0 ? 1.15 : 0.42);
-    school.push(fish);
+    fish.scale.setScalar(catfish ? 1.22 : 0.53 + school.length * 0.013);
+    fish.name = catfish ? 'Catfish' : 'School fish';
     animals.add(fish);
+    school.push({ fish, tail });
   }
+  for (let i = 0; i < 9; i++) makeFish(i === 0);
 
   function update(time, pool) {
     boats.position.y = pool;
@@ -260,15 +354,17 @@ globalThis.createScenery = function createScenery(scene, grid, geography) {
     boat1Group.position.y = 0.12 * Math.sin(time * 2);
     jetSkiGroup.position.x = 52 - ((time * 3 + 19) % 104);
     jetSkiGroup.rotation.y = Math.PI;
-    school.forEach((fish, i) => {
-      const phase = time * 0.45 + i;
+    school.forEach(({ fish, tail }, i) => {
+      const phase = time * (i ? 0.23 : 0.17) + (i * Math.PI) / 4;
+      const wide = i ? 6 + i * 0.23 : 6;
+      const deep = i ? 4.8 : 3;
       fish.position.set(
-        Math.sin(phase) * 1.5 + i * 0.55,
-        7.4 + Math.sin(phase * 1.1),
-        13.5 + i * 0.68 + Math.cos(phase) * 0.8,
+        -90 + wide * Math.sin(phase),
+        29 + (i ? 0.62 + i * 0.25 : 0) + 0.54 * Math.sin(phase * 2),
+        34 + deep * Math.cos(phase),
       );
-      fish.rotation.y = phase;
-      fish.rotation.z = Math.sin(phase * 1.1) * 0.16;
+      fish.rotation.y = Math.atan2(deep * Math.sin(phase), wide * Math.cos(phase));
+      tail.rotation.y = Math.sin(time * (i ? 5.6 : 3.8) + i) * 0.47;
     });
   }
   return { treesLayerGroup, boats, animals, update };
