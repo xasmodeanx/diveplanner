@@ -193,7 +193,12 @@
       <div class="row spaced"><h3>Proposed profile</h3><select id="units" aria-label="Display units"><option value="US">ft / psi</option><option value="SI">m / bar</option></select></div>
       <div id="numbers"></div>
       <p class="notice" role="alert" hidden id="issue"></p>
-      <p class="fine">This checks the order of your pressures only. Review gas needs, oxygen exposure, altitude and decompression with your team.</p>
+      <details id="differences">
+        <summary>Compare my pressures</summary>
+        <div id="comparison" aria-live="polite" aria-atomic="true"></div>
+        <p class="fine" id="gap-note" hidden>These differences can’t tell you how much gas you’ll need.</p>
+      </details>
+      <p class="fine">Review gas needs, oxygen exposure, altitude and decompression with your team.</p>
       <details open><summary>Getting ready</summary><div id="kit"></div></details>
       <button class="primary wide" data-tab="brief">Open briefing <span data-i="ArrowRight"></span></button>
       <details id="backups"><summary>Save or reopen a draft</summary>

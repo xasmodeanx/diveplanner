@@ -13,7 +13,15 @@ const Outing = (() => {
   const units = { US: { length: 'ft', pressure: 'psi' }, SI: { length: 'm', pressure: 'bar' } };
   const goals = ['To discuss', 'Truck & trailer', 'East wall', 'Wildlife', 'Shore orientation'];
   const statuses = ['Invitation', 'Proposed plan', 'Changed', 'Canceled'];
-  const scale = { ft: 0.3048, m: 1, psi: 0.06894757293168, bar: 1, min: 1, '%': 1 };
+  const pressureRatio = { psi: 6894757293168n, bar: 100000000000000n };
+  const scale = {
+    ft: 0.3048,
+    m: 1,
+    psi: Number(pressureRatio.psi) / Number(pressureRatio.bar),
+    bar: 1,
+    min: 1,
+    '%': 1,
+  };
   const unit = (key, system) => ({ time: 'min', mix: '%' })[fields[key][1]] || units[system][fields[key][1]];
   const magnitude = (q) => Number(q[0]) * scale[q[1]];
   // Quantities retain the entered decimal string and its unit. Round only for display.
@@ -61,6 +69,39 @@ const Outing = (() => {
     if (keys.some((key, i) => i && magnitude(profile[key]) >= magnitude(profile[keys[i - 1]])))
       return 'Check the pressures. Start must exceed turn, and turn must exceed reserve.';
     return '';
+  }
+  // Validated decimal pairs only. Preserve up to six source places as
+  // integer millionths. Subtract in common units before rounding half up.
+  function pressureGap(first, second, target) {
+    function ticks([text, u]) {
+      const [whole, fraction = ''] = text.split('.');
+      return BigInt(whole + fraction.padEnd(6, '0')) * pressureRatio[u];
+    }
+    const hundredths = (ticks(first) - ticks(second)) * 100n;
+    const divisor = 1000000n * pressureRatio[target];
+    if (hundredths < divisor) return '< 0.01';
+    const rounded = (hundredths + divisor / 2n) / divisor;
+    return (
+      String(rounded / 100n) +
+      ('.' + String(rounded % 100n).padStart(2, '0')).replace(/0+$/, '').replace(/\.$/, '')
+    );
+  }
+  // Personal worksheet only. Work from the unrounded source pairs, in bar.
+  // Never project a partial or invalid profile into a decision about gas.
+  function comparePressures(profile, system) {
+    const missing = Object.keys(fields).filter((key) => !Object.hasOwn(profile, key));
+    const invalid = Boolean(issue(profile));
+    const target = unit('start', system);
+    const result = { missing: missing.map((k) => fields[k][0]), invalid, unit: target, rows: [] };
+    if (invalid || missing.some((key) => fields[key][1] === 'pressure')) return result;
+    for (const [a, b] of [
+      ['start', 'turn'],
+      ['turn', 'reserve'],
+    ]) {
+      const gap = pressureGap(profile[a], profile[b], target);
+      result.rows.push({ label: fields[a][0] + ' − ' + fields[b][0].toLowerCase(), gap });
+    }
+    return result;
   }
   function rows(profile, system) {
     return Object.entries(fields)
@@ -169,6 +210,7 @@ const Outing = (() => {
     display,
     quantity,
     issue,
+    comparePressures,
     rows,
     edition,
     encode,

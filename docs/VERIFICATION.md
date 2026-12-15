@@ -6,6 +6,12 @@ Branch review of the Juniper Breaks rewrite, 14 December 2026. See the [design a
 
 **Hold release.** Local regression tests cover the earlier duplicate-write and draft failures. Physical clipboard behavior, guide and guest review, field evidence and operational sign-off remain open. Use synthetic invitations only.
 
+### Phase 6A · Personal pressure comparison
+
+Node passed 25 domain checks and Chrome passed 71 distinct scenarios. Three graphics cases timed out in the initial group and passed in a complete replay of that group. Firefox verified its existing scene, draft and invitation workflow. The new comparison cases ran in Chrome.
+
+**V47.** The initial comparison subtracted floating point values. Both gaps in 150, 149.99 and 149.98 should display as 0.01. One appeared below that threshold. Integer arithmetic now applies the display rule to the original source strings. Verify tie cases and both adjacent millionths in psi and bar, confirm mixed-unit results against the independent conversion table, and check that invalid or missing data cannot leave an earlier comparison visible. Confirm the private panel updates on import, replacement and reset and the derived text stays out of invitations, notes, briefing and backups. Gas sufficiency, altitude and decompression methods, other operational calculations and qualified guide sign-off remain open.
+
 ### Phase 5 · From the cars to the cove
 
 All 22 domain checks and 69 distinct Chrome scenarios passed. Two timed out during a longer batch and passed on isolated replay with the same timeouts. Firefox exercised site, lighting, draft and invitation paths. Direct local files used projected art in Chrome. The standalone preview used textures.

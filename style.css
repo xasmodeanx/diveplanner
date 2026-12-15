@@ -1726,3 +1726,13 @@ body:not(.interactive) aside {
   height: 100%;
   pointer-events: none;
 }
+
+#comparison .row {
+  border-bottom: 1px solid var(--line);
+  padding: 0.55rem 0;
+  flex-wrap: wrap;
+}
+#comparison strong {
+  font-variant-numeric: tabular-nums;
+  color: var(--sea);
+}

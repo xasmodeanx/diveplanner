@@ -122,6 +122,11 @@ The approach now follows aerial imagery with an approximate parking footprint an
 | Trip information | Restore the equipment checklist, park passes and fees, dive flags and gear cleaning, Diventures Colorado Springs directory, rentals, fills and training. Date changing information and link to its source. |
 | Local conditions and access | Restore seasonal surface and bottom temperatures, thermocline and visibility observations, parking coordinates and map shortcut, road signs, paths, facilities and marina context. Check access details with the park. |
 
+## Phase 6A · Personal pressure comparison
+
+- [x] List blank profile fields and show both pressure differences for a valid set of three entries. Verify exact hundredths, decimal ties, originals after unit changes, restore, reset and the boundary between personal results and shared proposals.
+- [ ] Review how divers interpret these differences. Gather the method, source, operating range, missing inputs, independent numerical examples and rejection criteria for each operational result below. Have qualified reviewers choose and validate the first complete profile. Require a separate approval before enabling a plan or its spoken conclusions.
+
 ## Next · Restore planning and the DM workflow
 
 Work through the entire workflow before releasing operational guidance. Restore useful controls and test their results together. A single successful check cannot establish that a dive is safe.

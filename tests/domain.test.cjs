@@ -527,3 +527,58 @@ test('V46 scenic lenses and glides clear sampled terrain over changing water', (
     assert.ok(shots[2][0][1] > height && shots[3][0][1] < height);
   }
 });
+test('V47 pressure differences follow original units and retain source values', () => {
+  const profile = {
+    altitude: ['0', 'ft'],
+    start: ['3000', 'psi'],
+    turn: ['120', 'bar'],
+    reserve: ['600', 'psi'],
+  };
+  const before = structuredClone(profile);
+  // NIST SP 811 B.8 prints 6894.757 Pa per psi to seven significant digits.
+  const bar = 6894.757 / 100000;
+  for (const system of ['US', 'SI']) {
+    const factor = system === 'US' ? bar : 1;
+    const answer = O.comparePressures(profile, system);
+    assert.equal(answer.invalid, false);
+    assert.deepEqual(answer.missing, ['Depth limit', 'Duration', 'Oxygen']);
+    assert.equal(answer.unit, system === 'US' ? 'psi' : 'bar');
+    assert.ok(Math.abs(Number(answer.rows[0].gap) * factor - (3000 * bar - 120)) < 0.005 * factor + 0.00002);
+    assert.ok(Math.abs(Number(answer.rows[1].gap) * factor - (120 - 600 * bar)) < 0.005 * factor + 0.00002);
+  }
+  assert.deepEqual(profile, before);
+});
+test('V47 incomplete, invalid, reversed, adjacent and tiny pressures', () => {
+  const start = ['10', 'bar'],
+    turn = ['9.999999', 'bar'],
+    reserve = ['.000001', 'psi'];
+  const good = { start, turn, reserve };
+  for (const profile of [
+    {},
+    { start },
+    { turn, reserve },
+    { ...good, turn: start },
+    { ...good, turn: ['200', 'psi'] },
+    { ...good, start: ['10.', 'bar'] },
+    { ...good, reserve: ['0', 'bar'] },
+    { ...good, oxygen: ['101', '%'] },
+    { ...good, start: ['10', 'm'] },
+  ]) {
+    assert.deepEqual(O.comparePressures(profile, 'US').rows, []);
+  }
+  assert.equal(O.comparePressures(good, 'SI').rows[0].gap, '< 0.01');
+});
+test('V47 exact hundredths and decimal ties agree across both systems', () => {
+  for (const [system, u] of [
+    ['US', 'psi'],
+    ['SI', 'bar'],
+  ]) {
+    const compare = (a, b, c) =>
+      O.comparePressures({ start: [a, u], turn: [b, u], reserve: [c, u] }, system).rows.map((row) => row.gap);
+    assert.deepEqual(compare('150', '149.99', '149.98'), ['0.01', '0.01']);
+    assert.deepEqual(compare('110.015', '110', '109.985'), ['0.02', '0.02']);
+    assert.deepEqual(compare('3000.125', '3000', '2999.875'), ['0.13', '0.13']);
+    assert.deepEqual(compare('3000.010001', '3000', '2999.990001'), ['0.01', '< 0.01']);
+    assert.deepEqual(compare('0002.0', '.5', '.1'), ['1.5', '0.4']);
+  }
+});

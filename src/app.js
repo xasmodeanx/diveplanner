@@ -182,9 +182,25 @@
     });
     inputs[key] = { caption, input, name };
   }
+  function compare() {
+    const { rows, missing, invalid, unit } = Outing.comparePressures(profile, system);
+    const box = $('comparison');
+    show('gap-note', rows.length > 0);
+    box.replaceChildren();
+    if (invalid) {
+      el('p', 'Correct the values above to compare pressures.', box);
+    } else if (!rows.length) el('p', 'Enter start, turn and reserve to see the two differences.', box);
+    for (const { label, gap } of rows) {
+      const line = el('div', '', box, 'row spaced');
+      el('span', label, line);
+      el('strong', gap + ' ' + unit, line);
+    }
+    if (missing.length) el('p', 'Still blank · ' + missing.join(', '), box, 'fine');
+  }
   function validate() {
     const message = Outing.issue(profile);
     $('issue').textContent = message;
+    compare();
     show('issue', !!message);
     return message;
   }

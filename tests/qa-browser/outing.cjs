@@ -2094,3 +2094,75 @@ test('V46 missing illustration keeps the original plain pair and story', async (
   await p.click('#perspective');
   assert.ok(await p.isVisible('#map canvas'));
 });
+test('V47 personal differences respond to mixed units, reset and private restore', async (t) => {
+  const p = await open(t, { phone: true, missing: 'vendor/three.min.js' });
+  await dismiss(p);
+  await switchTo(p, 'plan');
+  await p.click('#differences summary');
+  const text = () => p.innerText('#comparison');
+  assert.match(await text(), /Enter start/);
+  await p.fill('#start', '3000');
+  await p.selectOption('#units', 'SI');
+  await p.fill('#turn', '120');
+  await p.selectOption('#units', 'US');
+  await p.fill('#reserve', '600');
+  assert.match(await text(), /1259\.55 psi/);
+  await p.selectOption('#units', 'SI');
+  assert.match(await text(), /86\.84 bar/);
+  assert.equal(await p.isVisible('#gap-note'), true);
+  assert.match(await text(), /78\.63 bar/);
+  await p.locator('#differences').scrollIntoViewIfNeeded();
+  await p.snap('plan-pressure');
+  await p.click('#backups summary');
+  const draft = await textDownload(p, '#backup');
+  assert.doesNotMatch(draft, /86\.84|78\.63|difference/);
+  await p.fill('#turn', '210');
+  assert.match(await text(), /Correct/);
+  assert.equal(await p.isVisible('#gap-note'), false);
+  assert.doesNotMatch(await text(), /86\.84/);
+  await p.snap('plan-inverted');
+  await p.fill('#turn', '');
+  assert.match(await text(), /Enter start/);
+  await p.fill('#turn', '100');
+  await p.fill('#start', '100.000001');
+  assert.match(await text(), /< 0.01 bar/);
+  p.once('dialog', (d) => d.accept());
+  await p.click('#reset');
+  assert.match(await text(), /Enter start/);
+  p.once('dialog', (d) => d.accept());
+  await p.setInputFiles('#restore', {
+    name: 'plan.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(draft),
+  });
+  await p.waitForFunction(() => document.querySelector('#comparison').textContent.includes('86.84 bar'));
+  await p.click('#share');
+  await p.fill('#date', '2027-06-15');
+  await p.check('#include');
+  await p.click('#preview');
+  await p.click('#copyLink');
+  const proposal = O.decode(new URL(await p.inputValue('#url')).hash);
+  assert.deepEqual(proposal.profile, {
+    start: ['3000', 'psi'],
+    turn: ['120', 'bar'],
+    reserve: ['600', 'psi'],
+  });
+  await p.click('#close');
+  await switchTo(p, 'brief');
+  assert.doesNotMatch(await p.innerText('#spoken'), /86\.84|78\.63|Start −/);
+  assert.doesNotMatch(await textDownload(p, '#saveNotes'), /86\.84|78\.63|Start −/);
+});
+test('V47 offline worksheet refreshes when the received proposal is copied', async (t) => {
+  const p = await open(t, { offline: !!process.env.PORTABLE, url: hash });
+  await dismiss(p);
+  await switchTo(p, 'plan');
+  await p.click('#differences summary');
+  for (const [k, n] of Object.entries({ start: 2400, turn: 1400, reserve: 700 }))
+    await p.fill('#' + k, String(n));
+  assert.match(await p.innerText('#comparison'), /1000 psi/);
+  p.once('dialog', (d) => d.accept());
+  await p.click('#copyGroup');
+  assert.doesNotMatch(await p.innerText('#comparison'), /1000 psi/);
+  assert.match(await p.innerText('#comparison'), /Enter start/);
+  assert.equal(await p.inputValue('#depth'), '14.2');
+});
