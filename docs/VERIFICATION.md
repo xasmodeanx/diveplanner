@@ -6,6 +6,14 @@ Branch review of the Juniper Breaks rewrite, 14 December 2026. See the [design a
 
 **Hold release.** Local regression tests cover the earlier duplicate-write and draft failures. Physical clipboard behavior, guide and guest review, field evidence and operational sign-off remain open. Use synthetic invitations only.
 
+### Phase 4B · Buddies and guest copy
+
+Node 24 passed all 18 domain checks. Chrome 159 passed 52 scenarios in five groups, including four focused checks with invented outing details. Firefox 162 opened both disclosures in the local guide. The copy review covered the opening, tour voices, field book, fallback, worksheet, invitations, spoken prompts and saved text. Two independent readers flagged a meeting promise on the plain tour, a reference to an instructor guests might not know, and invented detail in the buoy story. Those lines changed. The [writing guide](VOICE.md) describes the guest exercise still to do.
+
+- **V41.** The first phone capture cut off both divers’ heads behind the sticky header. After allowing for the header, the title and whole illustration fit the 390 × 844 viewport. Check both speakers, the optional ending, the reset on hiding and the separate buoy entry. With the image missing, both stories still open by keyboard at 320 pixels. The story stays out of the private briefing download.
+- **V42.** The previous welcome promised a briefing after cancellation. The saved cancellation still mentioned navigation and limits. Read the notice, expanded details and actual downloaded file separately. Verify the early invitation leaves the meeting open. Keep the issue record and proposal visible on request. Preserve one reminder that a copy cannot update.
+- **Lasting protections.** People need to understand who is speaking and what changed, even offline or without the art. Specific names, sentences, the two disclosures and the current header layout can change. Recheck the outcomes with any replacement. Keep permission to share the story and likeness, physical phone checks, guest interpretation and professional review open.
+
 ### Phase 4A · Bubbles
 
 Node 24 passed 18 domain checks. Chrome 159 passed all 48 scenarios across four groups with no skips. Compare the 42 earlier test names and six new cases to ensure complete coverage. Two long runs stopped early and three grouped checks initially timed out. The affected group passed separately with the same timeouts. Firefox 162 opened the local log, switched the storyteller off and back on, and checked the existing scene, invitation and private draft paths.

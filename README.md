@@ -8,7 +8,7 @@ An illustrated site guide for people joining a guided dive at Juniper Breaks in 
 
 Open `index.html` locally with its assets alongside. Everything used in the 3D scene is in this checkout. For local invitation links, serve this directory on loopback with `python3 -m http.server 8000 --bind 127.0.0.1` and visit [the local site](http://127.0.0.1:8000/). A localhost link works only on that computer while the server is running.
 
-Choose **Explore with Bubbles** to hear the pixel diver’s side of the story in six short passages. Open **Bubbles’ dive log** to read about the day a buddy marked the truck. **Hide Bubbles** switches to plain directions for this visit. A group invitation opens with the host’s details. Your dive professional leads the outing.
+Choose **Explore with Bubbles** to hear the pixel diver’s side of the story in six short passages. Open **Meet my buddy** for the October wetsuit story. Choose **What I found out later** for the punchline. The buoy story has its own entry below it. **Hide Bubbles** switches to plain directions for this visit. A group invitation opens with the host’s details. Your dive professional leads the outing.
 
 In **Explore**, open **Spotter’s guide** for seven sketches. Look for five questions that open into clues. **Cove stories** follows six short readings. Turn the pages yourself or choose **Play** for 20 seconds per story. Interacting with the map pauses the stories. On a phone, expand the view for the sample swim controls.
 
@@ -24,6 +24,7 @@ A local file offers text exports instead of web links. For a self-contained offl
 
 - [Concept of operations, requirements and architecture](docs/DESIGN.md)
 - [Verification evidence, protections and release gates](docs/VERIFICATION.md)
+- [Writing and copy review](docs/VOICE.md)
 - [Browser replay](tests/qa-browser/README.md)
 - [Full capability roadmap](ROADMAP.md)
 

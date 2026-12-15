@@ -1340,6 +1340,7 @@ test('V39 Bubbles offline on a phone, first-person account, artwork and neutral 
   await dismiss(p);
   await p.snap('bubbles-home');
   await p.tap('#dive-log');
+  await p.tap('#buoy-story summary');
   assert.match(await p.innerText('#memory'), /A buddy.*buoy/);
   await p.snap('bubbles-log');
   await p.tap('#dive-log');
@@ -1386,6 +1387,7 @@ test('V39 keyboard, both palettes, missing art and small screen text', async (t)
   await dismiss(p);
   await p.locator('#dive-log').press('Enter');
   await p.snap('no-art');
+  await p.locator('#buoy-story summary').press('Enter');
   assert.match(await p.innerText('#memory'), /floating/);
   for (let i = 0; i < 2; i++) {
     await contrast(p, '.hero .teller strong');
@@ -1483,4 +1485,74 @@ test('V40 missing styles cannot expose the storyteller on cancellation', async (
   await p.click('#walk');
   assert.ok(await p.isVisible('#storytext'));
   assert.ok(!(await p.isVisible('#bubble-line')));
+});
+
+test('V41 phone log keeps the joke optional and the crew out of the briefing', async (t) => {
+  const p = await open(t, { phone: true, offline: !!process.env.PORTABLE, missing: 'webgl' });
+  assert.doesNotMatch(await p.innerText('#welcome'), /survey|2023/);
+  assert.match(await p.innerText('#limits'), /approximate/);
+  await dismiss(p);
+  await p.tap('#dive-log');
+  await p.locator('#buddies').evaluate((img) => img.decode());
+  await onScreen(p, '#memory h2');
+  await onScreen(p, '#buddies');
+  await p.snap('wink');
+  assert.match(await p.innerText('#memory'), /Wink.*If you wear a wetsuit/);
+  assert.doesNotMatch(await p.innerText('#memory'), /always wears/);
+  await p.tap('#punchline summary');
+  await onScreen(p, '#punchline p:last-child');
+  assert.match(await p.innerText('#memory'), /always wears/);
+  await p.snap('punchline');
+  await p.click('.hero .storyteller-switch');
+  assert.doesNotMatch(await p.innerText('#explore'), /Wink|wetsuit|Pip/);
+  await p.click('.hero .storyteller-switch');
+  await p.tap('#dive-log');
+  assert.doesNotMatch(await p.innerText('#memory'), /always wears/);
+  await switchTo(p, 'brief');
+  assert.doesNotMatch(await textDownload(p, '#saveNotes'), /Bubbles|Wink|wetsuit|Pip/);
+  await p.click('#help');
+  assert.match(await p.innerText('#content'), /2023 Pueblo Reservoir survey/);
+});
+test('V41 keyboard and missing crew art preserve both stories', async (t) => {
+  const p = await open(t, { missing: 'assets/buddies.webp', hold: true });
+  await p.setViewportSize({ width: 320, height: 720 });
+  await dismiss(p);
+  for (const sel of ['#dive-log', '#punchline summary', '#buoy-story summary'])
+    await p.locator(sel).press('Enter');
+  await p.waitForSelector('#buddies[hidden]', { state: 'attached' });
+  assert.match(await p.innerText('#memory'), /always wears[\s\S]*buoy/);
+  assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+});
+test('V42 cancellation stays clear on arrival and in the text file', async (t) => {
+  const p = await open(t, {
+    url: O.encode({ ...received, status: 'Canceled' }),
+    phone: true,
+    missing: 'webgl',
+  });
+  await p.tap('#arrival summary');
+  const welcome = await p.innerText('#welcome');
+  assert.match(welcome, /outing is canceled/);
+  assert.doesNotMatch(welcome, /Explore the site|will brief|for the lake|Wink|wetsuit|Bay A/);
+  assert.equal(welcome.split(O.reminder).length, 2);
+  await p.snap('canceled-notice');
+  await dismiss(p);
+  await p.click('#received');
+  const saved = await textDownload(p, '#saveEdition');
+  assert.match(saved, /outing is canceled/);
+  assert.doesNotMatch(saved, /navigation|briefing|limits|route|Bay A|Wink/);
+  assert.doesNotMatch(await p.innerText('#copyAdvice'), /for the lake|coverage/);
+});
+
+test('V42 an early invitation leaves the meeting open and shows the proposal once', async (t) => {
+  const p = await open(t, { url: O.encode({ ...received, meet: '' }), missing: 'webgl' });
+  await p.click('#arrival summary');
+  const text = await p.innerText('#arrival');
+  assert.match(text, /Meeting details to come/);
+  assert.match(text, /ABC123.*UTC/);
+  for (const phrase of [received.message, '14.2 m', O.reminder]) assert.equal(text.split(phrase).length, 2);
+  assert.doesNotMatch(text, /Bubbles|Wink|wetsuit/);
+  await dismiss(p);
+  await p.click('#walk');
+  await p.click('#story .storyteller-switch');
+  assert.doesNotMatch(await p.innerText('#storytext'), /invitation has the meeting/);
 });

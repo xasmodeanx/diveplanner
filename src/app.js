@@ -111,7 +111,7 @@
     const dest = modal('At the lake');
     el(
       'p',
-      'Juniper Breaks · Picnic Road, Lake Pueblo State Park, Colorado. Confirm your meeting spot, park access, gear, fees and conditions with the person leading your outing.',
+      'Juniper Breaks is on Picnic Road in Lake Pueblo State Park. Check the meeting spot, park access, fees, gear and conditions with your guide.',
       dest,
     );
     for (const [text, href] of [
@@ -134,23 +134,23 @@
     el('h3', 'About the illustration', dest);
     el(
       'p',
-      'The Bureau of Reclamation mapped the lakebed on a five-foot grid. The opening waterline uses a historical USGS reading. Move Lake elevation in View options to watch the inlet change shape. The lines mark ten feet of elevation.',
+      'The lakebed comes from the Bureau of Reclamation’s five-foot grid. The water starts at a past USGS reading. Change Lake elevation to see the inlet move. Each contour marks ten feet of elevation.',
       dest,
     );
     el(
       'p',
-      'Drag to orbit. Pinch or scroll to zoom. Choose a place for a closer look. The swim shows relative depth over a sample journey, independent of your plan.',
+      'Drag to turn the view. Pinch or scroll to zoom. The curve under the swim shows relative depth along the sample route. Your plan stays separate.',
       dest,
     );
     el(
       'p',
-      'The wreck is a reconstruction based on local dives. Hiding it restores the survey terrain beneath it. The exact position, trailer shape and orientation remain uncertain. The road and bays follow USGS aerial imagery. Visible trails are partial. The compass points to geographic north on this model. Wildlife, visibility and lighting are illustrative.',
+      'Local divers helped place the pickup. Its position, direction and trailer shape are estimates. Hide it to see the surveyed slope. The road and parking bays follow USGS aerial photos. Only some trails appear. North is true north. We drew the wildlife, light and water clarity for the tour.',
       dest,
     );
     el('h3', 'Taking it with you', dest);
     el(
       'p',
-      'Open an invitation and save the text copy before leaving coverage. The link itself needs the site to load. Your personal notes are separate. Save them from Briefing.',
+      'Save the invitation as text while you have service. The link needs the site to load. Save personal notes from Briefing.',
       dest,
     );
   }
@@ -342,7 +342,7 @@
     const intro = canceled
       ? '“Our outing is canceled. Let’s make sure everyone has the update.”'
       : state === 'Returned'
-        ? '“What surprised you? Let’s compare what each of us actually saw with the plan.”'
+        ? '“What surprised you? How did the dive compare with our plan?”'
         : state === 'Ended early'
           ? '“We finished early. Let’s talk about what changed and how everyone is doing.”'
           : state === 'Changed'
@@ -353,7 +353,7 @@
     if (prep) {
       const suggestion = [
         'Which part of the site would you most like to see?',
-        'Let’s look for the wheels and the folded trailer in the model. What else would you enjoy if we miss the truck?',
+        'See those wheels pointing up? If we miss the truck, what else would you love to see?',
         'Trace the bluff with me. Can you see how the wall continues below the water?',
         'Have a look among the rocks. Which animals would you like to spot?',
         'Let’s pick out the parking area and the V-shaped inlet on the model.',
@@ -362,7 +362,7 @@
       el('p', question, say);
       cards[0].lines.push(question);
       const problem = group ? '' : validate();
-      el('h3', group ? 'Group edition' : 'Your proposal', copy);
+      el('h3', group ? 'Group invitation' : 'Your proposal', copy);
       el(
         'div',
         group
@@ -371,7 +371,6 @@
         copy,
         problem ? 'notice' : 'paper',
       );
-      el('p', 'Confirm the actual limits, conditions and gas plan with your team.', copy);
     }
     const prompts = (title, lines) => {
       cards.push({ title, lines });
@@ -381,7 +380,7 @@
     };
     if (prep) {
       prompts('Before entering', [
-        'Introduce the group. Ask about goals, experience, comfort, gear and buddy assignments.',
+        'Introduce everyone. Ask about goals, experience, comfort and gear. Who’s paired up?',
         team === 'No sweep'
           ? 'Who will account for the back of the group without a sweep?'
           : team === 'With a sweep'
@@ -403,12 +402,12 @@
       canceled ? 'Follow up' : 'Back on shore',
       canceled
         ? [
-            'Reach every participant through your usual channel. Do not assume a link was read.',
+            'Contact each person directly. Check that everyone got the news.',
             'Keep any future outing separate from this cancellation.',
           ]
         : [
             'Account for the group. Invite each diver to describe their own experience.',
-            'Compare actual time, depth and sightings individually. Review logs, cleanup, next steps and travel plans.',
+            'Compare times, depths and sightings. Review logs, cleanup and travel plans.',
           ],
     );
     if (state === 'Ended early') {
@@ -423,9 +422,7 @@
       ]);
     }
     if (!canceled) {
-      prompts('Guide feedback', [
-        'Which explanation helped you picture the dive? What would you like me to show another way?',
-      ]);
+      prompts('Guide feedback', ['What helped you picture the dive? What could I show you another way?']);
     }
     const label = group ? activeHeading(owner) : 'Personal rehearsal · Independent of any group copy';
     $('present').onclick = () => present(cards, label + '\n' + state + (prep ? ' · ' + team : ''));
@@ -504,7 +501,7 @@
       const draft = Worksheet.decode(await file.text(), Outing, kit.length);
       if (
         !confirm(
-          'Replace the personal plan, checklist, rehearsal and all notes with this private draft? The group edition stays unchanged.',
+          'Replace the personal plan, checklist, rehearsal and all notes with this private draft? Your group invitation stays the same.',
         )
       ) {
         info.textContent = 'Kept your current draft.';
@@ -629,9 +626,14 @@
     modal(editing ? 'Preview invitation' : 'Your invitation');
     show('edition-view', true);
     $('edition-text').textContent = Outing.describe(e);
-    $('copyAdvice').textContent = editing
-      ? 'Send a fresh copy for changes or cancellation. Older copies won’t update.'
-      : 'Save a copy before leaving coverage. Confirm the sender and details with your guide.';
+    $('copyAdvice').textContent =
+      e.status === 'Canceled'
+        ? editing
+          ? 'Contact each person directly. Old invitations still open.'
+          : 'Let your guide know you got the update.'
+        : editing
+          ? 'Send a fresh copy for changes or cancellation. Older copies won’t update.'
+          : 'Save a text copy for the lake. Check who sent it.';
     show('editInvite', editing);
     show('revise', !editing);
     show('another', !editing);
@@ -657,7 +659,7 @@
           (result === 'copied' ? 'Earlier link copied. Check before pasting.' : 'Earlier copy failed.') +
           '\n' +
           activeHeading(owner);
-        earlierNotice = message + '\nCopy the edition you want before sharing.';
+        earlierNotice = message + '\nCopy the link you want before sharing.';
         copyNotice();
         if (!$('modal').open) report(message);
         else if ($('edition-view').hidden && $('composer').hidden) {
@@ -682,7 +684,7 @@
         'juniper-' + e.code + '-' + e.status + '-' + e.issued.replace(/[:.]/g, '-'),
         'Juniper Breaks · Lake Pueblo\n' +
           Outing.describe(e) +
-          '\n\nSite illustration only. Confirm navigation, limits and briefing with your team.',
+          (e.status === 'Canceled' ? '' : '\n\nConfirm the route and limits with your team at the briefing.'),
       );
   }
   click('editInvite', compose);
@@ -764,6 +766,7 @@
   let storyteller = true;
   function logOpen(open) {
     show('memory', open);
+    if (!open) for (const entry of all('#memory details')) entry.open = false;
     $('dive-log').setAttribute('aria-expanded', open);
   }
   function updateStoryteller() {
@@ -787,12 +790,13 @@
     };
   click('dive-log', () => {
     logOpen($('memory').hidden);
-    if (!$('memory').hidden) $('memory').scrollIntoView({ block: 'nearest' });
+    if (!$('memory').hidden) $('memory').scrollIntoView({ block: 'start' });
   });
-  $('bonus').ontoggle = () => {
-    if (!$('bonus').open) return;
-    $('bonus').scrollIntoView({ block: 'nearest' });
-  };
+  $('buddies').onerror = () => show('buddies', false);
+  for (const entry of all('#memory details, #bonus'))
+    entry.ontoggle = () => {
+      if (entry.open) entry.scrollIntoView({ block: 'nearest' });
+    };
   function activeBanner() {
     updateStoryteller();
     const owner = session.active;
@@ -854,7 +858,7 @@
       const panel = $('arrival');
       panel.replaceChildren();
       el('small', next.status + ' · ' + next.date + ' MT', panel);
-      if (next.host) el('strong', 'From ' + next.host, panel);
+      if (next.host) el('strong', 'From ' + next.host + ' (sender supplied)', panel);
       el(
         'p',
         next.status === 'Canceled'
@@ -862,16 +866,17 @@
           : next.message || 'Join us at Juniper Breaks.',
         panel,
       );
-      if (next.meet) el('div', 'Meet · ' + next.meet, panel);
+      if (next.status !== 'Canceled')
+        el('div', next.meet ? 'Meet · ' + next.meet : 'Meeting details to come', panel);
       if (next.goal !== Outing.goals[0]) el('div', 'Objective · ' + next.goal, panel);
       const more = el('details', '', panel);
-      el(
-        'summary',
-        Object.keys(next.profile).length ? 'View proposed values & edition' : 'View edition details',
-        more,
-      );
-      el('div', Outing.describe(next), more, 'fine');
-      el('div', 'Dated copy · Confirm updates with your guide.', panel, 'fine');
+      el('summary', Object.keys(next.profile).length ? 'View proposal and details' : 'View details', more);
+      el('div', Outing.details(next), more, 'fine');
+      el('div', Outing.reminder, panel, 'fine');
+      if (next.status === 'Canceled') {
+        show('limits', false);
+        $('enter').textContent = 'Close notice';
+      }
       $('arrival').className = next.status === 'Canceled' ? 'notice' : 'paper';
       show('arrival', true);
       show('hello', false);

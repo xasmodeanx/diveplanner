@@ -142,22 +142,40 @@ const Outing = (() => {
     if (encode(clean) !== hash) throw Error('Invalid edition');
     return clean;
   }
-  function describe(e) {
-    const lines = [
-      e.status + ' · ' + e.date + ' · Mountain time',
-      'Outing ' + e.code + ' · Issued ' + e.issued.slice(0, -1).replace('T', ' ') + ' UTC',
-    ];
-    if (e.host) lines.push('From ' + e.host + ' (sender supplied)');
-    if (e.status === 'Canceled') lines.push('This outing is canceled.');
-    if (e.message && e.status !== 'Canceled') lines.push(e.message);
-    if (e.status !== 'Canceled') {
-      lines.push(e.meet ? 'Meet · ' + e.meet : 'Meeting details to come', 'Objective · ' + e.goal);
-      if (Object.keys(e.profile).length)
-        lines.push('Proposed values only · no dive limits verified', ...rows(e.profile, e.system));
-    }
-    lines.push('Dated copy. Confirm changes with your guide in the original conversation.');
+  const reminder = 'This copy won’t update. Check for changes in your conversation with your guide.';
+  // Arrival already shows the sender and meeting. Only expand the remaining facts.
+  function details(e) {
+    const lines = ['Outing ' + e.code + ' · Issued ' + e.issued.slice(0, -1).replace('T', ' ') + ' UTC'];
+    if (e.status !== 'Canceled' && Object.keys(e.profile).length)
+      lines.push('Proposed values only · no dive limits verified', ...rows(e.profile, e.system));
     return lines.join('\n');
   }
-  return { fields, goals, statuses, unit, display, quantity, issue, rows, edition, encode, decode, describe };
+  function describe(e) {
+    const lines = [e.status + ' · ' + e.date + ' · Mountain time'];
+    if (e.host) lines.push('From ' + e.host + ' (sender supplied)');
+    if (e.status === 'Canceled') lines.push('This outing is canceled.');
+    else {
+      if (e.message) lines.push(e.message);
+      lines.push(e.meet ? 'Meet · ' + e.meet : 'Meeting details to come', 'Objective · ' + e.goal);
+    }
+    lines.push(details(e), reminder);
+    return lines.join('\n');
+  }
+  return {
+    fields,
+    goals,
+    statuses,
+    unit,
+    display,
+    quantity,
+    issue,
+    rows,
+    edition,
+    encode,
+    decode,
+    details,
+    describe,
+    reminder,
+  };
 })();
 if (typeof module !== 'undefined') module.exports = Outing;

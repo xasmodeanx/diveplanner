@@ -60,14 +60,16 @@ On a phone with reduced motion, compare still frames, explicitly opt into motion
 
 - V39 opens the portable guide offline. Compare the pixels in the greeting poses, disable motion, walk all six stops and switch voices in place. Check both palettes, keyboard access, missing art and a narrow phone. Inspect the Next control, water controls and expanded answer relative to the actual viewport. On phones, close an expanded clue to see the sketch again.
 - V40 delays the core script before a host invitation and checks that the guest first sees the host. Open a cancellation directly and accept one while reading the log and during the tour. Verify the banner, plain voice, closed log, professional script and retained display choice after changing editions. Drop the stylesheet separately.
+- V41 opens the log in the portable file. Check the title and both faces against the sticky header, open the reveal, hide and reopen the log, and check the private export. Repeat on a keyboard with the illustration missing.
+- V42 checks the expanded welcome and a downloaded cancellation. Open an early invitation and check for a single proposal, an unconfirmed meeting and one reminder. Follow the [copy review](../../docs/VOICE.md) for the human reading.
 - Real guest check. Ask who is leading the dive and whether a marker will be there today. Check touch, readable text at enlarged sizes, motion settings, and the distinction between the story and personal notes.
 
 ### Smaller browser runs
 
-On a memory-constrained host, the current 48 Chrome scenarios can run in fresh sessions. Use the same portable file and compare the reported test names with the full inventory after adding or renaming tests. A name filter can silently omit new cases.
+On a memory-constrained host, the current 52 Chrome scenarios can run in fresh sessions. Use the same portable file and compare the reported test names with the full inventory after adding or renaming tests. A name filter can silently omit new cases.
 
 ```sh
-for group in '^V(01|02|06|11|13|17|18)' '^V(09|20|30)' '^V(27|28|29|37|38)' '^V(32|36|39|40)'
+for group in '^V(01|02|06|11|13|17|18)' '^V(09|20|30)' '^V(27|28|29|37|38)' '^V(32|36|39|40)' '^V(41|42)'
 do
   PORTABLE="$work/Juniper.html" node --test-name-pattern="$group" tests/qa-browser/outing.cjs || exit 1
 done

@@ -37,6 +37,13 @@ Continue the cove work with dry banks, vegetation, underwater light, wildlife an
 - [x] Give a host’s invitation priority and suppress the character on cancellation, even if styles are missing.
 - [ ] Ask guests to identify who is leading the dive and whether they expect a buoy. Check the optional log, clue, and return to the plain tour on real phones. Review each additional memory and its publication rights separately.
 
+### Phase 4B · Dive buddies and writing
+
+- [x] Tell the October story in two voices. Give the guest control of the reveal. Keep the previous buoy story available separately, including offline and without artwork.
+- [x] Review guest copy, invitations, fallbacks, rehearsal and saved files. Put the survey history in the sources. Give cancellation its own language.
+- [ ] Try the [copy review](docs/VOICE.md) with a first-time guest and a working guide. Ask what the buddy offered, who is leading their trip and what remains undecided. Review permission for recognizable stories and artwork before public use.
+- [ ] Consider recurring buddies in future guides after testing this one. Evaluate whether a second illustrated exchange helps a guest notice something new. Keep a plain tour available.
+
 Next, get the guide and guest rehearsal evidence. Operational calculations and script approval remain a separate phase.
 
 ## Current development preview

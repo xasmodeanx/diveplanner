@@ -1467,3 +1467,25 @@ body:not(.interactive) aside {
     height: 65px;
   }
 }
+@media (max-width: 800px) {
+  #memory,
+  #memory details {
+    scroll-margin-top: 7.5rem;
+  }
+}
+#memory strong {
+  color: var(--sea);
+  margin-right: 0.3rem;
+}
+#buddies {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.85rem;
+}
+#memory details {
+  border-top: 1px solid var(--line);
+}
+#memory summary {
+  min-height: 44px;
+}
