@@ -256,7 +256,9 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
       [32, 7, 21],
       [-14, 3, 29],
     ][i];
-    const floating = getComputedStyle(document.getElementById('player')).position === 'absolute';
+    const floating =
+      !document.getElementById('player').hidden &&
+      getComputedStyle(document.getElementById('player')).position === 'absolute';
     const delta = v(...offset).multiplyScalar(Math.max(1, 0.94 / camera.aspect));
     if (floating && i === 4) delta.multiplyScalar(1.14);
     fly(v(x, y - (floating ? 0.12 * delta.length() : 0), z), delta, instant);
@@ -277,6 +279,15 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
       controls.target.copy(point);
       controls.target.y += 0.65;
       controls.target.addScaledVector(forward, 1.3);
+      // A brief pan toward the same submerged landmark in both directions.
+      // Keep the lens on its checked track. Only the direction changes.
+      if (flags.wall) {
+        const weight =
+          t < 0.5 ? THREE.MathUtils.smoothstep(t, 0.238, 0.282) : THREE.MathUtils.smoothstep(t, 0.65, 0.718);
+        const target = stopPoint(5);
+        target.sub(camera.position).normalize().multiplyScalar(7).add(camera.position);
+        controls.target.lerp(target, weight);
+      }
       camera.lookAt(controls.target);
     } else if (first) {
       if (flags.detail) {
@@ -394,6 +405,8 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
       const f = THREE.MathUtils.smoothstep(now - flight.time, 0, 700);
       controls.target.lerpVectors(flight.start, flight.end, f);
       camera.position.lerpVectors(flight.from, flight.to, f);
+      const eye = camera.position;
+      eye.y = Math.max(eye.y, grid.surface(eye.x, eye.z) + 1);
       if (f === 1) flight = null;
     }
     if (!first) controls.update();

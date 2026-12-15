@@ -82,6 +82,10 @@ Stable IDs. A change to a requirement reopens its linked checks and any dependen
 
 ## Architecture decisions
 
+The [guest adventure](ADVENTURE.md) governs Beta 2. Site.adventure lists each camera target, speaker, line, action and optional swim interval. The Explore controller owns one bookmark and pauses it for inspection, another tab, a new link or settings. A detour can have its own movable cursor. Returning restores the bookmarked chapter and progress. The optional wreck hunt remains a separate activity with its own sound. Map labels prioritize parking, inlet and wreck when space is scarce. The cliff and East wall have separate land and underwater anchors.
+
+Ordinary invitations retain jb1. Only explicit buddy sharing produces jb2, with an immutable first name, last name, member ID and email. Changing date, meeting or status clears consent. Cancellation strips the fields. The preview shows contact data before copying. The separate QR renderer uses only the chosen edition. No contact is inferred from names, personal notes or the browser. The site code comes from the original guide. Neither code proves identity or a completed dive.
+
 - **Site and tour.** A local terrain model and a single normalized rehearsal timeline supply the position, illustrated profile and camera targets. Graphics consume these values. No distance, bearing, depth limit, gas prediction or observation comes back from pixels or scene coordinates. First-person and overview share the cursor. A separate video would lose that relationship.
 - **Guide and scene.** The text guide, native form and opening limitations precede optional WebGL. Use the existing Three.js r128 and matching orbit controls locally for continuity and offline use. The cost is bundle size and ongoing dependency review. The fallback needs neither a network nor a working GPU.
 - **Reading.** A field page names a tour camera, an original illustration and a complete caption. Some include a clue or external source. An illustration can represent a past observation without placing a permanent buoy in the lake. The timer advances readings only. The application pauses the swim before focusing a stop. The scene sets aside the pair and position ring while inspecting a page, preserving the visitor’s layer choices.
@@ -138,7 +142,7 @@ Each accepted decimal becomes integer millionths in its entered unit. Express bo
 
 ## Visual direction
 
-Start with the original navy and cyan identity. Bright cyan identifies the selected workspace or primary action. Warm orange marks playback and the moving point. The alternative uses paper, deep green and natural shore colors for readers who prefer a field guide in daylight. Both share the same artwork and geometry. Changing palette must never turn on a dive light. The opening window carries the general limitations once. Specific errors and changed outing status remain visible when relevant.
+Start with the original navy and cyan identity. Bright cyan identifies the selected workspace or primary action. Orange marks landmarks and the moving point. Playback follows the primary action palette. The alternative uses paper, deep green and natural shore colors for readers who prefer a field guide in daylight. Both share the same artwork and geometry. Changing palette must never turn on a dive light. The opening window carries the general limitations once. Specific errors and changed outing status remain visible when relevant.
 
 The [terrain record](TERRAIN.md) documents the survey, coordinate system, local observations and limits of the reconstruction. Neither a known position in the model nor its displayed depth qualifies as a field fix.
 
@@ -148,13 +152,13 @@ Before adopting a group proposal, a guest can compare objectives and all seven e
 
 ### JB-049 · Return and reflection (S5, S6)
 
-A guide can ask the group to explain a changed plan and rehearse an early return with or without a sweep. Each diver can record an independent dated account, including a missed wreck. Cards and script share prompts. The private log exports only the visitor’s own form as text. Date and outcome are required. Measurements stay verbatim with user-supplied units. A download leaves the form intact. Closing the page discards it. Neither invitation, shared personal scratch notes, worksheet backup nor rehearsal supplies log data. The personal notes stay labeled across outings.
+A guide can ask the group to explain a changed plan and rehearse an early return with or without a sweep. Cards and script share prompts. Personal notes stay labeled across outings. Use an external logbook for individual records. The guest adventure ends back at the V. Only the guide rehearsal includes optional return and post-dive questions.
 
 The file reader captures the draft revision and edition before awaiting bytes. It must still be in the uninterrupted editor with no open dialog before asking to replace a draft. Otherwise the user can start a new read. See V49.
 
 ### JB-050 · Bring an invitation offline (S1, S6)
 
-A guest with a saved guide can open and compare a dated invitation without a connection. The readable text remains human-only. A separate invitation file holds one canonical jb1 fragment from the selected edition. It is readable and editable by anyone. A bounded local file read may identify a candidate only. On explicit review, the ordinary confirmation compares the candidate with the active copy. A later selection, incoming link, dialog change or closure invalidates the read. The private draft and unsent form stay separate. Nothing automatically opens a file or sends data. See V50.
+A guest with a saved guide can open and compare a dated invitation without a connection. The readable text remains human-only. A separate invitation file holds one canonical jb1 or jb2 fragment from the selected edition. It is readable and editable by anyone. A bounded local file read may identify a candidate only. On explicit review, the ordinary confirmation compares the candidate with the active copy. A later selection, incoming link, dialog change or closure invalidates the read. The private draft and unsent form stay separate. Nothing automatically opens a file or sends data. See V50.
 
 ### JB-051 · Read and rehearse on shore (S3, S5, S6)
 

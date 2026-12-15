@@ -4,6 +4,10 @@ Give divers a feel for Lake Pueblo before they arrive. Make it just as easy to p
 
 This is a restoration list for features in [the original planner](https://github.com/xasmodeanx/diveplanner/blob/9f97ccaa758f990cc02738069677ff44100d2b2a/index.html). Items stay open until restored and tested or explicitly retired. The order below is proposed. The current branch is for review. Merging to main can publish the site.
 
+## Guest testing update
+
+The [guided adventure](docs/ADVENTURE.md) takes priority over earlier restoration proposals. The app leaves personal dive logging to external software. Retain professional rehearsal prompts and the private pre-dive worksheet. Site and optional buddy QR cards are available for synthetic testing, pending MySSI acceptance. The illustrative swim returns along its outbound path. It remains separate from operational planning. Check real phone performance, destination access, submerged landmarks, identity association, guest comprehension and professional review before wider use.
+
 ## Sequence and exit criteria
 
 1. **Design and evidence.** Maintain the guest and guide scenarios, requirements, [architecture](docs/DESIGN.md), restoration inventory and [verification gates](docs/VERIFICATION.md). A working feature can still have an open requirement.

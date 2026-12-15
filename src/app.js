@@ -104,6 +104,7 @@
     if (tab === 'brief') briefing();
     if (tab !== 'explore') show('player', false);
     if (tab !== 'explore') {
+      flags.wall = false;
       flags.detail = null;
       $('play').hidden = false;
       if (guided) {
@@ -1016,6 +1017,8 @@
     show('finish', finished && !canceled && !bookmark);
     if (canceled) {
       bookmark = null;
+      finished = false;
+      $('intro').textContent = greeting;
       if (guided) explore(-1);
       pause();
       show('player', false);
@@ -1025,8 +1028,9 @@
     flags.characters = enabled && document.body.dataset.mode === 'explore';
     if (!flags.characters && following) {
       pause();
-      perspective(false);
+      perspective(guided);
     }
+    show('solo', !!scene);
     show('crew-view', !!scene?.hasCrew && flags.characters);
     show('trip-open', !!journey && !!scene?.hasCrew && flags.characters);
     if (!flags.characters) journey?.exit();
@@ -1306,7 +1310,10 @@
   function manualSwim(at) {
     pause();
     if (guided) {
+      const wasDetail = flags.detail;
+      flags.wall = false;
       flags.detail = null;
+      if (wasDetail) perspective(true);
       $('play').hidden = false;
       guided = false;
       show('story', false);
@@ -1339,6 +1346,12 @@
     pause();
     if (guided) explore(-1);
     else perspective(!diver);
+  });
+  click('solo', () => {
+    pause();
+    perspective(true);
+    top();
+    $('play').focus({ preventScroll: true });
   });
   click('crew-view', () => {
     pause();
@@ -1374,8 +1387,7 @@
     if (!beat) {
       bookmark = null;
       finished = true;
-      $('intro').textContent =
-        'You’ve seen the cove! Tap a pin to look around, or open the briefing for your outing.';
+      $('intro').textContent = 'You’ve seen the cove! Tap a pin to look around, or try a practice briefing.';
       $('walk').classList.replace('primary', 'outline');
       explore(-1);
       updateStoryteller();
@@ -1389,6 +1401,7 @@
     $('intro').textContent = greeting;
     $('walk').classList.replace('outline', 'primary');
     show('finish', false);
+    flags.wall = index === 7 || index === 11;
     flags.detail = index === 6 ? 'fish' : index === 9 ? 'truck' : null;
     show('back', index !== Site.adventure.length - 1 && !underwater);
     pause();
@@ -1437,6 +1450,7 @@
   click('inspect', () => explore(selected));
 
   function focusStop(index) {
+    flags.wall = false;
     flags.detail = null;
     pause();
     if (diver) perspective(false);
@@ -1499,7 +1513,7 @@
   click('jump', () => {
     const location = selected;
     explore(-1);
-    t = [0, 0, 0.085, 0.2, 0.4, 0.14][location];
+    t = [0, 0, 0.085, 0.2, 0.535, 0.14][location];
     perspective(true);
     top();
   });
@@ -1595,6 +1609,7 @@
     document.body.classList.remove('ready');
     scene = null;
     following = false;
+    show('solo', false);
     show('crew-view', false);
     show('jump', false);
     show('inspect', false);

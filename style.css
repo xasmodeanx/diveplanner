@@ -1766,8 +1766,8 @@ body:not(.interactive) aside {
 }
 
 /* Keep a file under review apart from a different outing. Preserve copy warnings. */
-#transfer[open] ~ #composer > :not(#compose-state),
-#transfer[open] ~ #edition-view > :not(#copy-state) {
+#modal:has(#transfer[open]) #composer > :not(#compose-state),
+#modal:has(#transfer[open]) #edition-view > :not(#copy-state) {
   display: none;
 }
 #file-status {
@@ -1898,10 +1898,13 @@ header {
   body[data-mode='explore'] aside {
     padding: 0.9rem 1.1rem 2rem;
   }
-  body[data-mode='explore'].ready:not(.full):has(#player[hidden]) #viewer {
+  body[data-mode='explore'].ready:not(.full):has(#player[hidden]):has(#journal[hidden]) #viewer {
     height: clamp(195px, min(51dvh, calc(100dvh - 355px)), 565px);
   }
-  body[data-mode='explore'].ready:not(.full):has(#player[hidden]):has(#received:not([hidden])) #viewer {
+  body[data-mode='explore'].ready:not(.full):has(#player[hidden]):has(#journal[hidden]):has(
+      #received:not([hidden])
+    )
+    #viewer {
     height: clamp(185px, min(46dvh, calc(100dvh - 407px)), 500px);
   }
 }
@@ -1972,7 +1975,7 @@ body[data-mode='explore']:has(#player:not([hidden])) .zoom {
 #player:has(#play[hidden]) .track {
   margin-left: 0;
 }
-body:has(#player:not([hidden])) .top-left #overview {
+body:has(#story:not([hidden])):has(#player:not([hidden])) .top-left #overview {
   display: none;
 }
 #story #directions {
@@ -1991,4 +1994,12 @@ body:has(#player:not([hidden])) .top-left #overview {
 #leader-fields,
 #qr-preview {
   overflow-wrap: anywhere;
+}
+/* Leave the parking label clear of the simulated level in a wide north-up map. */
+@container (min-width: 640px) {
+  #pool-badge {
+    left: auto;
+    right: 5.1rem;
+    top: 1.55rem;
+  }
 }

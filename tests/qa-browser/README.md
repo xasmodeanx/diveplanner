@@ -58,7 +58,7 @@ On a phone with reduced motion, compare still frames, explicitly opt into motion
 
 ## Guest storyteller
 
-- V39 opens the portable guide offline. Compare the pixels in the greeting poses, disable motion, walk all six stops and switch voices in place. Check both palettes, keyboard access, missing art and a narrow phone. Inspect the Next control, water controls and expanded answer relative to the actual viewport. On phones, close an expanded clue to see the sketch again.
+- V39 opens the portable guide offline. Compare the pixels in the greeting poses, disable motion, walk through the opening chapters and switch voices in place. Check both palettes, keyboard access, missing art and a narrow phone. Inspect the Next control, water controls and expanded answer relative to the actual viewport. On phones, close an expanded clue to see the sketch again.
 - V40 delays the core script before a host invitation and checks that the guest first sees the host. Open a cancellation directly and accept one while reading the log and during the tour. Verify the banner, plain voice, closed log, professional script and retained display choice after changing editions. Drop the stylesheet separately.
 - V41 opens the log in the portable file. Check the title and both faces against the sticky header, open the reveal, hide and reopen the log, and check the private export. Repeat on a keyboard with the illustration missing.
 - V42 checks the expanded welcome and a downloaded cancellation. Open an early invitation and check for a single proposal, an unconfirmed meeting and one reminder. Follow the [copy review](../../docs/VOICE.md) for the human reading.
@@ -72,11 +72,15 @@ On a phone with reduced motion, compare still frames, explicitly opt into motion
 On a memory-constrained host, the current 62 Chrome scenarios can run in fresh sessions. Use the same portable file and compare the reported test names with the full inventory after adding or renaming tests. A name filter can silently omit new cases.
 
 ```sh
-for group in '^V(01|02|06|11|13|17|18)' '^V(09|20|30)' '^V(27|28|29|37|38)' '^V(32|36|39|40)' '^V(41|42|43)' '^V(44|45)'
+for group in '^V(01|02|06|11|13|17|18)' '^V(09|20|30)' '^V(27|28|29|37|38)' '^V(32|36|39|40)' '^V(41|42|43)' '^V(44|45|46)' '^V(47|48|49|50|51|52|53)' '^JB'
 do
   PORTABLE="$work/Juniper.html" node --test-name-pattern="$group" tests/qa-browser/outing.cjs || exit 1
 done
 ```
+
+## Guided visit
+
+Use the JB group to check the first-screen action at 360 × 700, deliberate playback, detours, the two wall views, the truck reveal, replay and the pro-to-guest flow with fictional contact data. Inspect the captures and scan both QR images with an independent decoder. Test the same journey on a physical phone with someone who has never tried it. Keep private notes out of shared examples.
 
 ## Historical suite
 

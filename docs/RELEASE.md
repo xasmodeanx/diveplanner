@@ -33,6 +33,9 @@ After approval, verify the published path and actual delivered bytes from clean 
 
 Use the approved change path to restore the previous verified package or the holding page when the previous application is unsuitable. Preserve history and incoming edits. Never assume the historical planner is a safe fallback. Recheck delivered content, old client caches and both fresh and already-open tabs. Communicate any affected outing directly through its organizer. Record timing, mismatches and resolution. Review the cause and repeat affected tests before restoring service.
 
-## Beta 1 · Separate testing site
+## Beta 2 · Separate testing site
 
 Use the standalone public test repository at the /diveplanner-beta/ project path. Publish only the checked site directory with its own history. Include the offline HTML and the empty .nojekyll marker in the verified inventory. The manifest and holding page stay separate. Rebuild and check before each deliberate update. Record the source revision, static commit, served hashes and the unchanged production URL. Development pushes do not update the beta site. To pause a trial after approval, publish the holding page in that same test repository and verify it on fresh visits. Existing downloads remain usable.
+
+
+For a beta rollback, prepare a new commit using the last verified beta tree, preserving the beta history. Compare the entire package and its offline document to that tree. Check the live beta tip before publishing, then verify the hosted files. Recheck the original site independently. Leave the production repository and Pages settings alone.

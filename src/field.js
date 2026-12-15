@@ -8,7 +8,7 @@ const FieldBook = (() => {
       stop: 4,
       art: 0,
       title: 'The upside-down pickup',
-      text: 'A tire makes a perfect circle among all those jagged rocks. Look for the wheels pointing up. We’ve drawn the trailer folded over the pickup, the way local divers remember it.',
+      text: 'A tire makes a perfect circle among all those jagged rocks. Look for the wheels pointing up. See the trailer folded over the top?',
       clue: 'What gives away the bluff?',
       reveal:
         'Look west of the pickup. A pointed shelf sticks out between the truck and the inlet. Find the same point from the East wall.',

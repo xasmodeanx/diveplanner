@@ -2,6 +2,10 @@
 
 Branch review of the Juniper Breaks rewrite, 14 December 2026. See the [design and acceptance exercises](DESIGN.md), [test commands](../tests/qa-browser/README.md) and [remaining capabilities](../ROADMAP.md). This is development evidence. Operational use and public rollout remain open.
 
+## Beta 2 checks
+
+Run the [guest exercises](ADVENTURE.md) on the separate test site. V49 now protects private drafts and the division between rehearsal and external logging. The earlier personal log form is retired. Earlier screenshots and six-stop walk-throughs describe older builds. Repeat the phone and clipboard tests on physical devices. Independent decoding of a QR image tests the encoded text only. Check that MySSI recognizes the site and a consenting test account before using those codes. No operational use has been approved.
+
 ## Engineering verdict
 
 **Hold release.** Local regression tests cover the earlier duplicate-write and draft failures. Physical clipboard behavior, guide and guest review, field evidence and operational sign-off remain open. Use synthetic invitations only.
