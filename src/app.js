@@ -283,7 +283,7 @@
   }
   $('goal').addEventListener('change', goalLink);
   $('goal').addEventListener('change', compareDraft);
-  click('findGoal', () => explore([0, 4, 2, 3, 1][$('goal').selectedIndex]));
+  click('findGoal', () => explore([0, 4, 5, 3, 1][$('goal').selectedIndex]));
   function drawPlan() {
     goalLink();
     $('units').value = system;
@@ -407,6 +407,11 @@
     copy.replaceChildren();
     $('brief-source').textContent = group ? 'Group rehearsal' : 'Personal rehearsal';
     $('brief-context').replaceChildren();
+    $('brief-intro').textContent = canceled
+      ? 'Make sure everyone gets the update.'
+      : group
+        ? 'Bring your questions to your guide. The cards below are for the person leading the briefing.'
+        : 'Practice the briefing together. Your private notes stay off the guide cards.';
     $('save-label').textContent = group ? 'Save private briefing and notes' : 'Save personal worksheet';
     $('outcome').parentElement.hidden = group?.status === 'Canceled';
     for (const option of $('outcome').options) {
@@ -454,9 +459,9 @@
       const suggestion = [
         'Which part of the site would you most like to see?',
         'See those wheels pointing up? If we miss the truck, what else would you love to see?',
-        'Trace the bluff with me. Can you see how the wall continues below the water?',
+        'See the cliff above the V? Where does the wall continue underwater?',
         'Have a look among the rocks. Which animals would you like to spot?',
-        'Let’s pick out the parking area and the V-shaped inlet on the model.',
+        'Can you point out the parking area and the V?',
       ][Outing.goals.indexOf(goal)];
       const question = '“' + suggestion + '”';
       el('p', question, say);
@@ -507,7 +512,7 @@
         [
           'What would each pair like to look for?',
           'What could we explore together if we never find the wheels?',
-          'Where does the wall change shape? Ask a buddy to point it out on the model.',
+          'Where does the wall change shape? Ask a buddy to point it out.',
           'What shapes would give away a fish tucked among the rocks?',
           'Which two features would you use to describe this inlet to a friend?',
         ][Outing.goals.indexOf(goal)],
@@ -532,7 +537,7 @@
     }
     if (state === 'Returned' || state === 'Ended early') {
       prompts('Your own dive', [
-        'What did your own instruments show? Leave gaps in your log for anything you don’t know.',
+        'What do you want to remember in your own dive log?',
         'Where did you feel most at ease? Is there a skill you’d like to practice with an instructor?',
       ]);
       prompts('Compare sightings', [
@@ -596,27 +601,6 @@
     }
     text.push($('spoken').innerText, 'Personal notes across outings · No assigned outing', ...notesText());
     download('juniper-private-worksheet', text.join('\n\n'));
-  });
-  // A dated personal account never reads a proposal, rehearsal, or simulated dive.
-  const entry = $('entry');
-  entry.onsubmit = (event) => {
-    event.preventDefault();
-    const date = $('log-date').value;
-    const lines = ['Juniper Breaks · Personal log', date + ' · Lake Pueblo'];
-    for (const field of entry.querySelectorAll('select, textarea')) {
-      lines.push(field.labels[0].firstChild.textContent + '\n' + (field.value.trim() || 'Unrecorded'));
-    }
-    download('juniper-log-' + date, lines.join('\n\n'));
-    $('log-status').textContent =
-      'Check Downloads for juniper-log-' + date + '.txt before clearing this entry.';
-  };
-  entry.oninput = entry.onreset = () => {
-    $('log-status').textContent = '';
-  };
-  click('clear-log', () => {
-    if (!confirm('Clear this log entry? Save a copy first if you want to keep it.')) return;
-    entry.reset();
-    $('log-date').focus();
   });
   click('backup', () => {
     try {
@@ -695,7 +679,7 @@
   $('code').textContent = identifier();
   function compose() {
     modal('Invitations');
-    show('transfer', location.protocol === 'file:');
+    show('transfer', true);
     show('composer', true);
     copyNotice();
     const cancel = $('edition').value === 'Canceled';
@@ -839,7 +823,7 @@
     const e = owner.edition;
     const editing = owner.source === 'Your preview';
     modal(editing ? 'Preview invitation' : 'Your invitation');
-    show('transfer', location.protocol === 'file:');
+    show('transfer', true);
     show('edition-view', true);
     $('edition-text').textContent = Outing.describe(e);
     if (e.leader) {
@@ -1103,6 +1087,8 @@
     const owner = session.active;
     const e = owner?.edition;
     show('received', !!owner);
+    $('share').textContent =
+      owner?.source === 'Received' ? 'Review or replace invitation' : 'Create an invitation';
     if (e?.status === 'Canceled' && document.body.dataset.mode === 'explore') top();
     show('group-tools', !!owner);
     if (owner) {

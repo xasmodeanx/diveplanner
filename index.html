@@ -201,7 +201,7 @@
     </section>
     <section id="plan" hidden>
       <small>Personal draft</small><h1>Plan a dive</h1>
-      <p>Sketch your own dive here. Your numbers won’t change the sample swim. Save your draft before you leave or reload.</p>
+      <p>What would you love to see? Pick an objective and bring your questions to the briefing. Your draft stays separate from the virtual swim.</p>
       <div id="group-tools" hidden><button id="readGroup" class="outline wide">View invitation</button><details id="side-by-side" hidden>
         <summary>Compare with my draft</summary>
         <table id="proposals">
@@ -222,7 +222,7 @@
         <p class="fine" id="gap-note" hidden>These differences can’t tell you how much gas you’ll need.</p>
       </details>
       <p class="fine">Review gas needs, oxygen exposure, altitude and decompression with your team.</p>
-      <details open><summary>Getting ready</summary><div id="kit"></div></details>
+      <details><summary>Getting ready</summary><div id="kit"></div></details>
       <button class="primary wide" data-tab="brief">Open briefing <span data-i="ArrowRight"></span></button>
       <details id="backups"><summary>Save or reopen a draft</summary>
         <p class="fine">Your file includes unfinished entries, checklist, rehearsal and notes. Save it on a trusted device. Save the invitation separately.</p>
@@ -234,7 +234,7 @@
     </section>
     <section id="brief" hidden>
       <small id="brief-source">Personal rehearsal</small><h1>Team briefing</h1>
-      <p>Rehearse with your team. Save private notes before you leave or reload.</p>
+      <p id="brief-intro"></p>
       <div id="brief-context"></div>
       <label>Rehearsal scenario<select id="outcome"><option>Preparing</option><option>Changed</option><option>Returned</option><option>Ended early</option><option>Canceled</option></select></label>
       <label id="sweep-label">Team setup for rehearsal<select id="sweep"><option>To discuss</option><option>With a sweep</option><option>No sweep</option></select></label>
@@ -242,28 +242,13 @@
       <div id="spoken" aria-live="polite"></div>
       <div id="notes">
         <h3>My private notes</h3>
+
         <p class="fine">These stay with you across outings. Check them before saving your worksheet.</p>
-        <label>Before the dive<textarea id="before" rows="3" autocomplete="off" placeholder="Questions for the guide"></textarea></label>
-        <label>During the dive<textarea id="during" rows="3" autocomplete="off" placeholder="Signals and group checks to discuss"></textarea></label>
-        <label>After the dive<textarea id="after" rows="3" autocomplete="off" placeholder="What changed? What did you see?"></textarea></label>
+        <label>Questions for the guide<textarea id="before" rows="3" autocomplete="off" placeholder="Questions for the guide"></textarea></label>
+        <label>Team discussion<textarea id="during" rows="3" autocomplete="off" placeholder="Signals and group checks to discuss"></textarea></label>
+        <label>Follow-up questions<textarea id="after" rows="3" autocomplete="off" placeholder="What else do we need to check?"></textarea></label>
       </div>
       <button id="saveNotes" class="outline wide"><span data-i="Download"></span><span id="save-label">Save personal worksheet</span></button>
-      <details id="logbook">
-        <summary>Write a dive log</summary>
-        <form id="entry" autocomplete="off">
-          <p>What would you tell your buddy on the drive home?</p>
-          <p class="fine">Save this entry separately before leaving. It stays out of invitations and worksheets.</p>
-          <label>Dive date at the lake<input id="log-date" type="date" required></label>
-          <label>What happened?<select id="log-result" required><option value="">Choose an outcome</option><option>Completed the dive</option><option>Ended early</option><option>Stayed on shore</option></select></label>
-          <label>Truck sighting<select id="log-truck"><option>Unrecorded</option><option>We didn’t look for it</option><option>I didn’t see it</option><option>I’m not sure</option><option>I saw it</option></select></label>
-          <label>My readings, with units<textarea id="log-readings" rows="2" placeholder="Depth, time, water temperature…"></textarea></label>
-          <label>What stood out?<textarea id="log-story" rows="3" placeholder="What could you see? What surprised you?"></textarea></label>
-          <label>Next time<textarea id="log-next" rows="2" placeholder="What would you do differently?"></textarea></label>
-          <button class="primary wide" type="submit"><span data-i="Download"></span>Save private log entry</button>
-          <p class="fine" role="status" id="log-status"></p>
-          <button class="text" type="button" id="clear-log">Clear this entry</button>
-        </form>
-      </details>
     </section>
     <div id="static-guide">
       <p>The interactive guide couldn’t open. Copy your notes before reloading. Invitations need JavaScript.</p>

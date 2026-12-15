@@ -2250,7 +2250,7 @@ for (const task of ['guide cards', 'reset'])
     assert.match(await p.innerText('#restore-status'), /choose the file again/i);
   });
 
-test('V49 separate account, changed plan and early return work offline', async (t) => {
+test('V49 outside logging, changed plan and early return work offline', async (t) => {
   const p = await open(t, {
     phone: true,
     url: O.encode({ ...received, status: 'Changed' }),
@@ -2270,36 +2270,17 @@ test('V49 separate account, changed plan and early return work offline', async (
   await p.click('#return-private');
   await p.selectOption('#outcome', 'Ended early');
   await p.fill('#after', 'SCRATCH');
-  await p.click('#logbook summary');
-  assert.equal(await p.inputValue('#log-date'), '');
-  assert.equal(await p.inputValue('#log-result'), '');
-  await p.fill('#log-date', '2027-06-16');
-  await p.selectOption('#log-result', 'Ended early');
-  await p.selectOption('#log-truck', 'I didn’t see it');
-  await p.fill('#log-story', 'Catfish under a ledge');
-  await p.locator('#logbook summary').scrollIntoViewIfNeeded();
-  await p.evaluate(() => document.querySelector('#logbook').scrollIntoView());
-  await p.snap('log');
-  const save = () => textDownload(p, '#entry [type=submit]');
-  const first = await save();
-  assert.match(await p.innerText('#log-status'), /juniper-log-2027-06-16/);
-  assert.match(first, /2027-06-16/);
-  assert.match(first, /I didn’t see it/);
-  assert.match(first, /Catfish under a ledge/);
-  assert.doesNotMatch(first, /SCRATCH|14\.2|ABC123|Guide A|2027-06-15/);
+  assert.equal(await p.locator('#logbook, #entry').count(), 0);
+  assert.match(await p.innerText('#spoken'), /finished early/);
   p.once('dialog', (d) => d.accept());
   await p.evaluate((h) => (location.hash = h), O.encode({ ...received, code: 'XYZ123', status: 'Canceled' }));
   await p.waitForSelector('#modal[open]');
   assert.doesNotMatch(await p.innerText('#edition-text'), /Catfish|SCRATCH/);
   await p.click('#close');
-  assert.equal(await save(), first);
+
   const sheet = await textDownload(p, '#saveNotes');
   assert.match(sheet, /across outings[^]*SCRATCH/);
-  assert.doesNotMatch(sheet, /Catfish/);
-  p.once('dialog', (d) => d.accept());
-  await p.click('#clear-log');
-  assert.equal(await p.inputValue('#log-date'), '');
-  assert.equal(await p.inputValue('#after'), 'SCRATCH');
+  assert.doesNotMatch(sheet, /test@example.invalid/);
 });
 
 async function loadInvite(p, data) {
