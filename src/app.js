@@ -30,10 +30,28 @@
     const light = root.dataset.theme === 'night';
     root.dataset.theme = light ? 'day' : 'night';
     const button = $('theme');
-    icon(button, light ? 'Moon' : 'Sun');
+
     button.title = light ? 'Use dark theme' : 'Use light theme';
     button.setAttribute('aria-label', button.title);
+    button.textContent = button.title;
   });
+  const settings = $('settings');
+  function closeSettings() {
+    settings.open = false;
+    $('pro').open = false;
+  }
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#settings') || e.target.closest('#settings button')) closeSettings();
+  });
+  settings.ontoggle = () => {
+    if (settings.open) pause();
+  };
+  settings.onkeydown = (e) => {
+    if (e.key === 'Escape') {
+      closeSettings();
+      settings.querySelector('summary').focus();
+    }
+  };
   function fill(id, options) {
     options.forEach((v) => $(id).add(new Option(v, v)));
   }
@@ -84,6 +102,7 @@
     for (const id of ['explore', 'plan', 'brief']) show(id, tab === id);
     all('nav button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tab === tab));
     if (tab === 'brief') briefing();
+    if (tab !== 'explore') show('player', false);
     if (tab !== 'explore') {
       pause();
       if (following) perspective(false);
@@ -1191,7 +1210,7 @@
   click('play', () => {
     if (playing) return pause();
     if (t >= 1) t = 0;
-    if (!diver) scene.overview();
+    if (!diver) perspective(true, !!scene.hasCrew && flags.characters);
     playing = true;
     prior = performance.now();
     icon($('play'), 'Pause');
@@ -1203,7 +1222,7 @@
       (b.onclick = () => {
         pause();
         t = Number(b.dataset.position) / 1000;
-        if (!diver) scene.overview();
+        if (!diver) perspective(true, !!scene.hasCrew && flags.characters);
         draw();
       }),
   );
@@ -1216,6 +1235,7 @@
     following = withCrew;
     $('layer-buddies').checked = following || flags.buddies;
     $('crew-view').setAttribute('aria-pressed', following);
+    if (first) show('player', true);
     diver = first;
     $('perspective').lastElementChild.textContent = first ? 'Site view' : 'Diver view';
     icon($('perspective').firstElementChild, first ? 'Map' : 'Eye');
@@ -1237,6 +1257,7 @@
   function focusStop(index) {
     pause();
     if (diver) perspective(false);
+    show('player', false);
     selected = index;
     flags.reading = !$('journal').hidden;
     if (document.body.dataset.mode !== 'explore') mode('explore');
@@ -1384,7 +1405,12 @@
     if (document.body.dataset.mode !== 'explore') pause();
   });
   draw();
+  function loaded(percent) {
+    $('loading').style.width = percent + '%';
+    $('loading').classList.toggle('complete', percent === 100);
+  }
   function unavailable() {
+    loaded(100);
     journey?.exit();
     show('trip-open', false);
     pause();
@@ -1428,7 +1454,9 @@
       8000,
     );
     try {
+      loaded(15);
       if (typeof THREE === 'undefined') await script('vendor/three.min.js');
+      loaded(45);
       if (!THREE.OrbitControls) await script('vendor/OrbitControls.js');
       // Factories have no evaluation-time dependencies. Local file origins
       // block module imports, so load the same sources as classic scripts.
@@ -1447,12 +1475,14 @@
           }),
         );
       }
+      loaded(75);
       scene = createScene($('map'), pins, flags, pause, unavailable, reduced.matches, () => {
         if (scene) updateStoryteller();
       });
       if (typeof createJourney === 'function' && typeof visitShots === 'function')
         journey = createJourney($, scene, pause, reduced);
       document.body.classList.add('ready');
+      $('map').addEventListener('painted', () => loaded(100), { once: true });
       updateStoryteller();
       if (selected >= 0) scene.focus(selected);
       show('jump', selected > 0 && selected < 5);

@@ -365,6 +365,7 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
   let redraw = true,
     previous = -100;
   controls.addEventListener('change', () => (redraw = true));
+  let painted = false;
   function frame(now) {
     if (!alive) return;
     requestAnimationFrame(frame);
@@ -416,6 +417,10 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
     renderer.render(scene, camera);
     crew?.project(camera, renderer.domElement, grid.surface, wreck, night);
     if (project) labelPoints();
+    if (!painted) {
+      painted = true;
+      container.dispatchEvent(new Event('painted'));
+    }
   }
   renderer.domElement.addEventListener(
     'webglcontextlost',

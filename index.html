@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<title>Juniper Breaks · Beta 1 · Lake Pueblo</title>
+<title>Juniper Breaks · Beta 2 · Lake Pueblo</title>
 <link rel="icon" href="assets/flag.svg">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -23,34 +23,42 @@
 <dialog open id="welcome" aria-labelledby="welcome-title">
   <img class="panorama" src="assets/lake.svg" alt="Illustration of a boat flying the diver down flag between the bluffs at Lake Pueblo">
   <div class="pad">
-    <small>Lake Pueblo, CO &nbsp; / &nbsp; <span id="edition-label">Beta 1</span></small>
+    <small>Lake Pueblo, CO &nbsp; / &nbsp; <span id="edition-label">Beta 2</span></small>
     <h1 id="welcome-title">Juniper Breaks</h1>
     <p id="trial-note">Practice only. Use fictional details. Don’t use this guide to plan or navigate a real dive.</p>
     <div id="hello">
       <p class="plain-guide">Before you meet your guide, follow the bluff underwater and see if you can spot the upside-down pickup.</p>
-      <p class="teller" hidden><i class="pixel" aria-hidden="true"></i><span><strong>Hey, I’m Bubbles!</strong>Want to see an upside-down pickup? Come take a look around the cove before you meet your dive guide.</span></p>
+      <p class="teller" hidden><i class="pixel" aria-hidden="true"></i><span><strong>Hey, I’m Bubbles!</strong>Coming diving with us? I’ve got a favorite spot to show you before we meet at the lake.</span></p>
     </div>
     <div id="arrival" hidden></div>
     <div id="pending">Waiting for the guide to load. No invitation has opened yet.</div>
     <div class="notice" id="link-error" hidden role="alert"></div>
     <details id="limits" open>
       <summary>Before you explore</summary>
-      <p>The truck’s location is approximate. The swim and visibility are examples. Use the info button to leave feedback.</p>
+      <p>The truck’s location is approximate. The swim and visibility are examples. Feedback is under Settings.</p>
     </details>
-    <form method="dialog"><button class="primary wide" id="enter" autofocus>Explore the site <span data-i="ArrowRight"></span></button></form>
+    <form method="dialog"><button class="primary wide" id="enter" autofocus><i id="loading" aria-hidden="true"></i>Explore the site <span data-i="ArrowRight"></span></button></form>
   </div>
 </dialog>
 <header>
-  <button class="brand" data-tab="explore" aria-label="Juniper Breaks home"><img src="assets/flag.svg" alt=""><span>Juniper Breaks<small>Lake Pueblo · Beta 1</small></span></button>
+  <button class="brand" data-tab="explore" aria-label="Juniper Breaks home"><img src="assets/flag.svg" alt=""><span>Juniper Breaks<small>Lake Pueblo · Beta 2</small></span></button>
   <nav aria-label="Workspace">
     <button data-tab="explore" aria-pressed="true"><span data-i="Compass"></span>Explore</button>
     <button data-tab="plan" aria-pressed="false"><span data-i="Map"></span>Plan</button>
     <button data-tab="brief" aria-pressed="false"><span data-i="ClipboardList"></span>Briefing</button>
   </nav>
   <div class="row tools">
-    <button id="theme" class="icon" aria-label="Use light theme" title="Use light theme" data-i="Sun"></button>
-    <button id="help" class="icon" aria-label="Site info and feedback" title="Site info and feedback"><span data-i="Info"></span></button>
-    <button id="share" class="primary"><span data-i="Share2"></span>Invite</button>
+    <details id="settings">
+      <summary aria-label="Settings"><span aria-hidden="true">⚙</span> Settings</summary>
+      <div class="menu">
+        <details id="pro"><summary>Pro</summary>
+          <button id="share" class="text">Create an invitation</button>
+        </details>
+        <button id="help" class="text">Site info &amp; feedback</button>
+        <button id="theme" class="text" aria-label="Use light theme">Use light theme</button>
+        <button class="text storyteller-switch" hidden>Hide Bubbles</button>
+      </div>
+    </details>
   </div>
 </header>
 <div id="status" role="alert" hidden><span></span><button class="icon" aria-label="Dismiss message" data-i="X"></button></div>
@@ -59,20 +67,19 @@
   <aside aria-label="Dive guide">
     <section id="explore">
       <div class="hero">
-        <small>Picnic Road &nbsp; / &nbsp; Lake Pueblo</small>
-        <h1>Juniper Breaks</h1>
-        <p class="plain-guide">Follow the wall into the cove. Look for a wheel sticking up out of the rocks.</p>
-        <p class="teller" hidden><i class="pixel" aria-hidden="true"></i><span><strong>Bubbles · From my dive log</strong>I’ve dived here at least ten times. You’d think I could find that truck every time by now.</span></p>
+        <p class="teller" hidden><i class="pixel" aria-hidden="true"></i><span><strong>Bubbles</strong>See that little V in the shore? That’s where our adventure starts. First, meet my buddy!</span></p>
+        <p class="plain-guide">Tap a pin to look around or take the guided tour.</p>
         <button class="primary wide" id="walk"><span data-i="Footprints"></span><span id="tour-label">Take the guided tour</span> <span data-i="ArrowRight"></span></button>
+        <details id="extras"><summary>More to discover</summary>
         <div id="books" class="row" hidden>
           <button id="spot" class="outline"><span data-i="Fish"></span>Spotter’s guide</button>
           <button id="tales" class="outline"><span data-i="BookOpen"></span>Cove stories</button>
         </div>
-        <button class="primary wide" id="trip-open" hidden><span data-i="Waves"></span>From the cars to the cove</button>
+        <button class="outline wide" id="trip-open" hidden><span data-i="Waves"></span>Play the wreck hunt</button>
         <button class="outline wide" id="crew-view" hidden aria-pressed="false"><span data-i="Eye"></span>Swim with Bubbles &amp; Wink</button>
         <div class="row spaced guide-tools">
           <button id="dive-log" class="text" aria-expanded="false" aria-controls="memory" hidden><span data-i="BookOpen"></span>Meet my buddy</button>
-          <button class="text storyteller-switch" hidden>Hide Bubbles</button>
+
         </div>
         <article id="memory" hidden>
           <small>From Bubbles’ dive log</small>
@@ -146,6 +153,7 @@
             </div>
           </details>
         </article>
+        </details>
       </div>
       <div id="journal" hidden>
         <div class="row spaced">
@@ -165,9 +173,9 @@
         <details id="bonus"><summary></summary><p></p></details>
         <a id="credit" target="_blank" rel="noopener"></a>
       </div>
-      <div id="places"><small>Places to explore</small><div id="stops"></div></div>
+      <details id="places"><summary>All map locations</summary><div id="stops"></div></details>
       <div id="story" hidden>
-        <div class="row spaced"><button id="back" class="text"><span data-i="ArrowLeft"></span>All places</button><button class="text storyteller-switch" hidden>Hide Bubbles</button></div>
+        <div class="row spaced"><button id="back" class="text"><span data-i="ArrowLeft"></span>All places</button></div>
         <article aria-live="polite">
           <small id="step"></small><h2 id="place"></h2>
           <p class="plain-guide" id="storytext"></p>
@@ -184,7 +192,7 @@
         <h3>Three to look for</h3><p>Catfish whiskers. Two fins along a walleye’s back. A pair of crayfish claws poking out between the rocks.</p>
         <h3>Talk like a local</h3><p>A pullout is the parking area beside the road. The inlet is the V in the shore. A ledge is a shelf in the wall. A sweep is the person assigned to the back of a guided group.</p>
       </details>
-      <button class="text" id="resources"><span data-i="Info"></span>Access, conditions &amp; sources</button>
+      <button class="text" hidden id="resources"><span data-i="Info"></span>Access, conditions &amp; sources</button>
     </section>
     <section id="plan" hidden>
       <small>Personal draft</small><h1>Plan a dive</h1>
@@ -292,7 +300,7 @@
       <span id="pool-badge" hidden></span>
       <div class="zoom controls"><button class="icon" id="closer" aria-label="Zoom in" data-i="Plus"></button><button class="icon" id="farther" aria-label="Zoom out" data-i="Minus"></button></div>
     </div>
-    <div id="player">
+    <div id="player" hidden>
       <div class="row spaced">
         <button class="primary icon" id="play" aria-label="Play swim" data-i="Play"></button>
         <div class="track"><small>Sample swim</small><strong id="chapter">The inlet</strong></div>
@@ -355,7 +363,7 @@
       <button class="primary wide" id="save-feedback" disabled>Save feedback as text</button>
       <p class="fine" id="saved-feedback" role="status"></p>
     </details>
-    <a id="offline-guide" hidden download="Juniper-Breaks-Beta-1.html">Download the offline guide</a>
+    <a id="offline-guide" hidden download="Juniper-Breaks-Beta-2.html">Download the offline guide</a>
   </section>
   <div id="content"></div>
   <details id="transfer" hidden>
