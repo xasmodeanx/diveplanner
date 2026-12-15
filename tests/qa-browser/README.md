@@ -1,5 +1,28 @@
 # Browser regression plans
 
-- [Juniper Breaks rehearsal and legacy link handling](containment/QA_PLAN.md) covers the published document, optional scene and blank worksheet.
+Run from the repository root. Current checks and historical containment answer different questions. Use only synthetic data. Store captures and temporary browser profiles outside the project.
 
-Use synthetic inputs. Keep browser profiles, captures and downloaded assets outside the repository.
+## Active suite
+
+Node 24 runs the domain tests without packages. For the browser replay use locally available Playwright and Chromium or Chrome. Set `NODE_PATH` if Playwright lives outside the usual lookup path. Set `CHROME_PATH` for a specific executable. Firefox smoke checks use Python 3 and geckodriver. Set `GECKODRIVER` and `FIREFOX` if needed. Set `CAPTURES` to an existing external directory for screenshots.
+
+```sh
+node tests/domain.test.cjs
+work=$(mktemp -d)
+python3 tools/portable.py "$work/Juniper.html"
+PORTABLE="$work/Juniper.html" node tests/qa-browser/outing.cjs
+python3 tests/qa-browser/firefox.py
+```
+
+Chrome loads local files intercepted at an invented origin. The optional portable test uses an offline context. Firefox opens a local file and reports whether it exercised 3D or the text fallback.
+
+- Send a partial invitation, a changed proposal and a cancellation. Check optional fields, exact preview, forwarding, clipboard fallback, offline copy and independent edits. Reject an update while the welcome is still open. Reject a bad fragment inside an active dialog.
+- Rehearse with and without a sweep. Read the returned, shortened and canceled cases aloud. Verify no assumed sightings, scores, equipment readiness, dive approval or invented participant details. Test actual missing input paths, including conflicting pressures and a zero elevation.
+- Follow the site tour by phone and keyboard. Jump to the wreck, pause and return from the overview. Check light, water and camera changes against the original draft. Compare profile cursor and scene. Exercise reduced motion and enlarged text.
+- Break the scene independently at each dependency, on delayed startup and after a context loss. Check the guide and notes. With scripts disabled, use the native dismissal and three empty text areas. No invitation is imported in that state.
+- Rehearse weak reception using saved copies and a newer message in the original channel. Ask guests to distinguish an old saved copy from the latest message. A previously opened tab does not prove a cold offline visit.
+- Complete physical phone, bright-sun, field and human review before sign-off. See [verification](../../docs/VERIFICATION.md).
+
+## Historical suite
+
+The [containment replay](containment/QA_PLAN.md) explicitly reads the HTML from checkpoint `141ddd5` via Git. It requires that commit locally. The two static checks or all eleven historical checks describe that build alone. Do not run them as a substitute for the active tests.

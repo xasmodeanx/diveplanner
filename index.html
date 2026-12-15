@@ -1,630 +1,167 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Juniper Breaks 3D · Lake Pueblo State Park</title>
-<style>
-:root{--bg-glass:rgba(4,18,32,0.94);--accent:#00f5d4;--warn:#fee440;--text:#f1faee;color-scheme:dark}
-*{box-sizing:border-box;margin:0}
-body{font:1rem/1.5 'Segoe UI',system-ui,sans-serif;background:#020b14;color:var(--text)}
-main{display:flex;flex-direction:column;min-height:100dvh}
-header,.panel{background:var(--bg-glass);padding:14px 20px}
-header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid #25505b}
-h1{font-size:1.25rem;line-height:1.2}
-h2{font-size:1.1rem}
-small,a{color:#90e0ef}
-dialog{position:fixed;inset:0;margin:auto;z-index:1;width:min(28rem,92vw);max-height:90dvh;
-  padding:clamp(20px,5vw,30px);border:1px solid #326172;border-radius:16px;
-  color:var(--text);background:#071e2d;box-shadow:0 18px 72px #00121ccc}
-dialog::backdrop{background:#010e19aa;backdrop-filter:blur(4px)}
-dialog small{display:block;color:var(--accent);font-size:.78rem;letter-spacing:.12em;font-weight:700;text-transform:uppercase}
-dialog h2{margin:4px 0 12px;font-size:1.6rem}
-dialog p{margin:10px 0;color:#d5e7ed}
-dialog button{background:var(--accent);color:#02101a;width:100%;margin-top:12px;border:none}
-dialog button:hover{background:#75ffe9}
-#link-notice,#link-status{color:#ffe3a1}
-#link-status{align-self:center;padding:8px 12px}
-#link-status button{margin-left:8px}
-.modes,.buttons{display:flex;gap:8px;flex-wrap:wrap}
-.modes{margin-left:auto}
-button,.modes label{display:inline-block;font-family:inherit;font-weight:600;font-size:.94rem;
-  color:var(--text);background:#112c3d;border:1px solid #377182;padding:10px 14px;border-radius:7px;cursor:pointer;min-height:44px}
-.modes label{min-width:110px;text-align:center}
-button:hover,.modes label:hover{background:#1b4655}
-input[type=radio]{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
-#show-explore:checked ~ header [for=show-explore],#show-plan:checked ~ header [for=show-plan],button[aria-pressed=true]{
-  color:#02101a;background:var(--accent);border-color:var(--accent)}
-#show-explore:focus-visible ~ header [for=show-explore],#show-plan:focus-visible ~ header [for=show-plan],:focus-visible{
-  outline:3px solid var(--warn);outline-offset:3px}
-#show-plan:checked ~ #explore,#show-explore:checked ~ #plan,[hidden]{display:none}
-#plan{margin:20px auto;width:min(96%,670px);border-radius:10px;border:1px solid #25505b}
-.panel p{margin:6px 0 12px}
-#plan label{display:block;margin:18px 0 6px;font-weight:600}
-#plan small{display:block;margin-bottom:8px}
-textarea{display:block;width:100%;background:#00131f;border:1px solid #477886;border-radius:6px;
-  font:inherit;color:white;padding:8px;resize:vertical}
-#explore{flex:1;display:flex;flex-direction:column}
-#scene{position:relative;flex:1;min-height:340px;overflow:hidden;background:#03182c}
-#canvas-container,#labels-container{position:absolute;inset:0}
-#canvas-container canvas{display:block;touch-action:none}
-#labels-container{pointer-events:none;overflow:hidden}
-.marker-label{position:absolute;top:0;left:0;color:white;background:var(--bg-glass);border:1px solid var(--accent);
-  font-size:.8rem;white-space:nowrap;border-radius:6px;padding:2px 6px}
-#scene-status{max-width:48ch;margin:60px auto;padding:20px;color:#c5e4ed}
-#controls{margin:0 auto;max-width:1160px}
-#controls .buttons{margin-bottom:8px}
-#controls p{font-size:.96rem}
-#controls small{display:block}
-@media(max-width:850px){
-  header,.panel{padding:12px}
-  header{gap:9px}
-  .modes{flex:1 0 100%}
-  .modes label{flex:1;min-width:0}
-  #scene{min-height:clamp(280px,45dvh,460px)}
-  button{flex:1;padding:8px}
-  #views button{flex-basis:21%;white-space:nowrap}
-}
-@media print{body,header,.panel,textarea{background:white;color:black}.modes,#scene,.buttons{display:none}}
-</style>
+<title>Juniper Breaks · Lake Pueblo Dive Guide</title>
+<link rel="icon" href="assets/flag.svg">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<dialog id="welcome" open aria-labelledby="welcome-title" aria-describedby="intro">
-  <small>Lake Pueblo · Picnic Road</small>
-  <h2 id="welcome-title">Juniper Breaks</h2>
-  <div id="intro">
-    <p>This model draws on Garmin data, fishing charts and firsthand dives at the wreck.</p>
-    <p>Lake levels change. Use the map to get familiar with the site. Don’t use it for navigation or dive limits.</p>
-    <p>Plan doesn’t save your briefing notes.</p>
-    <p id="link-notice" hidden>Shared plans can’t be opened here. No details were imported.</p>
-    <noscript><p>Shared links won’t fill in your notes.</p></noscript>
+<dialog open id="welcome" aria-labelledby="welcome-title">
+  <img class="panorama" src="assets/lake.svg" alt="Illustration of a boat flying the diver down flag between the bluffs at Lake Pueblo">
+  <div class="pad">
+    <small>Lake Pueblo State Park &nbsp; / &nbsp; Colorado</small>
+    <h1 id="welcome-title">Juniper Breaks</h1>
+    <p id="hello">Look for the upside-down pickup, follow the bluff underwater and get to know the cove before you meet your dive team.</p>
+    <div id="arrival" hidden></div>
+    <div id="pending">Invitations need the interactive guide to load. Shared details have not been imported.</div>
+    <div class="notice" id="link-error" hidden role="alert"></div>
+    <details id="limits" open>
+      <summary>About this preview</summary>
+      <p>Garmin maps, fishing charts and local dives informed this illustration. The swim and water are examples. Use your team’s verified plan for navigation, limits and the actual briefing.</p>
+      <p>Notes and edits last until you leave or reload. Save your invitation for the lake.</p>
+    </details>
+    <form method="dialog"><button class="primary wide" id="enter" autofocus>Explore the site <span data-i="ArrowRight"></span></button></form>
   </div>
-  <form method="dialog"><button autofocus>Got it</button></form>
 </dialog>
-<main>
-  <input type="radio" id="show-explore" name="view" checked autocomplete="off">
-  <input type="radio" id="show-plan" name="view" autocomplete="off">
-  <header>
-    <div><h1>Juniper Breaks</h1><small>Picnic Road · Lake Pueblo State Park</small></div>
-    <div class="modes">
-      <label for="show-explore">Explore</label>
-      <label for="show-plan">Plan</label>
-    </div>
-  </header>
-  <div id="link-status" hidden>
-    <span role="status">Shared plan couldn’t open. Your notes are unchanged.</span>
-    <button type="button">Dismiss</button>
+<header>
+  <button class="brand" data-tab="explore" aria-label="Juniper Breaks home"><img src="assets/flag.svg" alt=""><span>Juniper Breaks<small>Lake Pueblo, CO</small></span></button>
+  <nav aria-label="Workspace">
+    <button data-tab="explore" aria-pressed="true"><span data-i="Compass"></span>Explore</button>
+    <button data-tab="plan" aria-pressed="false"><span data-i="Map"></span>Plan</button>
+    <button data-tab="brief" aria-pressed="false"><span data-i="ClipboardList"></span>Briefing</button>
+  </nav>
+  <div class="row tools">
+    <button id="help" class="icon" aria-label="Site information" title="Site information"><span data-i="Info"></span></button>
+    <button id="share" class="primary"><span data-i="Share2"></span>Invite</button>
   </div>
-
-  <section id="plan" class="panel" aria-labelledby="plan-heading">
-    <h2 id="plan-heading">Briefing notes</h2>
-    <label for="before">Before the dive</label>
-    <small id="before-hint">Conditions, buddy teams and emergency plans</small>
-    <textarea id="before" aria-describedby="before-hint" rows="3" autocomplete="off" spellcheck="false"></textarea>
-    <label for="during">In the water</label>
-    <small id="during-hint">Signals, group checks and points of interest</small>
-    <textarea id="during" aria-describedby="during-hint" rows="3" autocomplete="off" spellcheck="false"></textarea>
-    <label for="after">After the dive</label>
-    <small id="after-hint">What changed and what you saw</small>
-    <textarea id="after" aria-describedby="after-hint" rows="3" autocomplete="off" spellcheck="false"></textarea>
-  </section>
-
-  <section id="explore" aria-label="Explore the illustration">
-    <div id="scene">
-      <p id="scene-status" role="status">3D view unavailable.</p>
-      <div id="canvas-container" aria-hidden="true"></div>
-      <div id="labels-container" aria-hidden="true"></div>
-    </div>
-    <div class="panel">
-      <div id="controls">
-        <div class="buttons" id="views" hidden>
-          <button aria-pressed="true">Overview</button>
-          <button aria-pressed="false">Parking</button>
-          <button aria-pressed="false">Inlet</button>
-          <button aria-pressed="false">East wall</button>
-          <button aria-pressed="false">Wreck</button>
-          <button aria-pressed="false">Wildlife</button>
-          <button id="opt-night" aria-pressed="false">Night view</button>
-        </div>
-        <p id="description" aria-live="polite">Find the V-shaped inlet below the pullout, then look for the overturned pickup and trailer off the East Wall.</p>
-        <small><a href="https://cpw.state.co.us/state-parks/lake-pueblo-state-park" target="_blank" rel="noopener">Park info</a> · <a href="https://cpw.state.co.us/activities/water-activities" target="_blank" rel="noopener">CPW diving rules</a> · <a href="https://waterdata.usgs.gov/monitoring-location/USGS-07099350" target="_blank" rel="noopener">USGS lake level</a></small>
+</header>
+<div id="status" role="alert" hidden><span></span><button class="icon" aria-label="Dismiss message" data-i="X"></button></div>
+<button id="received" hidden></button>
+<main>
+  <aside aria-label="Dive guide">
+    <section id="explore">
+      <div class="hero">
+        <small>Picnic Road &nbsp; / &nbsp; Lake Pueblo</small>
+        <h1>Juniper Breaks</h1>
+        <p>A hidden pickup, a rocky wall and a whole world tucked into one little cove.</p>
+        <button class="primary wide" id="walk"><span data-i="Footprints"></span>Take the guided tour <span data-i="ArrowRight"></span></button>
       </div>
+      <div id="places"><small>Places to explore</small><div id="stops"></div></div>
+      <div id="story" hidden>
+        <button id="back" class="text"><span data-i="ArrowLeft"></span>All places</button>
+        <article aria-live="polite"><small id="step"></small><h2 id="place"></h2><p id="storytext"></p></article>
+        <button id="jump" hidden class="outline wide"><span data-i="Eye"></span>See this part of the swim</button>
+        <div class="row"><button id="previous" class="outline"><span data-i="ChevronLeft"></span>Back</button><button id="next" class="primary">Next</button></div>
+      </div>
+      <details id="field"><summary><span data-i="BookOpen"></span>Field notes</summary>
+        <h3>A lake with two watersheds</h3>
+        <p>Pueblo Reservoir stores water on the Arkansas River. Some of that water started on the other side of the Continental Divide, on the western slope.</p>
+        <a href="https://www.usbr.gov/gp/ecao/pueblo/pueblo.html" target="_blank" rel="noopener">Reservoir history ↗</a>
+        <h3>Read the shoreline</h3><p>Follow a stripe in the rock until it disappears underwater. Compare the waterline with the ledges when you visit. What has changed?</p>
+        <h3>Three to look for</h3><p>Look for whiskers on a catfish, the two dorsal fins of a walleye and the little pincers of a crayfish. Sightings vary from dive to dive.</p>
+        <h3>Talk like a local</h3><p>A pullout is the parking area beside the road. The inlet is the V in the shore. A ledge is a shelf in the wall. A sweep is the person assigned to the back of a guided group.</p>
+      </details>
+      <button class="text" id="resources"><span data-i="Info"></span>Access, conditions &amp; sources</button>
+    </section>
+    <section id="plan" hidden>
+      <small>Personal draft</small><h1>Plan a dive</h1>
+      <p>Try your own idea. The sample swim stays separate from your figures.</p>
+      <div id="group-tools" hidden><button id="readGroup" class="outline wide">View invitation</button><button id="copyGroup" class="text">Copy proposal to my draft</button></div>
+      <label>Objective<select id="goal"></select></label>
+      <button class="text" id="findGoal" hidden><span data-i="Focus"></span>Explore this objective</button>
+      <div class="row spaced"><h3>Proposed profile</h3><select id="units" aria-label="Display units"><option value="US">ft / psi</option><option value="SI">m / bar</option></select></div>
+      <div id="numbers"></div>
+      <p class="notice" role="alert" hidden id="issue"></p>
+      <p class="fine">The worksheet checks pressure order. Review gas needs, oxygen exposure, altitude and decompression separately with your team.</p>
+      <details open><summary>Getting ready</summary><div id="kit"></div></details>
+      <button class="primary wide" data-tab="brief">Review my briefing <span data-i="ArrowRight"></span></button>
+      <button class="text" id="reset">Clear personal plan</button>
+    </section>
+    <section id="brief" hidden>
+      <small>Personal rehearsal</small><h1>Team briefing</h1>
+      <p>Use these prompts to prepare with your team. Private notes last until you leave this page.</p>
+      <div id="brief-context"></div>
+      <label>Outing status<select id="outcome"><option>Preparing</option><option>Changed</option><option>Returned</option><option>Ended early</option><option>Canceled</option></select></label>
+      <label id="sweep-label">Team setup<select id="sweep"><option>To discuss</option><option>With a sweep</option><option>No sweep</option></select></label>
+      <div id="spoken" aria-live="polite"></div>
+      <div id="notes">
+        <label>Before the dive<textarea id="before" rows="3" autocomplete="off" placeholder="Questions for the guide"></textarea></label>
+        <label>During the dive<textarea id="during" rows="3" autocomplete="off" placeholder="Signals and group checks to discuss"></textarea></label>
+        <label>After the dive<textarea id="after" rows="3" autocomplete="off" placeholder="What changed? What did you see?"></textarea></label>
+      </div>
+      <button id="saveNotes" class="outline wide"><span data-i="Download"></span>Save personal worksheet</button>
+    </section>
+    <div id="static-guide">
+      <p>The interactive guide is unavailable. Shared links won’t fill in your notes. Reload with scripts enabled to open an invitation. Private notes disappear on reload.</p>
+      <p>Look for the pullout, the V-shaped inlet and the East Wall. The pickup has upturned wheels and a folded trailer.</p>
+      <noscript>Scripts are off.</noscript>
+    </div>
+  </aside>
+  <section id="viewer" aria-label="Site illustration">
+    <div id="stage">
+      <div id="map"></div><div id="pins"></div>
+      <div id="fallback"><img src="assets/lake.svg" alt=""><p id="scene-status" role="status">Opening the cove…</p></div>
+      <div class="row top-left controls"><button id="overview"><span data-i="Focus"></span>Overview</button><button id="water"><span data-i="Waves"></span><span>Clear water</span></button></div>
+      <div class="top-right controls">
+        <button class="icon" id="expand" aria-label="Expand view" title="Expand view" data-i="Maximize2"></button>
+        <button class="icon" id="layers" aria-expanded="false" aria-label="View options" title="View options" data-i="Layers"></button>
+        <button class="icon" id="night" aria-label="Night view" title="Night view" data-i="Moon" aria-pressed="false"></button>
+        <div id="options" hidden><small>Show on map</small></div>
+      </div>
+      <div class="zoom controls"><button class="icon" id="closer" aria-label="Zoom in" data-i="Plus"></button><button class="icon" id="farther" aria-label="Zoom out" data-i="Minus"></button></div>
+    </div>
+    <div id="player">
+      <div class="row spaced">
+        <button class="primary icon" id="play" aria-label="Play swim" data-i="Play"></button>
+        <div class="track"><small>Sample swim</small><strong id="chapter">The inlet</strong></div>
+        <button id="perspective" class="outline"><span data-i="Eye"></span><span>Diver view</span></button>
+      </div>
+      <div id="scrub">
+        <svg viewBox="0 0 500 40" preserveAspectRatio="none" aria-hidden="true">
+          <path id="profile" fill="#d0ebe4" stroke="#197c73" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
+          <line id="cursor" y1="0" y2="40" stroke="#e95626" stroke-width="2"/>
+        </svg>
+        <input type="range" aria-label="Virtual swim progress" id="progress" min="0" max="1000" value="0">
+      </div>
+      <div id="seekmarks" class="row spaced fine"><button data-position="0">Inlet</button><button data-position="535">Wreck</button><button data-position="910">Return</button></div>
     </div>
   </section>
 </main>
-<script>
-// The open attribute and native close button also work without the scene or JavaScript.
-const welcome = document.getElementById('welcome');
-const linkStatus = document.getElementById('link-status');
-function focusView() {
-  document.querySelector('input[name="view"]:checked').focus({preventScroll:true});
-}
-welcome.addEventListener('close', focusView);
-linkStatus.querySelector('button').addEventListener('click', () => {
-  linkStatus.hidden = true;
-  focusView();
-});
-
-// Never import a legacy profile or use its identifiers, including on same-tab navigation.
-function rejectSharedPlan() {
-  // Leave ordinary anchors and unrelated query parameters alone.
-  const planKeys = /(?:^|[?&#])(first|last|email|id|sweep|alt|gas|depth|time|start|turn|res|pool|hdg|units|night|pro)=/i;
-  if (!location.hash.includes('=') && !planKeys.test(location.search)) return;
-  if (welcome.open) document.getElementById('link-notice').hidden = false;
-  else linkStatus.hidden = false;
-  try {
-    history.replaceState(null, '', location.pathname + (planKeys.test(location.search) ? '' : location.search));
-  } catch {
-    // Restricted browser contexts can prohibit URL changes. The notice still applies.
-  }
-}
-rejectSharedPlan();
-if (welcome.showModal) {
-  welcome.removeAttribute('open');
-  welcome.showModal();
-}
-window.addEventListener('hashchange', rejectSharedPlan);
-window.addEventListener('pageshow', rejectSharedPlan);
-document.getElementById('scene-status').textContent = 'Loading 3D view…';
-</script>
-<script>
-const statusText = document.getElementById('scene-status');
-const description = document.getElementById('description');
-const overview = description.textContent;
-const views = document.getElementById('views');
-function unavailable() {
-  views.hidden = true;
-  description.textContent = overview;
-  document.getElementById('canvas-container').replaceChildren();
-  document.getElementById('labels-container').replaceChildren();
-  statusText.hidden = false;
-  statusText.textContent = '3D view unavailable.';
-}
-function loadScript(src, integrity) {
-  return new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.crossOrigin = 'anonymous';
-    script.integrity = integrity;
-    script.src = src;
-    script.onload = resolve;
-    script.onerror = () => reject(new Error('3D library unavailable'));
-    document.head.append(script);
-  });
-}
-
-async function loadIllustration() {
-  const timeout = setTimeout(() => {
-    statusText.textContent = 'Still loading the 3D view…';
-  }, 12000);
-  try {
-    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
-      'sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu');
-    await loadScript('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js',
-      'sha384-wagZhIFgY4hD+7awjQjR4e2E294y6J2HSnd8eTNc15ZubTeQeVRZwhQJ+W6hnBsf');
-    startIllustration();
-  } catch (error) {
-    unavailable();
-    console.warn('Could not start the illustration', error);
-  } finally {
-    clearTimeout(timeout);
-  }
-}
-loadIllustration();
-
-function startIllustration() {
-// All terrain coordinates here are for display only. Never derive plan values from this scene.
-function createPuebloSpriteDataURL(type){
-  const c=document.createElement('canvas');c.width=200;c.height=200;
-  const ctx=c.getContext('2d');
-  const grad=ctx.createRadialGradient(100,100,18,100,100,88);
-  grad.addColorStop(0,'rgba(4,28,44,0.85)');grad.addColorStop(0.85,'rgba(0,60,90,0.75)');grad.addColorStop(1,'rgba(0,245,212,0.0)');
-  ctx.fillStyle=grad;ctx.beginPath();ctx.arc(100,100,88,0,Math.PI*2);ctx.fill();
-  ctx.strokeStyle='#00f5d4';ctx.lineWidth=3;ctx.beginPath();ctx.arc(100,100,76,0,Math.PI*2);ctx.stroke();
-  ctx.save();
-  if(type==='catfish'){
-    const bGrad=ctx.createLinearGradient(40,65,150,130);bGrad.addColorStop(0,'#4a5759');bGrad.addColorStop(0.6,'#84a59d');bGrad.addColorStop(1,'#f7ede2');
-    ctx.fillStyle=bGrad;ctx.strokeStyle='#1d3557';ctx.lineWidth=2.5;
-    ctx.beginPath();ctx.moveTo(32,102);ctx.quadraticCurveTo(65,70,125,88);ctx.lineTo(155,96);ctx.lineTo(174,72);ctx.lineTo(162,102);ctx.lineTo(174,130);ctx.lineTo(155,108);ctx.lineTo(125,115);ctx.quadraticCurveTo(65,132,32,102);ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.fillStyle='#52796f';ctx.beginPath();ctx.moveTo(68,80);ctx.lineTo(78,54);ctx.lineTo(94,82);ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.beginPath();ctx.arc(134,86,7,Math.PI,0);ctx.fill();
-    ctx.fillStyle='#1b263b';[[75,96],[88,104],[102,94],[115,102],[128,98],[94,90]].forEach(sp=>{ctx.beginPath();ctx.arc(sp[0],sp[1],2.2,0,Math.PI*2);ctx.fill()});
-    ctx.strokeStyle='#fee440';ctx.lineWidth=2.5;
-    ctx.beginPath();ctx.moveTo(35,98);ctx.quadraticCurveTo(18,78,12,58);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(34,104);ctx.quadraticCurveTo(15,125,10,145);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(42,108);ctx.quadraticCurveTo(28,128,24,142);ctx.stroke();
-    ctx.fillStyle='#fee440';ctx.beginPath();ctx.arc(46,94,5,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle='#000';ctx.beginPath();ctx.arc(46,94,2.5,0,Math.PI*2);ctx.fill();
-  }else if(type==='walleye'){
-    const wGrad=ctx.createLinearGradient(40,68,140,125);wGrad.addColorStop(0,'#386641');wGrad.addColorStop(0.55,'#d4a373');wGrad.addColorStop(1,'#faedcd');
-    ctx.fillStyle='#bc6c25';ctx.strokeStyle='#283618';ctx.lineWidth=2.5;
-    ctx.beginPath();ctx.moveTo(64,82);ctx.lineTo(70,56);ctx.lineTo(82,60);ctx.lineTo(92,58);ctx.lineTo(104,82);ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.beginPath();ctx.moveTo(108,83);ctx.lineTo(116,62);ctx.lineTo(134,66);ctx.lineTo(138,88);ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.fillStyle=wGrad;ctx.beginPath();ctx.moveTo(28,102);ctx.quadraticCurveTo(75,68,146,92);ctx.lineTo(172,74);ctx.lineTo(162,102);ctx.lineTo(172,128);ctx.lineTo(146,110);ctx.quadraticCurveTo(75,134,28,102);ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.fillStyle='#ffffff';ctx.beginPath();ctx.moveTo(162,116);ctx.lineTo(172,128);ctx.lineTo(154,118);ctx.closePath();ctx.fill();
-    ctx.fillStyle='#e0fbfc';ctx.beginPath();ctx.arc(46,96,6,0,Math.PI*2);ctx.fill();
-    ctx.fillStyle='#111';ctx.beginPath();ctx.arc(46,96,2.5,0,Math.PI*2);ctx.fill();
-  }else if(type==='crawdad'){
-    ctx.fillStyle='#d62828';ctx.strokeStyle='#fee440';ctx.lineWidth=2;
-    for(let s=4;s>=0;s--){ctx.beginPath();ctx.ellipse(115+s*9,102,10,14-s*1.5,0,0,Math.PI*2);ctx.fill();ctx.stroke()}
-    ctx.fillStyle='#9b2226';ctx.beginPath();ctx.ellipse(84,102,26,17,0,0,Math.PI*2);ctx.fill();ctx.stroke();
-    ctx.strokeStyle='#f77f00';ctx.lineWidth=2.5;
-    for(let l=0;l<4;l++){ctx.beginPath();ctx.moveTo(75+l*8,86);ctx.lineTo(68+l*10,66);ctx.stroke();ctx.beginPath();ctx.moveTo(75+l*8,118);ctx.lineTo(68+l*10,138);ctx.stroke()}
-    ctx.fillStyle='#e63946';ctx.strokeStyle='#fee440';ctx.lineWidth=2;
-    ctx.beginPath();ctx.ellipse(42,74,18,9,-0.35,0.25,Math.PI*1.85);ctx.fill();ctx.stroke();
-    ctx.beginPath();ctx.ellipse(42,130,18,9,0.35,0.15,Math.PI*1.75);ctx.fill();ctx.stroke();
-    ctx.strokeStyle='#fee440';ctx.lineWidth=1.8;
-    ctx.beginPath();ctx.moveTo(58,98);ctx.quadraticCurveTo(30,88,14,78);ctx.stroke();
-    ctx.beginPath();ctx.moveTo(58,106);ctx.quadraticCurveTo(30,116,14,126);ctx.stroke();
-  }
-  ctx.restore();return c.toDataURL();
-}
-const shaderUniforms={uPoolOffsetFt:{value:0.0},uTime:{value:0.0},uCausticsOn:{value:1.0},uContoursOn:{value:1.0}};
-const container=document.getElementById('canvas-container'),labelsContainer=document.getElementById('labels-container');
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x03182c);scene.fog=new THREE.FogExp2(0x03182c,0.0040);
-const camera=new THREE.PerspectiveCamera(46,window.innerWidth/window.innerHeight,0.1,600);camera.position.set(0,62,74);
-const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));container.appendChild(renderer.domElement);
-const controls=new THREE.OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=0.06;controls.maxPolarAngle=Math.PI/2+0.05;controls.minDistance=6;controls.maxDistance=175;
-
-const ambientLight=new THREE.AmbientLight(0x8ecae6,0.85);scene.add(ambientLight);
-const sunLight=new THREE.DirectionalLight(0x00f5d4,1.15);sunLight.position.set(20,100,40);scene.add(sunLight);
-const warmLight=new THREE.DirectionalLight(0xfee440,0.42);warmLight.position.set(-40,50,-30);scene.add(warmLight);
-const diveTorch=new THREE.SpotLight(0x90e0ef,0.0,90,Math.PI/4,0.45,1.1);diveTorch.position.set(0,25,30);scene.add(diveTorch);scene.add(diveTorch.target);
-const planktonGeo=new THREE.BufferGeometry(),pPos=new Float32Array(420*3);
-for(let i=0;i<420;i++){pPos[i*3]=(Math.random()-0.5)*115;pPos[i*3+1]=-0.8-Math.random()*18;pPos[i*3+2]=-10+Math.random()*52}
-planktonGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
-const planktonMat=new THREE.PointsMaterial({color:0x00f5d4,size:0.42,transparent:true,opacity:0.18,blending:THREE.AdditiveBlending});
-scene.add(new THREE.Points(planktonGeo,planktonMat));
-
-const waterGeo=new THREE.PlaneGeometry(170,150,60,60);waterGeo.rotateX(-Math.PI/2);
-const waterOrigPos=waterGeo.attributes.position.array.slice();
-const waterMat=new THREE.MeshPhongMaterial({color:0x00bbf9,emissive:0x003554,transparent:true,opacity:0.24,shininess:130,side:THREE.DoubleSide});
-const waterMesh=new THREE.Mesh(waterGeo,waterMat);scene.add(waterMesh);
-
-const siteGroup=new THREE.Group();scene.add(siteGroup);
-
-const treesLayerGroup = new THREE.Group();
-siteGroup.add(treesLayerGroup);
-let roadCarGroup, roadCurveRef, boat1Group, jetSkiGroup, wavingGrassMeshes;
-let isNightMode = false;
-const shorelineProfile=[[-58,20],[-36,12],[-18,8],[-15,-4],[-11,-17],[-4,-8],[6,-4],[10,3],[13,10],[22,3],[34,-6],[45,-24],[58,-32]];
-function getShorelineZ(x){
-  if(x<=shorelineProfile[0][0])return shorelineProfile[0][1];
-  for(let i=0;i<shorelineProfile.length-1;i++){
-    const p1=shorelineProfile[i],p2=shorelineProfile[i+1];
-    if(x>=p1[0]&&x<=p2[0]){const t=(x-p1[0])/(p2[0]-p1[0]),st=(1-Math.cos(t*Math.PI))*0.5;return p1[1]+st*(p2[1]-p1[1])}
-  }
-  return shorelineProfile[shorelineProfile.length-1][1];
-}
-function getCalibratedTopoY(x,z){
-  const zShore=getShorelineZ(x),d=z-zShore;
-  if(d<=0){
-    const landRiseFt=Math.min(18.0,Math.pow(-d,0.75)*2.2),scrubBump=Math.sin(x*0.35)*Math.cos(z*0.35)*0.45;
-    let rawLandY=(landRiseFt+scrubBump)/4.0;
-    const distToLot=Math.hypot((x+22)*0.5,z+27);
-    if(distToLot<18.0){const flatBlend=Math.max(0,1-Math.pow(distToLot/18.0,2.5));rawLandY=rawLandY*(1-flatBlend)+4.5*flatBlend}
-    return Math.max(0.05,rawLandY);
-  }
-  let lowPoolDepthFt=d<=6.0?d*7.5:(d<=18.0?45.0+(d-6.0)*2.15:Math.min(80.0,70.8+(d-18.0)*0.55));
-  if(x>-16&&x<6&&z<8){const inletFactor=Math.exp(-Math.pow((x+5)/9,2))*Math.max(0,(8-z)/25);lowPoolDepthFt*=(1-inletFactor*0.48)}
-  const bowlSW=Math.exp(-(Math.pow(x+12,2)+Math.pow(z-27,2))/45)*6.5;
-  const bowlSE=Math.exp(-(Math.pow(x-16,2)+Math.pow(z-34,2))/50)*7.5;
-  lowPoolDepthFt=Math.min(80.0,lowPoolDepthFt+bowlSW+bowlSE);
-  const distToTruck=Math.hypot(x-14,z-15);
-  if(distToTruck<4.8){const blend=Math.max(0,1-Math.pow(distToTruck/4.8,2));lowPoolDepthFt=lowPoolDepthFt*(1-blend)+45.0*blend}
-  return -(lowPoolDepthFt/4.0);
-}
-function buildBoatsAndBoulders(){
-  boat1Group=new THREE.Group();
-  const hullMat=new THREE.MeshPhongMaterial({color:0xf8f9fa,shininess:70}),gunwaleMat=new THREE.MeshPhongMaterial({color:0x1d3557}),motorMat=new THREE.MeshPhongMaterial({color:0x111827,shininess:90}),glassMat=new THREE.MeshPhongMaterial({color:0x90e0ef,transparent:true,opacity:0.65});
-  const mainHull=new THREE.Mesh(new THREE.BoxGeometry(5.2,0.9,2.2),hullMat);mainHull.position.y=0.35;
-  const bowCone=new THREE.Mesh(new THREE.ConeGeometry(1.55,2.6,4),hullMat);bowCone.rotation.z=-Math.PI/2;bowCone.rotation.x=Math.PI/4;bowCone.position.set(3.8,0.42,0);
-  const gunwale=new THREE.Mesh(new THREE.BoxGeometry(5.4,0.22,2.35),gunwaleMat);gunwale.position.y=0.82;
-  const consoleBox=new THREE.Mesh(new THREE.BoxGeometry(1.2,1.1,1.1),hullMat);consoleBox.position.set(0.4,1.1,0);
-  const windScreen=new THREE.Mesh(new THREE.BoxGeometry(0.8,0.65,1.05),glassMat);windScreen.position.set(0.6,1.75,0);
-  const tTop=new THREE.Mesh(new THREE.BoxGeometry(2.6,0.12,2.0),gunwaleMat);tTop.position.set(0.2,2.45,0);
-  const outboard=new THREE.Mesh(new THREE.BoxGeometry(0.75,1.1,0.55),motorMat);outboard.position.set(-2.85,0.65,0);
-  const wake1=new THREE.Mesh(new THREE.ConeGeometry(2.4,8.5,3),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.32,wireframe:true}));wake1.rotation.z=Math.PI/2;wake1.position.set(-6.8,0.05,0);
-  boat1Group.add(mainHull,bowCone,gunwale,consoleBox,windScreen,tTop,outboard,wake1);boat1Group.position.set(0,0,34);
-  treesLayerGroup.add(boat1Group);
-
-  jetSkiGroup=new THREE.Group();
-  const skiMat=new THREE.MeshPhongMaterial({color:0xff0055,shininess:85}),seatMat=new THREE.MeshLambertMaterial({color:0x111827});
-  const skiHull=new THREE.Mesh(new THREE.BoxGeometry(2.6,0.55,1.05),skiMat);skiHull.position.y=0.22;
-  const skiNose=new THREE.Mesh(new THREE.ConeGeometry(0.75,1.3,4),skiMat);skiNose.rotation.z=-Math.PI/2;skiNose.rotation.x=Math.PI/4;skiNose.position.set(1.85,0.25,0);
-  const skiSeat=new THREE.Mesh(new THREE.BoxGeometry(1.3,0.45,0.6),seatMat);skiSeat.position.set(-0.2,0.6,0);
-  const handlebars=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,0.9,8),seatMat);handlebars.rotation.x=Math.PI/2;handlebars.position.set(0.65,0.95,0);
-  const rider=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.18,0.85,8),new THREE.MeshLambertMaterial({color:0xfee440}));rider.position.set(-0.1,1.05,0);rider.rotation.z=-0.25;
-  const skiWake=new THREE.Mesh(new THREE.ConeGeometry(1.4,5.5,3),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.35,wireframe:true}));skiWake.rotation.z=Math.PI/2;skiWake.position.set(-4.0,0.05,0);
-  jetSkiGroup.add(skiHull,skiNose,skiSeat,handlebars,rider,skiWake);jetSkiGroup.position.set(0,0,40);
-  treesLayerGroup.add(jetSkiGroup);
-  const boulderGroup=new THREE.Group(),rockMat1=new THREE.MeshLambertMaterial({color:0xadb5bd}),rockMat2=new THREE.MeshLambertMaterial({color:0x6c757d});
-  [[-8,-10,0.9],[-6,-7,1.4],[-3,-4,0.8],[0,0,1.7],[3,3,1.1],[6,8,2.1],[9,11,1.5],[11,13,1.9],[16,13,1.3],[18,10,2.2],[-14,-2,1.8],[-15,4,2.3],[4,15,1.6],[10,18,2.0],[18,18,1.4]].forEach((b,idx)=>{
-    const by=getCalibratedTopoY(b[0],b[1]),rock=new THREE.Mesh(new THREE.DodecahedronGeometry(b[2],1),idx%2===0?rockMat1:rockMat2);
-    rock.scale.set(1.2,0.72,1.0);rock.rotation.set(idx*0.4,idx*0.9,0);rock.position.set(b[0],by+b[2]*0.35,b[1]);boulderGroup.add(rock);
-  });
-  treesLayerGroup.add(boulderGroup);
-}
-function buildDryLandJunipersAndWavingGrass(){
-  wavingGrassMeshes=[];
-  const vegContainer=new THREE.Group(),trunkMat=new THREE.MeshLambertMaterial({color:0x4a3525}),juniperMat=new THREE.MeshPhongMaterial({color:0x2d5a27,shininess:15}),cottonwoodMat=new THREE.MeshPhongMaterial({color:0x527946,shininess:20}),grassMat=new THREE.MeshLambertMaterial({color:0x9c8b4b});
-  [[-10,-24,1.4],[-8,-23,1.2],[-11,-26,1.1]].forEach(ct=>{
-    const gy=getCalibratedTopoY(ct[0],ct[1]),tree=new THREE.Group();tree.position.set(ct[0],gy,ct[1]);
-    const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.22,0.35,1.6,8),trunkMat);trunk.position.y=0.8;
-    const canopy1=new THREE.Mesh(new THREE.DodecahedronGeometry(1.5*ct[2],1),cottonwoodMat);canopy1.position.set(0,2.2,0);
-    const canopy2=new THREE.Mesh(new THREE.DodecahedronGeometry(1.1*ct[2],1),cottonwoodMat);canopy2.position.set(0.8,1.9,0.5);
-    tree.add(trunk,canopy1,canopy2);vegContainer.add(tree);
-  });
-  for(let i=0;i<75;i++){
-    const x=-52+((i*37)%100),z=-44+((i*23)%52);
-    if(x>-58&&x<-4&&z>-46&&z<-22)continue;
-    const gy=getCalibratedTopoY(x,z);if(gy<2.25)continue;
-    const jTree=new THREE.Group();jTree.position.set(x,gy,z);
-    const scale=0.65+(i%4)*0.22,stem=new THREE.Mesh(new THREE.CylinderGeometry(0.12*scale,0.22*scale,0.8*scale,6),trunkMat);stem.position.y=0.4*scale;
-    const bush1=new THREE.Mesh(new THREE.DodecahedronGeometry(0.95*scale,1),juniperMat);bush1.scale.y=0.82;bush1.position.y=0.95*scale;
-    const bush2=new THREE.Mesh(new THREE.ConeGeometry(0.85*scale,1.4*scale,7),juniperMat);bush2.position.set(0.25*scale,1.35*scale,0);
-    jTree.add(stem,bush1,bush2);vegContainer.add(jTree);
-  }
-  for(let g=0;g<150;g++){
-    const gx=-54+((g*19)%106),gz=-45+((g*29)%54);
-    if(gx>-58&&gx<-4&&gz>-46&&gz<-22)continue;
-    const gy=getCalibratedTopoY(gx,gz);if(gy<1.6)continue;
-    const tuft=new THREE.Group();tuft.position.set(gx,gy,gz);
-    for(let b=0;b<4;b++){
-      const blade=new THREE.Mesh(new THREE.ConeGeometry(0.10,0.85+(b%2)*0.25,4),grassMat);
-      blade.position.set((b-1.5)*0.14,0.4,(b%2)*0.12);blade.rotation.z=(b-1.5)*0.22;tuft.add(blade);
-    }
-    tuft.userData={phase:g*0.35};vegContainer.add(tuft);wavingGrassMeshes.push(tuft);
-  }
-  treesLayerGroup.add(vegContainer);
-}
-
-function buildCleanParkingLotAndExtendedRoad(){
-  const lotGroup=new THREE.Group(),plateauY=4.52;
-  const asphaltMat=new THREE.MeshLambertMaterial({color:0x2b2d42}),stripeMat=new THREE.MeshBasicMaterial({color:0xf8f9fa}),yellowLineMat=new THREE.MeshBasicMaterial({color:0xfee440});
-  const roadPts=[[-6,-48],[-7,-41],[-9,-35.5],[-13,-32.2],[-18,-31.5],[-26,-31.5],[-34,-32.5],[-44,-34.2],[-58,-36.5]];
-  const roadVecs=[];
-  for(let i=0;i<roadPts.length-1;i++){
-    const p1=roadPts[i],p2=roadPts[i+1],dx=p2[0]-p1[0],dz=p2[1]-p1[1],len=Math.hypot(dx,dz),midX=(p1[0]+p2[0])/2,midZ=(p1[1]+p2[1])/2,gy=getCalibratedTopoY(midX,midZ);
-    const seg=new THREE.Mesh(new THREE.BoxGeometry(3.6,0.10,len+0.6),asphaltMat);seg.position.set(midX,gy+0.05,midZ);seg.rotation.y=Math.atan2(dx,dz);lotGroup.add(seg);
-    const centerLine=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.12,len*0.65),yellowLineMat);centerLine.position.set(midX,gy+0.06,midZ);centerLine.rotation.y=Math.atan2(dx,dz);lotGroup.add(centerLine);
-  }
-  roadPts.forEach(pt=>roadVecs.push(new THREE.Vector3(pt[0],getCalibratedTopoY(pt[0],pt[1])+0.12,pt[1])));
-  roadCurveRef=new THREE.CatmullRomCurve3(roadVecs);
-
-  const pulloutApron=new THREE.Mesh(new THREE.BoxGeometry(15.5,0.11,4.8),asphaltMat);pulloutApron.position.set(-22,plateauY+0.04,-27.4);lotGroup.add(pulloutApron);
-  for(let sx=-28.5;sx<=-15.5;sx+=3.2){
-    const stripe=new THREE.Mesh(new THREE.BoxGeometry(0.15,0.13,4.2),stripeMat);stripe.position.set(sx,plateauY+0.05,-27.2);lotGroup.add(stripe);
-  }
-  const tireMat=new THREE.MeshLambertMaterial({color:0x111111}),glassMat=new THREE.MeshPhongMaterial({color:0x1d3557,shininess:90});
-  const createVehicleMesh=(col,isDiveTruck=false)=>{
-    const car=new THREE.Group(),paintMat=new THREE.MeshPhongMaterial({color:col,shininess:65});
-    const chassis=new THREE.Mesh(new THREE.BoxGeometry(1.7,0.55,3.6),paintMat);chassis.position.y=0.45;car.add(chassis);
-    const cabin=new THREE.Mesh(new THREE.BoxGeometry(1.5,0.50,isDiveTruck?1.8:2.1),paintMat);cabin.position.set(0,0.92,isDiveTruck?-0.35:-0.1);car.add(cabin);
-    const wind=new THREE.Mesh(new THREE.BoxGeometry(1.38,0.42,1.9),glassMat);wind.position.set(0,0.92,isDiveTruck?-0.35:-0.1);car.add(wind);
-    [[-0.85,-1.1],[0.85,-1.1],[-0.85,1.1],[0.85,1.1]].forEach(w=>{
-      const wheel=new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.28,0.22,14),tireMat);wheel.rotation.z=Math.PI/2;wheel.position.set(w[0],0.28,w[1]);car.add(wheel);
-    });
-    return car;
-  };
-  [{x:-26.8,col:0xf8f9fa,isDiveTruck:false},{x:-23.6,col:0xff0055,isDiveTruck:true},{x:-20.4,col:0xe2eafc,isDiveTruck:false},{x:-17.2,col:0xadb5bd,isDiveTruck:false}].forEach(cfg=>{
-    const car=createVehicleMesh(cfg.col,cfg.isDiveTruck);car.position.set(cfg.x,plateauY+0.06,-27.2);lotGroup.add(car);
-  });
-  roadCarGroup=createVehicleMesh(0xfee440,false);treesLayerGroup.add(roadCarGroup);
-  siteGroup.add(lotGroup);
-}
-
-function buildSunkenTruckAndFoldedTrailer(){
-  const tx=14,tz=15,groundY=getCalibratedTopoY(tx,tz);
-  const wreckGroup=new THREE.Group();wreckGroup.position.set(tx,groundY+0.15,tz);wreckGroup.rotation.y=-0.35;wreckGroup.scale.set(1.35,1.35,1.35);
-  const bodyMat=new THREE.MeshPhongMaterial({color:0x00bbf9,emissive:0x05192d,shininess:50}),cabRoofMat=new THREE.MeshPhongMaterial({color:0x1e4e8c,shininess:35}),chassisMat=new THREE.MeshPhongMaterial({color:0x5c3a21,shininess:25}),steelMat=new THREE.MeshPhongMaterial({color:0xe2eafc,shininess:85}),tireMat=new THREE.MeshLambertMaterial({color:0x141414}),woodDeckMat=new THREE.MeshLambertMaterial({color:0xd4a373}),hazardMat=new THREE.MeshBasicMaterial({color:0xfee440});
-  const cabRoof=new THREE.Mesh(new THREE.BoxGeometry(2.5,0.25,2.5),cabRoofMat);cabRoof.position.set(-0.6,0.15,0);wreckGroup.add(cabRoof);
-  [[-1.6,1.1],[-1.6,-1.1],[-0.5,1.1],[-0.5,-1.1],[0.5,1.1],[0.5,-1.1]].forEach(p=>{const pillar=new THREE.Mesh(new THREE.BoxGeometry(0.18,1.1,0.18),bodyMat);pillar.position.set(p[0],0.7,p[1]);wreckGroup.add(pillar)});
-  const hood=new THREE.Mesh(new THREE.BoxGeometry(2.1,1.05,2.45),bodyMat);hood.position.set(-2.4,1.45,0);wreckGroup.add(hood);
-  const grille=new THREE.Mesh(new THREE.BoxGeometry(0.15,0.85,2.2),steelMat);grille.position.set(-3.46,1.45,0);
-  const bumperF=new THREE.Mesh(new THREE.BoxGeometry(0.35,0.35,2.65),steelMat);bumperF.position.set(-3.55,1.95,0);wreckGroup.add(grille,bumperF);
-  const cabLower=new THREE.Mesh(new THREE.BoxGeometry(2.3,1.1,2.5),bodyMat);cabLower.position.set(-0.4,1.45,0);wreckGroup.add(cabLower);
-  const bedFloor=new THREE.Mesh(new THREE.BoxGeometry(3.1,0.3,2.5),bodyMat);bedFloor.position.set(2.2,1.85,0);
-  const bedWallL=new THREE.Mesh(new THREE.BoxGeometry(3.1,1.05,0.22),bodyMat);bedWallL.position.set(2.2,1.45,1.15);
-  const bedWallR=bedWallL.clone();bedWallR.position.set(2.2,1.45,-1.15);
-  const tailgate=new THREE.Mesh(new THREE.BoxGeometry(0.2,1.05,2.5),bodyMat);tailgate.position.set(3.65,1.45,0);
-  const bumperR=bumperF.clone();bumperR.position.set(3.8,1.95,0);wreckGroup.add(bedFloor,bedWallL,bedWallR,tailgate,bumperR);
-  [-0.75,0.75].forEach(fz=>{const rail=new THREE.Mesh(new THREE.BoxGeometry(7.2,0.24,0.22),chassisMat);rail.position.set(0.1,2.12,fz);wreckGroup.add(rail)});
-  [-2.2,2.3].forEach(ax=>{
-    const axle=new THREE.Mesh(new THREE.CylinderGeometry(0.14,0.14,2.9,12),chassisMat);axle.rotation.x=Math.PI/2;axle.position.set(ax,2.35,0);
-    const diff=new THREE.Mesh(new THREE.SphereGeometry(0.32,12,12),chassisMat);diff.position.set(ax,2.35,0);wreckGroup.add(axle,diff);
-  });
-  const driveShaft=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,4.5,10),steelMat);driveShaft.rotation.z=Math.PI/2;driveShaft.position.set(0.05,2.3,0);wreckGroup.add(driveShaft);
-  [[-2.2,2.55,1.38],[-2.2,2.55,-1.38],[2.3,2.55,1.38],[2.3,2.55,-1.38]].forEach(w=>{
-    const tire=new THREE.Mesh(new THREE.CylinderGeometry(0.72,0.72,0.52,20),tireMat);tire.rotation.x=Math.PI/2;tire.position.set(w[0],w[1],w[2]);
-    const rim=new THREE.Mesh(new THREE.CylinderGeometry(0.38,0.38,0.55,14),steelMat);rim.rotation.x=Math.PI/2;rim.position.set(w[0],w[1],w[2]);wreckGroup.add(tire,rim);
-  });
-  const trailerGroup=new THREE.Group();trailerGroup.position.set(0.4,3.25,0);trailerGroup.rotation.z=-0.18;
-  const tFrameL=new THREE.Mesh(new THREE.BoxGeometry(6.8,0.28,0.18),chassisMat);tFrameL.position.set(0,0,1.45);
-  const tFrameR=tFrameL.clone();tFrameR.position.set(0,0,-1.45);
-  const tFrameF=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.28,3.08),chassisMat);tFrameF.position.set(-3.35,0,0);
-  const tFrameB=tFrameF.clone();tFrameB.position.set(3.35,0,0);trailerGroup.add(tFrameL,tFrameR,tFrameF,tFrameB);
-  for(let pz=-1.2;pz<=1.2;pz+=0.34){const plank=new THREE.Mesh(new THREE.BoxGeometry(6.5,0.14,0.26),woodDeckMat);plank.position.set(0,0.05,pz);trailerGroup.add(plank)}
-  const tongueL=new THREE.Mesh(new THREE.BoxGeometry(2.4,0.18,0.16),chassisMat);tongueL.position.set(4.1,-0.75,0.45);tongueL.rotation.z=0.72;tongueL.rotation.y=0.25;
-  const tongueR=tongueL.clone();tongueR.position.set(4.1,-0.75,-0.45);tongueR.rotation.y=-0.25;trailerGroup.add(tongueL,tongueR);
-  [-0.95,0.95].forEach(rz=>{const ramp=new THREE.Mesh(new THREE.BoxGeometry(1.8,0.12,0.55),hazardMat);ramp.position.set(-3.6,0.35,rz);ramp.rotation.z=0.4;trailerGroup.add(ramp)});
-  [-0.4,0.9].forEach(tax=>{
-    const tAxle=new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.11,3.3,10),steelMat);tAxle.rotation.x=Math.PI/2;tAxle.position.set(tax,0.55,0);trailerGroup.add(tAxle);
-    [-1.6,1.6].forEach(tzOff=>{
-      const tTire=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,0.38,18),tireMat);tTire.rotation.x=Math.PI/2;tTire.position.set(tax,0.65,tzOff);
-      const tRim=new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.28,0.41,12),steelMat);tRim.rotation.x=Math.PI/2;tRim.position.set(tax,0.65,tzOff);trailerGroup.add(tTire,tRim);
-    });
-  });
-  wreckGroup.add(trailerGroup);siteGroup.add(wreckGroup);
-}
-
-function buildJuniperScene(){
-  const geo=new THREE.PlaneGeometry(118,96,220,200);geo.rotateX(-Math.PI/2);
-  const pos=geo.attributes.position,cols=[];
-  for(let i=0;i<pos.count;i++){
-    const x=pos.getX(i),z=pos.getZ(i),y=getCalibratedTopoY(x,z);pos.setY(i,y);
-    const c=new THREE.Color();
-    if(y>2.2)c.setHex(0xc89f70);else if(y>0.0)c.setHex(0xffe5b4);else if(y>-3.75)c.setHex(0x00f5d4);else if(y>-8.75)c.setHex(0x00bbf9);else if(y>-12.5)c.setHex(0x16697a);else if(y>-17.0)c.setHex(0x0b3954);else c.setHex(0x041526);
-    cols.push(c.r,c.g,c.b);
-  }
-  geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));geo.computeVertexNormals();
-
-  const terrainMat=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});
-  terrainMat.onBeforeCompile=shader=>{
-    shader.uniforms.uPoolOffsetFt=shaderUniforms.uPoolOffsetFt;shader.uniforms.uTime=shaderUniforms.uTime;shader.uniforms.uCausticsOn=shaderUniforms.uCausticsOn;shader.uniforms.uContoursOn=shaderUniforms.uContoursOn;
-    shader.vertexShader='varying vec3 vWorldPos;\n'+shader.vertexShader;
-    shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvWorldPos = position;');
-    shader.fragmentShader='uniform float uPoolOffsetFt;\nuniform float uTime;\nuniform float uCausticsOn;\nuniform float uContoursOn;\nvarying vec3 vWorldPos;\n'+shader.fragmentShader;
-    shader.fragmentShader=shader.fragmentShader.replace('#include <dithering_fragment>',`
-      #include <dithering_fragment>
-      if(vWorldPos.y < -0.05){
-        float rawLowPoolDepthFt = -vWorldPos.y * 4.0;
-        float calibratedDepthFt = max(0.5, rawLowPoolDepthFt + uPoolOffsetFt);
-        if(uCausticsOn > 0.5){
-          float u = vWorldPos.x * 0.42;
-          float v = vWorldPos.z * 0.42;
-          float w1 = sin(u * 2.2 + uTime * 1.8 + cos(v * 1.9 - uTime * 1.4));
-          float w2 = cos(v * 2.5 - uTime * 1.6 + sin(u * 2.1 + uTime * 1.2));
-          float causticRidge = pow(max(0.0, 1.0 - abs(w1 + w2 * 0.65)), 3.2);
-          float shoreFade = smoothstep(-0.05, -0.65, vWorldPos.y);
-          float depthFade = 1.0 - smoothstep(4.0, 68.0, rawLowPoolDepthFt);
-          gl_FragColor.rgb += vec3(0.0, 0.92, 0.98) * causticRidge * shoreFade * depthFade * 0.36;
-        }
-        if(uContoursOn > 0.5){
-          float dfMinor = max(fwidth(calibratedDepthFt / 2.5), 0.05);
-          float minorDist = abs(fract(calibratedDepthFt / 2.5 - 0.5) - 0.5) / dfMinor;
-          float abyssFade = 1.0 - smoothstep(62.0, 72.0, rawLowPoolDepthFt);
-          float minorLine = (1.0 - smoothstep(0.0, 1.25, minorDist)) * abyssFade;
-
-          float dfMajor = max(fwidth(calibratedDepthFt / 5.0), 0.025);
-          float majorDist = abs(fract(calibratedDepthFt / 5.0 - 0.5) - 0.5) / dfMajor;
-          float majorLine = (1.0 - smoothstep(0.0, 1.55, majorDist)) * (1.0 - smoothstep(70.0, 78.0, rawLowPoolDepthFt));
-
-          gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.02, 0.08, 0.14), minorLine * 0.58);
-          gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.0, 0.96, 0.83), majorLine * 0.82);
-        }
-      }
-    `);
-  };
-  const terrainMeshRef=new THREE.Mesh(geo,terrainMat);siteGroup.add(terrainMeshRef);
-
-  buildDryLandJunipersAndWavingGrass();
-  buildCleanParkingLotAndExtendedRoad();
-  buildSunkenTruckAndFoldedTrailer();
-  buildBoatsAndBoulders();
-
-  for (const [type,x,z] of [['catfish',2,5], ['walleye',8,12], ['crawdad',-5,-6]]) {
-    const map = new THREE.TextureLoader().load(createPuebloSpriteDataURL(type));
-    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({map,transparent:true}));
-    sprite.position.set(x, Math.min(-1.4, getCalibratedTopoY(x,z)+1.4), z);
-    sprite.scale.setScalar(4.2);
-    siteGroup.add(sprite);
-  }
-}
-function setNightMode(night) {
-  isNightMode = night;
-  if(isNightMode){
-    scene.background.setHex(0x01060d);scene.fog.color.setHex(0x01060d);scene.fog.density=0.0075;
-    ambientLight.intensity=0.16;sunLight.intensity=0.10;warmLight.intensity=0.05;diveTorch.intensity=2.6;
-    waterMat.color.setHex(0x021b2e);waterMat.opacity=0.38;planktonMat.opacity=0.72;shaderUniforms.uCausticsOn.value=0.0;
-  }else{
-    scene.background.setHex(0x03182c);scene.fog.color.setHex(0x03182c);scene.fog.density=0.0040;
-    ambientLight.intensity=0.85;sunLight.intensity=1.15;warmLight.intensity=0.42;diveTorch.intensity=0.0;
-    waterMat.color.setHex(0x00bbf9);waterMat.opacity=0.24;planktonMat.opacity=0.18;shaderUniforms.uCausticsOn.value=1.0;
-  }
-}
-  const points = [
-    [null, 0, 0, overview],
-    ['Parking', -22, -26.5, 'The small pullout on Picnic Road sits among the trees above the cove.'],
-    ['Inlet', -10, -15, 'Look down from the pullout to see where the shoreline folds into a narrow V.'],
-    ['East wall', 13, 5, 'Rotate the view to trace the bluff below the waterline.'],
-    ['Wreck', 14, 15, 'Look for the pickup’s upturned wheels beneath the folded trailer.'],
-    ['Wildlife', 2, 5, 'Can you spot the catfish, walleye and crayfish?']
-  ];
-  const labels = points.slice(1).map(([name, x, z]) => {
-    const el = document.createElement('span');
-    el.className = 'marker-label';
-    el.textContent = name;
-    labelsContainer.append(el);
-    return { el, pos: new THREE.Vector3(x, getCalibratedTopoY(x,z) + (name === 'Wreck' ? 7 : 3), z) };
-  });
-  const buttons = views.querySelectorAll('button:not(#opt-night)');
-  let selected = 0;
-  function focusPoint(index) {
-    selected = index;
-    buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(index === i)));
-    const [, x, z, caption] = points[index];
-    description.textContent = caption;
-    if (index === 0) {
-      camera.position.set(0,62,74).multiplyScalar(Math.max(1, 0.86 / camera.aspect));
-      controls.target.set(0,0,0);
-    } else {
-      const y = getCalibratedTopoY(x,z);
-      camera.position.set(x-8,y+10,z+16);
-      controls.target.set(x,y+1.2,z);
-    }
-    controls.update();
-  }
-  buttons.forEach((button, index) => button.addEventListener('click', () => focusPoint(index)));
-  const night = document.getElementById('opt-night');
-  night.addEventListener('click', () => {
-    setNightMode(!isNightMode);
-    night.setAttribute('aria-pressed', String(isNightMode));
-  });
-
-  function resize() {
-    const { clientWidth: width, clientHeight: height } = container;
-    if (!width || !height) return;
-    camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-    renderer.setSize(width,height);
-    if (!selected) focusPoint(0);
-  }
-
-  const clock = new THREE.Clock();
-  let stopped = false;
-  function animate() {
-    if (stopped) return;
-    if (container.clientWidth) draw();
-    requestAnimationFrame(animate);
-  }
-  function draw() {
-    const t = clock.getElapsedTime();
-    shaderUniforms.uTime.value = t;
-  const wPos=waterGeo.attributes.position;
-  for(let i=0;i<wPos.count;i++){const ox=waterOrigPos[i*3],oz=waterOrigPos[i*3+2];wPos.setY(i,Math.sin(ox*0.14+t*1.5)*0.12+Math.cos(oz*0.16+t*1.2)*0.10)}
-  wPos.needsUpdate=true;
-  wavingGrassMeshes.forEach(tuft=>{tuft.rotation.z=Math.sin(t*2.4+tuft.userData.phase)*0.14;tuft.rotation.x=Math.cos(t*1.9+tuft.userData.phase)*0.08});
-  if(roadCarGroup&&roadCurveRef){const carT=(t*0.05)%1.0,cPt=roadCurveRef.getPointAt(carT),cTan=roadCurveRef.getTangentAt(carT);roadCarGroup.position.copy(cPt);roadCarGroup.lookAt(cPt.clone().add(cTan))}
-  if(boat1Group&&jetSkiGroup){
-    boat1Group.position.x=-52+((t*4.2)%104);boat1Group.position.y=Math.sin(t*2.0)*0.12;
-    jetSkiGroup.position.x=52-((t*6.5)%104);jetSkiGroup.position.y=Math.cos(t*2.8)*0.10;jetSkiGroup.rotation.y=Math.PI;
-  }
-
-    if(isNightMode){diveTorch.position.copy(camera.position);diveTorch.target.position.copy(controls.target)}
-    controls.update();
-    renderer.render(scene,camera);
-    for (const {el, pos} of labels) {
-      const point = pos.clone().project(camera);
-      el.hidden = Math.abs(point.z) > 1;
-      el.style.transform = 'translate(' + Math.round((point.x + 1) * container.clientWidth / 2)
-        + 'px,' + Math.round((1 - point.y) * container.clientHeight / 2) + 'px) translate(-50%,-100%)';
-    }
-  }
-
-  buildJuniperScene();
-  const observer = new ResizeObserver(resize);
-  renderer.domElement.addEventListener('webglcontextlost', () => {
-    stopped = true;
-    observer.disconnect();
-    unavailable();
-  });
-  statusText.hidden = true;
-  views.hidden = false;
-  resize();
-  observer.observe(container);
-  animate();
-}
-</script>
+<dialog id="modal" aria-labelledby="title"><div class="pad">
+  <div class="row spaced"><small>Juniper Breaks</small><button class="icon" id="close" aria-label="Close" data-i="X"></button></div>
+  <h2 id="title"></h2>
+  <div id="content"></div>
+  <div id="composer" hidden>
+    <div class="grid"><label>Outing date<input id="date" type="date" required></label>
+      <label>Edition<select id="edition"></select></label></div>
+    <p class="fine">Lake Pueblo local date · Outing <strong id="code"></strong> <button class="text" id="newCode">New outing</button></p>
+    <label id="meeting">Meeting details<input id="meet" maxlength="70" placeholder="Confirm with the group"></label>
+    <label class="check"><input type="checkbox" id="personalize"><span id="personal-label">Include a name and welcome</span></label>
+    <div id="personal" hidden>
+      <label>Display name<input id="host" maxlength="40" autocomplete="off"></label>
+      <label>Message<input id="message" maxlength="180" autocomplete="off"></label>
+    </div>
+    <label class="check" id="proposal"><input type="checkbox" id="include">Include my objective and proposed values</label>
+    <p>Anyone with the link can read and forward these details. Copies can’t be recalled. Leave private information out. Your notes and checklist stay here.</p>
+    <button id="preview" class="primary wide">Preview invitation <span data-i="ArrowRight"></span></button>
+  </div>
+  <div id="edition-view" hidden>
+    <div class="paper" id="edition-text"></div>
+    <p id="copyAdvice"></p>
+    <button class="primary wide" id="copyLink"><span data-i="Copy"></span>Copy link</button>
+    <label hidden id="manual">Copy this link<input id="url" readonly></label>
+    <button class="outline wide" id="saveEdition"><span data-i="Download"></span>Save offline copy</button>
+    <button class="text" id="editInvite">Edit invitation</button>
+    <button class="text" id="revise">Prepare a replacement</button>
+  </div>
+  <div id="modal-status" role="status"></div>
+</div></dialog>
+<script src="vendor/icons.js"></script>
+<script src="src/outing.js"></script>
+<script src="src/site.js"></script>
+<script src="src/app.js"></script>
 </body>
 </html>

@@ -1,8 +1,14 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
-const html = readFileSync(join(__dirname, '../../../index.html'), 'utf8');
+// Historical acceptance boundary only. Current behavior lives in ../outing.cjs.
+// Do not make restored functionality fail the temporary shutdown assertions.
+const { execFileSync } = require('node:child_process');
+const revision = '141ddd5fa98ef9cbe73f21c8b68ba7f77fa9b5c7';
+const html = execFileSync('git', ['show', revision + ':index.html'], {
+  cwd: __dirname, encoding: 'utf8',
+});
+console.log('Historical containment only', revision);
 
 test('the delivered document contains no operational profile, instructions or personal defaults', () => {
   // Check even the initial markup and strings embedded in dormant UI paths.

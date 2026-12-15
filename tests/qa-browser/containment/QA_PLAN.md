@@ -1,4 +1,6 @@
-# Opening notice, briefing notes and legacy links
+# Historical containment at 141ddd5
+
+This suite loads the original checkpoint document from Git. Its prohibitions apply only to that temporary build. Use [the active browser suite](../README.md) for the working tree and [the protection map](../../../docs/VERIFICATION.md) before changing any enduring behavior.
 
 ## Why this exists
 
