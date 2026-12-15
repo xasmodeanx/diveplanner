@@ -63,6 +63,8 @@ Stable IDs. A change to a requirement reopens its linked checks and any dependen
 | JB-027 | S1, S5 | Each outgoing action belongs to the edition the sender chose. | Outing | V27 Interleave two copies across revision, cancellation, failure, retries, closure and new outings. Decode actual output, feedback and manual selection. |
 | JB-028 | S4, S6 | A user can recover unfinished personal work after an interruption. | Editor | V28 Delay startup and interrupt export with invalid fields. Compare notes, original entries, units, checklist, roles and outcomes. |
 | JB-029 | S1, S5 | Guests can tell whether a briefing is for a group, an independent proposal or a past event. | Brief | V29 Compare sending, receiving and reopening a cancellation, replacement and independent rehearsal. Check for stale meeting details and unsupported assertions. |
+| JB-030 | S2, S3, S7 | Guests can recognize the fixed approach landmarks relative to the changing inlet. | Site | V30 Compare rendered road and apron against independent controls, verify shoreline tracking through the display range and inject a displaced lot. |
+| JB-031 | S2, S3 | A visitor can tell which way north lies and recover a north-up overview without losing their place. | Scene | V31 Orbit, reset by touch and keyboard, compare projected landmarks, camera image, waterline, draft and paused cursor. |
 
 ## Architecture decisions
 
@@ -83,6 +85,7 @@ The deployment target remains a static GitHub Pages subpath with local assets, a
 | [Application](../src/app.js) | DOM events, optional fragment, user choices | Private draft, received edition, composer, playback, theme and failure UI | Guide, briefing, copy and export actions, optional scene |
 | [Site](../src/site.js) | Normalized progress and a visual level | Stop content, illustrative feet, camera trajectory and chapters | Text guide, profile and scene |
 | [Grid](../src/grid.js) and [terrain](../src/terrain.js) | Survey payload and proposed wreck center | Checked elevation samples, optional modeled bed and triangle heights | Lake, scenery, vehicle seating and tests |
+| [Geography](../src/geography.js) and [shore](../src/shore.js) | Aerial traces, survey, visual level and named stop keys | Fixed reference points, shoreline crossing, geographic north, curved road and footpaths | Tour cameras, compass, scenery and tests |
 | [Lake](../src/lake.js), [wreck](../src/wreck.js), [scenery](../src/scenery.js) | Geometry, visual state and common lighting | Meshes, placement and appearance | [Scene](../src/scene.js) only |
 | Scene | Camera, cursor, level, layer flags, pause and loss callbacks | Rendering, framing and projected labels | UI requests a view and receives no planning quantities |
 | [Portable tool](../tools/portable.py) | Public HTML, styles, scripts, icons and license notices | An external, single-file snapshot | Offline reader and review suite |

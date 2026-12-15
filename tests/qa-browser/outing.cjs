@@ -76,6 +76,25 @@ async function open(
       });
     return route.fulfill({ path: join(root, name) });
   });
+  if (missing === '32-bit indices') {
+    await p.addInitScript(() => {
+      const getContext = HTMLCanvasElement.prototype.getContext;
+      const getExtension = WebGLRenderingContext.prototype.getExtension;
+      HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+        return type === 'webgl2' ? null : getContext.call(this, type, ...args);
+      };
+      WebGLRenderingContext.prototype.getExtension = function (name) {
+        if (name === 'OES_element_index_uint') {
+          window.indexRequest = true;
+          return null;
+        }
+        return getExtension.call(this, name);
+      };
+    });
+    p.on('console', (message) => {
+      if (message.text().includes('Missing WebGL extension OES_element_index_uint')) p.indexFallback = true;
+    });
+  }
   if (missing === 'webgl')
     await p.addInitScript(() => {
       const orig = HTMLCanvasElement.prototype.getContext;
@@ -270,7 +289,11 @@ test('V06 V08 V20 phone walkthrough and debrief at narrow widths', async (t) => 
   await p.tap('#enter');
   await p.waitForTimeout(400);
   assert.ok(await p.isVisible('#pins button:last-child'), 'wreck pin in portrait');
+  await orderedLandmarks(p);
   await p.snap('phone');
+  await p.tap('#north');
+  await orderedLandmarks(p);
+  await p.snap('phone-north');
   await p.tap('#layers');
   await p.locator('#pool').press('Home');
   await p.tap('#pool-reset');
@@ -298,10 +321,13 @@ for (const missing of [
   'src/scene.js',
   'src/grid.js',
   'src/terrain.js',
+  'src/geography.js',
+  'src/shore.js',
   'src/scenery.js',
   'src/wreck.js',
   'src/lake.js',
   'corrupt',
+  '32-bit indices',
   'webgl',
 ]) {
   test('V13 V17 V19 legacy link and ' + missing + ' failure', async (t) => {
@@ -313,6 +339,12 @@ for (const missing of [
     await p.waitForFunction(() =>
       document.querySelector('#scene-status').textContent.includes('unavailable'),
     );
+    if (missing === '32-bit indices') {
+      assert.ok(await p.evaluate(() => window.indexRequest));
+      assert.ok(p.indexFallback, 'the intended graphics capability check ran');
+      assert.equal(await p.locator('#map canvas').count(), 0);
+      assert.ok(await p.isVisible('#stops'));
+    }
     await switchTo(p, 'plan');
     assert.equal(await p.inputValue('#depth'), '');
     await p.keyboard.press('ArrowRight');
@@ -530,6 +562,7 @@ test('V20 short landscape controls remain reachable', async (t) => {
     await p.click('#overview');
     await sampleFrame(p);
     await p.snap('landscape-' + width);
+    if (width === 844 || width === 915) await orderedLandmarks(p);
     assert.ok(
       await p.evaluate(() => {
         const all = [...document.querySelectorAll('#pins button, .controls > button, #player')].filter(
@@ -550,6 +583,7 @@ test('V20 short landscape controls remain reachable', async (t) => {
       'overview',
       'water',
       'night',
+      'north',
       'layers',
       'expand',
       'closer',
@@ -592,3 +626,47 @@ if (process.env.PORTABLE)
     await p.waitForSelector('body.ready');
     await views(p);
   });
+
+async function orderedLandmarks(p) {
+  await p.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))),
+  );
+  const boxes = [];
+  for (const i of [1, 2, 5]) {
+    const pin = p.locator('#pins button:nth-child(' + i + ')');
+    assert.ok(await pin.isVisible(), 'visible landmark ' + i + ' at ' + p.viewportSize().width);
+    boxes.push(await pin.boundingBox());
+  }
+  const [park, inlet, wreck] = boxes.map((b) => ({ x: b.x + b.width / 2, y: b.y + b.height }));
+  assert.ok(park.x < inlet.x && park.y < inlet.y && inlet.x < wreck.x && inlet.y < wreck.y);
+}
+test('V30 V31 north reset after orbit preserves plan, cursor and water level', async (t) => {
+  const p = await open(t);
+  await dismiss(p);
+  await p.waitForSelector('body.ready');
+  await switchTo(p, 'plan');
+  await p.fill('#depth', '37.5');
+  await switchTo(p, 'explore');
+  await p.click('#seekmarks button[data-position="535"]');
+  await p.click('#layers');
+  await p.locator('#pool').press('End');
+  await p.keyboard.press('Escape');
+  await p.click('#north');
+  await orderedLandmarks(p);
+  const angle = () => p.locator('#needle').evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).a);
+  assert.ok((await angle()) > 0.9999);
+  const start = await sampleFrame(p);
+  const { x, y, width, height } = await p.locator('#map canvas').boundingBox();
+  await p.mouse.move(x + width * 0.52, y + height * 0.39);
+  await p.mouse.down();
+  await p.mouse.move(x + width * 0.63, y + height * 0.28, { steps: 4 });
+  await p.mouse.up();
+  assert.ok(!start.equals(await sampleFrame(p)));
+  assert.ok((await angle()) < 0.95);
+  await p.locator('#north').press('Enter');
+  assert.ok(start.equals(await sampleFrame(p)));
+  assert.equal(await p.inputValue('#progress'), '535');
+  assert.equal(await p.inputValue('#pool'), '4870');
+  await switchTo(p, 'plan');
+  assert.equal(await p.inputValue('#depth'), '37.5');
+});

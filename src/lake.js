@@ -108,6 +108,9 @@ void main(){
   sea+=vec3(.02,.032,.017)*ledge;
   float shore=max(fwidth(depth),.045);
   vec3 color=mix(earth,sea,smoothstep(-shore*.65,shore*.35,depth));
+  // A pale band on exposed reservoir banks, independent of the selected pool.
+  color=mix(color,earth*vec3(1.08,1.04,.99)+vec3(.09,.085,.083),
+    smoothstep(0.,3.,depth*-1.)*(1.-smoothstep(72.,83.,pos.y))*.87);
   color=mix(color,vec3(.911,.967,.805),1.-smoothstep(.08,shore*1.36+.17,abs(depth)));
   if(side>.5){
     float bottom=smoothstep(-109.,-57.,pos.y);

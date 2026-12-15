@@ -90,20 +90,27 @@ require('../src/wreck.js');
 const terrain = readJuniperTerrain(JuniperGrid, Site.wreck);
 test('V21 V25 survey edition, origin, interpolation and invalid inputs', () => {
   const { x0, z0, x1, z1, survey, surface } = terrain;
-  assert.equal(x0, -400.5776082612574);
-  assert.equal(z0, -277.38507535366807);
-  assert.equal(x1 - x0, 720);
-  assert.equal(z1 - z0, 540);
+  assert.equal(x0, -760.5776082612574);
+  assert.equal(z0, -637.3850753536681);
+  assert.equal(x1 - x0, 1100);
+  assert.equal(z1 - z0, 920);
   const bytes = Buffer.from(JuniperGrid.heights, 'base64');
   assert.equal(
     require('node:crypto').createHash('sha256').update(bytes).digest('hex'),
-    'f3f12446b94e61b988ca3df4d4dd5c3044ba4a135b5053d4988b08cd60f818f7',
+    'd147c1567dbb553c6b7f01582e6d8f245bbecc1d70fc15dc058023bcaa63a173',
   );
-  for (let row = 0; row < 109; row++)
-    for (let col = 0; col < 145; col++) {
+  // The wider crop must retain every byte from the previous cove.
+  const cove = require('node:crypto').createHash('sha256');
+  for (let row = 72; row < 72 + 109; row++) {
+    const start = 2 * (row * 221 + 72);
+    cove.update(bytes.subarray(start, start + 145 * 2));
+  }
+  assert.equal(cove.digest('hex'), 'f3f12446b94e61b988ca3df4d4dd5c3044ba4a135b5053d4988b08cd60f818f7');
+  for (let row = 0; row < 185; row++)
+    for (let col = 0; col < 221; col++) {
       const x = x0 + 5 * col,
         z = z0 + 5 * row;
-      const expected = bytes.readInt16LE((row * 145 + col) * 2) / 100;
+      const expected = bytes.readInt16LE((row * 221 + col) * 2) / 100;
       assert.ok(Math.abs(surface(x, z, false) - expected) < 1e-6);
       if (Math.hypot(x - Site.wreck.x, z - Site.wreck.z) > 21)
         assert.ok(Math.abs(surface(x, z) - expected) < 1e-6);
@@ -173,4 +180,67 @@ test('V17 static assets and scripts are local and parse independently', () => {
   assert.doesNotMatch(html, /<script src="https:|Safe Rec Profile|within NDL|INSTA-FAIL|ready to dive/i);
   const ids = Array.from(html.matchAll(/\sid="([^"]+)"/g), (m) => m[1]);
   assert.equal(new Set(ids).size, ids.length);
+});
+
+require('../src/geography.js');
+require('../src/shore.js');
+const geography = JuniperGeography;
+test('V30 road, apron and returning tour stop agree in world feet', () => {
+  const T = (global.THREE = require('../vendor/three.min.js'));
+  const scene = new T.Scene();
+  const drive = createShore(scene, terrain, geography);
+  drive(0);
+  scene.updateMatrixWorld(true);
+  const marks = geography.landmarks(terrain, Site, Site.level.reference);
+  assert.equal(Site.stops[0][3], 'parking');
+  assert.equal(Site.stops.at(-1)[3], 'parking');
+  assert.equal(Site.stops[1][3], 'inlet');
+  assert.equal(Site.stops[2][3], 'bluff');
+  // Independent controls from the original coordinate projection and
+  // the USGS image. Check rendered geometry, including parent transforms.
+  const close = (name, x, z, max) => {
+    const feature = scene.getObjectByName(name);
+    const pos = feature.geometry.getAttribute('position');
+    let gap = Infinity;
+    for (let i = 0; i < pos.count; i++) {
+      const q = new T.Vector3().fromBufferAttribute(pos, i).applyMatrix4(feature.matrixWorld);
+      gap = Math.min(gap, Math.hypot(q.x - x, q.z - z));
+    }
+    assert.ok(gap <= max, name + ' missed control by ' + gap);
+  };
+  close('Parking bays', -372.98, -365.55, 6);
+  close('Parking bays', marks.parking.x, marks.parking.z, 2);
+  for (const [x, z] of [
+    [-577, -415],
+    [-406, -373],
+    [-318, -412],
+    [-285, -492],
+  ])
+    close('North Picnic Road', x, z, 5);
+  assert.ok(Math.hypot(marks.parking.x + 409, marks.parking.z + 351) < 4);
+  assert.ok(Math.hypot(marks.parking.x - marks.inlet.x, marks.parking.z - marks.inlet.z) > 315);
+  assert.ok(Math.hypot(marks.parking.x - marks.inlet.x, marks.parking.z - marks.inlet.z) < 355);
+  const { x, z } = geography.fromPhoto(762, 639);
+  assert.ok(Math.hypot(x, z) < 1);
+  assert.ok(Math.abs(geography.north + 0.00793) < 0.0001);
+  // A shift of the apron independent of its label must fail the control.
+  scene.getObjectByName('Parking bays').position.x += 230;
+  scene.updateMatrixWorld(true);
+  assert.throws(() => close('Parking bays', -372.98, -365.55, 6), /missed control/);
+});
+test('V30 inlet follows the shoreline while the pullout, cliff and wreck stay fixed', () => {
+  const { min, max, origin, reference } = Site.level;
+  let last = Infinity;
+  for (let n = min * 100; n <= max * 100; n++) {
+    const pool = n / 100;
+    const { parking, inlet, bluff, wreck } = geography.landmarks(terrain, Site, pool);
+    assert.ok(Math.abs(terrain.surface(inlet.x, inlet.z) + origin - pool) < 1e-6);
+    assert.ok(inlet.z <= last + 0.001);
+    last = inlet.z;
+    assert.ok(parking.x < inlet.x && parking.z < inlet.z);
+    assert.ok(inlet.x < bluff.x && bluff.x < wreck.x && bluff.z < wreck.z);
+    assert.deepEqual(wreck, { x: -2.5, z: 37.5 });
+    assert.ok(terrain.surface(bluff.x, bluff.z) > pool - origin);
+    if (pool === reference) assert.ok(Math.hypot(inlet.x + 211, inlet.z + 82) < 3);
+  }
 });

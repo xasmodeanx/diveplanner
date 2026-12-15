@@ -9,12 +9,22 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
   const scene = new THREE.Scene(),
     camera = new THREE.PerspectiveCamera(44, 1, 0.16, 2300);
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+  // The expanded surface uses 32-bit indices. WebGL 1 also needs
+  // derivatives for the contours and instancing for vegetation and the swim.
+  if (!renderer.capabilities.isWebGL2) {
+    const required = ['OES_element_index_uint', 'OES_standard_derivatives', 'ANGLE_instanced_arrays'];
+    const missing = required.find((name) => !renderer.extensions.has(name));
+    if (missing) {
+      renderer.dispose();
+      throw Error('Missing WebGL extension ' + missing);
+    }
+  }
   renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
   container.append(renderer.domElement);
   const controls = new THREE.OrbitControls(camera, renderer.domElement);
   controls.enableDamping = false;
   controls.minDistance = 4;
-  controls.maxDistance = 1270;
+  controls.maxDistance = 1900;
   controls.maxPolarAngle = Math.PI * 0.51;
   let flight = null,
     first = false,
@@ -38,9 +48,15 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
   const lake = createLake(THREE, scene, grid, Site);
   const wreck = buildWreck(THREE, lake, grid.surface, Site.wreck);
   scene.add(wreck);
-  const scenery = createScenery(scene, grid);
+  const geo = JuniperGeography;
+  const drive = createShore(scene, grid, geo);
+  const scenery = createScenery(scene, grid, geo);
   const { treesLayerGroup, boats, animals } = scenery;
   let pool = Site.level.reference;
+  let marks = geo.landmarks(grid, Site, pool);
+  const needle = document.getElementById('needle');
+  const facing = v();
+  let overhead = false;
   const tmp = new THREE.Object3D();
   const sample = (t) => Site.position(t, pool);
   function solid(parent, geo, tint, x, y, z) {
@@ -145,33 +161,63 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
         time: performance.now(),
       };
   }
-  function overview(instant = false) {
+  function overview(instant = false, vertical = false) {
+    overhead = vertical;
     focusIndex = -1;
     layers();
-    const ratio = Math.max(0.44, camera.aspect);
-    // Leave the route above the floating profile on shorter desktop displays.
-    const floating = getComputedStyle(document.getElementById('player')).position === 'absolute';
-    const height = container.clientHeight || 800;
-    const reserved = floating ? document.getElementById('player').offsetHeight + 36 : 0;
-    const dist = Math.max(312, 344 / ratio, (290 * height) / Math.max(160, height - reserved));
-    fly(
-      v(container.clientWidth < 480 ? -68 : -96, 40, floating ? 22 : -10),
-      v(-0.12, 0.86, 0.57).normalize().multiplyScalar(dist),
-      instant,
-    );
+    const player = document.getElementById('player');
+    const h = container.clientHeight,
+      w = container.clientWidth;
+    if (!w || !h) return;
+    const center = v(-190, 54, -145);
+    const angle = vertical ? geo.north : 0.33;
+    const tilt = vertical ? 0.0001 : 0.55;
+    const offset = v(-Math.sin(angle) * Math.sin(tilt), Math.cos(tilt), Math.cos(angle) * Math.sin(tilt));
+    // Project both ends of the outing and the far end of the swim.
+    // Keep the camera centered between the top controls and the player.
+    const top = w < 540 ? 110 : 126;
+    const bottom = (getComputedStyle(player).position === 'absolute' ? player.offsetHeight + 31 : 0) + 10;
+    const usable = Math.max(90, h - top - bottom);
+    const halfWidth = Math.max(85, w / 2 - (w < 540 ? 52 : 82));
+    const points = [stopPoint(0), stopPoint(4), v(...sample(0.75)), v(...sample(0.66))];
+    const right = v(Math.cos(angle), 0, Math.sin(angle));
+    const up = v().crossVectors(offset, right);
+    const focal = h / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+    const local = points.map((p) => {
+      p.sub(center);
+      return { x: p.dot(right), y: p.dot(up), near: p.dot(offset) };
+    });
+    let distance = Math.max(540, ...local.map((p) => p.near + (focal * Math.abs(p.x)) / halfWidth));
+    let highest, lowest;
+    do {
+      const ys = local.map((p) => (focal * p.y) / (distance - p.near));
+      highest = Math.max(...ys);
+      lowest = Math.min(...ys);
+      if (highest - lowest <= usable || distance >= 1850) break;
+      distance *= 1.04;
+    } while (true);
+    // Apply a vertical lens shift rather than moving the virtual site.
+    camera.setViewOffset(w, h, 0, (bottom - top - highest - lowest) / 2, w, h);
+    fly(center, offset.multiplyScalar(distance), instant);
+  }
+  function stopPoint(i) {
+    const { x, z } = marks[Site.stops[i][3]];
+    const y = i === 4 ? 10 : i === 3 ? 29 : grid.surface(x, z);
+    return v(x, y, z);
   }
   function focus(i, instant = false) {
+    overhead = false;
+    camera.clearViewOffset();
     focusIndex = i;
     layers();
-    const [, , , x, z] = Site.stops[i];
-    const y = i === 4 ? 10 : i === 3 ? 29 : grid.surface(x, z);
+    const { x, y, z } = stopPoint(i);
     const offset = [
-      [27, 58, 89],
-      [25, 54, 89],
+      [25, 142, 138],
+      [32, 104, 125],
       [-46, 38, 78],
       [9, 11, 40],
       [32, 7, 21],
-      [-40, 41, 80],
+      [-35, 85, 124],
     ][i];
     const floating = getComputedStyle(document.getElementById('player')).position === 'absolute';
     const delta = v(...offset).multiplyScalar(Math.max(1, 0.94 / camera.aspect));
@@ -220,16 +266,12 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
     if (!first) {
-      if (focusIndex < 0) overview(true);
+      if (focusIndex < 0) overview(true, overhead);
       else focus(focusIndex, true);
     }
   }
   const observer = new ResizeObserver(resize);
   observer.observe(container);
-  const spots = pins.map((pin, i) => {
-    const [, , , x, z] = Site.stops[i];
-    return v(x, i === 4 ? 15 : i === 3 ? 32 : grid.surface(x, z) + 3, z);
-  });
   function labelPoints() {
     if (first || !flags.labels) return;
     const w = container.clientWidth,
@@ -245,7 +287,9 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
       .filter((b) => b.width && b.height);
     const sizes = pins.map((pin) => [pin.offsetWidth, pin.offsetHeight]);
     for (const i of [4, 1, 0, 2, 3]) {
-      const p = spots[i].clone().project(camera);
+      const p = stopPoint(i);
+      p.y += i === 4 ? 5 : 3;
+      p.project(camera);
       const x = Math.round(((p.x + 1) * w) / 2),
         y = Math.round(((1 - p.y) * h) / 2) - 15;
       const [width, height] = sizes[i];
@@ -303,7 +347,13 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
       torch.target.position.copy(controls.target);
     }
     camera.getWorldDirection(lake.uniforms.beam.value);
+    drive(time);
     scenery.update(time, pool - Site.level.origin);
+    if (project) {
+      camera.getWorldDirection(facing);
+      const angle = geo.north - Math.atan2(facing.x, -facing.z);
+      needle.style.transform = 'rotate(' + angle + 'rad)';
+    }
     renderer.render(scene, camera);
     if (project) labelPoints();
   }
@@ -325,11 +375,16 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
     seek,
     focus,
     overview,
+    northUp() {
+      overview(false, true);
+    },
     layers,
     level(value) {
       if (!Number.isFinite(value) || value < Site.level.min || value > Site.level.max) return;
       pool = value;
       lake.pool(pool);
+      marks = geo.landmarks(grid, Site, pool);
+      if (!first && focusIndex === 1) focus(1, true);
       trace();
       seek(t);
     },

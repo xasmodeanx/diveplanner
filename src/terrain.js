@@ -2,12 +2,12 @@
 globalThis.readJuniperTerrain = function readJuniperTerrain(data, wreck) {
   const { nx, nz, x: x0, z: z0, heights } = data;
   if (
-    nx !== 145 ||
-    nz !== 109 ||
+    nx !== 221 ||
+    nz !== 185 ||
     !Number.isFinite(x0) ||
     !Number.isFinite(z0) ||
-    x0 !== -400.5776082612574 ||
-    z0 !== -277.38507535366807 ||
+    x0 !== -760.5776082612574 ||
+    z0 !== -637.3850753536681 ||
     typeof heights !== 'string' ||
     heights.length !== 4 * Math.ceil((nx * nz * 2) / 3)
   )
@@ -17,10 +17,11 @@ globalThis.readJuniperTerrain = function readJuniperTerrain(data, wreck) {
   // Reject same-length damage too. FNV-1a detects accidental changes to this edition.
   let hash = 2166136261;
   for (const byte of bytes) hash = Math.imul(hash ^ byte, 16777619) >>> 0;
-  if (hash !== 0x89d023b7) throw Error('Unexpected survey edition');
+  if (hash !== 0x772d3544) throw Error('Unexpected survey edition');
   const view = new DataView(bytes.buffer);
   const grid = Float64Array.from({ length: nx * nz }, (_, i) => view.getInt16(2 * i, true) / 100);
-  if (Math.min(...grid) !== -28.92 || Math.max(...grid) !== 88.7) throw Error('Unexpected survey elevations');
+  if (Math.min(...grid) !== -28.99 || Math.max(...grid) !== 102.5)
+    throw Error('Unexpected survey elevations');
   const x1 = x0 + 5 * (nx - 1),
     z1 = z0 + 5 * (nz - 1);
   const clamp = (v, hi) => Math.max(0, Math.min(v, hi));

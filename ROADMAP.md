@@ -38,7 +38,7 @@ Each row below applies to the corresponding original groups in the inventory. Pa
 | Trip and local information | Checklist and source links. Prices, directions and conditions can become stale. | Establish dates, ownership, access and freshness policy. | Check every named trip and access task with current sources and offline dates. |
 | Pro profile, units and summary | Optional personal inputs and conversions. Identity and role defaults previously leaked across copies. | Review the missing leader, sweep and contact flows with the affected people. | V04–05, V12–14 plus exact unit, role, zero, reset and consent tests. |
 | Calculations and limits | Input consistency only. The former verdict overstated a partial calculation. | Qualified reviewers define the supported domain, methods and exclusions. | V22 for every item below and no unexplained verdict anywhere. |
-| Pool, depth, compass and measurements | Geographic guidance paused due to unreconciled scales and water references. | Independent controls, datums and agreed tolerances exist. | V21 plus V11 for both segments, all bearings and pool changes. |
+| Pool, depth, compass and measurements | A visual north indicator and simulated waterline are available. Operational bearings and measurements await verified controls. | Independent controls, datums and agreed tolerances exist. | V21 plus V11 for both segments, all bearings and pool changes. |
 | Swim and flag | Illustrative buddy swim only. The original path crossed terrain and the flag arrangement was unresolved. | Confirm real route evidence, team arrangement and rules. | V09–10 plus swept clearance of both divers, route variants, boat and flag review. |
 | Simulated computer | Relative sample profile only. Prior readouts presented invented values. | Each instrument has a validated source or method and a common timebase. | V22 for every display across diver, overview, pause, replay and changed inputs. |
 | DM pre-dive, guiding, post-dive and coaching | Conditional rehearsal and individual notes. Unverified procedures and scores can mislead. | Local guide and current evaluator review the complete spoken and coaching paths. | V15–16, V23 including no sweep, missed wreck, alternate outcome and cancellation. |
@@ -54,7 +54,7 @@ The creator built the original terrain using Garmin information on the web and f
 - [ ] Compare the printed points, shoreline, model positions and measured distances in a common coordinate system. Check both lot-to-inlet and inlet-to-truck segments. Distinguish true north, magnetic bearings and the direction of a curved swim.
 - [ ] Check the vertical exaggeration independently of horizontal scale. Relate any claims about depth to a dated water level and observation. Document remaining uncertainty alongside the source data.
 
-The current preview uses a uniformly scaled survey crop with an optional modeled bed below the vehicle. Keep the original source history. Treat a future position fix as a refinement. The guest experience should work even if visitors never see the wreck.
+The approach now follows aerial imagery with an approximate parking footprint and partial trail traces. Confirm the path and lookouts with a local guide. The current preview uses a uniformly scaled survey crop with an optional modeled bed below the vehicle. Keep the original source history. Treat a future position fix as a refinement. The guest experience should work even if visitors never see the wreck.
 
 ## Next · Restore discovery and presentation
 

@@ -25,6 +25,10 @@ The active scene tests disable ambient motion, measure central image changes, te
 - Rehearse weak reception using saved copies and a newer message in the original channel. Ask guests to distinguish an old saved copy from the latest message. A previously opened tab does not prove a cold offline visit.
 - Complete physical phone, bright-sun, field and human review before sign-off. See [verification](../../docs/VERIFICATION.md).
 
+## Geographic checks
+
+Compare the angled overview and compass reset against the [terrain sources](../../docs/TERRAIN.md). The pullout should be northwest of the waterline marker. Check the parking bays themselves as well as the label. Recheck on the phone and short landscape captures. Changing the lake level moves the inlet, while the road and wreck stay fixed. A simulated control point or a matching camera cannot validate an actual entry.
+
 ## Historical suite
 
 The [containment replay](containment/QA_PLAN.md) explicitly reads the HTML from checkpoint `141ddd5` via Git. It requires that commit locally. The two static checks or all eleven historical checks describe that build alone. Do not run them as a substitute for the active tests.

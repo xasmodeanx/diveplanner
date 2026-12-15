@@ -109,6 +109,10 @@
     for (const [text, href] of [
       ['Park access & passes', 'https://cpw.state.co.us/state-parks/lake-pueblo-state-park'],
       ['Colorado water activities & diving rules', 'https://cpw.state.co.us/activities/water-activities'],
+      [
+        'USGS aerial imagery',
+        'https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer',
+      ],
       ['2023 Pueblo Reservoir survey', 'https://data.usbr.gov/catalog/4596/item/133939'],
       ['USGS reservoir gauge', 'https://waterdata.usgs.gov/monitoring-location/USGS-07099350/'],
       ['Colorado Springs dive center', 'https://www.diventures.com/locations/colorado-springs/'],
@@ -132,7 +136,7 @@
     );
     el(
       'p',
-      'The wreck is a reconstruction based on local dives. Hiding it restores the survey terrain beneath it. The exact position, trailer shape and orientation remain uncertain. The road, wildlife, visibility and lighting are illustrations.',
+      'The wreck is a reconstruction based on local dives. Hiding it restores the survey terrain beneath it. The exact position, trailer shape and orientation remain uncertain. The road and bays follow USGS aerial imagery. Visible trails are partial. The compass points to geographic north on this model. Wildlife, visibility and lighting are illustrative.',
       dest,
     );
     el('h3', 'Taking it with you', dest);
@@ -665,7 +669,7 @@
     } else scene?.overview();
     top();
   }
-  Site.stops.forEach(([name, title, , , , symbol], i) => {
+  Site.stops.forEach(([name, title, , , symbol], i) => {
     function place(parent) {
       const b = el('button', '', $(parent));
       b.onclick = () => explore(i);
@@ -711,6 +715,12 @@
     pause();
     if (document.body.dataset.mode === 'explore') explore(-1);
     else perspective(false);
+  });
+  click('north', () => {
+    pause();
+    if (document.body.dataset.mode === 'explore') explore(-1);
+    else perspective(false);
+    scene.northUp();
   });
   click('night', () => {
     night = !night;

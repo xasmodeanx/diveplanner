@@ -1,6 +1,6 @@
 // Original miniature props use four feet per local unit. Transform once at
 // each root and use the inverse mapping for all contact with the DEM.
-globalThis.createScenery = function createScenery(scene, grid) {
+globalThis.createScenery = function createScenery(scene, grid, geography) {
   const v = (...p) => new THREE.Vector3(...p),
     color = (n) => new THREE.Color(n);
   const siteGroup = new THREE.Group(),
@@ -8,7 +8,7 @@ globalThis.createScenery = function createScenery(scene, grid) {
     boats = new THREE.Group(),
     animals = new THREE.Group();
   scene.add(siteGroup, treesLayerGroup, boats, animals);
-  let roadCarGroup, boat1Group, jetSkiGroup, wavingGrassMeshes;
+  let boat1Group, jetSkiGroup, wavingGrassMeshes;
 
   const ground = (x, z) => grid.surface(4 * x - 90, 4 * z - 20) / 4;
   for (const group of [siteGroup, treesLayerGroup, boats, animals]) {
@@ -108,6 +108,23 @@ globalThis.createScenery = function createScenery(scene, grid) {
     });
     siteGroup.add(boulderGroup);
   }
+  // Irregular low brush, concentrated around the visible central headland.
+  let seed = 7701;
+  const random = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
+  function scrubSpot() {
+    const angle = random() * Math.PI * 2;
+    const radius = Math.sqrt(random());
+    const [cx, cz, w, h] = [
+      [-281, -235, 55, 44],
+      [-140, -210, 62, 35],
+      [-18, -202, 67, 39],
+      [-194, -181, 46, 41],
+      [-73, -165, 47, 29],
+      [-390, -104, 35, 36],
+      [-514, -181, 33, 67],
+    ][Math.floor(random() * 7)];
+    return [(cx + w * radius * Math.cos(angle) + 90) / 4, (cz + h * radius * Math.sin(angle) + 20) / 4];
+  }
   function buildDryLandJunipersAndWavingGrass() {
     wavingGrassMeshes = [];
     const vegContainer = new THREE.Group(),
@@ -115,11 +132,8 @@ globalThis.createScenery = function createScenery(scene, grid) {
       juniperMat = new THREE.MeshPhongMaterial({ color: 0x335d43, shininess: 15 }),
       cottonwoodMat = new THREE.MeshPhongMaterial({ color: 0x527946, shininess: 20 }),
       grassMat = new THREE.MeshLambertMaterial({ color: 0x9c8b4b });
-    [
-      [-10, -24, 1.4],
-      [-8, -23, 1.2],
-      [-11, -26, 1.1],
-    ].forEach((ct) => {
+    geography.trees.forEach(({ x, z }, i) => {
+      const ct = [(x + 90) / 4, (z + 20) / 4, 0.65 + (i % 5) * 0.12];
       const gy = ground(ct[0], ct[1]),
         tree = new THREE.Group();
       if (gy < 17.7) return;
@@ -133,10 +147,8 @@ globalThis.createScenery = function createScenery(scene, grid) {
       tree.add(trunk, canopy1, canopy2);
       vegContainer.add(tree);
     });
-    for (let i = 0; i < 75; i++) {
-      const x = -52 + ((i * 37) % 100),
-        z = -44 + ((i * 23) % 52);
-      if (x > -58 && x < -4 && z > -46 && z < -22) continue;
+    for (let i = 0; i < 28; i++) {
+      const [x, z] = scrubSpot();
       const gy = ground(x, z);
       if (gy < 17.7) continue;
       const jTree = new THREE.Group();
@@ -155,10 +167,8 @@ globalThis.createScenery = function createScenery(scene, grid) {
       jTree.add(stem, bush1, bush2);
       vegContainer.add(jTree);
     }
-    for (let g = 0; g < 150; g++) {
-      const gx = -54 + ((g * 19) % 106),
-        gz = -45 + ((g * 29) % 54);
-      if (gx > -58 && gx < -4 && gz > -46 && gz < -22) continue;
+    for (let g = 0; g < 85; g++) {
+      const [gx, gz] = scrubSpot();
       const gy = ground(gx, gz);
       if (gy < 17.7) continue;
       const tuft = new THREE.Group();
@@ -176,69 +186,8 @@ globalThis.createScenery = function createScenery(scene, grid) {
     treesLayerGroup.add(vegContainer);
   }
 
-  function buildCleanParkingLotAndExtendedRoad() {
-    const lotGroup = new THREE.Group();
-    const asphaltMat = new THREE.MeshLambertMaterial({ color: 0x494853 }),
-      stripeMat = new THREE.MeshBasicMaterial({ color: 0xf8f9fa }),
-      yellowLineMat = new THREE.MeshBasicMaterial({ color: 0xe9b659 });
-    // Drape narrow strips on the same triangles as the terrain.
-    function strip(x, z, width, length, material, lift) {
-      const g = new THREE.PlaneGeometry(width, length, Math.ceil(width * 2), Math.ceil(length * 2));
-      g.rotateX(-Math.PI / 2);
-      g.translate(x, 0, z);
-      const p = g.attributes.position;
-      for (let i = 0; i < p.count; i++) p.setY(i, ground(p.getX(i), p.getZ(i)) + lift);
-      g.computeVertexNormals();
-      lotGroup.add(new THREE.Mesh(g, material));
-    }
-    strip(-13, -31.5, 104, 3.65, asphaltMat, 0.11);
-    for (let i = -63; i < 39; i += 5) strip(i, -31.5, 2.7, 0.12, yellowLineMat, 0.14);
-    strip(-22, -27.4, 15.5, 4.8, asphaltMat, 0.11);
-    for (let sx = -28.5; sx <= -15.5; sx += 3.2) strip(sx, -27.2, 0.15, 4.2, stripeMat, 0.14);
-    const tireMat = new THREE.MeshLambertMaterial({ color: 0x111111 }),
-      glassMat = new THREE.MeshPhongMaterial({ color: 0x1d3557, shininess: 90 });
-    const createVehicleMesh = (col, isDiveTruck = false) => {
-      const car = new THREE.Group(),
-        paintMat = new THREE.MeshPhongMaterial({ color: col, shininess: 65 });
-      const chassis = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.55, 3.6), paintMat);
-      chassis.position.y = 0.45;
-      car.add(chassis);
-      const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.5, isDiveTruck ? 1.8 : 2.1), paintMat);
-      cabin.position.set(0, 0.92, isDiveTruck ? -0.35 : -0.1);
-      car.add(cabin);
-      const wind = new THREE.Mesh(new THREE.BoxGeometry(1.38, 0.42, 1.9), glassMat);
-      wind.position.set(0, 0.92, isDiveTruck ? -0.35 : -0.1);
-      car.add(wind);
-      [
-        [-0.85, -1.1],
-        [0.85, -1.1],
-        [-0.85, 1.1],
-        [0.85, 1.1],
-      ].forEach((w) => {
-        const wheel = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.22, 14), tireMat);
-        wheel.rotation.z = Math.PI / 2;
-        wheel.position.set(w[0], 0.28, w[1]);
-        car.add(wheel);
-      });
-      return car;
-    };
-    [
-      { x: -26.8, col: 0xf8f9fa, isDiveTruck: false },
-      { x: -23.6, col: 0xe55232, isDiveTruck: true },
-      { x: -20.4, col: 0xe2eafc, isDiveTruck: false },
-      { x: -17.2, col: 0x706f59, isDiveTruck: false },
-    ].forEach((cfg) => {
-      const car = createVehicleMesh(cfg.col, cfg.isDiveTruck);
-      car.position.set(cfg.x, ground(cfg.x, -27.2) + 0.12, -27.2);
-      lotGroup.add(car);
-    });
-    roadCarGroup = createVehicleMesh(0xe9b659, false);
-    siteGroup.add(roadCarGroup);
-    siteGroup.add(lotGroup);
-  }
-
   buildDryLandJunipersAndWavingGrass();
-  buildCleanParkingLotAndExtendedRoad();
+
   buildBoatsAndBoulders();
   function solid(parent, geo, tint, x, y, z) {
     const obj = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: tint }));
@@ -265,17 +214,16 @@ globalThis.createScenery = function createScenery(scene, grid) {
   let count = 0;
   const tmp = new THREE.Object3D();
   for (let i = 1; i <= 600; i++) {
-    const x = 46 * Math.sin(i * 91.844),
-      z = -21 + 32 * Math.sin(i * 3.975);
+    const [x, z] = scrubSpot();
     const y = ground(x, z);
-    if (y < 17.7 || (x < -5 && z < -24 && z > -38) || (Math.abs(x + 6) < 4 && z < -32)) continue;
-    const r = 0.35 + Math.abs(Math.cos(i * 61.13)) * 0.82;
+    if (y < 17.7) continue;
+    const r = 0.15 + random() * 0.54;
     tmp.position.set(x, y + r * 0.5, z);
     tmp.scale.set(r, r * 0.84, r);
     tmp.rotation.set(0.3, i, 0.4);
     tmp.updateMatrix();
     plants.setMatrixAt(count, tmp.matrix);
-    plants.setColorAt(count, color([0x355a39, 0x627b43, 0x7b883f, 0x284b3f][i % 4]));
+    plants.setColorAt(count, color([0x687037, 0x828044, 0x9e903f, 0x5b6b42][i % 4]));
     tmp.position.set(x + 0.39 * r, y + 0.12, z - 0.45 * r);
     tmp.scale.set(r * 1.35, r, 1);
     tmp.rotation.set(-Math.PI / 2, 0, -0.5);
@@ -307,9 +255,6 @@ globalThis.createScenery = function createScenery(scene, grid) {
   }
 
   function update(time, pool) {
-    const x = -62 + ((time * 3 + 29) % 98);
-    roadCarGroup.position.set(x, ground(x, -31.5) + 0.12, -31.5);
-    roadCarGroup.rotation.y = Math.PI / 2;
     boats.position.y = pool;
     boat1Group.position.x = -52 + ((time * 2 + 22) % 104);
     boat1Group.position.y = 0.12 * Math.sin(time * 2);
