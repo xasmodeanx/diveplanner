@@ -1238,3 +1238,83 @@ body:not(.interactive) aside {
 #restore {
   max-width: 100%;
 }
+
+#books {
+  margin-top: 0.35rem;
+}
+#books button,
+#journal .row:not(.spaced) button,
+#cards .row:not(.spaced) button {
+  flex: 1 1 auto;
+  padding-inline: 0.65rem;
+}
+#books button {
+  font-size: 0.89rem;
+}
+#journal article {
+  padding: 0.7rem 0 0;
+}
+#journal h2 {
+  font-size: 1.6rem;
+}
+#journal .plate {
+  background: #124459 url('assets/field.svg') center top / 100% auto no-repeat;
+  border-radius: 0.85rem;
+  aspect-ratio: 4;
+  margin-bottom: 0.85rem;
+}
+#bonus {
+  border-top: 1px solid var(--line);
+  margin-top: 0.85rem;
+}
+#bonus summary,
+#credit {
+  color: var(--sea);
+  min-height: 44px;
+}
+#credit {
+  display: inline-flex;
+  align-items: center;
+}
+#cards {
+  width: min(50rem, 100% - 1.5rem);
+  padding: clamp(1rem, 4vw, 2.8rem);
+}
+#cards::backdrop {
+  background: #06172b;
+}
+#cue-source {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  margin-bottom: 0;
+}
+#cue-lines p {
+  font-size: clamp(1.06rem, 2.4vw, 1.52rem);
+  color: var(--ink);
+  line-height: 1.36;
+}
+#cue-heading {
+  font-size: clamp(1.65rem, 4vw, 2.5rem);
+}
+#cue-lines p:last-child {
+  margin-bottom: 0.2rem;
+}
+#cue-step {
+  color: var(--ember);
+}
+/* On a phone, give the reading pane the space normally used by playback.
+   Expand the scene to bring back the player without leaving the book. */
+@media (max-width: 800px) {
+  body[data-mode='explore']:not(.full):has(#journal:not([hidden])) #viewer {
+    height: clamp(230px, 31dvh, 340px);
+  }
+  body:not(.full):has(#journal:not([hidden])) #player {
+    display: none;
+  }
+  #journal article {
+    padding-top: 0.4rem;
+  }
+  #caption {
+    margin-bottom: 0.7rem;
+  }
+}

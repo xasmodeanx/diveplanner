@@ -59,6 +59,28 @@
         <h1>Juniper Breaks</h1>
         <p>A hidden pickup, a rocky wall and a whole world tucked into one little cove.</p>
         <button class="primary wide" id="walk"><span data-i="Footprints"></span>Take the guided tour <span data-i="ArrowRight"></span></button>
+        <div id="books" class="row" hidden>
+          <button id="spot" class="outline"><span data-i="Fish"></span>Spotter’s guide</button>
+          <button id="tales" class="outline"><span data-i="BookOpen"></span>Cove stories</button>
+        </div>
+      </div>
+      <div id="journal" hidden>
+        <div class="row spaced">
+          <button class="text" id="shelf"><span data-i="ArrowLeft"></span>All places</button>
+          <button class="outline" hidden id="story-play"></button>
+        </div>
+        <article aria-live="polite" aria-atomic="true">
+          <small id="folio"></small>
+          <div class="plate" aria-hidden="true"></div>
+          <h2 id="subject" tabindex="-1"></h2>
+          <p id="caption"></p>
+        </article>
+        <div class="row">
+          <button id="earlier" class="outline">Back</button>
+          <button id="later" class="primary">Next</button>
+        </div>
+        <details id="bonus"><summary></summary><p></p></details>
+        <a id="credit" target="_blank" rel="noopener"></a>
       </div>
       <div id="places"><small>Places to explore</small><div id="stops"></div></div>
       <div id="story" hidden>
@@ -103,6 +125,7 @@
       <div id="brief-context"></div>
       <label>Rehearsal scenario<select id="outcome"><option>Preparing</option><option>Changed</option><option>Returned</option><option>Ended early</option><option>Canceled</option></select></label>
       <label id="sweep-label">Team setup for rehearsal<select id="sweep"><option>To discuss</option><option>With a sweep</option><option>No sweep</option></select></label>
+      <button id="present" class="outline wide"><span data-i="ClipboardList"></span>Show guide cards</button>
       <div id="spoken" aria-live="polite"></div>
       <div id="notes">
         <label>Before the dive<textarea id="before" rows="3" autocomplete="off" placeholder="Questions for the guide"></textarea></label>
@@ -168,6 +191,15 @@
     </div>
   </section>
 </main>
+<dialog id="cards" aria-labelledby="cue-heading">
+  <div class="row spaced"><small>Juniper Breaks · Rehearsal</small><button class="outline" id="end-cards">Close cards</button></div>
+  <p class="fine" id="cue-source"></p>
+  <article aria-live="polite" aria-atomic="true">
+    <small id="cue-step"></small><h2 tabindex="-1" id="cue-heading"></h2>
+    <div id="cue-lines"></div>
+  </article>
+  <div class="row"><button id="cue-back" class="outline">Back</button><button id="cue-next" class="primary">Next card</button><button class="outline" hidden id="return-private">Return to private briefing</button></div>
+</dialog>
 <dialog id="modal" aria-labelledby="title"><div class="pad">
   <div class="row spaced"><small>Juniper Breaks</small><button class="icon" id="close" aria-label="Close" data-i="X"></button></div>
   <h2 id="title"></h2>

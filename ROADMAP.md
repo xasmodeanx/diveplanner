@@ -24,7 +24,14 @@ Continue the cove work with dry banks, vegetation, underwater light, wildlife an
 - [x] Preserve an unfinished private plan in a deliberate backup. Check re-entry, delayed startup, cancellation, changed meeting and recovery on synthetic data.
 - [ ] Rehearse with a guide and guest on two physical devices. Check clipboard permissions, interrupted apps, independent tabs, saved copies, local file handling and interpretation of superseded messages. See the [verification record](docs/VERIFICATION.md). Keep real sharing on hold.
 
-The next planned work is Phase 4, discovery and guiding. Operational calculations still require their own review.
+### Phase 4 · Discovery and guiding
+
+- [x] Add an offline spotter’s guide with seven original sketches, five optional clues and six short readings. Keep the existing six-stop tour and the paused swim. Offer timed reading by choice.
+- [x] Present opening words and guide prompts for each scenario, including a missed wreck, no sweep and an early return. Cover the private briefing on interruption or finish.
+- [ ] Walk through the preview with a first-time guest and a local guide on physical phones. Test recognition, pacing, screen sharing and the return to notes. Rehearse a new edition while presenting.
+- [ ] Keep the original object interactions, specific historical claims, full presentation sequence, professional roles, coaching and evaluation inventory open. Field observations and questions cannot validate procedures or scores. See the detailed restoration decisions below.
+
+Next, get the guide and guest rehearsal evidence. Operational calculations and script approval remain a separate phase.
 
 ## Current development preview
 
@@ -42,11 +49,11 @@ Each row below applies to the corresponding original groups in the inventory. Pa
 
 | Original group | Current extent and reason for remaining pause | Resume when | Demonstration required |
 | --- | --- | --- | --- |
-| Opening and tour | Six self-paced stops, swim and debrief. Automatic presentation can interrupt a host. | A guide tests the pacing and wants hands-free presentation. | V08–09 plus pause, skip, loop, resume and manual interruption. |
+| Opening and tour | Six self-paced stops, swim and debrief. Timed reading applies only to the six stories. | A guide tests the pacing and wants hands-free presentation. | V08–09 plus pause, skip, loop, resume and manual interruption. |
 | Display controls | Responsive panes and expanded scene. Old windows covered the map. | Physical display tests identify missing control. | V20 plus zoomed phone, 4K, keyboard, focus and no covered labels. |
 | Layers and map interaction | Orbit, pins, light, clarity and independent layers. Unreviewed overlays can imply navigation. | A layer has a verified meaning and accessible alternative. | V06, V10–11 plus direct picks and equivalent keyboard action. |
-| Seven points and five hidden discoveries | Six stops and local models. Some descriptions, imagery and implied activities lack evidence or permissions. | Confirm each source, visual right and park context. | Find all named items, unavailable image alternatives and accurate hazard context. |
-| Six site stories | Selected field notes. Historical and changing claims need sources. | Each story has a dated reference or attributed observation. | Present all six topics and camera views, with no invented conditions. |
+| Seven points and five hidden discoveries | Seven sketches and five clues use existing cameras. Direct object picks and the original activities remain open. | Confirm each source, visual right and park context. | Find all named items, unavailable image alternatives and accurate hazard context. |
+| Six site stories | Six readings include a reservoir timeline. The specific railroad and town history, visibility and travel advice still need evidence. | Each story has a dated reference or attributed observation. | Present all six topics and camera views, with no invented conditions. |
 | Glossary, references and About | Small glossary and links. Original definitions were bound to removed controls. | Terms and audiences are known for each restored capability. | Reach each definition by keyboard, touch and pointer. Verify public credits and version examples. |
 | Trip and local information | Checklist and source links. Prices, directions and conditions can become stale. | Establish dates, ownership, access and freshness policy. | Check every named trip and access task with current sources and offline dates. |
 | Pro profile, units and summary | Optional personal inputs and conversions. Identity and role defaults previously leaked across copies. | Review the missing leader, sweep and contact flows with the affected people. | V04–05, V12–14 plus exact unit, role, zero, reset and consent tests. |
@@ -54,7 +61,7 @@ Each row below applies to the corresponding original groups in the inventory. Pa
 | Pool, depth, compass and measurements | A visual north indicator and simulated waterline are available. Operational bearings and measurements await verified controls. | Independent controls, datums and agreed tolerances exist. | V21 plus V11 for both segments, all bearings and pool changes. |
 | Swim and flag | Illustrative buddy swim only. The original path crossed terrain and the flag arrangement was unresolved. | Confirm real route evidence, team arrangement and rules. | V09–10 plus swept clearance of both divers, route variants, boat and flag review. |
 | Simulated computer | Relative sample profile only. Prior readouts presented invented values. | Each instrument has a validated source or method and a common timebase. | V22 for every display across diver, overview, pause, replay and changed inputs. |
-| DM pre-dive, guiding, post-dive and coaching | Conditional rehearsal and individual notes. Unverified procedures and scores can mislead. | Local guide and current evaluator review the complete spoken and coaching paths. | V15–16, V23 including no sweep, missed wreck, alternate outcome and cancellation. |
+| DM pre-dive, guiding, post-dive and coaching | Conditional script, private notes, guide cards and feedback questions. Procedures and evaluation scores remain unverified. | Local guide and current evaluator review the complete spoken and coaching paths. | V15–16, V23 including no sweep, missed wreck, alternate outcome and cancellation. |
 | Emergency panel | Preparation questions and reference link only. No onsite roles, resources or contacts assumed. | Confirm current response plan and ownership of updates. | V23 plus disconnected access, missing personnel, failed communications and backup exercise. |
 | Sharing and old links | Dated editions, preview, cancellation and offline text. Old links may contain unrelated private fields. | Review compatibility, units and consent before supporting another format. | V01–05, V13, V18, V24 plus per-version compatibility and copy failures. |
 | MySSI and QR | Paused because identity, consent and site association require independent validation. | Verify format, site identifier and opt-in workflow. | Scan synthetic cases on both devices with permission. No inferred dive, sign-off or log values. |

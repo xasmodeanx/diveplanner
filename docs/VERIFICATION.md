@@ -6,6 +6,15 @@ Branch review of the Juniper Breaks rewrite, 14 December 2026. See the [design a
 
 **Hold release.** Local regression tests cover the earlier duplicate-write and draft failures. Physical clipboard behavior, guide and guest review, field evidence and operational sign-off remain open. Use synthetic invitations only.
 
+### Phase 4 · Discovery and guiding
+
+Node 24 passed 17 domain checks. Chrome 159 passed all 42 scenarios with no skips, including the five focused discovery and rehearsal checks. Firefox 162 opened the raw folder, showed the catfish and guide cards, and passed the existing invitation and visible scene checks. All data was synthetic. No physical phones or live sharing were involved.
+
+- **V36.** The first player control reused the worksheet turn pressure identifier. The browser caught two controls. Require unique live identifiers and confirm a private turn pressure survives the guide. The first wreck view also put the paused divers and ring over the truck. The reading view now suppresses these overlays on a focused subject. Compare the same phone crop at two cursor positions. One channel differed by one step on one of 19,690 pixels after resizing. Allow up to two steps per channel, require zero pixels beyond that tolerance for the same view and over 5,000 for the fish view. Keep the existing exact comparisons elsewhere.
+- **V37.** The timed option turns pages silently and stops at the last reading. The browser exercises explicit play and pause, interruption, switching workspaces, replay and keyboard return. Guide pacing, physical touch, backgrounding and a screen reader remain human checks.
+- **V38.** In an early version, a new fragment closed the cards before validation. A malformed link uncovered the briefing and a valid link exposed free text in the confirmation. Reproduced with synthetic data. Ending and incoming links now cover the briefing before any private review. Recheck on a real shared display. The application cannot turn off screen sharing.
+- **Sources checked 14 December 2026.** The owner recalls a buddy temporarily marking the wreck and visits when the truck was missed. No permanent marker or success rate is inferred. See [park geology](https://cpw.state.co.us/state-parks/lake-pueblo-state-park), [transbasin water](https://www.usbr.gov/projects/index.php?id=460), [storage timeline](https://www.usbr.gov/gp/aop/fa/fa24.pdf#page=7) and [park activities](https://cpw.state.co.us/state-parks/lake-pueblo-state-park/lake-pueblo-state-park-park-highlights). Animal sketches are illustrative. Travel, conditions, traffic and equipment care are discussion topics. Local guide and qualified operational review remain open.
+
 ### Phase 3 · Outing integrity
 
 Node 24 passed 16 domain checks. Chrome 159 passed all 37 scenarios together with no skips. The 14 focused scenarios are a subset. Firefox 162 exercised the raw folder including the invitation preview, personal draft, notes, visible 3D changes and camera return. The new delayed clipboard and backup tests are Chrome evidence. No real clipboard or physical phone was used.

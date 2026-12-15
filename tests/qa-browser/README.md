@@ -49,6 +49,13 @@ Inspect the pullout, inlet, east wall and rock garden in the local file and port
 
 On a phone with reduced motion, compare still frames, explicitly opt into motion, then switch it off again. Require visible changes in the scene and an exact return to the previous still. Verify the wheels, folded rails, profile and progress are readable with the controls visible. Keep device performance and field acceptance open until checked by people on physical phones.
 
+## Discovery and guide cards
+
+- V36 compares the pickup with playback paused at the inlet and wreck. Compare the decoded central image in the standalone file and verify the change to the rock garden and return. Check all seven captions and five reveals. Repeat without the optional script and without the art. Preserve the worksheet’s turn pressure, depth and sample cursor.
+- V37 uses a controlled browser clock and keyboard with 3D unavailable. Check the six stories, pause on scrolling over the control, tab changes, manual advance and replay. Check real-time pacing, visibility changes and assistive technology separately.
+- V38 opens cards from a synthetic received edition. Check no sweep, private note exclusion, missing details, malformed and rejected links, changed meeting and cancellation. Cover the page before reviewing an incoming link and after finishing. Compare each personal card with its written rehearsal. Firefox also visits a sketch and the personal prompts.
+- On two physical devices, include a second incoming link before returning to private review. Verify which one is offered. Stop screen sharing before returning to the briefing. Review every spoken branch with a guide and guest.
+
 ## Historical suite
 
 The [containment replay](containment/QA_PLAN.md) explicitly reads the HTML from checkpoint `141ddd5` via Git. It requires that commit locally. The two static checks or all eleven historical checks describe that build alone. Do not run them as a substitute for the active tests.

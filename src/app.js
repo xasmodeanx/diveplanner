@@ -237,7 +237,66 @@
       e.issued.replace('T', ' ').replace('Z', ' UTC')
     );
   };
+  // A card includes only selected words and questions, never a copy of
+  // the notes, validation messages, host free text or proposed numbers.
+  function present(cards, source) {
+    const dialog = $('cards');
+    show('return-private', false);
+    for (const key of ['cue-next', 'cue-back', 'end-cards']) show(key, true);
+    let page = 0;
+    function render() {
+      const { title, lines } = cards[page];
+      $('cue-step').textContent =
+        page + 1 + ' / ' + cards.length + (page ? ' · Guide prompts' : ' · Opening words');
+      $('cue-heading').textContent = title;
+      $('cue-lines').replaceChildren();
+      lines.forEach((line) => el('p', line, $('cue-lines')));
+      $('cue-back').disabled = page === 0;
+      $('cue-next').textContent = page === cards.length - 1 ? 'Finish' : 'Next card →';
+      if (page === 0 && document.activeElement === $('cue-back')) $('cue-next').focus();
+      dialog.scrollTop = 0;
+    }
+    $('cue-source').textContent = source;
+    $('cue-back').onclick = () => {
+      if (page > 0) {
+        page--;
+        render();
+      }
+    };
+    $('cue-next').onclick = () => {
+      if (page === cards.length - 1) return coverCards();
+      page++;
+      render();
+    };
+    render();
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+  // Ending a presentation never uncovers a private worksheet. Incoming
+  // details and confirmation prompts also wait behind this screen.
+  function coverCards(review) {
+    for (const key of ['cue-next', 'cue-back', 'end-cards']) show(key, false);
+    $('cue-source').textContent = '';
+    $('cue-step').textContent = '';
+    $('cue-heading').textContent = review ? 'New link received' : 'End of rehearsal';
+    $('cue-lines').textContent =
+      (review ? 'Only the latest link will open for review. ' : '') +
+      'Stop sharing your screen before returning to your private notes.';
+    show('return-private', true);
+    $('return-private').onclick = () => {
+      $('cards').close();
+      $('return-private').onclick = null;
+      review?.();
+    };
+    $('cue-heading').focus();
+  }
+  click('end-cards', () => coverCards());
+  $('cards').oncancel = (e) => {
+    e.preventDefault();
+    if ($('return-private').hidden) coverCards();
+  };
   function briefing() {
+    $('cards').close();
     const owner = session.active;
     const group = session.personal ? null : owner.edition;
     const { outcome: state, team } = session.briefing;
@@ -290,6 +349,7 @@
             ? '“Our plan has changed. Let’s walk through the differences together before we decide what comes next.”'
             : '“Welcome to Juniper Breaks! Let’s find the inlet together and take a look beneath the bluff.”';
     el('p', intro, say);
+    const cards = [{ title: state, lines: [intro] }];
     if (prep) {
       const suggestion = [
         'Which part of the site would you most like to see?',
@@ -298,7 +358,9 @@
         'Have a look among the rocks. Which animals would you like to spot?',
         'Let’s pick out the parking area and the V-shaped inlet on the model.',
       ][Outing.goals.indexOf(goal)];
-      el('p', '“' + suggestion + '”', say);
+      const question = '“' + suggestion + '”';
+      el('p', question, say);
+      cards[0].lines.push(question);
       const problem = group ? '' : validate();
       el('h3', group ? 'Group edition' : 'Your proposal', copy);
       el(
@@ -312,6 +374,7 @@
       el('p', 'Confirm the actual limits, conditions and gas plan with your team.', copy);
     }
     const prompts = (title, lines) => {
+      cards.push({ title, lines });
       el('h3', title, copy);
       const ul = el('ul', '', copy);
       lines.forEach((t) => el('li', t, ul));
@@ -324,6 +387,9 @@
           : team === 'With a sweep'
             ? 'Who accepts the sweep role and how will you communicate?'
             : 'Decide whether anyone will act as sweep.',
+        'Which limits and gas plan has the team agreed on? What still needs a decision?',
+      ]);
+      prompts('At the water', [
         'Compare the entry, exit and alternatives with conditions here. Discuss visibility, temperature, boat traffic, lines and other hazards.',
         'Confirm the dive flag arrangement, signals, recalls and lost buddy plan. Include light signals if applicable.',
         'Review emergency roles, communications, equipment locations, oxygen, first aid, access and backup arrangements.',
@@ -345,6 +411,24 @@
             'Compare actual time, depth and sightings individually. Review logs, cleanup, next steps and travel plans.',
           ],
     );
+    if (state === 'Ended early') {
+      prompts('What changed?', [
+        'What led us to turn back? What would you want to change before another visit?',
+      ]);
+    }
+    if (state === 'Returned' || state === 'Ended early') {
+      prompts('Compare sightings', [
+        'What did each buddy notice? If the wreck stayed out of sight, what stood out instead?',
+        'Which detail in the preview would you draw differently now?',
+      ]);
+    }
+    if (!canceled) {
+      prompts('Guide feedback', [
+        'Which explanation helped you picture the dive? What would you like me to show another way?',
+      ]);
+    }
+    const label = group ? activeHeading(owner) : 'Personal rehearsal · Independent of any group copy';
+    $('present').onclick = () => present(cards, label + '\n' + state + (prep ? ' · ' + team : ''));
   }
   $('sweep').onchange = $('outcome').onchange = () => {
     session.briefing.team = $('sweep').value;
@@ -698,7 +782,7 @@
     activeBanner();
   }
   function incoming() {
-    const group = session.active?.edition;
+    journal?.pause();
     const raw = location.hash;
     const legacy = Array.from(new URLSearchParams(location.search).keys()).some((k) =>
       /^(first|last|email|id|sweep|alt|gas|depth|time|start|turn|res|pool|hdg|units|night|pro)$/i.test(k),
@@ -708,6 +792,11 @@
     try {
       history.replaceState(null, '', location.pathname + (legacy ? '' : location.search));
     } catch {}
+    if ($('cards').open) return coverCards(() => reviewLink(raw, legacy));
+    reviewLink(raw, legacy);
+  }
+  function reviewLink(raw, legacy) {
+    const group = session.active?.edition;
     if ($('welcome').open) show('link-error', false);
     let next;
     try {
@@ -858,15 +947,24 @@
     draw();
   }
   click('perspective', () => perspective(!diver));
-  function explore(index) {
+  let journal;
+  function focusStop(index) {
     pause();
     if (diver) perspective(false);
     selected = index;
+    flags.reading = !$('journal').hidden;
     if (document.body.dataset.mode !== 'explore') mode('explore');
+    pins.forEach((p, i) => p.classList.toggle('active', i === index));
+    if (index >= 0) scene?.focus(index);
+    else scene?.overview();
+  }
+  function explore(index) {
+    journal?.pause();
+    show('journal', false);
+    focusStop(index);
     show('story', index >= 0);
     show('places', index < 0);
     document.querySelector('.hero').hidden = index >= 0;
-    pins.forEach((p, i) => p.classList.toggle('active', i === index));
     if (index >= 0) {
       const [name, title, description] = Site.stops[index];
       $('step').textContent = index + 1 + ' / ' + Site.stops.length + '  ·  ' + name;
@@ -875,8 +973,7 @@
       $('next').textContent = index === Site.stops.length - 1 ? 'Debrief' : 'Next stop →';
       $('previous').disabled = index === 0;
       show('jump', index > 0 && index < 5 && !!scene);
-      scene?.focus(index);
-    } else scene?.overview();
+    }
     top();
   }
   Site.stops.forEach(([name, title, , , symbol], i) => {
@@ -1014,6 +1111,22 @@
       document.head.append(tag);
     });
   }
+  // Do not make the tour, notes or invitation wait for optional reading.
+  async function fieldGuide() {
+    if (typeof createFieldGuide === 'undefined') await script('src/field.js');
+    journal = createFieldGuide(
+      $,
+      (index) => {
+        document.querySelector('.hero').hidden = true;
+        show('places', false);
+        show('story', false);
+        show('journal', true);
+        focusStop(index);
+        top();
+      },
+      () => explore(-1),
+    );
+  }
   async function start() {
     const timer = setTimeout(
       () => ($('scene-status').textContent = 'Still loading the scene. Your guide and plan are available.'),
@@ -1044,6 +1157,7 @@
     }
   }
   document.body.classList.add('interactive');
+  fieldGuide().catch(() => console.warn('Field guide unavailable'));
   const welcome = $('welcome');
   const earlyNote = all('#notes textarea').find((n) => n.value);
   if (welcome.open) {

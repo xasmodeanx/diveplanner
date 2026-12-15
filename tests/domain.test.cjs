@@ -404,3 +404,20 @@ test('V28 local backups accept incomplete text and reject ambiguous or foreign d
     assert.throws(() => Worksheet.decode(JSON.stringify({ ...data, ...patch }), O, 2));
   assert.throws(() => Worksheet.decode('x'.repeat(Worksheet.limit + 1), O, 2));
 });
+
+test('V36 guide names the expected cameras, seven plates and five optional discoveries', () => {
+  const { spots, stories } = require('../src/field.js');
+  const stops = (pages) => pages.map((entry) => Site.stops[entry.stop][3]);
+  assert.deepEqual(stops(spots), ['wreck', 'rocks', 'rocks', 'rocks', 'inlet', 'parking', 'inlet']);
+  assert.deepEqual(stops(stories), ['bluff', 'inlet', 'bluff', 'wreck', 'inlet', 'parking']);
+  assert.deepEqual(
+    spots.map((entry) => entry.art),
+    [0, 1, 2, 3, 4, 5, 6],
+  );
+  assert.equal(spots.filter((entry) => entry.clue && entry.reveal).length, 5);
+  for (const entry of [...spots, ...stories]) {
+    assert.ok(entry.title && entry.text && spots[entry.art]);
+    if (entry.source)
+      assert.ok(['www.usbr.gov', 'cpw.state.co.us'].includes(new URL(entry.source[1]).hostname));
+  }
+});

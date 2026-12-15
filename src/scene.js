@@ -129,9 +129,11 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
     treesLayerGroup.visible = flags.trees;
     boats.visible = flags.boats;
     animals.visible = flags.animals;
-    pair.visible = flags.buddies;
+    // Keep the paused route cursor and divers from masking the illustration.
+    const inspecting = flags.reading && !first && focusIndex >= 0;
+    pair.visible = flags.buddies && !inspecting;
     path.visible = flags.route && !first && focusIndex < 0;
-    ring.visible = !first && flags.route;
+    ring.visible = !first && flags.route && !inspecting;
     lead.visible = !first;
     lake.uniforms.contours.value = flags.contours ? (night ? 0.35 : 1) : 0;
     wreck.visible = flags.wreck;
