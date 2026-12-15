@@ -66,7 +66,8 @@
           <button id="spot" class="outline"><span data-i="Fish"></span>Spotter’s guide</button>
           <button id="tales" class="outline"><span data-i="BookOpen"></span>Cove stories</button>
         </div>
-        <button class="outline wide" id="crew-view" hidden aria-pressed="false"><span data-i="Eye"></span>Bubbles &amp; Wink in 3D</button>
+        <button class="primary wide" id="trip-open" hidden><span data-i="Waves"></span>From the cars to the cove</button>
+        <button class="outline wide" id="crew-view" hidden aria-pressed="false"><span data-i="Eye"></span>Swim with Bubbles &amp; Wink</button>
         <div class="row spaced guide-tools">
           <button id="dive-log" class="text" aria-expanded="false" aria-controls="memory" hidden><span data-i="BookOpen"></span>Meet my buddy</button>
           <button class="text storyteller-switch" hidden>Hide Bubbles</button>
@@ -75,7 +76,7 @@
           <small>From Bubbles’ dive log</small>
           <h2>Meet Wink</h2>
           <div class="buddy-portrait">
-            <img id="buddies" loading="lazy" width="1536" height="1024" src="assets/buddies.webp" alt="Bubbles spots a crayfish. His buddy winks at him. Pip floats nearby with a slate.">
+            <img id="buddies" loading="eager" width="1536" height="1024" src="assets/buddies.webp" alt="Bubbles spots a crayfish. His buddy winks at him. Pip floats nearby with a slate.">
             <!-- The picture supplies the wink. Draw the other expressions on its original grid. -->
             <svg class="expressions" viewBox="0 0 1536 1024" display="none" aria-hidden="true" focusable="false">
               <g class="wink-eye">
@@ -275,6 +276,28 @@
     </div>
   </section>
 </main>
+<dialog id="outing-trip" aria-labelledby="trip-title">
+  <div class="trip-bar">
+    <small>Juniper Breaks · <span id="trip-count"></span></small>
+    <button id="trip-sound" class="text" aria-pressed="false">Sound off</button>
+    <button id="trip-exit" class="outline">Exit</button>
+  </div>
+  <div id="trip-frame" aria-hidden="true"></div>
+  <div class="trip-story">
+    <div aria-live="polite" aria-atomic="true">
+      <h2 id="trip-title" tabindex="-1"></h2>
+      <p><canvas id="trip-face" width="144" height="168" aria-hidden="true"></canvas><strong id="trip-speaker"></strong> <span id="trip-line"></span></p>
+      <strong id="trip-result"></strong>
+    </div>
+    <div class="trip-actions">
+      <button id="trip-back" class="outline">Back</button>
+      <button id="trip-next" class="primary">Next</button>
+      <button id="trip-spot" class="primary" hidden>I see wheels</button>
+      <button id="trip-home" class="text" hidden>Skip the hunt</button>
+      <button id="trip-reveal" class="text" hidden>Show me the truck</button>
+    </div>
+  </div>
+</dialog>
 <dialog id="cards" aria-labelledby="cue-heading">
   <div class="row spaced"><small>Juniper Breaks · Rehearsal</small><button class="outline" id="end-cards">Close cards</button></div>
   <p class="fine" id="cue-source"></p>
@@ -319,7 +342,7 @@
   </div>
   <div id="modal-status" role="status"></div>
 </div></dialog>
-<script id="scene-modules" type="application/json">["grid","terrain","geography","shore","lake","wreck","scenery","crew","scene"]</script>
+<script id="scene-modules" type="application/json">["grid","terrain","geography","shore","lake","wreck","scenery","crew","journey","scene"]</script>
 <script src="vendor/icons.js"></script>
 <script src="src/outing.js"></script>
 <script src="src/session.js"></script>

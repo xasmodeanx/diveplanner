@@ -55,10 +55,11 @@ Continue the cove work with dry banks, vegetation, underwater light, wildlife an
 
 ### Phase 5 · First swim
 
-- [x] Introduce two recognizable 3D buddies with separate fin kicks, glances and bubbles. Let visitors watch from ahead, use diver view or return to the site without changing the swim position.
+- [x] Introduce two recognizable pixel buddies in the 3D scene with separate fin kicks, original expressions and bubbles. Let visitors watch from ahead, use diver view or return to the site without changing the swim position.
 - [x] Illustrate lost daylight in murky water. Keep the clear view, night lighting and a personal comparison outside the swim available.
 - [ ] Check motion comfort, recognition and the return to clear water on physical phones with a guide and a first-time guest. Include the earlier rehearsal exercises.
-- [ ] Explore a guided arrival from the road, a surface transition, optional underwater sound, a small discovery among the rocks and an optional wreck search. Keep the truck’s origin speculative. Decide which ideas earn a place before expanding this phase.
+- [x] Add a guided arrival from the road, a surface transition, optional synthesized sound, catfish discovery, a skippable wheel search and a return with or without a sighting.
+- [ ] Ask visitors where they expect to meet and what they expect to see. Check the distinction between the scenic views and the guide’s actual outing, plus speaker volume, glare and camera comfort. Leave the truck’s origin open.
 
 Operational calculations and script approval retain their own review gates.
 

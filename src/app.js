@@ -788,6 +788,8 @@
       perspective(false);
     }
     show('crew-view', !!scene?.hasCrew && flags.characters);
+    show('trip-open', !!journey && !!scene?.hasCrew && flags.characters);
+    if (!flags.characters) journey?.exit();
     scene?.layers();
     if (!enabled) logOpen(false);
     for (const button of all('.storyteller-switch')) {
@@ -865,6 +867,7 @@
     activeBanner();
   }
   function incoming() {
+    journey?.exit();
     journal?.pause();
     const raw = location.hash;
     const legacy = Array.from(new URLSearchParams(location.search).keys()).some((k) =>
@@ -1045,7 +1048,7 @@
     top();
     $('play').focus({ preventScroll: true });
   });
-  let journal;
+  let journal, journey;
   function focusStop(index) {
     pause();
     if (diver) perspective(false);
@@ -1197,6 +1200,8 @@
   });
   draw();
   function unavailable() {
+    journey?.exit();
+    show('trip-open', false);
     pause();
     expand(false);
     document.body.classList.remove('ready');
@@ -1251,13 +1256,17 @@
                 ? script('src/' + name + '.js')
                 : import('./' + name + '.js'));
             } catch (error) {
-              if (name !== 'crew') throw error;
+              if (name !== 'crew' && name !== 'journey') throw error;
               // The original plain swimmers still work without the character art.
             }
           }),
         );
       }
-      scene = createScene($('map'), pins, flags, pause, unavailable, reduced.matches);
+      scene = createScene($('map'), pins, flags, pause, unavailable, reduced.matches, () => {
+        if (scene) updateStoryteller();
+      });
+      if (typeof createJourney === 'function' && typeof visitShots === 'function')
+        journey = createJourney($, scene, pause, reduced);
       document.body.classList.add('ready');
       updateStoryteller();
       if (selected >= 0) scene.focus(selected);

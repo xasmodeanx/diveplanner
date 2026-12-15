@@ -10,7 +10,9 @@ Open `index.html` locally with its assets alongside. Everything used in the 3D s
 
 Choose **Explore with Bubbles** to hear the pixel diver’s side of the story in six short passages. Open **Meet my buddy** for the October wetsuit story. Watch Wink make his offer, then choose **What I found out later** for Bubbles’ reaction. Close and reopen the punchline to play it again. With reduced motion, the picture holds the wink. The buoy story has its own entry below it. **Hide Bubbles** switches to plain directions for this visit. A group invitation opens with the host’s details. Your dive professional leads the outing.
 
-In **Explore**, choose **Bubbles & Wink in 3D**. Press Play to swim with them or drag the profile to see their fin kicks. Try **Wreck** and switch **Clear water** to **Lake water**. Daylight fades with the underwater camera’s depth. Cycle through **Cutaway** to get the clear view back at the same point. The moon still gives you the separate night view.
+In **Explore**, choose **From the cars to the cove** for ten short scenes. Look for the catfish, then try spotting wheels in three views. Skip the search, ask for a reveal or head back without finding the truck. Sound is optional. Exit to return to your paused swim.
+
+For a closer look, choose **Swim with Bubbles & Wink**. The two pixel divers swim inside the 3D cove. Press Play to swim with them or drag the profile to see their fin kicks. Try **Wreck** and switch **Clear water** to **Lake water**. Daylight fades with the underwater camera’s depth. Cycle through **Cutaway** to get the clear view back at the same point. The moon still gives you the separate night view.
 
 Open **Meet my buddy → A night dive in broad daylight** for a memory from a murky day. Try the slider at 45 and 60 feet. It changes only the little illustration. The sample swim follows its own route.
 

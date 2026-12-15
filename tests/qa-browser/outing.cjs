@@ -34,7 +34,15 @@ after(async () => {
 });
 async function open(
   t,
-  { url = '', phone = false, missing = '', noJS = false, offline = false, hold = false } = {},
+  {
+    url = '',
+    phone = false,
+    missing = '',
+    noJS = false,
+    offline = false,
+    hold = false,
+    rawFile = false,
+  } = {},
 ) {
   const context = await browser.newContext({
     javaScriptEnabled: !noJS,
@@ -61,7 +69,7 @@ async function open(
   await context.route('**/*', async (route) => {
     const req = route.request(),
       u = req.url().split('#')[0];
-    if (offline && u.startsWith('file:')) return route.continue();
+    if ((offline || rawFile) && u.startsWith('file:')) return route.continue();
     if (!u.startsWith(base) || req.method() !== 'GET') {
       errors.push('External request');
       return route.abort();
@@ -106,9 +114,16 @@ async function open(
     await p.addInitScript(() =>
       Object.defineProperty(navigator, 'clipboard', { value: null, configurable: true }),
     );
-  await p.goto((offline ? pathToFileURL(resolve(process.env.PORTABLE)).href : base) + url, {
-    waitUntil: hold === 'src/app.js' ? 'commit' : 'domcontentloaded',
-  });
+  await p.goto(
+    (rawFile
+      ? pathToFileURL(join(root, 'index.html')).href
+      : offline
+        ? pathToFileURL(resolve(process.env.PORTABLE)).href
+        : base) + url,
+    {
+      waitUntil: hold === 'src/app.js' ? 'commit' : 'domcontentloaded',
+    },
+  );
   p.release = release;
   p.snap = async (name) => {
     if (process.env.CAPTURES) await p.screenshot({ path: join(process.env.CAPTURES, name + '.png') });
@@ -1853,4 +1868,229 @@ test('V44 keyboard and layers restore the previous view without a jump in time',
   await p.click('#crew-view');
   assert.ok(north.equals(await sampleFrame(p)));
   assert.ok(!(await p.isChecked('#layer-buddies')));
+});
+
+test('V46 phone trip finds whiskers, misses then finds wheels, preserves swim offline', async (t) => {
+  const p = await open(t, { phone: true, offline: !!process.env.PORTABLE });
+  await dismiss(p);
+  await p.waitForSelector('body.ready');
+  await p.tap('#crew-view');
+  await p.tap('[data-position="535"]');
+  const initial = await sampleFrame(p);
+  await p.snap('pixels');
+  await p.tap('#trip-open');
+  const capture = async (name) => {
+    await p.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+    await p.snap('trip-' + name);
+    return p.locator('#trip-frame').screenshot();
+  };
+  const pics = [];
+  for (const name of ['road', 'inlet', 'surface', 'friends', 'rocks', 'catfish', 'look']) {
+    pics.push(await capture(name));
+    if (name !== 'look') await p.tap('#trip-next');
+  }
+  for (let i = 1; i < pics.length; i++) assert.ok((await changedPixels(p, pics[i - 1], pics[i])) > 1500);
+  await p.tap('#trip-spot');
+  assert.match(await p.innerText('#trip-result'), /No wheels/);
+  await p.tap('#trip-next');
+  await capture('second');
+  await p.tap('#trip-next');
+  await capture('third');
+  await p.tap('#trip-home');
+  assert.match(await p.innerText('#trip-title'), /Daylight/);
+  await p.tap('#trip-back');
+  assert.match(await p.innerText('#trip-title'), /Find the wheels/);
+  await p.tap('#trip-spot');
+  assert.match(await p.innerText('#trip-result'), /No wheels/);
+  await p.tap('#trip-next');
+  await p.tap('#trip-next');
+  await p.tap('#trip-spot');
+  await capture('truck');
+  assert.match(await p.innerText('#trip-result'), /found it/);
+  await p.tap('#trip-next');
+  await capture('daylight');
+  await p.tap('#trip-next');
+  await capture('return');
+  await p.tap('#trip-next');
+  assert.equal(await p.inputValue('#progress'), '535');
+  assert.ok(initial.equals(await sampleFrame(p)));
+});
+test('V46 keyboard reveal, sound off on exit, invitation interruption and context loss', async (t) => {
+  const p = await open(t, { url: hash });
+  await dismiss(p);
+  await p.waitForSelector('body.ready');
+  await p.locator('#trip-open').press('Enter');
+  await p.click('#trip-sound');
+  await p.waitForSelector('#trip-sound[aria-pressed="true"]');
+  for (let i = 0; i < 5; i++) await p.locator('#trip-next').press('Enter');
+  await p.locator('#trip-reveal').press('Enter');
+  await p.snap('trip-reveal');
+  assert.match(await p.innerText('#trip-title'), /pickup/);
+  await p.keyboard.press('Escape');
+  await p.waitForSelector('#outing-trip', { state: 'hidden' });
+  assert.equal(await p.getAttribute('#trip-sound', 'aria-pressed'), 'false');
+  await p.click('#trip-open');
+  await p.setViewportSize({ width: 844, height: 390 });
+  await p.click('#trip-next');
+  await p.snap('trip-wide');
+  await p.evaluate(() => (location.hash = '#unknown'));
+  await p.waitForSelector('#status');
+  assert.ok(!(await p.isVisible('#outing-trip')));
+  await p.click('#status button');
+  await p.click('#trip-open');
+  await p
+    .locator('#trip-frame canvas')
+    .first()
+    .evaluate((e) => e.dispatchEvent(new Event('webglcontextlost')));
+  assert.ok(!(await p.isVisible('#trip-open')));
+  assert.ok(!(await p.isVisible('#outing-trip')));
+  await switchTo(p, 'plan');
+  assert.ok(await p.isVisible('#numbers'));
+});
+test('V46 a late sound start cannot reopen a trip or play over cancellation', async (t) => {
+  const p = await open(t, { phone: true, url: hash });
+  await dismiss(p);
+  await p.waitForSelector('body.ready');
+  await p.evaluate(() => {
+    window.audioEvents = [];
+    AudioContext.prototype.resume = function () {
+      return new Promise((done) => (window.finishSound = done));
+    };
+    const close = AudioContext.prototype.close;
+    AudioContext.prototype.close = function () {
+      audioEvents.push('closed');
+      return close.call(this);
+    };
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function () {
+      audioEvents.push('started');
+      return start.call(this);
+    };
+  });
+  await p.tap('#trip-open');
+  await p.tap('#trip-sound');
+  assert.match(await p.innerText('#trip-sound'), /Starting/);
+  p.once('dialog', (d) => d.accept());
+  await p.evaluate((h) => (location.hash = h), O.encode({ ...received, status: 'Canceled' }));
+  await p.waitForSelector('#modal[open]');
+  await p.evaluate(() => window.finishSound());
+  await p.click('#close');
+  assert.deepEqual(await p.evaluate(() => window.audioEvents), ['closed']);
+  assert.ok(!(await p.isVisible('#trip-open')));
+  assert.match(await p.innerText('#received'), /Canceled/);
+});
+test('V46 active glide, reduced motion interruption and a missing journey', async (t) => {
+  const p = await open(t, { phone: true });
+  await dismiss(p);
+  await p.waitForSelector('body.ready');
+  await p.emulateMedia({ reducedMotion: 'no-preference' });
+  await p.tap('#trip-open');
+  // A slow software renderer can finish the entire glide during a Playwright
+  // screenshot. Sample the composited WebGL drawing inside successive frames.
+  const frames = await p.evaluate(async () => {
+    const canvas = document.querySelector('#trip-frame canvas');
+    const capture = () =>
+      new Promise((done) => requestAnimationFrame(() => done(canvas.toDataURL().split(',')[1])));
+    document.getElementById('trip-next').click();
+    const first = await capture();
+    await new Promise((done) => setTimeout(done, 300));
+    const middle = await capture();
+    await new Promise((done) => setTimeout(done, 1900));
+    // The drawing buffer is discarded once presented. Re-render the final view
+    // by going back from the surface without a glide.
+    document.getElementById('trip-next').click();
+    document.getElementById('trip-back').click();
+    return [first, middle, await capture()];
+  });
+  const [start, moving, settled] = frames.map((s) => Buffer.from(s, 'base64'));
+  assert.ok((await changedPixels(p, start, moving)) > 3000);
+  assert.ok((await changedPixels(p, moving, settled)) > 3000);
+  assert.ok((await changedPixels(p, start, settled)) > 3000);
+  await p.tap('#trip-next');
+  await p.emulateMedia({ reducedMotion: 'reduce' });
+  await p.waitForSelector('#outing-trip', { state: 'hidden' });
+  const q = await open(t, { missing: 'src/journey.js' });
+  await dismiss(q);
+  await q.waitForSelector('body.ready');
+  assert.equal(await q.isVisible('#trip-open'), false);
+  await q.click('#crew-view');
+  assert.equal(await q.getAttribute('#crew-view', 'aria-pressed'), 'true');
+});
+test('V46 inspect Wink at a fixed lens and return to a zoomed map after a short screen trip', async (t) => {
+  const p = await open(t, { phone: true });
+  await dismiss(p);
+  await p.waitForSelector('body.ready');
+  await p.setViewportSize({ width: 320, height: 568 });
+  await p.locator('#map canvas').scrollIntoViewIfNeeded();
+  const initial = await sampleFrame(p);
+  await p.locator('#map canvas').dispatchEvent('wheel', { deltaY: -140, cancelable: true });
+  const before = await sampleFrame(p);
+  assert.ok((await changedPixels(p, initial, before)) > 100);
+  await p.snap('trip-before');
+  await p.tap('#trip-open');
+  await p.addStyleTag({ content: '#outing-trip {font-size:130%}' });
+  await p.tap('#trip-next');
+  await p.snap('trip-small');
+  assert.ok(
+    await p.evaluate(() => {
+      const d = document.querySelector('#outing-trip');
+      return d.scrollWidth <= d.clientWidth;
+    }),
+  );
+  await p.tap('#trip-exit');
+  await p.evaluate(() => {
+    document.querySelector('aside').scrollTop = 0;
+    window.scrollTo(0, 0);
+  });
+  await p.locator('#map canvas').scrollIntoViewIfNeeded();
+  const after = await sampleFrame(p);
+  await p.snap('trip-after');
+  assert.equal(await changedPixels(p, before, after), 0);
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.tap('#perspective');
+  const scene = async () => {
+    await sampleFrame(p);
+    return p.locator('#map canvas').screenshot();
+  };
+  const buddy = await scene();
+  await p.tap('#layers');
+  await p.uncheck('#layer-buddies');
+  await p.tap('#layers');
+  const plain = await scene();
+  const center = [0, 210, 1300, 575];
+  assert.ok((await changedPixels(p, buddy, plain, center)) > 150);
+  await p.tap('#layers');
+  await p.check('#layer-buddies');
+  await p.tap('#layers');
+  assert.equal(await changedPixels(p, buddy, await scene(), center), 0);
+});
+
+test('V46 local file displays the original pair even without upload access', async (t) => {
+  const p = await open(t, { phone: true, rawFile: true });
+  await dismiss(p);
+  await p.tap('#crew-view');
+  await p.tap('[data-position="535"]');
+  await sampleFrame(p);
+  await p.snap('local-pair');
+  const projected = await p.locator('.swim-overlay').count();
+  console.log('Local file rendering', projected ? 'projected' : 'texture');
+  await p.tap('#trip-open');
+  for (let j = 0; j < 3; j++) await p.tap('#trip-next');
+  await p.snap('local-friends');
+  await p.tap('#trip-exit');
+  assert.equal(await p.inputValue('#progress'), '535');
+  await p.tap('#crew-view');
+  await p.tap('.hero .storyteller-switch');
+  assert.ok(!(await p.isVisible('#trip-open')));
+});
+test('V46 missing illustration keeps the original plain pair and story', async (t) => {
+  const p = await open(t, { missing: 'assets/buddies.webp' });
+  await dismiss(p);
+  await p.waitForSelector('body.ready');
+  assert.equal(await p.isVisible('#crew-view'), false);
+  assert.equal(await p.isVisible('#trip-open'), false);
+  await p.click('#dive-log');
+  assert.match(await p.innerText('#memory'), /wetsuit/);
+  await p.click('#perspective');
+  assert.ok(await p.isVisible('#map canvas'));
 });

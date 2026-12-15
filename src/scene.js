@@ -1,6 +1,6 @@
 // Optional scene. Inputs are visual preferences, a normalized cursor and model coordinates.
 // Never read a form value here. Losing WebGL leaves the rest of the page intact.
-globalThis.createScene = function createScene(container, pins, flags, pause, lost, reduced) {
+globalThis.createScene = function createScene(container, pins, flags, pause, lost, reduced, refresh) {
   'use strict';
   const grid = readJuniperTerrain(JuniperGrid, Site.wreck);
   const V = THREE.Vector3,
@@ -126,12 +126,24 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
   const lead = swimmer(0xfbb631),
     buddy = swimmer(0xe34f24);
   let crew, savedMap;
-  try {
-    crew = globalThis.createSwimPair?.(THREE);
-    if (crew) scene.add(crew.root);
-  } catch {
-    crew = null;
-    console.warn('Using the plain buddy pair.');
+  const plate = document.getElementById('buddies');
+  function attach() {
+    if (!alive || crew || plate.naturalWidth !== 1536 || plate.naturalHeight !== 1024) return;
+    try {
+      crew = globalThis.createSwimPair?.(THREE, plate);
+      if (!crew) return;
+      scene.add(crew.root);
+      if (crew.overlay) container.after(crew.overlay);
+      seek(t);
+      layers();
+      refresh?.();
+    } catch {
+      crew?.overlay?.remove();
+      if (crew) scene.remove(crew.root);
+      crew = null;
+      layers();
+      console.warn('Using the plain buddy pair.');
+    }
   }
   function layers() {
     redraw = true;
@@ -301,7 +313,9 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
       else focus(focusIndex, true);
     }
   }
-  const observer = new ResizeObserver(resize);
+  const observer = new ResizeObserver(() => {
+    if (!visitor) resize();
+  });
   observer.observe(container);
   function labelPoints() {
     if (first || !flags.labels) return;
@@ -354,6 +368,7 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
   function frame(now) {
     if (!alive) return;
     requestAnimationFrame(frame);
+    if (visitor) return visitor(now);
     if (!container.clientWidth || document.hidden) return;
     if (
       !redraw &&
@@ -399,6 +414,7 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
     const brightness = first && waterMode === 1 && !night ? Site.daylight(depth) : 1;
     renderer.domElement.style.filter = brightness < 1 ? 'brightness(' + brightness + ')' : '';
     renderer.render(scene, camera);
+    crew?.project(camera, renderer.domElement, grid.surface, wreck, night);
     if (project) labelPoints();
   }
   renderer.domElement.addEventListener(
@@ -408,6 +424,7 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
       observer.disconnect();
       controls.dispose();
       lost();
+      crew?.overlay?.remove();
     },
     { once: true },
   );
@@ -415,11 +432,124 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
   seek(0);
   overview(true);
   requestAnimationFrame(frame);
+  // One WebGL context. Lend its canvas to the modal while the ordinary
+  // camera, cursor, pool and layer preferences remain owned by the map.
+  let visitor = null;
+  function visit(host) {
+    const shots = visitShots(marks, grid, pool - Site.level.origin);
+    const lens = new THREE.PerspectiveCamera(52, 1, 0.16, 2300);
+    const target = v();
+    let page = -1,
+      glide = null,
+      changed = true;
+    const canvas = renderer.domElement;
+    const before = [container.clientWidth, container.clientHeight];
+    flight = null;
+    controls.enabled = false;
+    host.append(canvas);
+    if (crew.overlay) host.append(crew.overlay);
+    canvas.style.filter = '';
+    const fit = () => {
+      const w = host.clientWidth,
+        h = host.clientHeight;
+      if (!w || !h) return;
+      lens.aspect = w / h;
+      lens.fov = Math.max(48, THREE.MathUtils.radToDeg(2 * Math.atan(0.45 / lens.aspect)));
+      lens.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      changed = true;
+    };
+    const watcher = new ResizeObserver(fit);
+    watcher.observe(host);
+    fit();
+    path.visible = ring.visible = pair.visible = false;
+    boats.visible = false;
+    treesLayerGroup.visible = true;
+    animals.visible = wreck.visible = true;
+    lake.reconstruction(true);
+    lake.uniforms.contours.value = 0;
+    ambient.intensity = 0.62;
+    sun.intensity = 0.7;
+    torch.intensity = 0;
+    function render(now) {
+      if (!changed && !glide) return;
+      changed = false;
+      if (glide) {
+        const u = THREE.MathUtils.smoothstep(now - glide.time, 0, glide.duration);
+        lens.position.lerpVectors(glide.eye, glide.to, u);
+        // Blend unit directions so a distant landmark cannot dominate
+        // the turn and cause a last-second whip toward a nearby diver.
+        target.lerpVectors(glide.aim, glide.at, u).add(lens.position);
+        if (u === 1) glide = null;
+      }
+      lens.lookAt(target);
+      const wet = lens.position.y < pool - Site.level.origin;
+      scene.background.setHex(wet ? 0x358697 : 0x83cfd3);
+      scene.fog.color.copy(scene.background);
+      scene.fog.density = wet ? 0.009 : 0.0009;
+      lake.light(wet ? 0 : 1, false, wet, false);
+      lens.getWorldDirection(lake.uniforms.beam.value);
+      lake.update(0, lens.position.y);
+      drive(0);
+      scenery.update(0, pool - Site.level.origin);
+      crew.root.visible = page === 3 && wet;
+      renderer.render(scene, lens);
+      crew.project(lens, canvas, grid.surface, wreck, false);
+    }
+    visitor = render;
+    return {
+      show(index, view, still, wink, face) {
+        crew.portrait(face, wink);
+        const shot = index === 6 ? shots[index][view] : shots[index];
+        const to = v(...shot[0]),
+          at = v(...shot[1]);
+        // Glide only across neighboring scenic shots. Cut directly between
+        // search frames so a moving camera cannot give the answer away.
+        if (!glide && !still && index === page + 1 && [1, 2, 3, 5].includes(index)) {
+          glide = {
+            eye: lens.position.clone(),
+            aim: target.clone().sub(lens.position).normalize(),
+            to,
+            at: at.sub(to).normalize(),
+            time: performance.now(),
+            duration: index === 5 ? 900 : 1850,
+          };
+        } else {
+          glide = null;
+          lens.position.copy(to);
+          target.copy(at);
+        }
+        page = index;
+        if (page === 3) {
+          crew.place(0.032, v(...sample(0)), v(0, 0, 1), false);
+          crew.bubbles.visible = true;
+        }
+        changed = true;
+      },
+      end() {
+        visitor = null;
+        watcher.disconnect();
+        container.append(canvas);
+        if (crew.overlay) container.after(crew.overlay);
+        if (!alive) return;
+        controls.enabled = !first;
+        renderer.setSize(container.clientWidth, container.clientHeight);
+        if (before[0] !== container.clientWidth || before[1] !== container.clientHeight) resize();
+        seek(t);
+        tint();
+      },
+    };
+  }
   function crewFov() {
     return Math.max(53, THREE.MathUtils.radToDeg(2 * Math.atan(0.58 / camera.aspect)));
   }
+  if (plate.complete) attach();
+  else plate.addEventListener('load', attach, { once: true });
   return {
-    hasCrew: !!crew,
+    visit,
+    get hasCrew() {
+      return !!crew;
+    },
     seek,
     focus,
     overview,

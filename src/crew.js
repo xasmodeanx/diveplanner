@@ -1,213 +1,211 @@
-// Miniature swimmers in local feet, +Y up and +Z forward. No route or clock of their own.
-// The scene places root at the sample and supplies its normalized progress to pose().
-globalThis.createSwimPair = function createSwimPair(T) {
-  'use strict';
+// The two original divers share one opaque log illustration. Clip in the
+// picture's own 1536 x 1024 coordinates, including the negative spaces.
+// Nothing here redraws their faces. Fins pivot under the original boots.
+globalThis.createSwimPair = function createSwimPair(T, image) {
+  const art = [
+    {
+      name: 'Bubbles',
+      center: [423, 488],
+      size: [620, 760],
+      body: `M291 617 Q305 608 317 606 Q328 581 350 579 L365 546 Q344 541 361 498
+      Q298 500 301 466 L297 453 310 365 312 337 Q330 311 354 308 L357 293
+      Q331 305 331 283 Q333 260 361 273 Q381 241 398 280 L415 284 425 307
+      417 285 411 264 412 231 Q426 149 504 149 Q590 149 601 220
+      Q646 265 596 306 Q599 345 575 353 L616 387 627 370 609 349 615 332
+      633 309 650 310 648 287 Q656 269 668 284 L670 294 Q686 275 689 310
+      Q711 302 699 328 L675 378 664 407 Q657 452 622 452 L583 441 591 471
+      587 494 600 508 597 548 585 559 563 557 556 609 Q551 647 482 669
+      L462 687 Q433 699 425 667 L448 638 Q454 607 476 602 L471 557
+      Q421 630 354 654 L322 666 Q296 656 291 617Z
+      M631 332L640 324 650 334 646 345 635 347 627 340Z
+      M599 232 Q622 259 592 293 Q601 253 599 232Z`,
+      fins: [
+        [
+          310,
+          657,
+          'M303 611 Q266 609 248 648 L179 694 143 742 147 755 169 769 180 789 212 796 232 810 249 810 278 765 297 707 335 658 313 650Z',
+        ],
+        [
+          443,
+          676,
+          'M441 635 Q409 635 387 680 L322 744 309 774 312 784 334 794 342 810 372 818 398 830 412 824 432 780 451 705 474 673 444 657Z',
+        ],
+      ],
+      air: [624, 196],
+    },
+    {
+      name: 'Wink',
+      center: [1039, 500],
+      size: [840, 920],
+      body: `M772 120 Q791 130 835 117 L826 99 850 111 886 112 874 104 925 118 916 103
+      935 129 951 126 941 136 Q972 143 974 190 L985 213 1018 194 1042 191
+      Q1053 156 1077 184 Q1092 160 1107 183 L1105 196 1090 212 1096 218
+      Q1146 214 1163 254 L1176 277 1226 394 1233 421 Q1213 468 1164 469
+      L1153 470 1206 543 Q1237 552 1244 590 L1255 616 1246 641 1227 651
+      1198 647 1171 627 Q1112 605 1059 549 L1019 557 962 604 992 624
+      1011 628 1022 656 1006 692 965 684 Q847 666 847 628 Q845 580 886 532
+      L869 517 865 482 885 454 878 430 840 468 Q829 505 791 529 L770 552
+      765 588 764 607 748 620 729 619 705 629 684 659 Q660 669 663 649
+      L676 612 666 596 668 575 707 529 722 506 739 473 774 429 803 365
+      Q756 384 741 355 Q728 328 797 288 Q751 272 774 220 L794 207
+      795 176 774 210 775 183 757 207 756 191 769 164 746 146 793 152Z
+      M759 347 Q763 330 804 306 L816 316 811 333 777 354 758 353Z
+      M990 214 L1007 207 1005 216 988 226Z`,
+      fins: [
+        [
+          1004,
+          675,
+          'M974 678 L995 737 1021 853 1055 915 1070 917 1088 898 1114 892 1136 866 1163 852 1157 821 1072 695 1054 652 1032 633 1006 631Z',
+        ],
+        [
+          1230,
+          629,
+          'M1192 633 L1225 710 1259 802 1298 868 1314 864 1340 846 1362 843 1385 817 1412 797 Q1406 758 1360 707 L1294 642 1264 596 1240 590Z',
+        ],
+      ],
+      air: [996, 167],
+    },
+  ];
   const root = new T.Group();
-  const suit = 0x172338,
-    rubber = 0x0b1423,
-    seam = 0x394862,
-    steel = 0xb3c6ce,
-    skin = 0xffb77e,
-    white = 0xfff8e5,
-    red = 0xef243d,
-    yellow = 0xdfff22,
-    blue = 0x1278ee;
-  const ball = new T.SphereGeometry(1, 16, 12),
-    box = new T.BoxGeometry(),
-    tube = new T.CylinderGeometry(1, 1, 1, 16);
-  const material = new T.MeshLambertMaterial({ vertexColors: true });
-  const vec = (...xyz) => new T.Vector3(...xyz);
-  const joint = (parent, name, x, y, z) => {
-    const group = new T.Group();
-    group.name = name;
-    group.position.set(x, y, z);
-    parent.add(group);
-    return group;
-  };
-  // Bake the pieces rigidly attached to each joint into one colored mesh.
-  function build(parent, draw) {
-    const positions = [],
-      colors = [],
-      normals = [];
-    function piece(geometry, tint, x = 0, y = 0, z = 0, w = 1, h = 1, d = 1, rx = 0, ry = 0, rz = 0) {
-      const color = new T.Color(tint);
-      const g = geometry.index ? geometry.toNonIndexed() : geometry.clone();
-      g.scale(w, h, d).rotateX(rx).rotateY(ry).rotateZ(rz).translate(x, y, z);
-      const { position, normal } = g.attributes;
-      for (let i = 0; i < position.count; i++) {
-        positions.push(position.getX(i), position.getY(i), position.getZ(i));
-        normals.push(normal.getX(i), normal.getY(i), normal.getZ(i));
-        colors.push(color.r, color.g, color.b);
-      }
+  const divers = art.map((a, i) => {
+    const sprite = new T.Sprite(new T.SpriteMaterial({ alphaTest: 0.5, transparent: false }));
+    sprite.name = a.name;
+    sprite.scale.set(i ? 2.92 : 2.49, i ? 3.2 : 3.05, 1);
+    root.add(sprite);
+    return sprite;
+  });
+  const [bubbles, wink] = divers;
+  // Local file URLs may be drawable but barred from texture upload. In that
+  // case keep the same two clipped cels as a projected canvas layer.
+  let overlay;
+  const paints = art.map((a, i) => {
+    if (!image) return null;
+    const canvas = document.createElement('canvas');
+    canvas.width = a.size[0] / 2;
+    canvas.height = a.size[1] / 2;
+    const ctx = canvas.getContext('2d');
+    const body = new Path2D(a.body);
+    const fins = a.fins.map(([x, y, d]) => [x, y, new Path2D(d)]);
+    function clip(path) {
+      ctx.save();
+      ctx.clip(path, 'evenodd');
+      ctx.drawImage(image, 0, 0);
+      ctx.restore();
     }
-    const oval = (...args) => piece(ball, ...args),
-      block = (...args) => piece(box, ...args);
-    const hose = (color, r, ...points) =>
-      piece(new T.TubeGeometry(new T.CatmullRomCurve3(points.map((p) => vec(...p))), 16, r, 7, false), color);
-    draw(oval, block, hose, piece);
-    const geo = new T.BufferGeometry();
-    for (const [name, data] of [
-      ['position', positions],
-      ['normal', normals],
-      ['color', colors],
-    ])
-      geo.setAttribute(name, new T.Float32BufferAttribute(data, 3));
-    parent.add(new T.Mesh(geo, material));
-  }
-  const poses = [];
-  function diver(wink) {
-    const side = wink ? 1 : -1,
-      accent = wink ? red : yellow,
-      strap = wink ? red : 0xff4196;
-    const body = joint(root, wink ? 'Wink' : 'Bubbles', side * 1.48, 0, 0);
-    const width = wink ? 0.65 : 0.54;
-    const head = joint(body, 'Mask', 0, 0.28, 1.15);
-    const hair = wink ? 0x777477 : 0x3b2724;
-    build(head, (oval, block, hose) => {
-      oval(wink ? skin : rubber, 0, 0, 0, 0.58, 0.585, 0.55);
-      oval(skin, 0, -0.02, 0.19, 0.507, 0.48, 0.41);
-      oval(hair, 0, -0.26, 0.28, 0.48, 0.33, 0.373);
-      if (wink) {
-        oval(0x544a47, 0, 0.405, -0.085, 0.56, 0.24, 0.48);
-        for (let i = 0; i < 6; i++) {
-          const x = -0.4 + 0.15 * i;
-          oval(
-            i % 2 ? 0xa6a29a : 0x767277,
-            x,
-            0.515 - x * x * 0.47,
-            0.175,
-            0.14,
-            0.17,
-            0.29,
-            -0.21,
-            0,
-            -0.83,
-          );
-        }
-      } else {
-        oval(suit, 0, 0.38, -0.08, 0.535, 0.25, 0.475);
-        block(seam, 0, 0.602, -0.025, 0.07, 0.038, 0.35);
-      }
-      for (const sign of [-1, 1]) {
-        if (wink) {
-          oval(skin, sign * 0.56, -0.035, 0, 0.085, 0.15, 0.105);
-          oval(0xb4b2ad, sign * 0.437, -0.211, 0.283, 0.07, 0.18, 0.092);
-        }
-        block(rubber, sign * 0.522, 0.092, 0.07, 0.09, 0.135, 0.64);
-        block(steel, sign * 0.548, 0.092, 0.09, 0.085, 0.09, 0.135);
-        const x = sign * 0.229;
-        oval(rubber, x, 0.086, 0.458, 0.332, 0.292, 0.158);
-        oval(0x83d4df, x, 0.084, 0.505, 0.296, 0.249, 0.135);
-        oval(0xffcf99, x, 0.081, 0.534, 0.265, 0.224, 0.125);
-        oval(white, x, 0.056, 0.625, 0.145, 0.156, 0.064);
-        oval(wink ? 0x147497 : 0x834327, x - side * 0.034, 0.05, 0.676, 0.088, 0.103, 0.032);
-        oval(0x121e30, x - side * 0.037, 0.04, 0.699, 0.058, 0.078, 0.02);
-        oval(0xffffff, x - side * 0.06, 0.089, 0.719, 0.026, 0.033, 0.009);
-        oval(hair, x, 0.249, 0.614, 0.131, 0.03, 0.029, 0, 0, sign * -0.11);
-        oval(0xd4ffff, x + sign * 0.19, 0.163, 0.603, 0.022, 0.063, 0.025, 0, 0, sign * 0.52);
-      }
-      block(rubber, 0, 0.067, 0.579, 0.105, 0.317, 0.11);
-      oval(rubber, 0, -0.069, 0.623, 0.114, 0.115, 0.073);
-      oval(rubber, 0, -0.277, 0.645, 0.203, 0.177, 0.106);
-      oval(wink ? steel : yellow, 0, -0.277, 0.72, 0.142, 0.127, 0.063);
-      oval(seam, 0, -0.277, 0.769, 0.104, 0.091, 0.036);
-      hose(
-        wink ? rubber : yellow,
-        0.047,
-        [0, -0.273, 0.696],
-        [side * 0.55, -0.42, 0.51],
-        [side * 0.79, -0.25, 0.16],
-        [side * 0.7, -0.03, -0.61],
-        [side * 0.24, 0.42, -1.12],
-      );
-    });
-    build(body, (oval, block, hose, piece) => {
-      oval(suit, 0, 0, 0, width, 0.415, 1.04);
-      oval(rubber, 0, 0.135, 0.17, width + 0.065, 0.359, 0.856);
-      // Blue cylinder with a rounded crown, steel valve and two bands.
-      piece(tube, blue, 0, 0.55, -0.07, 0.323, 1.51, 0.323, Math.PI / 2);
-      for (const sign of [-1, 1]) {
-        oval(blue, 0, 0.55, -0.07 + sign * 0.755, 0.323, 0.323, 0.155);
-        piece(tube, rubber, 0, 0.55, -0.07 + sign * 0.48, 0.337, 0.119, 0.337, Math.PI / 2);
-        block(seam, sign * (width - 0.04), 0.317, 0.21, 0.186, 0.2, 1.14, 0.12);
-        block(strap, sign * (width - 0.03), 0.42, 0.505, 0.176, 0.062, 0.124, 0.12);
-        oval(suit, sign * width, -0.047, 0.48, 0.198, 0.196, 0.45, 0.32, sign * -0.3);
-        oval(suit, sign * (width + 0.15), -0.22, 0.873, 0.165, 0.16, 0.476, 0.16, sign * 0.09);
-        oval(accent, sign * (width + 0.18), -0.289, 1.168, 0.165, 0.161, 0.065);
-        oval(wink ? rubber : yellow, sign * (width + 0.17), -0.33, 1.385, 0.154, 0.132, 0.225);
-        oval(wink ? rubber : yellow, sign * (width + 0.054), -0.32, 1.35, 0.095, 0.09, 0.13);
-      }
-      block(steel, 0, 0.55, 0.843, 0.244, 0.229, 0.15);
-      block(rubber, 0, 0.55, 0.933, 0.405, 0.123, 0.115);
-      oval(rubber, 0, 0, -0.493, width * 0.99, 0.403, 0.13);
-    });
-    const legs = [];
-    for (const sign of [-1, 1]) {
-      const hip = joint(body, 'Hip', sign * 0.275, 0, -0.614);
-      const knee = joint(hip, 'Knee', 0, 0, -0.99);
-      const ankle = joint(knee, 'Ankle', 0, 0, -0.914);
-      build(hip, (oval) => {
-        oval(suit, 0, 0, -0.46, 0.235, 0.21, 0.675);
-        oval(seam, 0, -0.075, -0.923, 0.21, 0.165, 0.226);
+    const sprite = divers[i];
+    const texture = new T.CanvasTexture(canvas);
+    texture.generateMipmaps = false;
+    texture.minFilter = texture.magFilter = T.LinearFilter;
+    sprite.material.map = texture;
+    ctx.scale(0.5, 0.5);
+    ctx.translate(canvas.width - a.center[0], canvas.height - a.center[1]);
+    function draw(kick, rise) {
+      ctx.clearRect(-200, -200, 2000, 1600);
+      fins.forEach(([x, y, path], j) => {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate((j ? 1 : -1) * kick);
+        ctx.translate(-x, -y);
+        clip(path);
+        ctx.restore();
       });
-      build(knee, (oval) => {
-        oval(suit, 0, 0, -0.4, 0.187, 0.183, 0.571);
-        oval(rubber, 0, 0, -0.858, 0.165, 0.168, 0.223);
-      });
-      build(ankle, (oval, block) => {
-        const fin = wink ? red : white;
-        oval(rubber, 0, 0, -0.128, 0.18, 0.119, 0.324);
-        block(fin, 0, -0.017, -0.79, 0.52, 0.076, 1.32);
-        for (const edge of [-1, 1]) block(rubber, edge * 0.25, 0.004, -0.79, 0.047, 0.102, 1.35);
-        if (wink) block(white, 0, -0.017, -1.006, 0.493, 0.087, 0.179, 0, 0.59);
-        else block(0xc1dbdc, 0, 0.026, -0.909, 0.038, 0.023, 0.883);
-      });
-      legs.push({ sign, hip, knee, ankle });
+      clip(body);
+      // Lift a bubble from the same plate, outside each face.
+      for (let j = 0; j < 3; j++) {
+        const phase = (rise + j / 3) % 1,
+          r = 9 + phase * 12;
+        const x = a.air[0] + Math.sin(phase * 8) * 12,
+          y = a.air[1] - phase * 93;
+        ctx.save();
+        ctx.globalAlpha = Math.min(1, phase * 10, (1 - phase) * 6);
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, 2 * Math.PI);
+        ctx.clip();
+        ctx.drawImage(image, 603, 138, 37, 37, x - r, y - r, r * 2, r * 2);
+        ctx.restore();
+      }
+      texture.needsUpdate = true;
     }
-    const breath = joint(body, 'Exhale', side * 0.51, 0, 1.53);
-    build(breath, (oval) => {
-      for (let i = 0; i < 5; i++) {
-        const r = 0.036 + 0.014 * i;
-        oval(0x9be6ee, 0.1 * Math.sin(i * 4), i * 0.17, 0.07 * Math.cos(i), r, r, r);
+    draw(0, 0);
+    try {
+      ctx.getImageData(0, 0, 1, 1);
+    } catch {
+      if (!overlay) {
+        overlay = document.createElement('canvas');
+        overlay.className = 'swim-overlay';
+        overlay.setAttribute('aria-hidden', 'true');
       }
-    });
-    poses.push((t) => {
-      const cycle = t * 2 * Math.PI;
-      const kick = cycle * (wink ? 29 : 32) + (wink ? 1.4 : 0);
-      body.position.y = 0.069 * Math.sin(kick * 0.5);
-      body.rotation.set(-0.14 + 0.03 * Math.sin(kick), -side * 0.13, side * 0.057 * Math.cos(kick * 0.5));
-      head.rotation.set(
-        -0.39,
-        -side * (0.09 + 0.31 * Math.pow(Math.max(0, Math.cos(5 * cycle)), 4)),
-        side * 0.07,
-      );
-      legs.forEach(({ sign, hip, knee, ankle }) => {
-        hip.rotation.set(-0.17 + sign * 0.23 * Math.sin(kick), -sign * 0.19, 0);
-        knee.rotation.x = 0.51 + sign * 0.29 * Math.sin(kick - 0.9);
-        ankle.rotation.set(-0.21 + sign * 0.17 * Math.sin(kick - 1.7), -sign * 0.087, 0);
-      });
-      const rise = (t * (wink ? 14 : 12) + (wink ? 0.26 : 0.06)) % 1;
-      breath.position.y = rise * 2.1;
-      breath.position.x = side * (0.51 + 0.19 * Math.sin(rise * 5));
-      breath.scale.setScalar(Math.min(1, rise * 10, (1 - rise) * 7));
-    });
-    return body;
-  }
-  const bubbles = diver(false),
-    wink = diver(true);
-  // World coordinates are feet above the scene datum. Turn with the route
-  // while staying in horizontal trim. The observer sees only Wink in diver view.
+      sprite.material.visible = false;
+    }
+    return draw;
+  });
   function place(t, point, forward, diverView) {
     root.position.copy(point);
     root.rotation.y = Math.atan2(forward.x, forward.z);
-    for (const f of poses) f(t);
-    wink.position.x = diverView ? -3.1 : 1.48;
+    divers.forEach((sprite, i) => {
+      const kick = 0.095 * Math.sin(t * 2 * Math.PI * (i ? 29 : 32) + (i ? 1.4 : 0));
+      const rise = (t * (i ? 14 : 12) + (i ? 0.26 : 0.06)) % 1;
+      sprite.userData.kick = kick;
+      sprite.position.y = 0.12 * Math.sin(t * 2 * Math.PI * (i ? 13 : 11));
+      paints[i]?.(kick, rise);
+    });
+    bubbles.position.x = -1.4;
+    wink.position.x = diverView ? -3.1 : 1.4;
     wink.position.z = diverView ? 4 : 0;
   }
-  // Keep the lens under the surface while looking back at both faces.
   function lens(waterY) {
     const lift = Math.min(3.8, waterY - root.position.y - 0.5);
-    return vec(0.42, lift, 4.8).applyQuaternion(root.quaternion).add(root.position);
+    return new T.Vector3(0.42, lift, 4.8).applyQuaternion(root.quaternion).add(root.position);
   }
-  return { root, bubbles, wink, place, lens };
+  function portrait(face, right) {
+    const c = face.getContext('2d');
+    if (!c) return;
+    const cel = divers[Number(right)].material.map.image;
+    c.clearRect(0, 0, face.width, face.height);
+    c.drawImage(cel, 0, 0, face.width, face.height);
+  }
+  function project(camera, canvas, terrain, wreck, night) {
+    if (!overlay) return;
+    const w = canvas.width,
+      h = canvas.height;
+    if (overlay.width !== w || overlay.height !== h) {
+      overlay.width = w;
+      overlay.height = h;
+    }
+    const ctx = overlay.getContext('2d');
+    ctx.clearRect(0, 0, w, h);
+    if (!root.visible) return;
+    overlay.style.filter = canvas.style.filter || (night ? 'brightness(.65)' : '');
+    const eye = camera.position;
+    for (const sprite of divers) {
+      if (!sprite.visible) continue;
+      const point = sprite.getWorldPosition(new T.Vector3());
+      const ndc = point.clone().project(camera);
+      if (Math.abs(ndc.z) > 1) continue;
+      const ray = point.clone().sub(eye),
+        length = ray.length();
+      ray.normalize();
+      if (wreck.visible && new T.Raycaster(eye, ray, 0, length).intersectObject(wreck, true).length) continue;
+      let hidden = false;
+      for (let d = 1; d < length; d += 2) {
+        if (eye.y + ray.y * d < terrain(eye.x + ray.x * d, eye.z + ray.z * d)) {
+          hidden = true;
+          break;
+        }
+      }
+      if (hidden) continue;
+      const scale =
+        (h * camera.projectionMatrix.elements[5]) / (-2 * point.applyMatrix4(camera.matrixWorldInverse).z);
+      const dx = scale * sprite.scale.x,
+        dy = scale * sprite.scale.y;
+      ctx.drawImage(
+        sprite.material.map.image,
+        ((1 + ndc.x) * w - dx) / 2,
+        ((1 - ndc.y) * h - dy) / 2,
+        dx,
+        dy,
+      );
+    }
+  }
+  return { root, bubbles, wink, place, lens, portrait, overlay, project };
 };

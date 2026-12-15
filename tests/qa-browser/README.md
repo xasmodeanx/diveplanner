@@ -81,3 +81,5 @@ done
 ## Historical suite
 
 The [containment replay](containment/QA_PLAN.md) explicitly reads the HTML from checkpoint `141ddd5` via Git. It requires that commit locally. The two static checks or all eleven historical checks describe that build alone. Do not run them as a substitute for the active tests.
+
+- V46 opens **From the cars to the cove** on a phone. Recognize the bend and inlet, compare the surface to the paired view and look for a catfish. Exercise each wheel view, a miss, a return without revealing, a direct reveal and a successful find. Confirm the exact paused frame on return. Test reduced motion and an actual intermediate glide frame. Interrupt sound startup with a cancellation. Exercise Escape, context loss, a missing journey, large text and landscape access. Check the portrait and large-screen images and listen on physical devices before release.

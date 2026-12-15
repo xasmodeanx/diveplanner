@@ -172,6 +172,7 @@ test('V17 static assets and scripts are local and parse independently', () => {
     'src/app.js',
     'src/scene.js',
     'src/crew.js',
+    'src/journey.js',
     'src/site.js',
     'src/outing.js',
     'vendor/icons.js',
@@ -452,31 +453,25 @@ test('V45 remembered daylight is bounded, monotonic and separate from route dept
   assert.ok(Math.abs(deepest(reference) - 44.41) < 0.01);
   assert.ok(deepest(max) < 57);
 });
-test('V44 two articulated swimmers have independent kicks and repeatable poses', () => {
+test('V44 original art stays identical and both fin pivots repeat on seek', () => {
+  const { createHash } = require('node:crypto');
+  const hash = (name) =>
+    createHash('sha256')
+      .update(fs.readFileSync(path.join(__dirname, '../assets/' + name + '.webp')))
+      .digest('hex');
+  assert.equal(hash('buddies'), 'dd7d38cb4770c6167b513cab435e0963ecb0b1d6865feb0bbf47183dace0cb3c');
+  assert.equal(hash('bubbles'), '708fd6dd8cb6aeca06d5873565cc5c2b3e022aad37a284ac20b7c8466a2c5117');
   const T = require('../vendor/three.min.js');
   require('../src/crew.js');
   const crew = createSwimPair(T);
-  const { root, bubbles, wink } = crew;
   function sample(t) {
     crew.place(t, new T.Vector3(), new T.Vector3(0, 0, 1), false);
-    root.updateMatrixWorld(true);
-    return [bubbles, wink].map((diver) => {
-      const ankles = [];
-      diver.traverse((o) => {
-        if (o.name === 'Ankle') ankles.push(o.getWorldPosition(new T.Vector3()));
-      });
-      assert.equal(ankles.length, 2);
-      return ankles;
-    });
+    return [crew.bubbles, crew.wink].map((sprite) => sprite.userData.kick);
   }
-  const first = sample(0),
+  const start = sample(0),
     next = sample(0.008);
-  for (let i = 0; i < 2; i++) {
-    const offsets = next[i].map((p, j) => p.y - first[i][j].y);
-    assert.ok(offsets[0] * offsets[1] < 0);
-  }
-  assert.notEqual(next[0][0].y, next[1][0].y);
-  assert.deepEqual(sample(0), first);
+  assert.ok(start[0] < next[0] && start[1] > next[1]);
+  assert.deepEqual(sample(0), start);
 });
 test('V44 paired camera and both swimmer placements clear the sampled lakebed', () => {
   const T = require('../vendor/three.min.js');
@@ -498,16 +493,37 @@ test('V44 paired camera and both swimmer placements clear the sampled lakebed', 
         crew.root.updateMatrixWorld(true);
         if (!solo) check(crew.lens(pool - origin));
         for (const diver of solo ? [crew.wink] : [crew.bubbles, crew.wink]) {
-          diver.traverse((obj) => {
-            if (!obj.isMesh || obj.parent.name === 'Exhale') return;
-            if (!obj.geometry.boundingBox) obj.geometry.computeBoundingBox();
-            const { min, max } = obj.geometry.boundingBox;
-            for (const x of [min.x, max.x])
-              for (const y of [min.y, max.y])
-                for (const z of [min.z, max.z]) check(corner.set(x, y, z).applyMatrix4(obj.matrixWorld));
-          });
+          assert.ok(diver.isSprite);
+          // Sample two rings beyond the corners of the camera-facing sprite.
+          const center = diver.getWorldPosition(new T.Vector3());
+          const radius = Math.hypot(diver.scale.x, diver.scale.y) / 2;
+          for (const sign of [-1, 1])
+            for (let k = 0; k < 8; k++) {
+              const theta = (k * Math.PI) / 4;
+              check(
+                corner.set(radius * Math.cos(theta), sign * radius, radius * Math.sin(theta)).add(center),
+              );
+            }
         }
       }
     }
+  }
+});
+test('V46 scenic lenses and glides clear sampled terrain over changing water', () => {
+  require('../src/journey.js');
+  for (const level of [Site.level.min, Site.level.reference, Site.level.max]) {
+    const height = level - Site.level.origin;
+    const shots = visitShots(geography.landmarks(terrain, Site, level), terrain, height);
+    function above([x, y, z]) {
+      assert.ok(y > terrain.surface(x, z) + 0.25);
+    }
+    for (const [i, shot] of shots.entries()) {
+      if (i === 6) for (const frame of shot) above(frame[0]);
+      else above(shot[0]);
+      if (![1, 2, 3, 5].includes(i)) continue;
+      const from = shots[i - 1][0];
+      for (let j = 0; j <= 200; j++) above(from.map((v, k) => v + ((shot[0][k] - v) * j) / 200));
+    }
+    assert.ok(shots[2][0][1] > height && shots[3][0][1] < height);
   }
 });

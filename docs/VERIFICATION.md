@@ -6,7 +6,17 @@ Branch review of the Juniper Breaks rewrite, 14 December 2026. See the [design a
 
 **Hold release.** Local regression tests cover the earlier duplicate-write and draft failures. Physical clipboard behavior, guide and guest review, field evidence and operational sign-off remain open. Use synthetic invitations only.
 
-### Phase 5 · First swim
+### Phase 5 · From the cars to the cove
+
+All 22 domain checks and 69 distinct Chrome scenarios passed. Two timed out during a longer batch and passed on isolated replay with the same timeouts. Firefox exercised site, lighting, draft and invitation paths. Direct local files used projected art in Chrome. The standalone preview used textures.
+
+The mobile map used to shrink while the visit borrowed its canvas, triggering a reset of manual zoom on return. Limit the compact fallback to an unavailable scene. Recheck a changed zoom before entry and the same visible framing afterward.
+
+**V44.** The owner preferred pixel identities over solid models. The old joint test would reject an intended visual change and the old mesh-only loop would silently pass without testing any sprites. Require both original artwork hashes, distinct fin movements and repeatable poses on seek. Sample two rings outside each card and the paired lens at 1,001 cursor positions on three waterlines. Retain the visibility, paused swim, lighting, layer, interruption and missing-character cases.
+
+**V46.** Sample each scenic lens and 201 points along each of four glides at three waterlines. Compare actual views and direct, missed and successful discoveries. Test a zoomed return, large text, voice attribution, sound switching, rapid interruption, missing graphics, landscape and keyboard access. Slow screenshot capture can skip an entire glide. Compare successive WebGL frames during motion as well as settled phone captures. Captures cannot establish physical phone performance, comfort, sound level or guest comprehension.
+
+### Phase 5 · First swim (earlier solid models)
 
 Node 24 passed all 21 domain checks. Chrome 159 passed 62 scenarios across six groups with no skips. Firefox 162 passed its existing local scene, water, draft and invitation checks. Physical phones and actual guest review remain open.
 

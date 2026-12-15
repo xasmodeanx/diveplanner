@@ -831,7 +831,7 @@ label.check {
   #welcome h1 {
     font-size: 2rem;
   }
-  #viewer:not(:has(canvas)) {
+  body:not(.ready) #viewer {
     max-height: 230px;
   }
   #fallback img {
@@ -1619,4 +1619,110 @@ body:not(.interactive) aside {
   text-transform: none;
   letter-spacing: 0;
   color: var(--quiet);
+}
+#trip-open {
+  margin-top: 0.75rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+#outing-trip {
+  width: min(920px, 100% - 1rem);
+  max-height: calc(100dvh - 1rem);
+  border: 1px solid var(--line);
+}
+.trip-bar,
+.trip-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.trip-bar {
+  padding: 0.45rem 1rem;
+}
+.trip-bar small {
+  margin-right: auto;
+}
+.trip-story {
+  padding: 1rem 1.25rem 1.2rem;
+}
+.trip-story h2 {
+  margin: 0;
+}
+.trip-story p {
+  margin: 0.5rem 0;
+}
+.trip-actions {
+  margin-top: 0.8rem;
+}
+#trip-frame {
+  position: relative;
+  height: clamp(185px, 50dvh, 500px);
+  background: #093843;
+  overflow: hidden;
+}
+#trip-frame canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+#trip-speaker,
+#trip-result {
+  color: var(--sea);
+}
+@media (max-width: 520px) {
+  .trip-bar {
+    padding: 0.3rem 0.6rem;
+    gap: 0.2rem;
+  }
+  .trip-bar small {
+    font-size: 0.68rem;
+  }
+  .trip-story {
+    padding: 0.8rem;
+  }
+  #trip-frame {
+    height: clamp(180px, 41dvh, 360px);
+  }
+}
+@media (max-height: 530px) and (min-width: 620px) {
+  #outing-trip[open] {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .trip-bar {
+    grid-column: 1/-1;
+  }
+  #trip-frame {
+    height: calc(100dvh - 90px);
+    position: sticky;
+    top: 0;
+  }
+  .trip-story {
+    padding: 0.6rem;
+  }
+}
+
+#trip-face {
+  float: left;
+  image-rendering: pixelated;
+  width: 48px;
+  height: 56px;
+  margin: 0 0.55rem 0.25rem 0;
+}
+.trip-actions {
+  clear: both;
+  padding-top: 0.4rem;
+}
+.trip-story h2:focus {
+  outline: none;
+}
+
+.swim-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
