@@ -87,3 +87,5 @@ The [containment replay](containment/QA_PLAN.md) explicitly reads the HTML from 
 - V47 compares private pressure differences on a phone without WebGL and in an offline proposal. Use different original units, an unfinished entry, a reversed pair and a tiny positive difference. Check recalculation on restore and on proposal replacement, then inspect the actual saved files, proposed fields and briefing for derived values.
 
 For V48–51 include a saved guide via PORTABLE. Keep invitation text, invitation file, private backup and log downloads in temporary storage. Chrome can print [the shore exercise](../../docs/shore.html) to two letter pages. Give a guest only page one. Use fictional copies throughout.
+
+V52 needs Python 3 on PATH and a temporary directory. The intercepted project origin serves only the verified inventory. Clipboard access is disabled. Nothing is uploaded. See [local release rehearsal](../../docs/RELEASE.md).

@@ -177,3 +177,8 @@ Work through the entire workflow before releasing operational guidance. Restore 
 ### Phase 8A · Overlapping invitation actions
 
 - [x] Distinguish a delayed link result from the file under review, including two editions of the same outing. Clear a hidden manual selection and allow retry.
+
+### Phase 10 · Local release rehearsal
+
+- [x] Prepare an allowlisted application, manifest and standalone interruption notice. Rehearse the Pages subpath, old parameters, an interrupted visit and recovery with local files.
+- [ ] Reconcile the actual publishing source with the package, retain a verified rollback target and complete all [release gates](docs/VERIFICATION.md). Obtain approval for the exact revision and delivery path before any live change.

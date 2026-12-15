@@ -1,0 +1,34 @@
+# Local release rehearsal
+
+The Pages source can publish a merge to main. Keep that source unchanged during development. This recipe prepares local artifacts only. A package is neither a deployment nor an operational approval.
+
+## Prepare two independent copies
+
+Use a clean checkout of the exact proposed commit. Record the commit and tree IDs, dependency versions and licenses, and build tools. Use an unused path outside the project for each build.
+
+```sh
+work=$(mktemp -d)
+python3 tools/stage.py "$work/review"
+python3 tools/stage.py "$work/review" --check
+python3 tools/portable.py "$work/Juniper.html"
+node tests/domain.test.cjs
+PORTABLE="$work/Juniper.html" node tests/qa-browser/outing.cjs
+```
+
+Follow the [browser instructions](../tests/qa-browser/README.md) for prerequisites, Firefox and captures. Repeat from a separate clean copy. Compare manifest and portable file bytes. Retain the exact previous approved package separately with its own manifest, usage rights and deployment record. Compare each package to its own reviewed sources. Regenerate in a new directory on any failure. The manifest detects differences. It cannot establish origin or approval.
+
+- `site/` contains only the explicit application inventory and licenses. Recheck paths, versions and rights whenever sources change.
+- `hold/` is a self-contained interruption notice. It reads no invitation, makes no claim about trip status and includes no third-party resources.
+- `manifest.json` identifies both sets of bytes. Keep it with the review. Check all files, including additions, against the exact build with `--check`.
+
+## Exercise and decide
+
+V52 intercepts a fictional origin at the project subpath. Test a new arrival, link round trip, interruption notice, already-open tab, legacy parameters and cancellation on return. Separately rehearse the previous package in a fresh context. Test saved HTML without a connection. An open tab and a downloaded file can outlive a rollback.
+
+Before any real change, compare the live Pages source and access settings with the intended inventory. The existing branch-root configuration can serve files outside `site/`. Staging here does **not** change that configuration. Resolve the publishing layout, cache and upgrade behavior and external exposure before approval. Complete the [release gates](VERIFICATION.md). Obtain a separate decision for the exact revision, publication method, verification window, fallback and person responsible.
+
+After approval, verify the published path and actual delivered bytes from clean and returning browsers. Check dated invitations, old links, assets and offline download behavior. Stop distribution for stale or conflicting outings, exposed information, broken briefing controls, misleading limits or inaccessible core tasks.
+
+## Recover
+
+Use the approved change path to restore the previous verified package or the holding page when the previous application is unsuitable. Preserve history and incoming edits. Never assume the historical planner is a safe fallback. Recheck delivered content, old client caches and both fresh and already-open tabs. Communicate any affected outing directly through its organizer. Record timing, mismatches and resolution. Review the cause and repeat affected tests before restoring service.

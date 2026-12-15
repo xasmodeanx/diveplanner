@@ -1,0 +1,80 @@
+"""Build or check an isolated static site and a holding page. No publication."""
+from hashlib import sha256
+from pathlib import Path
+import argparse
+import json
+import os
+
+ROOT = Path(__file__).resolve().parents[1]
+# Review additions here. No recursive copy, source maps, local files or test data.
+FILES = (
+    "index.html", "style.css", "LICENSE",
+    *(f"src/{name}.js" for name in (
+        "app", "crew", "field", "geography", "grid", "journey", "lake",
+        "outing", "scene", "scenery", "session", "shore", "site", "terrain",
+        "worksheet", "wreck",
+    )),
+    "assets/buddies.webp", "assets/bubbles.webp", "assets/field.svg",
+    "assets/flag.svg", "assets/lake.svg",
+    "vendor/OrbitControls.js", "vendor/icons.js", "vendor/three.min.js",
+    "vendor/three-LICENSE.txt", "vendor/lucide-LICENSE.txt",
+)
+
+
+def inputs():
+    paths = {f"site/{name}": ROOT / name for name in FILES}
+    paths["hold/index.html"] = ROOT / "tools" / "hold.html"
+    for path in paths.values():
+        if path.resolve() != path or not path.is_file():
+            raise ValueError(f"Expected a regular source file at {path}")
+    return paths
+
+
+def stage(folder, check):
+    """Compare package bytes with this exact checkout, including file names."""
+    resolved = folder.resolve()
+    folder = Path(os.path.abspath(folder))
+    if resolved != folder or folder == ROOT or ROOT in folder.parents:
+        raise ValueError("Use a fresh directory outside the project without symbolic links")
+    paths = inputs()
+    if not check:
+        folder.mkdir(mode=0o700)
+    elif not folder.is_dir():
+        raise ValueError("Missing stage")
+    files = {name: path.read_bytes() for name, path in paths.items()}
+    manifest = {name: sha256(data).hexdigest() for name, data in files.items()}
+    files["manifest.json"] = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()
+    if not check:
+        for name, data in files.items():
+            target = folder / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with target.open("xb") as handle:
+                handle.write(data)
+    expected = set(files)
+    for name in files:
+        expected.update(d.as_posix() for d in Path(name).parents if d != Path("."))
+    actual = set()
+    for path in folder.rglob("*"):
+        name = path.relative_to(folder).as_posix()
+        if path.is_symlink() or name not in expected:
+            raise ValueError(f"Unexpected path {name}")
+        if name in files:
+            if not path.is_file() or path.read_bytes() != files[name]:
+                raise ValueError(f"Changed file {name}")
+        elif not path.is_dir():
+            raise ValueError(f"Expected directory {name}")
+        actual.add(name)
+    if actual != expected:
+        raise ValueError(f"Missing paths {sorted(expected - actual)}")
+    print("Verified static package", sha256(files["manifest.json"]).hexdigest())
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("--check", action="store_true", help="read-only comparison")
+    args = parser.parse_args()
+    try:
+        stage(args.folder, args.check)
+    except (OSError, ValueError) as error:
+        parser.error(str(error))

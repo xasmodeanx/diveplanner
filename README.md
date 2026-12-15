@@ -32,6 +32,7 @@ A local file offers text exports instead of web links. For a self-contained offl
 - [Verification evidence, protections and release gates](docs/VERIFICATION.md)
 - [Writing and copy review](docs/VOICE.md)
 - [Browser replay](tests/qa-browser/README.md)
+- [Local release and rollback rehearsal](docs/RELEASE.md)
 - [Full capability roadmap](ROADMAP.md)
 
 The hosted page loads optional graphics with native JavaScript imports. A classic script path keeps local files usable without a server or a build step. See [survey attribution and model limits](docs/TERRAIN.md). The included Three.js r128 and matching OrbitControls are the same bytes as the checkpoint's integrity-pinned scripts. See [Three.js license](vendor/three-LICENSE.txt). Selected Lucide 1.8.0 paths are bundled with their [license](vendor/lucide-LICENSE.txt). The lake artwork is an original illustration. See [project license](LICENSE).

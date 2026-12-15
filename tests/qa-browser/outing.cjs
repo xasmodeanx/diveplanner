@@ -2503,3 +2503,87 @@ test('V50 distinguish a delayed copy while reviewing another file for the same o
   await p.waitForSelector('#manual');
   assert.deepEqual(O.decode(new URL(await p.inputValue('#url')).hash), received);
 });
+
+test('V52 isolated Pages project path, holding page and return', async (t) => {
+  const { mkdtempSync, rmSync, writeFileSync, symlinkSync, unlinkSync } = require('node:fs');
+  const { spawnSync } = require('node:child_process');
+  const dir = mkdtempSync(join(require('node:os').tmpdir(), 'cove-'));
+  t.after(() => rmSync(dir, { force: true, recursive: true }));
+  const bundle = dir + '/../' + require('node:path').basename(dir) + '/bundle';
+  function stage(...args) {
+    const result = spawnSync('python3', [join(root, 'tools/stage.py'), bundle, ...args], {
+      encoding: 'utf8',
+    });
+    assert.equal(result.error, undefined);
+    return result;
+  }
+  const first = stage();
+  assert.equal(first.status, 0, first.stderr);
+  console.log(first.stdout.trim());
+  assert.notEqual(stage().status, 0);
+  const extra = join(bundle, 'site', 'old.js');
+  writeFileSync(extra, 'outdated');
+  assert.match(stage('--check').stderr, /Unexpected/);
+  unlinkSync(extra);
+  symlinkSync('index.html', extra);
+  assert.match(stage('--check').stderr, /Unexpected/);
+  unlinkSync(extra);
+  const css = join(bundle, 'site', 'style.css'),
+    original = readFileSync(css);
+  writeFileSync(css, 'changed');
+  assert.match(stage('--check').stderr, /Changed file/);
+  writeFileSync(css, original);
+  assert.equal(stage('--check').status, 0);
+
+  const manifest = JSON.parse(readFileSync(join(bundle, 'manifest.json')));
+  const prefix = 'https://lake.invalid/diveplanner/';
+  const context = await browser.newContext({
+    reducedMotion: 'reduce',
+    viewport: { width: 390, height: 844 },
+  });
+  t.after(() => context.close());
+  const rejected = [],
+    errors = [];
+  let source = 'site';
+  await context.route('**/*', async (route) => {
+    const url = route.request().url().split(/[?#]/)[0];
+    const name = source + '/' + (url.slice(prefix.length) || 'index.html');
+    if (!url.startsWith(prefix) || !Object.hasOwn(manifest, name)) {
+      rejected.push(url);
+      return route.abort();
+    }
+    return route.fulfill({ path: join(bundle, name) });
+  });
+  await context.addInitScript(() =>
+    Object.defineProperty(navigator, 'clipboard', { value: null, configurable: true }),
+  );
+  const p = await context.newPage();
+  p.setDefaultTimeout(25000);
+  p.on('pageerror', (e) => errors.push(e.message));
+  await p.goto(prefix + hash);
+  await p.waitForSelector('body.ready');
+  assert.match(await p.innerText('#arrival'), /Bay A/);
+  await dismiss(p);
+  await p.click('#share');
+  await p.click('#copyLink');
+  assert.equal(await p.inputValue('#url'), prefix + hash);
+  await p.click('#close');
+  const existing = p;
+  source = 'hold';
+  const fresh = await context.newPage();
+  await fresh.goto(prefix + hash);
+  assert.match(await fresh.innerText('body'), /guide is unavailable/);
+  assert.doesNotMatch(await fresh.innerText('body'), /ABC123|Bay A/);
+  if (process.env.CAPTURES) await fresh.screenshot({ path: join(process.env.CAPTURES, 'holding.png') });
+  assert.match(await existing.innerText('#received'), /ABC123/);
+  source = 'site';
+  await fresh.goto(prefix + '?depth=60&first=Sample');
+  await fresh.waitForSelector('#link-error');
+  assert.equal(fresh.url(), prefix);
+  await fresh.goto(prefix + 'index.html' + O.encode({ ...received, status: 'Canceled' }));
+  await fresh.waitForSelector('#arrival');
+  assert.match(await fresh.innerText('#arrival'), /canceled/);
+  assert.equal(await fresh.isVisible('#copyGroup'), false);
+  assert.deepEqual(rejected, []);
+  assert.deepEqual(errors, []);
+});

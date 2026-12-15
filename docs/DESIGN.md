@@ -161,3 +161,7 @@ A guest with a saved guide can open and compare a dated invitation without a con
 A guide can enlarge the prompts without losing the current card or exposing private work. The reading size belongs to this page only. Testers can give a first-time guest just the first page of the [shore exercise](shore.html) and record the guest’s first interpretation before prompting. Browser layout checks support a physical trial. V51 cannot supply human acceptance.
 
 **JB-050 · Copy visibility.** File review is a separate view even when the active group remains selected. A delayed copy result must identify the actual edition by issue time and offer manual selection only while that edition is visible. See the V50 overlap case.
+
+### JB-052 · Isolate delivery and rehearse interruption (S1, S6)
+
+A maintainer can reproduce an exact application inventory, detect stale files, and show an interruption notice without asserting an outing status. The local staging tool takes a fresh external folder, emits allowlisted static files, licenses, a separate holding page and a SHA-256 manifest. Check mode compares all names and bytes against current sources, without writes. A failed preparation is disposable. V52 tests the nested path with local interception. See [release rehearsal](RELEASE.md).
