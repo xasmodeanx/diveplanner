@@ -14,7 +14,9 @@ PORTABLE="$work/Juniper.html" node tests/qa-browser/outing.cjs
 python3 tests/qa-browser/firefox.py
 ```
 
-Chrome loads local files intercepted at an invented origin. The optional portable test uses an offline context. Firefox opens a local file and reports whether it exercised 3D or the text fallback.
+Chrome loads local files intercepted at an invented origin. The optional portable test uses an offline context. Firefox opens a local file and reports whether it exercised 3D or the text fallback. For a graphics run require the visible diver, overview, return, night and lake verification message. A zero exit alone can mean the browser used the text fallback.
+
+The active scene tests disable ambient motion, measure central image changes, test reset and verify the sample cursor and personal quantities. The Chromium suite checks selected dark-mode text contrast and control positions. Manually inspect the saved captures in both palettes. Real zoom, assistive technology and physical phones need separate review. The regular Chromium suite forces manual copy fallback. It cannot validate concurrent system clipboard writes. See the [known failure and V27 replay criteria](../../docs/VERIFICATION.md).
 
 - Send a partial invitation, a changed proposal and a cancellation. Check optional fields, exact preview, forwarding, clipboard fallback, offline copy and independent edits. Reject an update while the welcome is still open. Reject a bad fragment inside an active dialog.
 - Rehearse with and without a sweep. Read the returned, shortened and canceled cases aloud. Verify no assumed sightings, scores, equipment readiness, dive approval or invented participant details. Test actual missing input paths, including conflicting pressures and a zero elevation.

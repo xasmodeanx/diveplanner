@@ -68,7 +68,12 @@ async function open(
     }
     const name = u.slice(base.length).split('?')[0] || 'index.html';
     if (name === missing) return route.abort();
-    if (hold && name === 'vendor/three.min.js') await wait;
+    if (hold && name === (hold === true ? 'vendor/three.min.js' : hold)) await wait;
+    if (missing === 'corrupt' && name === 'src/grid.js')
+      return route.fulfill({
+        contentType: 'text/javascript',
+        body: 'globalThis.JuniperGrid = {};',
+      });
     return route.fulfill({ path: join(root, name) });
   });
   if (missing === 'webgl')
@@ -158,6 +163,7 @@ test('V01–05 V13 V18 V24 send, revise, cancel, save and reject updates', async
 test('V02–04 V15 V16 V19 changed and canceled edition keeps an independent draft', async (t) => {
   const p = await open(t, { url: hash, missing: 'webgl', phone: true });
   assert.match(await p.innerText('#arrival'), /Look for the wheels/);
+  await contrast(p, '#arrival p');
   await p.snap('welcome-guest');
   p.once('dialog', (d) => d.dismiss());
   await p.evaluate((h) => (location.hash = h), O.encode({ ...received, status: 'Changed', meet: 'Bay B' }));
@@ -189,6 +195,7 @@ test('V02–04 V15 V16 V19 changed and canceled edition keeps an independent dra
   assert.equal(await p.inputValue('#during'), 'My note');
   assert.match(await p.innerText('#spoken'), /canceled/);
   assert.doesNotMatch(await p.innerText('#spoken'), /Welcome to|Before entering|13.9/);
+  await contrast(p, '#spoken article p');
   await p.snap('canceled');
   const [privateFile] = await Promise.all([p.waitForEvent('download'), p.click('#saveNotes')]);
   const notes = readFileSync(await privateFile.path(), 'utf8');
@@ -203,6 +210,7 @@ test('V02–04 V15 V16 V19 changed and canceled edition keeps an independent dra
 test('V06 V08–11 V17 V20 pause, inspect, change views, resume and lose context', async (t) => {
   const p = await open(t);
   await p.waitForSelector('body.ready');
+  await contrast(p, '#limits p');
   await p.snap('welcome');
   await p.keyboard.press('Enter');
   await p.waitForSelector('#welcome', { state: 'hidden' });
@@ -261,7 +269,12 @@ test('V06 V08 V20 phone walkthrough and debrief at narrow widths', async (t) => 
   await p.waitForSelector('body.ready');
   await p.tap('#enter');
   await p.waitForTimeout(400);
+  assert.ok(await p.isVisible('#pins button:last-child'), 'wreck pin in portrait');
   await p.snap('phone');
+  await p.tap('#layers');
+  await p.locator('#pool').press('Home');
+  await p.tap('#pool-reset');
+  await p.tap('#layers');
   await p.tap('#stops button:nth-child(5)');
   await p.tap('#jump');
   await p.waitForTimeout(400);
@@ -279,7 +292,18 @@ test('V06 V08 V20 phone walkthrough and debrief at narrow widths', async (t) => 
     }
   }
 });
-for (const missing of ['vendor/three.min.js', 'vendor/OrbitControls.js', 'src/scene.js', 'webgl']) {
+for (const missing of [
+  'vendor/three.min.js',
+  'vendor/OrbitControls.js',
+  'src/scene.js',
+  'src/grid.js',
+  'src/terrain.js',
+  'src/scenery.js',
+  'src/wreck.js',
+  'src/lake.js',
+  'corrupt',
+  'webgl',
+]) {
   test('V13 V17 V19 legacy link and ' + missing + ' failure', async (t) => {
     const p = await open(t, { missing, url: '#depth=65&first=TestMarker' });
     assert.ok(await p.isVisible('#link-error'));
@@ -357,4 +381,214 @@ if (process.env.PORTABLE)
     await p.click('#received');
     assert.ok(await p.isHidden('#copyLink'));
     assert.ok(await p.isVisible('#saveEdition'));
+  });
+
+async function contrast(p, selector) {
+  const ratio = await p
+    .locator(selector)
+    .first()
+    .evaluate((node) => {
+      const lum = (color) => {
+        const rgb = color
+          .match(/\d+/g)
+          .slice(0, 3)
+          .map(Number)
+          .map((value) => {
+            const c = value / 255;
+            return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+          });
+        return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+      };
+      let panel = node;
+      while (getComputedStyle(panel).backgroundColor === 'rgba(0, 0, 0, 0)') panel = panel.parentElement;
+      const fg = lum(getComputedStyle(node).color),
+        bg = lum(getComputedStyle(panel).backgroundColor);
+      return (Math.max(fg, bg) + 0.05) / (Math.min(fg, bg) + 0.05);
+    });
+  assert.ok(ratio >= 4.5, selector + ' contrast ' + ratio);
+}
+
+// A fixed central region excludes controls, progress, labels and the cursor.
+// Ambient motion and animation are off. Require both change and restoration.
+async function sampleFrame(p) {
+  await p.mouse.move(0, 0);
+  await p.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))),
+  );
+  const { x, y, width, height } = await p.locator('#map canvas').boundingBox();
+  return p.screenshot({
+    clip: {
+      x: Math.floor(x + width * 0.27),
+      y: Math.floor(y + height * 0.25),
+      width: Math.floor(width * 0.46),
+      height: Math.floor(height * 0.42),
+    },
+  });
+}
+async function views(p) {
+  await p.click('#stops button:nth-child(5)');
+  await p.snap('truck');
+  await p.click('#jump');
+  await p.click('#layers');
+  await p.uncheck('#layer-labels');
+  await p.keyboard.press('Escape');
+  const diver = await sampleFrame(p);
+  assert.ok(diver.length > 5000);
+  await p.click('#perspective');
+  const site = await sampleFrame(p);
+  assert.ok(!site.equals(diver), 'camera must change the image');
+  await p.click('#perspective');
+  assert.ok(diver.equals(await sampleFrame(p)), 'return to the same wreck view');
+  assert.equal(await p.inputValue('#progress'), '535');
+  return diver;
+}
+test('V09–11 V25–26 scene changes, theme isolation and exact reset', async (t) => {
+  const p = await open(t);
+  await dismiss(p);
+  await switchTo(p, 'plan');
+  await p.fill('#depth', '44.3');
+  await switchTo(p, 'explore');
+  await p.waitForSelector('body.ready');
+  const original = await views(p);
+  await p.click('#theme');
+  await p.snap('light');
+  assert.equal(await p.getAttribute('html', 'data-theme'), 'day');
+  assert.ok(original.equals(await sampleFrame(p)));
+  await p.click('#theme');
+  await p.click('#night');
+  assert.ok(!original.equals(await sampleFrame(p)));
+  await p.snap('night');
+  await p.click('#night');
+  assert.ok(original.equals(await sampleFrame(p)));
+  await p.click('#water');
+  const hazy = await sampleFrame(p);
+  assert.ok(!original.equals(hazy));
+  await p.snap('lake');
+  await p.click('#water');
+  const cutaway = await sampleFrame(p);
+  assert.ok(!hazy.equals(cutaway) && !original.equals(cutaway));
+  await p.snap('cutaway');
+  await p.click('#water');
+  assert.ok(original.equals(await sampleFrame(p)));
+  await p.click('#layers');
+  await p.uncheck('#layer-wreck');
+  await p.keyboard.press('Escape');
+  assert.ok(!original.equals(await sampleFrame(p)));
+  await p.snap('survey');
+  await p.click('#layers');
+  await p.check('#layer-wreck');
+  await p.keyboard.press('Escape');
+  assert.ok(original.equals(await sampleFrame(p)));
+  await p.click('#perspective');
+  const start = await sampleFrame(p);
+  const trace = await p.getAttribute('#profile', 'd');
+  await p.click('#layers');
+  await p.locator('#pool').press('Home');
+  await p.keyboard.press('Escape');
+  assert.equal(await p.inputValue('#pool'), '4845');
+  assert.notEqual(trace, await p.getAttribute('#profile', 'd'));
+  const low = await sampleFrame(p);
+  assert.ok(!low.equals(start));
+  await p.snap('low');
+  await p.click('#layers');
+  await p.locator('#pool').press('End');
+  await p.keyboard.press('Escape');
+  assert.equal(await p.inputValue('#pool'), '4870');
+  assert.ok(!low.equals(await sampleFrame(p)));
+  await p.snap('high');
+  await p.click('#layers');
+  await p.click('#pool-reset');
+  await p.keyboard.press('Escape');
+  assert.equal(await p.inputValue('#pool'), '4857.83');
+  assert.equal(await p.getAttribute('#profile', 'd'), trace);
+  assert.ok(start.equals(await sampleFrame(p)));
+  assert.equal(await p.inputValue('#progress'), '535');
+  await switchTo(p, 'plan');
+  assert.equal(await p.inputValue('#depth'), '44.3');
+});
+test('V17 pending survey cannot interrupt editing', async (t) => {
+  const p = await open(t, { hold: 'src/grid.js' });
+  await dismiss(p);
+  await switchTo(p, 'brief');
+  await p.fill('#before', 'Keep this question');
+  p.release();
+  await p.waitForSelector('body.ready');
+  assert.equal(await p.inputValue('#before'), 'Keep this question');
+  assert.ok(await p.isHidden('#welcome'));
+});
+test('V20 short landscape controls remain reachable', async (t) => {
+  const p = await open(t);
+  await dismiss(p);
+  await p.waitForSelector('body.ready');
+  for (const [width, height] of [
+    [844, 390],
+    [915, 412],
+    [1024, 540],
+    [1280, 720],
+  ]) {
+    await p.setViewportSize({ width, height });
+    await p.click('#overview');
+    await sampleFrame(p);
+    await p.snap('landscape-' + width);
+    assert.ok(
+      await p.evaluate(() => {
+        const all = [...document.querySelectorAll('#pins button, .controls > button, #player')].filter(
+          (e) => getComputedStyle(e).visibility === 'visible' && e.offsetWidth,
+        );
+        return all.every((a, i) =>
+          all.slice(i + 1).every((b) => {
+            const x = a.getBoundingClientRect(),
+              y = b.getBoundingClientRect();
+            return x.right <= y.left || x.left >= y.right || x.top >= y.bottom || x.bottom <= y.top;
+          }),
+        );
+      }),
+      'overlap at ' + width,
+    );
+
+    for (const id of [
+      'overview',
+      'water',
+      'night',
+      'layers',
+      'expand',
+      'closer',
+      'farther',
+      'play',
+      'perspective',
+      'progress',
+    ]) {
+      const accessible = await p.locator('#' + id).evaluate((e) => {
+        const b = e.getBoundingClientRect();
+        return e.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2));
+      });
+      assert.ok(accessible, id + ' at ' + width);
+    }
+    await p.click('#layers');
+    await p.locator('#pool').press('End');
+    assert.ok(
+      await p.evaluate(
+        () =>
+          document.getElementById('options').getBoundingClientRect().bottom <=
+          document.getElementById('player').getBoundingClientRect().top,
+      ),
+      'open layers panel at ' + width,
+    );
+    await p.snap('options-' + width);
+    await p.click('#pool-reset');
+    await p.keyboard.press('Escape');
+    await p.click('#expand');
+    await p.click('#layers');
+    await p.uncheck('#layer-wreck');
+    await p.check('#layer-wreck');
+    await p.keyboard.press('Escape');
+    await p.keyboard.press('Escape');
+  }
+});
+if (process.env.PORTABLE)
+  test('V09 V18 portable renders a visible return trip while offline', async (t) => {
+    const p = await open(t, { offline: true });
+    await dismiss(p);
+    await p.waitForSelector('body.ready');
+    await views(p);
   });

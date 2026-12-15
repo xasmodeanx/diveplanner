@@ -4,9 +4,18 @@ Give divers a feel for Lake Pueblo before they arrive. Make it just as easy to p
 
 This is a restoration list for features in [the original planner](https://github.com/xasmodeanx/diveplanner/blob/9f97ccaa758f990cc02738069677ff44100d2b2a/index.html). Items stay open until restored and tested or explicitly retired. The order below is proposed. The current branch is for review. Merging to main can publish the site.
 
-## Now · A guided visit
+## Sequence and exit criteria
 
-Use the [scenarios and requirements](docs/DESIGN.md) to judge alternatives. The feature tables below preserve the original inventory, including legacy presentation ideas. They describe the scope we must reconcile. They do not require the same window layout, algorithms or order of work. Nothing is retired by omission.
+1. **Design and evidence.** Maintain the guest and guide scenarios, requirements, [architecture](docs/DESIGN.md), restoration inventory and [verification gates](docs/VERIFICATION.md). A working feature can still have an open requirement.
+2. **The cove.** Integrate the [2023 survey](docs/TERRAIN.md), moving shoreline, reversible wreck reconstruction, tour, clear water, lake haze, night lighting, two page palettes and offline delivery. Demonstrate visible changes, return to the same point and preservation of personal work. Field accuracy and mobile usability remain separate checks.
+3. **Outing integrity.** Address delayed delivery first. Bind copies, saved editions and spoken actions to an explicit outing. Prove cancellation and replacement under competing operations. Preserve incomplete private drafts, handle late startup and resolve unit re-entry before real sharing.
+4. **Discovery and guiding.** Restore the stories, interactive discoveries and full professional workflow below. Review pacing, accessibility, optional hands-free presentation and the wording of every briefing branch with guides and guests.
+5. **Operational planning.** Validate the entire planning chain and its consumers independently. Reintroduce capabilities only within reviewed methods and conditions. Require a separate operational decision even if the preview passes.
+6. **Release.** Rehearse the Pages subpath, offline files, old links, upgrades and rollback. Seek explicit approval for an exact reviewed revision before publication. Recheck any part changed after review.
+
+## Current development preview
+
+Use the [scenarios and requirements](docs/DESIGN.md) to judge alternatives. The feature tables below preserve the original inventory, including legacy presentation ideas. They describe the scope we must reconcile. They do not require the same window layout, algorithms or order of work. Nothing is retired by omission. Checkmarks describe implemented paths only. See the open failure cases in the verification record.
 
 - [x] Put a first-time guest and the professional who invited them at the center of the visit. Support early invitations, replacements, cancellations and separate personal drafts.
 - [x] Connect the arrival, exploration, illustrative swim and debrief. Keep crystal-clear water available and let the viewer return to the same paused point.
@@ -39,16 +48,19 @@ Each row below applies to the corresponding original groups in the inventory. Pa
 
 ### Site evidence to preserve
 
-The creator built the terrain using Garmin information on the web and fishing sounding maps. More than ten dives at Juniper Breaks inform the description of the pickup’s position and orientation. Keep these observations as field evidence. Preserve the truck and trailer as reference features while checking coordinate conversion and scale.
+The creator built the original terrain using Garmin information on the web and fishing sounding maps. More than ten dives at Juniper Breaks inform the description of the pickup’s position and orientation. Keep these observations as field evidence. Preserve the truck and trailer as reference features while checking coordinate conversion and scale.
 
 - [ ] Identify chart editions, water-level references and units. Record relevant observations and dates from available logs and photos, with permission before publishing any images or tracks.
 - [ ] Compare the printed points, shoreline, model positions and measured distances in a common coordinate system. Check both lot-to-inlet and inlet-to-truck segments. Distinguish true north, magnetic bearings and the direction of a curved swim.
 - [ ] Check the vertical exaggeration independently of horizontal scale. Relate any claims about depth to a dated water level and observation. Document remaining uncertainty alongside the source data.
 
+The current preview uses a uniformly scaled survey crop with an optional modeled bed below the vehicle. Keep the original source history. Treat a future position fix as a refinement. The guest experience should work even if visitors never see the wreck.
+
 ## Next · Restore discovery and presentation
 
 | Feature to restore | What a diver should be able to do |
 | --- | --- |
+| Optional wreck story | Let a curious guest play a short, skippable reconstruction after discovering the truck. Show alternative descent, rotation and sliding outcomes as hypotheses. Keep the truck story separate from the guided swim. No claim about a driver, intent, hitch or verified accident sequence. Provide a still alternative for reduced motion. |
 | Opening sequence and presentation tour | See the bubble animation while the scene actually loads. Play, pause and resume the guided camera tour through the plan pages, swim, points of interest, stories and QR panels as each returns. Loop the tour, highlight the active panel, clear the mobile panel during the swim and pause on manual interaction. Keep a skip option and return to overview. |
 | Display and window controls | Adjust text size for a phone or 4K screen, reset it, move or minimize desktop windows, page through mobile panels, clear the map and restore panels from the dock. Keep browser zoom available. |
 | Scene options and layers | Toggle text, fauna, trees, boulders, boats, contours, water caustics, route, buddies and buoy independently. Keep day and night torch lighting independent of the planned dive. |

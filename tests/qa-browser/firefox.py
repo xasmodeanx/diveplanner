@@ -10,7 +10,7 @@ import urllib.request as http
 
 root = Path(__file__).resolve().parents[2]
 driver = os.environ.get("GECKODRIVER", "geckodriver")
-options = {"args": ["-headless"], "prefs": {"network.dns.disablePrefetch": True}}
+options = {"args": ["-headless"], "prefs": {"network.dns.disablePrefetch": True, "ui.prefersReducedMotion": 1}}
 if os.getenv("FIREFOX"):
     options["binary"] = os.environ["FIREFOX"]
 with socket.socket() as sock:
@@ -70,11 +70,38 @@ try:
     time.sleep(2)
     capture("wreck")
     if js("return document.body.classList.contains('ready')"):
-        click("#jump")
-        click("#perspective")
-        click("#night")
+        # Sample only the unobstructed central canvas. Controls cannot prove a rendered change.
+        click("#layers")
+        click("#layer-labels")
+        click("#layers")
+        assert js("return !document.getElementById('layer-motion').checked")
+        def pixels(action):
+            return call("/execute/async", {"args": [action], "script": """
+             const [selector,done]=arguments;
+             document.querySelector(selector).click();
+             requestAnimationFrame(()=>{
+               const view=document.querySelector('#map canvas');
+               const probe=document.createElement('canvas');
+               probe.width=128;probe.height=90;
+               probe.getContext('2d').drawImage(view,view.width*.3,view.height*.25,
+                 view.width*.4,view.height*.4,0,0,128,90);
+               done(probe.toDataURL());
+             });
+            """})
+        diver=pixels("#jump")
+        capture("diver")
+        site=pixels("#perspective")
+        capture("site")
+        assert len(diver)>4000 and len(site)>4000 and site!=diver
+        assert pixels("#perspective")==diver
+        assert pixels("#night")!=diver
+        assert pixels("#night")==diver
+        lake = pixels("#water")
+        cutaway = pixels("#water")
+        assert lake != diver and cutaway != lake and cutaway != diver
+        assert pixels("#water")==diver
         assert js("return document.querySelector('#progress').value==='535'")
-        print("3D wreck, diver, overview and night exercised")
+        print("Visible diver, overview, return, night and lake changes verified")
     else:
         assert js("return document.querySelector('#scene-status').textContent.includes('unavailable')")
         print("Text fallback exercised. Firefox WebGL unavailable.")

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,13 +14,13 @@
   <div class="pad">
     <small>Lake Pueblo State Park &nbsp; / &nbsp; Colorado</small>
     <h1 id="welcome-title">Juniper Breaks</h1>
-    <p id="hello">Look for the upside-down pickup, follow the bluff underwater and get to know the cove before you meet your dive team.</p>
+    <p id="hello">Look for the upside-down pickup, follow the bluff underwater and get to know the cove before you meet your guide.</p>
     <div id="arrival" hidden></div>
     <div id="pending">Invitations need the interactive guide to load. Shared details have not been imported.</div>
     <div class="notice" id="link-error" hidden role="alert"></div>
     <details id="limits" open>
       <summary>About this preview</summary>
-      <p>Garmin maps, fishing charts and local dives informed this illustration. The swim and water are examples. Use your team’s verified plan for navigation, limits and the actual briefing.</p>
+      <p>A 2023 survey shapes the cove. The wreck location is approximate and the water and swim are examples. Your guide will brief the dive. Use your team’s verified plan for navigation and limits.</p>
       <p>Notes and edits last until you leave or reload. Save your invitation for the lake.</p>
     </details>
     <form method="dialog"><button class="primary wide" id="enter" autofocus>Explore the site <span data-i="ArrowRight"></span></button></form>
@@ -34,6 +34,7 @@
     <button data-tab="brief" aria-pressed="false"><span data-i="ClipboardList"></span>Briefing</button>
   </nav>
   <div class="row tools">
+    <button id="theme" class="icon" aria-label="Use light theme" title="Use light theme" data-i="Sun"></button>
     <button id="help" class="icon" aria-label="Site information" title="Site information"><span data-i="Info"></span></button>
     <button id="share" class="primary"><span data-i="Share2"></span>Invite</button>
   </div>
@@ -109,8 +110,17 @@
         <button class="icon" id="expand" aria-label="Expand view" title="Expand view" data-i="Maximize2"></button>
         <button class="icon" id="layers" aria-expanded="false" aria-label="View options" title="View options" data-i="Layers"></button>
         <button class="icon" id="night" aria-label="Night view" title="Night view" data-i="Moon" aria-pressed="false"></button>
-        <div id="options" hidden><small>Show on map</small></div>
+        <div id="options" hidden>
+          <div class="pool-control">
+            <label for="pool">Lake elevation <output id="pool-value" for="pool"></output></label>
+            <input type="range" id="pool" aria-describedby="pool-note">
+            <div id="pool-note" class="fine">Simulated · feet NGVD 29</div>
+            <button id="pool-reset" class="outline wide">Reset to Nov 11, 2026</button>
+          </div>
+          <small>Show on map</small>
+        </div>
       </div>
+      <span id="pool-badge" hidden></span>
       <div class="zoom controls"><button class="icon" id="closer" aria-label="Zoom in" data-i="Plus"></button><button class="icon" id="farther" aria-label="Zoom out" data-i="Minus"></button></div>
     </div>
     <div id="player">
@@ -159,6 +169,7 @@
   </div>
   <div id="modal-status" role="status"></div>
 </div></dialog>
+<script id="scene-modules" type="application/json">["grid","terrain","lake","wreck","scenery","scene"]</script>
 <script src="vendor/icons.js"></script>
 <script src="src/outing.js"></script>
 <script src="src/site.js"></script>

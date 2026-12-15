@@ -2,13 +2,38 @@
 
 Branch review of the Juniper Breaks rewrite, 14 December 2026. See the [design and acceptance exercises](DESIGN.md), [test commands](../tests/qa-browser/README.md) and [remaining capabilities](../ROADMAP.md). This is development evidence. Operational use and public rollout remain open.
 
-## Local results
+## Engineering verdict
 
-Node 24.22.3 ran six domain checks. Chrome 159.0.8154.58 ran thirteen current browser scenarios including an offline standalone build. Firefox 162.0 exercised the WebGL path, invitation and notes. Eleven separate Chrome checks passed against the old 141ddd5 document only.
+**Hold release.** The scene is a local preview. A valid invitation can still be delivered after a cancellation. Ordinary passing scenarios do not clear this defect. Use synthetic data and a simulated clipboard only.
 
-The first graphics pass caught a missing shader line break. The corrected program rendered terrain in both engines. An intermittent Firefox rendering timeout warning appeared during headless replay even though the functional assertions passed. The scene now draws fewer distant vertices and batches path marks. Two repeats with a settling interval before driver teardown completed without that warning. Its precise cause is unresolved. Check real hardware and slower devices before release. Chrome's touch emulation is not a physical device result.
+| Risk and owner | Observed behavior | Required next proof |
+| --- | --- | --- |
+| Critical · Outing · V03, V05, V27 | Two writes can be pending. After Canceled succeeded, late Invitation success replaced the simulated clipboard. Late failure selected the old link for manual copying. A fresh retry restored Canceled. No actual clipboard or user was involved. | Make the intended edition own the entire action. Exercise ordinary completion, both settlement orders, rejection, manual fallback, close, retry and a new outing. Decode the eventual destination as well as the preview. |
+| High · Brief · V15, V29 | The sender could still welcome guests in a separate draft after previewing a cancellation. Revising a meeting point could retain contradictory optional text. | Compare edition, spoken and exported statements across independent, canceled and replacement flows. Ask guides and guests to explain which outing they see. |
+| High · Editor · V12–13, V24, V28 | Re-entering displayed converted figures could fail decimal validation. A private text save with invalid input omitted quantities and a team choice. | Round-trip every displayed quantity through editing, validation, preview, save and reload. Retain incomplete work distinctly from a valid proposal. |
+| High · Startup · V17, V19, V24, V28 | Delayed core startup reopened the notice and hid an existing note. A simulated exit had no warning. This differs from optional terrain delay. | Type before core startup, dismiss, finish loading, then change editions and exit on devices. Verify recovery and warnings separately. |
+| High · Site and diving · V21–23 | The old model mixed scales and intersected the roof. The replacement has a uniform display scale but the reconstructed top differs from the observation. No approved operational engine is connected. | Review [site evidence](TERRAIN.md), geometry and all derived statements independently. Keep navigation, gas, ascent, exposure and decompression decisions outside this preview. |
+| Medium · Guide · V20, V26 | Player controls previously overlapped at 844×390 and 915×412. Dark text surfaces, pin collisions and trailer framing needed correction during the scene work. | Repeat closed and open controls, landscape and portrait, both palettes, keyboard, assistive technology, large text and actual phones. |
 
-## Current trace
+The delivery, briefing, conversion and startup cases were found during the earlier rewrite review. They are tracked separately from the scene regressions. Earlier approvals apply only to the versions and paths checked. No field, clinical, training or operational validation is implied.
+
+## Survey preview checks
+
+The local Linux candidate passed 8 Node 24 domain checks and 23 Chrome 159 scenarios with the portable edition included. Firefox 162 verified visible camera return, lighting and clarity changes in the raw folder. The 844×390 and 915×412 simulations showed separate controls with room for the player, including with options open. Guest interviews, large-text accessibility and physical phones remain open. A separate simulated clipboard replay on this same candidate reproduced the critical issue above.
+
+- Node checks the exact grid bytes, dimensions and origin, all 15,805 sample heights, rejected data, vehicle contact and bounds. For each end of the display range and the historical level it samples 1,001 camera positions and an 11 by 11 array of floor comparisons around each position, on both surfaces. A changed approach failed the exclusion radius at sample 492. The revised approach preserves the radius. This checks discrete samples, not a continuous sweep of every object.
+- Chromium uses a synthetic subpath, separate offline single file and deliberately missing, corrupt, delayed and lost graphics. A motionless center crop must visibly change on camera, lighting, water, model and elevation actions and return exactly after reset. Palette changes must leave that crop unchanged. Compare the actual profile and private draft too.
+- Firefox opens the raw folder. A reduced-motion replay samples the canvas itself for camera, return, night and water. Credit graphics only when the visible-change assertions run. A fallback-only pass is useful evidence about notes and failure handling.
+- Standard browser tests disable the clipboard. Their pass establishes no assurance about asynchronous delivery. The comparison of two pending writes is a separate negative result. Original single-file containment tests remain pinned to their own build.
+- Architectural review checked delivery and recovery boundaries. Domain review recomputed the transformed mesh and challenged the previous placement assumptions. Experience review found low contrast in invited and canceled states and clipping at the wreck. Recheck these responsibilities whenever their inputs change. A local guide, qualified diving and training reviewers, accessibility testers and first-time guests still need to assess the corresponding scenarios.
+
+## Earlier rewrite baseline
+
+Node 24.22.3 ran six domain checks. Chrome 159.0.8154.58 ran thirteen earlier browser scenarios including an offline standalone build. Firefox 162.0 exercised the WebGL path, invitation and notes. Eleven separate Chrome checks passed against the old 141ddd5 document only.
+
+The first graphics pass caught a missing shader line break. The corrected program rendered terrain in both engines. An intermittent Firefox rendering timeout warning appeared during headless replay even though the functional assertions passed. That revision reduced distant vertices and batched path marks. Two repeats with a settling interval before driver teardown completed without that warning. Its precise cause is unresolved. Check real hardware and slower devices before release. Chrome's touch emulation is not a physical device result.
+
+## Trace and evidence limits
 
 | Scenarios and checks | Implementation | Evidence and limits |
 | --- | --- | --- |
@@ -38,7 +63,11 @@ The historical suite reads its own checkpoint from Git. Its passing result says 
 
 ## Review record
 
-Independent reviewers began with the guest and guide needs. They predicted that a saved invitation could become stale. A dated edition with a portable copy and explicit resend was selected over an account-backed service. They later reproduced a retained invitation message on cancellation, a contradictory guest welcome and precision loss in displayed conversions. The application now suppresses canceled instructions at serialization, shows cancellation before independent rehearsal and includes original units for converted figures. They rechecked the corrections. Browser tests also exercise invalid links while an edition is open and the transition from a tour stop into the corresponding swim. No independent engineering verdict substitutes for local or diving expertise.
+Independent reviewers began with the guest and guide needs. They predicted that a saved invitation could become stale. A dated edition with a portable copy and explicit resend was selected over an account-backed service. They later reproduced a retained invitation message on cancellation, a contradictory guest welcome and precision loss in displayed conversions. That revision suppressed canceled instructions at serialization, showed cancellation before independent rehearsal and included original units for converted figures. They rechecked the corrections. Browser tests also exercise invalid links while an edition is open and the transition from a tour stop into the corresponding swim. No independent engineering verdict substitutes for local or diving expertise.
+
+## Reopening review
+
+Treat a new renderer, grid, pose, camera path, units or briefing algorithm as a change to the associated evidence. Rerun affected callers, saved copies and failure paths. Reopen accessibility and visual checks after a palette or layout change. Reopen privacy, compatibility and release review after changes to links or packaging. Original constraint checks remain historical even when their replacement experience passes.
 
 ## Release gates
 

@@ -3,6 +3,7 @@ from base64 import b64encode
 from html import escape
 from pathlib import Path
 from sys import argv
+import json
 import re
 
 root = Path(__file__).resolve().parent.parent
@@ -33,8 +34,11 @@ page = re.sub(r'<script src="((?:vendor|src)/[a-z.]+)"></script>',
               lambda m: script(m[1]), page)
 notes = "".join(escape(read("vendor/" + key + "-LICENSE.txt"))
                 for key in ("lucide", "three"))
-extra = "".join(script(name) for name in
-                ("vendor/three.min.js", "vendor/OrbitControls.js", "src/scene.js"))
+# Reuse the graphics manifest, so the file and hosted editions stay in sync.
+modules = json.loads(re.search(r'<script id="scene-modules"[^>]*>(.*?)</script>', page, re.S)[1])
+assert all(re.fullmatch("[a-z]+", name) for name in modules)
+extra = script("vendor/three.min.js") + script("vendor/OrbitControls.js")
+extra += "".join(script("src/" + name + ".js") for name in modules)
 # The UI script starts optional scene loading. Define dependencies before it.
 marker = "<script>\n" + read("src/app.js")
 assert marker in page

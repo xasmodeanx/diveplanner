@@ -84,14 +84,75 @@ test('V13 unsupported, truncated, contradictory and incomplete inputs fail as a 
     '#jb1=' + Buffer.from(JSON.stringify({ ...sample, private: 'unexpected' })).toString('base64url');
   assert.throws(() => O.decode(raw));
 });
-test('V09 V10 rehearsal cursor stays under the illustrative surface and clear of model floor and wreck', () => {
-  assert.deepEqual(Site.position(0), Site.position(1));
-  for (let i = 0; i <= 1000; i++) {
-    const [x, y, z] = Site.position(i / 1000);
-    assert.ok(y < 0 && Math.hypot(x - 14, z - 15) > 7.9);
-    for (const a of [-1.2, 0, 1.2])
-      for (const b of [-1.2, 0, 1.2]) assert.ok(y - Site.floorAt(x + a, z + b) > 1.5, 'check cursor ' + i);
+require('../src/grid.js');
+require('../src/terrain.js');
+require('../src/wreck.js');
+const terrain = readJuniperTerrain(JuniperGrid, Site.wreck);
+test('V21 V25 survey edition, origin, interpolation and invalid inputs', () => {
+  const { x0, z0, x1, z1, survey, surface } = terrain;
+  assert.equal(x0, -400.5776082612574);
+  assert.equal(z0, -277.38507535366807);
+  assert.equal(x1 - x0, 720);
+  assert.equal(z1 - z0, 540);
+  const bytes = Buffer.from(JuniperGrid.heights, 'base64');
+  assert.equal(
+    require('node:crypto').createHash('sha256').update(bytes).digest('hex'),
+    'f3f12446b94e61b988ca3df4d4dd5c3044ba4a135b5053d4988b08cd60f818f7',
+  );
+  for (let row = 0; row < 109; row++)
+    for (let col = 0; col < 145; col++) {
+      const x = x0 + 5 * col,
+        z = z0 + 5 * row;
+      const expected = bytes.readInt16LE((row * 145 + col) * 2) / 100;
+      assert.ok(Math.abs(surface(x, z, false) - expected) < 1e-6);
+      if (Math.hypot(x - Site.wreck.x, z - Site.wreck.z) > 21)
+        assert.ok(Math.abs(surface(x, z) - expected) < 1e-6);
+    }
+  assert.equal(survey(x0 + 2.5, z0), (survey(x0, z0) + survey(x0 + 5, z0)) / 2);
+  assert.ok(Math.abs(surface(Site.wreck.x, Site.wreck.z) - surface(Site.wreck.x, Site.wreck.z, false)) > 1);
+  for (const patch of [
+    { nx: 0 },
+    { x: x0 + 0.2 },
+    { z: z0 + 0.2 },
+    { z: NaN },
+    { heights: '' },
+    { heights: 'A' + JuniperGrid.heights.slice(1) },
+  ])
+    assert.throws(() => readJuniperTerrain({ ...JuniperGrid, ...patch }, Site.wreck));
+});
+test('V09 V10 V25 sample camera above the floor and outside the reconstructed wreck', () => {
+  const { min, max, reference, origin } = Site.level;
+  for (const pool of [min, reference, max]) {
+    assert.deepEqual(Site.position(0, pool), Site.position(1, pool));
+    for (let i = 0; i <= 1000; i++) {
+      const [x, y, z] = Site.position(i / 1000, pool);
+      assert.ok(pool - origin - y > 3 && Math.hypot(x - Site.wreck.x, z - Site.wreck.z) > 14, 'camera ' + i);
+      for (let a = -5; a <= 5; a++)
+        for (let b = -5; b <= 5; b++) {
+          assert.ok(y - terrain.surface(x + a, z + b) > 3, 'floor at ' + i);
+          assert.ok(y - terrain.surface(x + a, z + b, false) > 3, 'survey at ' + i);
+        }
+    }
   }
+});
+test('V21 V25 visual model contact and sensitivity, independent of the reported dive depth', () => {
+  const T = require('../vendor/three.min.js');
+  const model = buildWreck(T, { uniforms: {}, lamp: '' }, terrain.surface, Site.wreck);
+  model.updateMatrixWorld(true);
+  const mesh = model.children[0],
+    vertices = mesh.geometry.getAttribute('position');
+  let gap = Infinity,
+    high = -Infinity;
+  for (let i = 0; i < vertices.count; i++) {
+    const { x, y, z } = new T.Vector3().fromBufferAttribute(vertices, i).applyMatrix4(mesh.matrixWorld);
+    gap = Math.min(gap, y - terrain.surface(x, z));
+    high = Math.max(high, y);
+    assert.ok(Math.hypot(x - Site.wreck.x, z - Site.wreck.z) < 14);
+  }
+  assert.ok(gap >= 0 && gap < 0.1);
+  const depth = Site.level.reference - Site.level.origin - high;
+  console.log('Visual mesh only. Minimum vertex gap', gap, 'ft, top below reference', depth, 'ft');
+  assert.ok(Math.abs(depth - 42.524) < 0.01, 'reassess model if changing the pose');
 });
 test('V17 static assets and scripts are local and parse independently', () => {
   const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');

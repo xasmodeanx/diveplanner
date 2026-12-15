@@ -22,6 +22,12 @@ Use fictional groups. Each exercise is a proposed acceptance test. A browser rep
 | S6 | A guest opens a saved edition without reception. A second guest loses 3D while typing. | The first identifies the copy date and how to check for changes. The second retains their text and can finish the worksheet. A cold offline visit without any copy is outside scope. |
 | S7 | A local diver disputes the scale of a wreck depiction. A reviewer challenges a calculation. | Trace each claim to evidence, datum, method and tolerance or withhold that result. A model discrepancy alone cannot disprove a field observation. |
 
+### How the guide uses the site
+
+A guide can send a welcome before settling the details. The guest opens it on a phone, identifies the outing and its status, then sees what makes this cove worth visiting. The guide can point to the V in the shore, change the waterline and pause alongside the truck. A clear view makes the shape readable. A hazier view helps guests imagine what they might see. Neither predicts visibility. A guest can prepare a separate plan at any time. Returning from the water, the team can describe what actually happened, including an early return or no sighting.
+
+The shared edition, the sender’s draft, each guest’s private alternative and the actual outing are different records. A replacement retains outing identity. A new outing starts clean. The edition shown to the sender must own every related copy, export and spoken instruction. An independent rehearsal after cancellation requires an explicit choice. These are target behaviors with [open discrepancies](VERIFICATION.md).
+
 ## Requirements and verification
 
 Stable IDs. A change to a requirement reopens its linked checks and any dependent checks. Keep the ID and revision reason when replacing or retiring a row. Evidence status belongs in [verification](VERIFICATION.md). Every V number denotes the acceptance check in that row.
@@ -52,6 +58,11 @@ Stable IDs. A change to a requirement reopens its linked checks and any dependen
 | JB-022 | S5, S7 | Every operational calculation has a validated domain. | Review | V22 Qualified independent reviewers must set methods, exclusions, tolerances and reference examples before use. |
 | JB-023 | S5, S7 | Each operational spoken claim has current support. | Review | V23 Check every dependency against current local, diving and training evidence. Repeat with one input missing. |
 | JB-024 | S6 | People learn about possible loss before discarding their work. | Editor | V24 Cancel a destructive change. Verify the draft survives. Check the browser exit warning where supported. |
+| JB-025 | S3, S7 | A guest can distinguish the surveyed relief from a reconstruction at different water levels. | Site | V25 Compare unchanged sample elevations, fitted footprint, shoreline movement and exact recovery after reset. |
+| JB-026 | S2, S3 | A visitor can choose a legible page palette independently of the depicted conditions. | Guide | V26 Compare invitation, cancellation, guide and draft contrast in both palettes. Check that switching leaves the view and values alone. |
+| JB-027 | S1, S5 | Each outgoing action belongs to the edition the sender chose. | Outing | V27 Interleave two copies across revision, cancellation, failure, retries, closure and new outings. Decode actual output, feedback and manual selection. |
+| JB-028 | S4, S6 | A user can recover unfinished personal work after an interruption. | Editor | V28 Delay startup and interrupt export with invalid fields. Compare notes, original entries, units, checklist, roles and outcomes. |
+| JB-029 | S1, S5 | Guests can tell whether a briefing is for a group, an independent proposal or a past event. | Brief | V29 Compare sending, receiving and reopening a cancellation, replacement and independent rehearsal. Check for stale meeting details and unsupported assertions. |
 
 ## Architecture decisions
 
@@ -62,6 +73,26 @@ Stable IDs. A change to a requirement reopens its linked checks and any dependen
 - **Brief.** Compose a rehearsal from the selected facts. Separate questions for the guide from words to say. Unknown facts stay open. No approval state can be set by an invitation. Actual outcomes require the team. Operational calculators, directions, emergency procedures and training claims have a separate release gate.
 - **Review.** Track restoration by capability in [the roadmap](../ROADMAP.md). Replacing a containment rule requires a directly demonstrated enduring protection and review of its callers. Review changed spoken and exported text as carefully as the screen.
 
-## Separate field evidence
+## Component boundaries
 
-The author describes Garmin web material, fishing soundings and over ten dives informing the pickup's position and orientation. Retain this provenance. The original coordinates and model disagree on relative segment lengths. A curved route and a straight bearing are different measurements. Reconcile reference systems and independent control points before issuing navigation. No firsthand logs or dated survey tied to this model were inspected. [Reclamation's reservoir survey](https://www.usbr.gov/tsc/techreferences/reservoir/Pueblo_Reservoir_2012%20Bathymetric_Survey.pdf) is a candidate for a coverage and datum study. [USGS reservoir readings](https://waterdata.usgs.gov/monitoring-location/USGS-07099350/) alone cannot establish the depth of an object.
+The deployment target remains a static GitHub Pages subpath with local assets, a raw folder and a portable offline document. Native module loading is incremental. The core and portable paths retain classic script compatibility. The graphics modules register factories on the browser global object so the same source runs from file origins that reject module loading. This costs namespace isolation. Keep those dependencies confined to the renderer and the composition root.
+
+| Unit | Receives | Owns and returns | Consumers |
+| --- | --- | --- | --- |
+| [Outing](../src/outing.js) | Original text and unit pairs, proposed public fields, edition fragment | Validation, conversions, strict edition description and encoding | Personal plan, preview, import and saved edition |
+| [Application](../src/app.js) | DOM events, optional fragment, user choices | Private draft, received edition, composer, playback, theme and failure UI | Guide, briefing, copy and export actions, optional scene |
+| [Site](../src/site.js) | Normalized progress and a visual level | Stop content, illustrative feet, camera trajectory and chapters | Text guide, profile and scene |
+| [Grid](../src/grid.js) and [terrain](../src/terrain.js) | Survey payload and proposed wreck center | Checked elevation samples, optional modeled bed and triangle heights | Lake, scenery, vehicle seating and tests |
+| [Lake](../src/lake.js), [wreck](../src/wreck.js), [scenery](../src/scenery.js) | Geometry, visual state and common lighting | Meshes, placement and appearance | [Scene](../src/scene.js) only |
+| Scene | Camera, cursor, level, layer flags, pause and loss callbacks | Rendering, framing and projected labels | UI requests a view and receives no planning quantities |
+| [Portable tool](../tools/portable.py) | Public HTML, styles, scripts, icons and license notices | An external, single-file snapshot | Offline reader and review suite |
+
+The page owns the optional module manifest. Over HTTP the browser imports these modules in parallel after loading Three and OrbitControls. Local files load the same factories with script tags. A missing grid must never select a fictitious replacement site. Without graphics, preserve the written stops and worksheet. If core scripts never start, preserve native notes. Late core startup is an unresolved separate case.
+
+The application controller still owns too many unrelated actions. At the next change extract edition state and delivery before splitting the editor or briefing. Give each operation an immutable edition and an explicit pending, success or failure result. Serialize competing writes or prevent them from starting. Checking the latest display after a write cannot undo a stale external side effect. Preserve the current fragment contract unless a versioned migration is demonstrably needed.
+
+## Visual direction
+
+Start with the original navy and cyan identity. Bright cyan identifies the selected workspace or primary action. Warm orange marks playback and the moving point. The alternative uses paper, deep green and natural shore colors for readers who prefer a field guide in daylight. Both share the same artwork and geometry. Changing palette must never turn on a dive light. The opening window carries the general limitations once. Specific errors and changed outing status remain visible when relevant.
+
+The [terrain record](TERRAIN.md) documents the survey, coordinate system, local observations and limits of the reconstruction. Neither a known position in the model nor its displayed depth qualifies as a field fix.

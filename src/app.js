@@ -18,6 +18,15 @@
     node.innerHTML = '<svg class="glyph" aria-hidden="true" viewBox="0 0 24 24">' + shapes[key] + '</svg>';
   }
   all('[data-i]').forEach((n) => icon(n, n.dataset.i));
+  click('theme', () => {
+    const root = document.documentElement;
+    const light = root.dataset.theme === 'night';
+    root.dataset.theme = light ? 'day' : 'night';
+    const button = $('theme');
+    icon(button, light ? 'Moon' : 'Sun');
+    button.title = light ? 'Use dark theme' : 'Use light theme';
+    button.setAttribute('aria-label', button.title);
+  });
   function fill(id, options) {
     options.forEach((v) => $(id).add(new Option(v, v)));
   }
@@ -100,6 +109,7 @@
     for (const [text, href] of [
       ['Park access & passes', 'https://cpw.state.co.us/state-parks/lake-pueblo-state-park'],
       ['Colorado water activities & diving rules', 'https://cpw.state.co.us/activities/water-activities'],
+      ['2023 Pueblo Reservoir survey', 'https://data.usbr.gov/catalog/4596/item/133939'],
       ['USGS reservoir gauge', 'https://waterdata.usgs.gov/monitoring-location/USGS-07099350/'],
       ['Colorado Springs dive center', 'https://www.diventures.com/locations/colorado-springs/'],
       ['DAN emergency resources', 'https://dan.org/health-medicine/medical-services/emergency-assistance/'],
@@ -112,12 +122,17 @@
     el('h3', 'About the illustration', dest);
     el(
       'p',
-      'Garmin web maps, fishing charts and more than ten visits underwater informed this scene. The pickup and trailer reflect what the site creator saw here. Water clarity, lighting and animals are illustrative.',
+      'The Bureau of Reclamation mapped the lakebed on a five-foot grid. The opening waterline uses a historical USGS reading. Move Lake elevation in View options to watch the inlet change shape. The lines mark ten feet of elevation.',
       dest,
     );
     el(
       'p',
       'Drag to orbit. Pinch or scroll to zoom. Choose a place for a closer look. The swim shows relative depth over a sample journey, independent of your plan.',
+      dest,
+    );
+    el(
+      'p',
+      'The wreck is a reconstruction based on local dives. Hiding it restores the survey terrain beneath it. The exact position, trailer shape and orientation remain uncertain. The road, wildlife, visibility and lighting are illustrations.',
       dest,
     );
     el('h3', 'Taking it with you', dest);
@@ -552,10 +567,27 @@
     prior;
   const flags = {};
   const pins = [];
-  const trace = Array.from({ length: 201 }, (_, i) => [i * 2.5, 3 - Site.position(i / 200)[1] * 4])
-    .map((p) => p.join(','))
-    .join(' L');
-  $('profile').setAttribute('d', 'M0,0 L' + trace + ' L500,0');
+  const pool = $('pool');
+  Object.assign(pool, { min: Site.level.min, max: Site.level.max, step: 0.01, value: Site.level.reference });
+  function changePool(value) {
+    pool.value = value;
+    const elevation = pool.valueAsNumber;
+    const label = elevation.toFixed(2) + ' ft';
+    $('pool-value').textContent = label;
+    pool.setAttribute('aria-valuetext', label + ' NGVD 29');
+    $('pool-badge').textContent = 'Simulated · ' + label;
+    show('pool-badge', elevation !== Site.level.reference);
+    // This strip depicts the camera only. It never reads worksheet quantities.
+    const trace = Array.from({ length: 201 }, (_, i) => {
+      const depth = elevation - Site.level.origin - Site.position(i / 200, elevation)[1];
+      return [i * 2.5, 3 + depth * 0.65].join(',');
+    }).join(' L');
+    $('profile').setAttribute('d', 'M0,0 L' + trace + ' L500,0');
+    scene?.level(elevation);
+  }
+  pool.oninput = () => changePool(pool.valueAsNumber);
+  click('pool-reset', () => changePool(Site.level.reference));
+  changePool(Site.level.reference);
   function draw() {
     $('progress').value = Math.round(t * 1000);
     const chapter = Site.chapter(t);
@@ -704,19 +736,23 @@
   click('expand', () => expand(!document.body.classList.contains('full')));
   function options(active) {
     show('options', active);
+    scene?.layers();
     $('layers').setAttribute('aria-expanded', active);
   }
   click('layers', () => options($('options').hidden));
   document.addEventListener('click', (e) => {
-    if (!e.target.closest('.top-right')) options(false);
+    if (!$('options').hidden && !e.target.closest('.top-right')) options(false);
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (!$('options').hidden) options(false);
-      else if (document.body.classList.contains('full')) expand(false);
+      if (!$('options').hidden) {
+        options(false);
+        $('layers').focus({ preventScroll: true });
+      } else if (document.body.classList.contains('full')) expand(false);
     }
   });
   for (const [k, name] of Object.entries({
+    wreck: 'Wreck reconstruction',
     labels: 'Landmarks',
     route: 'Swim path',
     buddies: 'Buddy pair',
@@ -766,7 +802,16 @@
     try {
       if (typeof THREE === 'undefined') await script('vendor/three.min.js');
       if (!THREE.OrbitControls) await script('vendor/OrbitControls.js');
-      if (typeof createScene === 'undefined') await script('src/scene.js');
+      // Factories have no evaluation-time dependencies. Local file origins
+      // block module imports, so load the same sources as classic scripts.
+      const modules = JSON.parse($('scene-modules').textContent);
+      if (typeof createScene === 'undefined') {
+        await Promise.all(
+          modules.map((name) =>
+            location.protocol === 'file:' ? script('src/' + name + '.js') : import('./' + name + '.js'),
+          ),
+        );
+      }
       scene = createScene($('map'), pins, flags, pause, unavailable, reduced.matches);
       document.body.classList.add('ready');
       if (selected >= 0) scene.focus(selected);
