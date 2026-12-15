@@ -102,9 +102,12 @@ async function open(
         return type.includes('webgl') ? null : orig.call(this, type, ...args);
       };
     });
-  if (!noJS) await p.addInitScript(() => Object.defineProperty(navigator, 'clipboard', { value: null }));
+  if (!noJS)
+    await p.addInitScript(() =>
+      Object.defineProperty(navigator, 'clipboard', { value: null, configurable: true }),
+    );
   await p.goto((offline ? pathToFileURL(resolve(process.env.PORTABLE)).href : base) + url, {
-    waitUntil: 'domcontentloaded',
+    waitUntil: hold === 'src/app.js' ? 'commit' : 'domcontentloaded',
   });
   p.release = release;
   p.snap = async (name) => {
@@ -174,8 +177,9 @@ test('V01–05 V13 V18 V24 send, revise, cancel, save and reject updates', async
   assert.equal(await p.inputValue('#depth'), '14.2');
   await p.evaluate((h) => (location.hash = h), O.encode(original));
   await p.waitForFunction(() => !location.hash);
-  assert.ok(await p.isHidden('#received'));
+  assert.match(await p.innerText('#received'), /Your preview.*Canceled/);
   await switchTo(p, 'brief');
+  assert.doesNotMatch(await p.innerText('#spoken'), /Welcome to|Before entering/);
   assert.equal(await p.inputValue('#before'), 'PRIVATE');
   assert.equal(await p.evaluate(() => localStorage.length + sessionStorage.length), 0);
 });
@@ -717,4 +721,346 @@ test('V32 V33 rock garden wildlife and underwater motion on a reduced-motion pho
   assert.ok(clear.equals(await sampleFrame(p)));
   assert.equal(await p.inputValue('#progress'), '535');
   assert.equal(await p.getAttribute('#profile', 'd'), profile);
+});
+
+// Only this in-memory destination changes. Successful resolution is the
+// simulated external side effect, separate from the status shown in the UI.
+async function delayedClipboard(p) {
+  await p.evaluate(() => {
+    window.deliveries = [];
+    window.destination = '';
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText(link) {
+          return new Promise((resolve, reject) =>
+            deliveries.push({
+              link,
+              finish(ok) {
+                if (ok) {
+                  window.destination = link;
+                  resolve();
+                } else reject(Error('denied'));
+              },
+            }),
+          );
+        },
+      },
+    });
+  });
+  return {
+    finish: (index, ok) => p.evaluate(([i, didCopy]) => deliveries[i].finish(didCopy), [index, ok]),
+    count: () => p.evaluate(() => deliveries.length),
+    read: async () => O.decode(new URL(await p.evaluate(() => destination)).hash),
+    write: async (i) => O.decode(new URL(await p.evaluate((index) => deliveries[index].link, i)).hash),
+  };
+}
+async function textDownload(p, selector) {
+  const [download] = await Promise.all([p.waitForEvent('download'), p.click(selector)]);
+  return readFileSync(await download.path(), 'utf8');
+}
+for (const how of ['late success', 'late failure', 'close and new', 'received replacement']) {
+  test('V27 V29 delayed copy · ' + how, async (t) => {
+    const p = await open(t, { missing: 'vendor/three.min.js', phone: true });
+    const clip = await delayedClipboard(p);
+    await dismiss(p);
+    await p.click('#share');
+    await p.fill('#date', '2027-06-15');
+    await p.fill('#meet', 'Bay A');
+    await p.check('#personalize');
+    await p.fill('#message', 'Meet at A');
+    await p.click('#preview');
+    await p.click('#copyLink');
+    const old = await clip.write(0);
+    assert.equal(old.status, 'Invitation');
+    assert.equal(await clip.count(), 1);
+    assert.ok(await p.isDisabled('#copyLink'));
+    assert.doesNotMatch(await p.innerText('#copy-state'), /copied/i);
+    if (how === 'received replacement') {
+      p.once('dialog', (d) => d.accept());
+      await p.evaluate((h) => (location.hash = h), hash);
+      await p.waitForFunction(() => document.querySelector('#edition-text').innerText.includes('ABC123'));
+    } else {
+      if (how === 'close and new') {
+        await p.keyboard.press('Escape');
+        await p.click('#share');
+        p.once('dialog', (d) => d.accept());
+        await p.click('#newCode');
+        assert.notEqual(await p.innerText('#code'), old.code);
+        assert.equal(await p.inputValue('#meet'), '');
+        await p.fill('#date', '2027-06-17');
+        await p.fill('#meet', 'Bay B');
+      } else {
+        await p.click('#editInvite');
+        await p.selectOption('#edition', 'Canceled');
+      }
+      await p.click('#preview');
+    }
+    const visible = await p.innerText('#edition-text');
+    assert.notEqual(visible, O.describe(old));
+    assert.ok(await p.isDisabled('#copyLink'));
+    await p.evaluate(() => document.querySelector('#copyLink').click());
+    assert.equal(await clip.count(), 1);
+    if (how === 'late success') await p.snap('pending-cancel');
+    const ok = how !== 'late failure';
+    await clip.finish(0, ok);
+    await p.waitForSelector('#copyLink:enabled');
+    assert.equal(await clip.count(), 1);
+    assert.match(await p.innerText('#copy-state'), ok ? /Earlier link copied/ : /Earlier copy failed/);
+    if (ok) assert.deepEqual(await clip.read(), old);
+    assert.ok(await p.isHidden('#manual'));
+    assert.equal(await p.inputValue('#url'), '');
+    await p.click('#copyLink');
+    const target = await clip.write(1);
+    assert.equal(O.describe(target), visible);
+    if (how.startsWith('late')) {
+      assert.equal(target.status, 'Canceled');
+      assert.equal(target.code, old.code);
+      assert.doesNotMatch(visible, /Bay A|Meet at A/);
+    }
+    if (how === 'received replacement') assert.deepEqual(target, received);
+    if (how === 'close and new') assert.notEqual(target.code, old.code);
+    await clip.finish(1, false);
+    await p.waitForSelector('#manual');
+    const selected = await p.evaluate(() => {
+      const n = document.activeElement;
+      return n.value.slice(n.selectionStart, n.selectionEnd);
+    });
+    assert.deepEqual(O.decode(new URL(selected).hash), target);
+    await p.click('#copyLink');
+    assert.ok(await p.isHidden('#manual'));
+    assert.equal(await p.inputValue('#url'), '');
+    await clip.finish(2, true);
+    await p.waitForSelector('#copyLink:enabled');
+    assert.deepEqual(await clip.read(), target);
+    assert.match(await p.innerText('#copy-state'), /Link copied/);
+    const txt = await textDownload(p, '#saveEdition');
+    assert.ok(txt.includes(visible));
+    console.log(
+      how,
+      'admitted one pending write, blocked overlap, decoded manual selection, retry and dated text',
+      target.status,
+    );
+    await p.click('#close');
+    await switchTo(p, 'brief');
+    assert.match(await p.innerText('#brief-context'), new RegExp(target.code));
+    const spoken = await p.innerText('#spoken');
+    if (target.status === 'Canceled') {
+      assert.doesNotMatch(spoken, /Welcome to|Before entering|Bay A/);
+      assert.match(spoken, /canceled/);
+      await p.snap('sender-canceled');
+    } else assert.ok(spoken.includes(visible));
+  });
+}
+test('V29 changed meeting, edition proposal and personal rehearsal remain distinct', async (t) => {
+  const p = await open(t, { missing: 'vendor/three.min.js' });
+  await dismiss(p);
+  await switchTo(p, 'plan');
+  await p.fill('#depth', '41');
+  await p.click('#share');
+  await p.fill('#date', '2027-06-15');
+  await p.fill('#meet', 'Bay A');
+  await p.check('#personalize');
+  await p.fill('#message', 'Meet at A');
+  await p.check('#include');
+  await p.click('#preview');
+  const old = await p.innerText('#edition-text');
+  await p.click('#editInvite');
+  await p.fill('#meet', 'Bay B');
+  assert.ok(!(await p.isChecked('#personalize')));
+  await p.check('#personalize');
+  await p.click('#preview');
+  assert.ok(await p.isVisible('#composer'));
+  assert.match(await p.innerText('#modal-status'), /old welcome/);
+  await p.selectOption('#edition', 'Changed');
+  await p.check('#personalize');
+  await p.fill('#message', 'Meet at B');
+  await p.check('#include');
+  await p.click('#preview');
+  const next = await p.innerText('#edition-text');
+  assert.notEqual(next, old);
+  assert.match(next, /Bay B/);
+  assert.match(next, /Meet at B/);
+  assert.doesNotMatch(next, /Meet at A|Bay A/);
+  await p.click('#close');
+  await switchTo(p, 'brief');
+  assert.ok((await p.innerText('#spoken')).includes(next));
+  assert.match(await p.innerText('#spoken'), /plan has changed/);
+  assert.doesNotMatch(await p.innerText('#spoken'), /65 ft/);
+  await p.selectOption('#sweep', 'No sweep');
+  await p.click('#share');
+  await p.click('#preview');
+  const reissued = await p.innerText('#edition-text');
+  await p.click('#close');
+  assert.equal(await p.inputValue('#sweep'), 'No sweep');
+  await switchTo(p, 'plan');
+  await p.fill('#depth', '65');
+  await switchTo(p, 'brief');
+  assert.ok((await p.innerText('#spoken')).includes(reissued));
+  await p.locator('#brief-context').scrollIntoViewIfNeeded();
+  await p.snap('changed-brief');
+  const saved = await textDownload(p, '#saveNotes');
+  assert.ok(saved.includes(reissued));
+  assert.equal(saved.split(reissued).length, 2);
+  assert.doesNotMatch(saved, /65 ft/);
+  await p.click('#brief-context button');
+  assert.match(await p.innerText('#spoken'), /65 ft/);
+  await p.click('#brief-context button');
+  assert.match(await p.innerText('#spoken'), /41 ft/);
+});
+test('V28 core delay keeps the native dismissal, notes and exit warning', async (t) => {
+  const p = await open(t, { hold: 'src/app.js', missing: 'vendor/three.min.js' });
+  await p.locator('#enter').click({ noWaitAfter: true });
+  await p.fill('#before', 'Early note');
+  const warned = () => p.evaluate(() => !dispatchEvent(new Event('beforeunload', { cancelable: true })));
+  assert.ok(await warned());
+  p.release();
+  await p.waitForSelector('body.interactive');
+  assert.ok(await p.isHidden('#welcome'));
+  assert.ok(await p.isVisible('#before'));
+  assert.equal(await p.inputValue('#before'), 'Early note');
+  assert.ok(await warned());
+  const text = await textDownload(p, '#saveNotes');
+  assert.match(text, /Early note/);
+});
+test('V28 reopen private unfinished worksheet and re-enter conversions without leakage', async (t) => {
+  const p = await open(t, { phone: true, missing: 'vendor/three.min.js' });
+  await dismiss(p);
+  await switchTo(p, 'plan');
+  await p.selectOption('#units', 'SI');
+  await p.fill('#depth', '14.2');
+  await p.fill('#start', '200');
+  await p.selectOption('#units', 'US');
+  for (const id of ['#depth', '#start']) {
+    const value = await p.inputValue(id);
+    await p.fill(id, '');
+    await p.fill(id, value);
+    assert.ok(await p.isHidden('#issue'));
+  }
+  await p.click('#share');
+  await p.fill('#date', '2027-06-15');
+  await p.check('#include');
+  await p.click('#preview');
+  await p.click('#copyLink');
+  const encoded = O.decode(new URL(await p.inputValue('#url')).hash);
+  assert.deepEqual(encoded.profile, { depth: ['14.2', 'm'], start: ['200', 'bar'] });
+  await p.click('#close');
+  await p.selectOption('#units', 'SI');
+  assert.equal(await p.inputValue('#depth'), '14.2');
+  assert.equal(await p.inputValue('#start'), '200');
+  await p.fill('#turn', '210');
+  await p.fill('#duration', '4.');
+  await p.check('#kit1');
+  await switchTo(p, 'brief');
+  await p.click('#brief-context button');
+  await p.selectOption('#sweep', 'No sweep');
+  await p.fill('#before', 'PRIVATE');
+  const privateText = await textDownload(p, '#saveNotes');
+  for (const marker of ['No sweep', '4. min', '210 bar', '200 bar', 'PRIVATE', 'Unfinished draft', '[x]'])
+    assert.ok(privateText.includes(marker), marker);
+  await switchTo(p, 'plan');
+  await p.click('#backups summary');
+  const backup = await textDownload(p, '#backup');
+  assert.doesNotMatch(backup, /#jb1|issued/);
+  p.once('dialog', (d) => d.accept());
+  await p.reload();
+  await dismiss(p);
+  await switchTo(p, 'plan');
+  await p.fill('#depth', '55');
+  await p.click('#backups summary');
+  const restore = async (data) =>
+    p.setInputFiles('#restore', {
+      name: 'draft.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(data),
+    });
+  await restore('{"unexpected":true}');
+  await p.waitForFunction(() => document.querySelector('#restore-status').textContent.includes('Nothing'));
+  assert.equal(await p.inputValue('#depth'), '55');
+  p.once('dialog', (d) => d.dismiss());
+  await restore(backup);
+  await p.waitForFunction(() => document.querySelector('#restore-status').textContent.includes('Kept'));
+  assert.equal(await p.inputValue('#depth'), '55');
+  p.once('dialog', (d) => d.accept());
+  await restore(backup);
+  await p.waitForFunction(() => document.querySelector('#restore-status').textContent.includes('restored'));
+  assert.equal(await p.inputValue('#duration'), '4.');
+  assert.equal(await p.inputValue('#turn'), '210');
+  assert.ok(await p.isChecked('#kit1'));
+  await p.locator('#restore-status').scrollIntoViewIfNeeded();
+  await p.snap('reopened');
+  await switchTo(p, 'brief');
+  assert.equal(await p.inputValue('#before'), 'PRIVATE');
+  assert.equal(await p.inputValue('#sweep'), 'No sweep');
+  await p.click('#share');
+  await p.fill('#date', '2027-06-15');
+  await p.check('#include');
+  await p.click('#preview');
+  assert.ok(await p.isVisible('#composer'));
+  await p.uncheck('#include');
+  await p.click('#preview');
+  await p.click('#copyLink');
+  const blank = O.decode(new URL(await p.inputValue('#url')).hash);
+  assert.deepEqual(blank.profile, {});
+  assert.doesNotMatch(JSON.stringify(blank), /PRIVATE|No sweep/);
+});
+
+test('V27 V29 editing, Help and incoming links cannot hide or replace a pending result', async (t) => {
+  const p = await open(t, { missing: 'vendor/three.min.js' });
+  const clip = await delayedClipboard(p);
+  await dismiss(p);
+  await p.click('#share');
+  await p.fill('#date', '2027-06-15');
+  await p.fill('#meet', 'Bay A');
+  await p.click('#preview');
+  await p.click('#copyLink');
+  const first = await clip.write(0);
+  await p.click('#editInvite');
+  assert.match(await p.innerText('#compose-state'), /progress/);
+  await p.fill('#meet', 'Bay B');
+  await clip.finish(0, true);
+  assert.match(await p.innerText('#compose-state'), /Earlier link copied/);
+  await p.click('#preview');
+  assert.match(await p.innerText('#copy-state'), /Earlier link copied/);
+  await p.click('#copyLink');
+  const second = await clip.write(1);
+  assert.equal(second.code, first.code);
+  assert.equal(second.status, first.status);
+  assert.notEqual(second.issued, first.issued);
+  await p.click('#close');
+  await p.click('#help');
+  await clip.finish(1, true);
+  assert.match(await p.innerText('#other-copy'), /Earlier link copied/);
+  assert.deepEqual(await clip.read(), second);
+  await p.click('#close');
+  await p.click('#share');
+  await p.fill('#meet', 'Unfinished update');
+  p.once('dialog', (d) => d.accept());
+  await p.evaluate((h) => (location.hash = h), hash);
+  await p.waitForSelector('#resumeInvite');
+  p.once('dialog', (d) => d.accept());
+  await p.click('#resumeInvite');
+  assert.equal(await p.innerText('#code'), first.code);
+  assert.equal(await p.inputValue('#meet'), 'Unfinished update');
+  await p.selectOption('#edition', 'Canceled');
+  await p.click('#preview');
+  const warning = p.waitForEvent('dialog');
+  await p.evaluate((h) => (location.hash = h), O.encode(first));
+  const d = await warning;
+  assert.match(d.message(), /older or conflict/);
+  await d.dismiss();
+  assert.match(await p.innerText('#edition-text'), /canceled/);
+});
+
+test('V28 late invitation leaves an early note intact on acceptance', async (t) => {
+  const p = await open(t, { hold: 'src/app.js', url: hash, missing: 'vendor/three.min.js' });
+  await p.locator('#enter').click({ noWaitAfter: true });
+  await p.fill('#during', 'Early question');
+  p.once('dialog', (d) => d.accept());
+  p.release();
+  await p.waitForSelector('#edition-text');
+  assert.ok(await p.isHidden('#welcome'));
+  await p.click('#close');
+  assert.ok(await p.isVisible('#during'));
+  assert.equal(await p.inputValue('#during'), 'Early question');
+  assert.match(await p.innerText('#brief-context'), /ABC123/);
 });

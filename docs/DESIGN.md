@@ -26,7 +26,7 @@ Use fictional groups. Each exercise is a proposed acceptance test. A browser rep
 
 A guide can send a welcome before settling the details. The guest opens it on a phone, identifies the outing and its status, then sees what makes this cove worth visiting. The guide can point to the V in the shore, change the waterline and pause alongside the truck. A clear view makes the shape readable. A hazier view helps guests imagine what they might see. Neither predicts visibility. A guest can prepare a separate plan at any time. Returning from the water, the team can describe what actually happened, including an early return or no sighting.
 
-The shared edition, the sender’s draft, each guest’s private alternative and the actual outing are different records. A replacement retains outing identity. A new outing starts clean. The edition shown to the sender must own every related copy, export and spoken instruction. An independent rehearsal after cancellation requires an explicit choice. These are target behaviors with [open discrepancies](VERIFICATION.md).
+The shared edition, the sender’s draft, each guest’s private alternative and the actual outing are different records. A replacement retains outing identity. A new outing starts clean. The edition shown to the sender must own every related copy, export and spoken instruction. An independent rehearsal after cancellation requires an explicit choice. See [verification and device limits](VERIFICATION.md).
 
 ## Requirements and verification
 
@@ -84,6 +84,8 @@ The deployment target remains a static GitHub Pages subpath with local assets, a
 | Unit | Receives | Owns and returns | Consumers |
 | --- | --- | --- | --- |
 | [Outing](../src/outing.js) | Original text and unit pairs, proposed public fields, edition fragment | Validation, conversions, strict edition description and encoding | Personal plan, preview, import and saved edition |
+| [Session](../src/session.js) | Validated edition, source, explicit rehearsal selection and copy callback | Per-document active snapshot, separate group and personal scenarios, one pending write and its result | Composer, invitation, briefing and downloads |
+| [Worksheet](../src/worksheet.js) | Personal draft or local file text, field rules and checklist size | Versioned private backup, validated draft or refusal | Plan save and restore |
 | [Application](../src/app.js) | DOM events, optional fragment, user choices | Private draft, received edition, composer, playback, theme and failure UI | Guide, briefing, copy and export actions, optional scene |
 | [Site](../src/site.js) | Normalized progress and a visual level | Stop content, illustrative feet, camera trajectory and chapters | Text guide, profile and scene |
 | [Grid](../src/grid.js) and [terrain](../src/terrain.js) | Survey payload and proposed wreck center | Checked elevation samples, optional modeled bed and triangle heights | Lake, scenery, vehicle seating and tests |
@@ -94,7 +96,17 @@ The deployment target remains a static GitHub Pages subpath with local assets, a
 
 The page owns the optional module manifest. Over HTTP the browser imports these modules in parallel after loading Three and OrbitControls. Local files load the same factories with script tags. A missing grid must never select a fictitious replacement site. Without graphics, preserve the written stops and worksheet. If core scripts never start, preserve native notes. Late core startup is an unresolved separate case.
 
-The application controller still owns too many unrelated actions. At the next change extract edition state and delivery before splitting the editor or briefing. Give each operation an immutable edition and an explicit pending, success or failure result. Serialize competing writes or prevent them from starting. Checking the latest display after a write cannot undo a stale external side effect. Preserve the current fragment contract unless a versioned migration is demonstrably needed.
+### Edition and draft boundaries
+
+**Selection.** A successful host preview selects an immutable group copy. Editing leaves it selected. An accepted guest copy selects that edition, and a separate rehearsal requires an explicit choice. The initial invitation fills no private values. Replacing a personal plan with an invitation proposal or a file needs confirmation. The composer can resume after accepting a different copy. A new outing clears the composer and group selection after confirmation. Group scenario and team choices survive an unchanged reissue and reset on changed details. Personal rehearsal settings stay separate. The three private note fields are shared by the person across rehearsals in this document. They never enter an invitation.
+
+**Identity.** The six-character outing code connects revisions. The complete edition includes the issued UTC instant to milliseconds. The local clock advances by at least one millisecond between new host previews. Timestamps and codes are sender-supplied hints, without an authentication service or global ordering guarantee. Warn on a conflicting or earlier same-code incoming copy. Do not auto-select a replacement on a running page. A guest opening a fresh tab has no history against which to compare it.
+
+**Copy.** The session admits one automatic write per document. It keeps the original owner through resolution, including when the modal closes. No write waits in a queue. A new action needs a new click. When an older action finishes, identify it separately and never select its failed URL in another edition. A browser can leave a write unsettled. Keep the explicit text download usable. The app has no authority over other tabs, the system clipboard or messages already sent.
+
+**Quantities.** On a display change keep the source decimal and unit. Converted length uses up to six places in feet or seven in meters. Pressure uses up to six in psi or eight in bar. Re-entering the same projection in its field retains the source pair. A wider converted value typed from scratch is accepted only when a supported source pair renders back to exactly that string. Show the stored pair alongside converted numbers in the proposal. This is representation precision only. The existing pressure ordering check is not operational validation.
+
+**Recovery.** Text downloads are for people. A separate, readable JSON backup up to 1 MiB is for restoring one personal draft. Allow unfinished same-unit text, reject invalid structures and unknown keys before replacement, and preserve the group copy. Backups exclude the invitation form, group scenario and group team choice. No automatic storage or network transfer. If JavaScript is late, start in Briefing when a native note exists and retain dismissal. Browser exit warnings are best effort.
 
 ## Visual direction
 

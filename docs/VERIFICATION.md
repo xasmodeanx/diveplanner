@@ -4,18 +4,22 @@ Branch review of the Juniper Breaks rewrite, 14 December 2026. See the [design a
 
 ## Engineering verdict
 
-**Hold release.** The scene is a local preview. A valid invitation can still be delivered after a cancellation. Ordinary passing scenarios do not clear this defect. Use synthetic data and a simulated clipboard only.
+**Hold release.** Local regression tests cover the earlier duplicate-write and draft failures. Physical clipboard behavior, guide and guest review, field evidence and operational sign-off remain open. Use synthetic invitations only.
 
-| Risk and owner | Observed behavior | Required next proof |
+### Phase 3 · Outing integrity
+
+Node 24 passed 16 domain checks. Chrome 159 passed all 37 scenarios together with no skips. The 14 focused scenarios are a subset. Firefox 162 exercised the raw folder including the invitation preview, personal draft, notes, visible 3D changes and camera return. The new delayed clipboard and backup tests are Chrome evidence. No real clipboard or physical phone was used.
+
+| Risk and owner | Before | Local evidence and remaining checks |
 | --- | --- | --- |
-| Critical · Outing · V03, V05, V27 | Two writes can be pending. After Canceled succeeded, late Invitation success replaced the simulated clipboard. Late failure selected the old link for manual copying. A fresh retry restored Canceled. No actual clipboard or user was involved. | Make the intended edition own the entire action. Exercise ordinary completion, both settlement orders, rejection, manual fallback, close, retry and a new outing. Decode the eventual destination as well as the preview. |
-| High · Brief · V15, V29 | The sender could still welcome guests in a separate draft after previewing a cancellation. Revising a meeting point could retain contradictory optional text. | Compare edition, spoken and exported statements across independent, canceled and replacement flows. Ask guides and guests to explain which outing they see. |
-| High · Editor · V12–13, V24, V28 | Re-entering displayed converted figures could fail decimal validation. A private text save with invalid input omitted quantities and a team choice. | Round-trip every displayed quantity through editing, validation, preview, save and reload. Retain incomplete work distinctly from a valid proposal. |
-| High · Startup · V17, V19, V24, V28 | Delayed core startup reopened the notice and hid an existing note. A simulated exit had no warning. This differs from optional terrain delay. | Type before core startup, dismiss, finish loading, then change editions and exit on devices. Verify recovery and warnings separately. |
+| Critical · Outing · V03, V05, V27 | Two writes could be pending. After Canceled succeeded, late Invitation success replaced the simulated clipboard. Late rejection selected the old link for manual copying. | Corrected in one document. A second write cannot start until the first settles. Tests check both terminal results, close, Help, resumed form, same-status revisions, a new code, a received copy, manual selection, retry and the decoded simulated destination. Verify real clipboard permission and paste on devices. |
+| High · Brief · V15, V29 | A host previewing cancellation could still welcome guests. An old welcome could contradict a revised meeting point. | Corrected for tested sender and recipient paths. The selected copy drives the group rehearsal. Stale welcome text is blocked even after opting back in. Inspect the full script with a guide. Free text still needs human review. |
+| High · Editor · V12–13, V24, V28 | Re-entering a converted value failed. Invalid exports dropped quantities and a team selection. | Corrected for tested conversions and unfinished entries. Reopen a private file after reload, reject malformed data, decline replacement and check the resulting notes and team. Verify file handling on physical phones. |
+| High · Startup · V17, V19, V24, V28 | A delayed core reopened the welcome, hid an early note and missed the exit warning. | Corrected in the delayed browser cases. A staged note remains visible and a cancelable exit event is prevented. OS termination and browser prompt behavior remain unverified. |
 | High · Site and diving · V21–23 | The old model mixed scales and intersected the roof. The replacement has a uniform display scale but the reconstructed top differs from the observation. No approved operational engine is connected. | Review [site evidence](TERRAIN.md), geometry and all derived statements independently. Keep navigation, gas, ascent, exposure and decompression decisions outside this preview. |
 | Medium · Guide · V20, V26 | Player controls previously overlapped at 844×390 and 915×412. Dark text surfaces, pin collisions and trailer framing needed correction during the scene work. | Repeat closed and open controls, landscape and portrait, both palettes, keyboard, assistive technology, large text and actual phones. |
 
-The delivery, briefing, conversion and startup cases were found during the earlier rewrite review. They are tracked separately from the scene regressions. Earlier approvals apply only to the versions and paths checked. No field, clinical, training or operational validation is implied.
+The four earlier failures were reproduced using a disposable copy before Phase 3. Independent review covered the session, unit handling, privacy, briefing and guest interface. The destination is a synthetic clipboard. No external invitation was sent. Earlier approvals apply only to the versions and paths checked. No field, clinical, training or operational validation is implied.
 
 ## Phase 2B · Environmental realism
 
@@ -23,7 +27,7 @@ The final preview passed 13 domain tests. Chrome 159 passed 27 of 28 scenarios t
 
 - **V32.** The old catfish body measured 9.2 world feet after the inherited fourfold scale. The illustrated replacement uses feet directly. Check scale in world space and sample fish movement and bed clearance. Compare the garden with wildlife hidden and restored. Inspect the visible paths and occupied plant area against the draped road, apron and paths. Keep the colors check. A first render allocated colors at zero instances, leaving black and brightly colored plants. The corrected renderer reserves colors before changing the active count.
 - **V33.** Test the water mode, viewpoint and eye height against low, example and high pool levels. Compare motionless frames, explicitly opt into motion, then suppress it again and recover the same phone image, profile and cursor. The first overview had a hard-to-see dashed path. Check visibility, hide and restore in the same north-up phone view. Marks are larger in both layouts. Compact views use 48 instead of 96. Neither the sample trajectory nor the personal worksheet changes.
-- **Limits.** These are illustrative effects. Human recognition of this version, physical phone performance, live rotation and readability in sunlight remain open. The previous geographic preview was recognized by the owner. The earlier delivery, briefing and draft issues still apply.
+- **Limits.** These are illustrative effects. Human recognition of this version, physical phone performance, live rotation and readability in sunlight remain open. The previous geographic preview was recognized by the owner. The Phase 3 section supersedes the earlier delivery and editing findings.
 
 ## Geographic correction
 
@@ -31,7 +35,7 @@ The preceding geographic candidate passed 10 domain checks and 27 Chrome scenari
 
 - **V30.** Independently projected controls check the rendered parking apron against the original pin and the road against four locations on the aerial. Translating the mesh while leaving its label behind trips the test. A digest of the previous 145 × 109 area inside the new 221 × 185 crop confirms identical samples. All 2,501 slider values keep the inlet on the rendered shoreline with the pullout to its northwest. Independent engineering review also checked the projection and the difference between the original entry and the moving inlet.
 - **V31.** A first mobile run lost the wreck label. New framing checks cover phone portrait and the short landscape layouts. Rotate, use the keyboard to return north and compare the central image, compass, cursor, water setting and draft. Close inspection of the full screenshot complements the central comparison.
-- **Limits.** The [terrain record](TERRAIN.md) documents a remaining local shoreline mismatch at the photo comparison level. Remaining human review includes the actual walking path, shoreline, bluff identification, imagery alignment and device usability. The geographic changes leave the earlier clipboard, briefing and draft findings open.
+- **Limits.** The [terrain record](TERRAIN.md) documents a remaining local shoreline mismatch at the photo comparison level. Remaining human review includes the actual walking path, shoreline, bluff identification, imagery alignment and device usability. The geographic changes predate the Phase 3 corrections.
 
 ## Prior survey preview checks
 
@@ -40,7 +44,7 @@ The previous local Linux candidate passed 8 Node 24 domain checks and 23 Chrome 
 - Node checked the exact grid bytes, dimensions and origin, all 15,805 sample heights, rejected data, vehicle contact and bounds. For each end of the display range and the historical level it samples 1,001 camera positions and an 11 by 11 array of floor comparisons around each position, on both surfaces. A changed approach failed the exclusion radius at sample 492. The revised approach preserves the radius. This checks discrete samples, not a continuous sweep of every object.
 - Chromium uses a synthetic subpath, separate offline single file and deliberately missing, corrupt, delayed and lost graphics. A motionless center crop must visibly change on camera, lighting, water, model and elevation actions and return exactly after reset. Palette changes must leave that crop unchanged. Compare the actual profile and private draft too.
 - Firefox opens the raw folder. A reduced-motion replay samples the canvas itself for camera, return, night and water. Credit graphics only when the visible-change assertions run. A fallback-only pass is useful evidence about notes and failure handling.
-- Standard browser tests disable the clipboard. Their pass establishes no assurance about asynchronous delivery. The comparison of two pending writes is a separate negative result. Original single-file containment tests remain pinned to their own build.
+- Before Phase 3, standard browser tests disabled the clipboard. Their pass establishes no assurance about asynchronous delivery. The comparison of two pending writes is a separate negative result. Original single-file containment tests remain pinned to their own build.
 - Architectural review checked delivery and recovery boundaries. Domain review recomputed the transformed mesh and challenged the previous placement assumptions. Experience review found low contrast in invited and canceled states and clipping at the wreck. Recheck these responsibilities whenever their inputs change. A local guide, qualified diving and training reviewers, accessibility testers and first-time guests still need to assess the corresponding scenarios.
 
 ## Earlier rewrite baseline
@@ -74,6 +78,8 @@ The original app could present an unrelated sample if the scene failed before li
 | Visual settings cannot alter planning or observations | Suppress all planning fields, route and instruments | V09–12 compare source quantities across views. Real instrument and water-level coverage remains blocked by V21–22. |
 | A briefing reflects the actual scope and evidence | Suppress every briefing, spoken claim and calculation label | V15 and V23. Rehearsal stays conditional. Unsupported decisions, scored performance and operational outputs remain withheld. |
 | Essential actions are reachable without overlap | Count exactly five labels and seven controls | V06, V08, V20 exercise tasks across responsive layouts. Use the list when a pin would obscure another control. |
+
+V27–29 remain permanent protections. Verify the selected edition at the destination, the explicit source of a rehearsal, and private recovery even if the delivery mechanism or file layout changes. The original two-write reproduction is a negative control. On a build that prevents overlap, verify the second operation never starts and exercise a fresh retry. Do not require a second pending operation to make the old sequence runnable.
 
 The historical suite reads its own checkpoint from Git. Its passing result says nothing about a build that has restored a capability. Run the active suite for the current files. Before changing a protection, link the new test, make it fail on the old mistake in a disposable copy, demonstrate recovery, then have someone review the replacement. Never delete a protection because the interface changed.
 

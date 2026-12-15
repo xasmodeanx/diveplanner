@@ -17,7 +17,14 @@ This is a restoration list for features in [the original planner](https://github
 
 Continue the cove work with dry banks, vegetation, underwater light, wildlife and weathering. Preserve recognizable landmarks, a clear inspection view and an uninterrupted sample profile. Check the same stops with motion suppressed and on narrow screens. The owner recognized the corrected approach and cove in the preceding preview. The new artwork still needs guest feedback and physical phone checks.
 
-Phase 3 remains outing integrity. Resolve late delivery and the other [open findings](docs/VERIFICATION.md) before real invitations.
+### Phase 3 · Outing integrity
+
+- [x] Separate the active dated group copy from invitation edits and a personal rehearsal. Preserve the existing link format. Carry the same outing code through revisions and clear the invitation form for a new one.
+- [x] Prevent two automatic copies from starting together in one document. Preserve fallback, retry, offline text and the warning for an earlier result. Test the actual simulated destination.
+- [x] Preserve an unfinished private plan in a deliberate backup. Check re-entry, delayed startup, cancellation, changed meeting and recovery on synthetic data.
+- [ ] Rehearse with a guide and guest on two physical devices. Check clipboard permissions, interrupted apps, independent tabs, saved copies, local file handling and interpretation of superseded messages. See the [verification record](docs/VERIFICATION.md). Keep real sharing on hold.
+
+The next planned work is Phase 4, discovery and guiding. Operational calculations still require their own review.
 
 ## Current development preview
 

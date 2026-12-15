@@ -1217,3 +1217,24 @@ body:not(.interactive) aside {
     display: none;
   }
 }
+
+#compose-state,
+#copy-state {
+  white-space: pre-line;
+  padding: 0.8rem 1rem;
+  background: var(--foam);
+  color: var(--ink);
+  border-radius: 0.8rem;
+  overflow-wrap: anywhere;
+  font-weight: 650;
+}
+#brief-context .notice,
+#modal-status {
+  white-space: pre-line;
+}
+#backups {
+  margin-top: 1rem;
+}
+#restore {
+  max-width: 100%;
+}

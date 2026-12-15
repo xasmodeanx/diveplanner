@@ -21,7 +21,21 @@ const Outing = (() => {
     if (!q) return '';
     if (q[1] === target) return q[0];
     const v = magnitude(q) / scale[target];
-    return String(Number(v.toPrecision(14)));
+    // Enough places to separate adjacent millionths in the source unit.
+    // Keep fixed notation even for the smallest supported pressure.
+    const places = target === 'bar' ? 8 : target === 'm' ? 7 : 6;
+    return v.toFixed(places).replace(/\.?0+$/, '');
+  }
+  function quantity(key, raw, system, source) {
+    const target = unit(key, system);
+    if (source && display(source, target) === raw) return source;
+    const entered = [raw, target];
+    if (valid(key, entered) || !/^\d{1,9}\.?(?:\d{1,8})?$/.test(raw)) return entered;
+    // A converted decimal can be wider than the original jb1 format.
+    // Recover the six-place source only if it projects back exactly.
+    const other = unit(key, system === 'US' ? 'SI' : 'US');
+    const inverse = [(magnitude(entered) / scale[other]).toFixed(6), other];
+    return valid(key, inverse) && display(inverse, target) === raw ? inverse : entered;
   }
   function valid(key, q) {
     if (!Object.hasOwn(fields, key) || !Array.isArray(q) || q.length !== 2) return false;
@@ -54,7 +68,7 @@ const Outing = (() => {
       .map(([k, [label]]) => {
         const u = unit(k, system);
         const q = profile[k];
-        const original = q[1] === u ? '' : ' (entered as ' + q.join(' ') + ')';
+        const original = q[1] === u ? '' : ' (stored as ' + q.join(' ') + ')';
         return label + ' · ' + display(q, u) + ' ' + u + original;
       });
   }
@@ -85,7 +99,7 @@ const Outing = (() => {
       meet: cancel ? '' : meet,
       goal: cancel ? goals[0] : goal,
       system,
-      profile: cancel ? {} : profile,
+      profile: cancel ? {} : structuredClone(profile),
     };
     if (
       typeof code !== 'string' ||
@@ -131,7 +145,7 @@ const Outing = (() => {
   function describe(e) {
     const lines = [
       e.status + ' · ' + e.date + ' · Mountain time',
-      'Outing ' + e.code + ' · Issued ' + e.issued.slice(0, 19).replace('T', ' ') + ' UTC',
+      'Outing ' + e.code + ' · Issued ' + e.issued.slice(0, -1).replace('T', ' ') + ' UTC',
     ];
     if (e.host) lines.push('From ' + e.host + ' (sender supplied)');
     if (e.status === 'Canceled') lines.push('This outing is canceled.');
@@ -144,6 +158,6 @@ const Outing = (() => {
     lines.push('Dated copy. Confirm changes with your guide in the original conversation.');
     return lines.join('\n');
   }
-  return { fields, goals, statuses, unit, display, issue, rows, edition, encode, decode, describe };
+  return { fields, goals, statuses, unit, display, quantity, issue, rows, edition, encode, decode, describe };
 })();
 if (typeof module !== 'undefined') module.exports = Outing;

@@ -2,17 +2,17 @@
 
 An illustrated site guide for people joining a guided dive at Juniper Breaks in Colorado. Explore the cove, prepare a personal draft or rehearse a team briefing. This development build does not evaluate a dive, establish navigation or verify conditions.
 
-**Local review only.** Use synthetic invitations and notes. A late copy can replace a cancellation with an older invitation. Incomplete drafts can lose details on export. See the [open issues](docs/VERIFICATION.md) before testing.
+**Local review only.** Use synthetic invitations and notes. The delayed-copy checks use a simulated clipboard in one tab. A dated copy cannot revoke an earlier one. See the [open issues](docs/VERIFICATION.md) before testing.
 
 ## Try it
 
 Open `index.html` locally with its assets alongside. Everything used in the 3D scene is in this checkout. For local invitation links, serve this directory on loopback with `python3 -m http.server 8000 --bind 127.0.0.1` and visit [the local site](http://127.0.0.1:8000/). A localhost link works only on that computer while the server is running.
 
 1. Choose **The wreck** and **See this part of the swim**. Move between the diver and site views. Change clarity or lighting. Drag to orbit in the site view. Tap the compass at lower left to see the road and cove together with north up. The graph shows relative depth and progress on the sample swim. In **View options**, move **Lake elevation** or hide **Wreck reconstruction** to reveal the underlying survey. The header sun switches page palettes. The moon on the map changes the lighting in the scene.
-2. Open **Plan** and pick an objective. Values are optional. Pressures are checked for order only. The sample swim is independent of the personal worksheet.
-3. Use **Briefing** to rehearse changed circumstances or a cancellation. Save a private text worksheet before leaving. Changes are held in memory only.
-4. Choose **Invite** and pick a date. Preview a dated group edition. Optional identity, welcome and proposed figures start off. Never include private information. Anyone with the link can read, modify or forward a copy. There is no authentication, revocation or live update.
-5. Reopen a received invitation using its original link. An organizer can prepare a replacement with the same outing code. Confirm changes in the group's original channel. A canceled edition cannot change older copies.
+2. Open **Plan** and pick an objective. Values are optional. Pressures are checked for order only. The sample swim is independent of the personal worksheet. Under **Save or reopen a draft**, download a private JSON file to keep unfinished entries, your personal rehearsal, checklist and notes. Reopen it here after reloading. Keep that readable file private.
+3. Use **Briefing** to rehearse changed circumstances or a cancellation. The selected group copy drives the rehearsal until you choose a separate personal dive. A private text export includes your notes. Only **Save offline copy** in the invitation is for guests.
+4. Choose **Invite** and pick a date. Preview a dated group edition. This selects it for the group briefing. Editing the invitation form leaves that copy intact until you preview again. Optional identity, welcome and proposed figures start off. Never include private information. Anyone with the link can read, modify or forward a copy. There is no authentication, revocation or live update.
+5. Reopen a received invitation using its original link. An organizer can prepare a replacement with the same outing code. Wait for any pending copy to finish, then copy the edition you want. Check the pasted details before sending. Confirm changes in the group's original channel. A canceled edition cannot change older copies.
 
 A local file offers text exports instead of web links. For a self-contained offline preview, run `python3 tools/portable.py /tmp/Juniper.html` with an unused destination outside the checkout. Carry the resulting file and the dated invitation text separately. External resource links require connectivity. No service worker or account is needed.
 

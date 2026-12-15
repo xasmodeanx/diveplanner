@@ -1,7 +1,14 @@
 // The outing and the worksheet can run before the first graphics request.
 (() => {
   'use strict';
-  if (typeof shapes === 'undefined' || typeof Outing === 'undefined' || typeof Site === 'undefined') return;
+  if (
+    typeof createOutingSession === 'undefined' ||
+    typeof Worksheet === 'undefined' ||
+    typeof shapes === 'undefined' ||
+    typeof Outing === 'undefined' ||
+    typeof Site === 'undefined'
+  )
+    return;
   const $ = (id) => document.getElementById(id);
   const all = (sel) => Array.from(document.querySelectorAll(sel));
   const click = (id, fn) => $(id).addEventListener('click', fn);
@@ -46,9 +53,8 @@
   }
   $('status').querySelector('button').onclick = () => show('status', false);
   let dirty = false,
-    group = null,
-    scene = null,
-    independent = false;
+    scene = null;
+  const session = createOutingSession(Outing);
   let system = 'US',
     profile = {},
     selected = -1;
@@ -56,13 +62,14 @@
     dirty = true;
   }
   window.addEventListener('beforeunload', (event) => {
-    if (dirty) {
+    if (dirty || session.pending) {
       event.preventDefault();
       event.returnValue = true;
     }
   });
   document.addEventListener('input', (e) => {
     if (e.target.closest('#plan,#brief,#composer')) changed();
+    if (e.target.closest('#plan')) $('include').checked = false;
   });
   function top() {
     document.querySelector('aside').scrollTop = 0;
@@ -90,10 +97,11 @@
     const box = $('modal');
     $('title').textContent = title;
     $('modal-status').textContent = '';
+    show('other-copy', false);
     $('content').replaceChildren();
     show('composer', false);
     show('edition-view', false);
-    show('manual', false);
+    resetManual();
     if (!box.open) box.showModal();
     box.scrollTop = 0;
     return $('content');
@@ -153,6 +161,7 @@
   fill('goal', Outing.goals);
   fill('edition', Outing.statuses);
   const inputs = {};
+  let sources = {};
   for (const [key, [name]] of Object.entries(Outing.fields)) {
     const label = el('label', '', $('numbers'));
     const caption = el('span', name, label);
@@ -162,8 +171,8 @@
     input.placeholder = '—';
     input.autocomplete = 'off';
     input.addEventListener('input', () => {
-      const raw = input.value.trim();
-      if (raw) profile[key] = [raw, Outing.unit(key, system)];
+      const raw = input.value;
+      if (raw) profile[key] = Outing.quantity(key, raw, system, sources[key]);
       else delete profile[key];
       validate();
     });
@@ -183,6 +192,7 @@
   function drawPlan() {
     goalLink();
     $('units').value = system;
+    sources = { ...profile };
     for (const [key, { caption, input, name }] of Object.entries(inputs)) {
       const unit = Outing.unit(key, system);
       caption.textContent = name + ' (' + unit + ')';
@@ -214,46 +224,57 @@
     )
       return;
     profile = {};
+    $('include').checked = false;
     $('goal').selectedIndex = 0;
     all('#kit input').forEach((n) => (n.checked = false));
     drawPlan();
   });
+  const activeHeading = (owner) => {
+    const e = owner.edition;
+    return (
+      [owner.source, e.status, e.code, e.date + ' MT'].join(' · ') +
+      '\nIssued ' +
+      e.issued.replace('T', ' ').replace('Z', ' UTC')
+    );
+  };
   function briefing() {
-    const suspended = group?.status === 'Canceled' && !independent;
-    const state = suspended ? 'Canceled' : $('outcome').value;
-    $('outcome').parentElement.hidden = suspended;
+    const owner = session.active;
+    const group = session.personal ? null : owner.edition;
+    const { outcome: state, team } = session.briefing;
     const canceled = state === 'Canceled';
     const prep = state === 'Preparing' || state === 'Changed';
-    const team = $('sweep').value;
-    const goal = $('goal').value;
+    const goal = group ? group.goal : $('goal').value;
     const copy = $('spoken');
     copy.replaceChildren();
+    $('brief-source').textContent = group ? 'Group rehearsal' : 'Personal rehearsal';
     $('brief-context').replaceChildren();
-    if (group)
+    $('save-label').textContent = group ? 'Save private briefing and notes' : 'Save personal worksheet';
+    $('outcome').parentElement.hidden = group?.status === 'Canceled';
+    for (const option of $('outcome').options) {
+      option.disabled =
+        !!group &&
+        ['Canceled', 'Changed', 'Preparing'].includes(option.value) &&
+        option.value !== (group.status === 'Changed' ? 'Changed' : 'Preparing');
+    }
+    $('outcome').value = state;
+    $('sweep').value = team;
+    if (owner) {
       el(
         'div',
-        'Received · ' +
-          group.code +
-          ' · ' +
-          group.status +
-          ' · ' +
-          group.date +
-          (suspended
-            ? '. Check the cancellation with the group.'
-            : '. This rehearsal uses your personal draft.'),
+        group ? activeHeading(owner) : 'Personal draft · Separate from outing ' + owner.edition.code,
         $('brief-context'),
-        group.status === 'Canceled' ? 'notice' : 'paper',
+        group?.status === 'Canceled' ? 'notice' : 'paper',
       );
-    if (group?.status === 'Canceled') {
       const change = el(
         'button',
-        suspended ? 'Rehearse a separate personal dive' : 'Return to cancellation',
+        group ? 'Rehearse a separate personal dive' : 'Return to group briefing',
         $('brief-context'),
         'outline wide',
       );
       change.onclick = () => {
-        independent = !independent;
+        session.switchSource();
         briefing();
+        $('brief-context').querySelector('button').focus();
       };
     }
     show('sweep-label', prep);
@@ -276,13 +297,15 @@
         'Trace the bluff with me. Can you see how the wall continues below the water?',
         'Have a look among the rocks. Which animals would you like to spot?',
         'Let’s pick out the parking area and the V-shaped inlet on the model.',
-      ][$('goal').selectedIndex];
+      ][Outing.goals.indexOf(goal)];
       el('p', '“' + suggestion + '”', say);
-      const problem = validate();
-      el('h3', 'Your proposal', copy);
+      const problem = group ? '' : validate();
+      el('h3', group ? 'Group edition' : 'Your proposal', copy);
       el(
         'div',
-        problem || ['Objective · ' + goal, ...Outing.rows(profile, system)].join('\n'),
+        group
+          ? Outing.describe(group)
+          : problem || ['Objective · ' + goal, ...Outing.rows(profile, system)].join('\n'),
         copy,
         problem ? 'notice' : 'paper',
       );
@@ -323,35 +346,105 @@
           ],
     );
   }
-  $('sweep').onchange = $('outcome').onchange = briefing;
+  $('sweep').onchange = $('outcome').onchange = () => {
+    session.briefing.team = $('sweep').value;
+    session.briefing.outcome = $('outcome').value;
+    briefing();
+  };
   function download(name, text) {
     const a = document.createElement('a');
-    const url = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
-    a.download = name + '.txt';
+    const json = name === 'juniper-private-draft';
+    const url = URL.createObjectURL(
+      new Blob([text], { type: json ? 'application/json' : 'text/plain;charset=utf-8' }),
+    );
+    a.download = name + (json ? '.json' : '.txt');
     a.href = url;
     document.body.append(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 30000);
   }
+  function notesText() {
+    return Worksheet.stages.map((id) => $(id).parentElement.firstChild.textContent + '\n' + $(id).value);
+  }
   click('saveNotes', () => {
-    const suspended = group?.status === 'Canceled' && !independent;
-    const text = [
-      'Juniper Breaks · Private worksheet',
-      new Date().toISOString(),
-      suspended ? 'Received outing ' + group.code + ' canceled.' : $('outcome').value,
-      ...(suspended || $('outcome').value === 'Canceled'
-        ? []
-        : [
-            'Personal proposal only · no dive limits verified',
-            $('goal').value,
-            validate() || Outing.rows(profile, system).join('\n'),
-            ...all('#kit input').map((n) => (n.checked ? '[x] ' : '[ ] ') + n.parentElement.textContent),
-          ]),
-      ...all('#notes textarea').map((n) => n.parentElement.firstChild.textContent + '\n' + n.value),
-    ];
+    const group = session.personal ? null : session.active;
+    const { outcome, team } = session.briefing;
+    const text = ['Juniper Breaks · Private worksheet', new Date().toISOString()];
+    if (group) {
+      // The preparation script already includes the entire dated copy.
+      text.push(group.source);
+      if (outcome !== 'Preparing' && outcome !== 'Changed') text.push(Outing.describe(group.edition));
+      if (outcome !== 'Canceled') text.push('Rehearsal · ' + outcome, 'Team setup · ' + team);
+    } else {
+      text.push('Personal rehearsal · ' + outcome, 'Team setup · ' + team, 'Objective · ' + $('goal').value);
+      const issue = Outing.issue(profile);
+      text.push(issue ? 'Unfinished draft · ' + issue : 'Personal proposal only · no dive limits verified');
+      // Even an invalid entry belongs in the owner's private copy.
+      for (const [key, [label]] of Object.entries(Outing.fields)) {
+        if (profile[key]) text.push(label + ' · ' + profile[key].join(' '));
+      }
+      for (const box of all('#kit input'))
+        text.push((box.checked ? '[x] ' : '[ ] ') + box.parentElement.textContent);
+    }
+    text.push($('spoken').innerText, ...notesText());
     download('juniper-private-worksheet', text.join('\n\n'));
   });
+  click('backup', () => {
+    try {
+      const text = Worksheet.encode(
+        {
+          system,
+          profile,
+          goal: $('goal').value,
+          ...session.rehearsal,
+          kit: all('#kit input').map((box) => box.checked),
+          notes: Object.fromEntries(Worksheet.stages.map((id) => [id, $(id).value])),
+        },
+        Outing,
+      );
+      download('juniper-private-draft', text);
+    } catch (error) {
+      $('restore-status').textContent = error.message;
+    }
+  });
+  $('restore').onchange = async () => {
+    const file = $('restore').files[0];
+    if (!file) return;
+    $('restore').disabled = true;
+    const info = $('restore-status');
+    info.textContent = 'Reading draft…';
+    try {
+      if (file.size > Worksheet.limit) throw Error();
+      const kit = all('#kit input');
+      const draft = Worksheet.decode(await file.text(), Outing, kit.length);
+      if (
+        !confirm(
+          'Replace the personal plan, checklist, rehearsal and all notes with this private draft? The group edition stays unchanged.',
+        )
+      ) {
+        info.textContent = 'Kept your current draft.';
+        return;
+      }
+      system = draft.system;
+      profile = draft.profile;
+      $('include').checked = false;
+      $('goal').value = draft.goal;
+      session.rehearsal.team = draft.team;
+      session.rehearsal.outcome = draft.outcome;
+      kit.forEach((box, i) => (box.checked = draft.kit[i]));
+      for (const id of Worksheet.stages) $(id).value = draft.notes[id];
+      drawPlan();
+      changed();
+      if (document.body.dataset.mode === 'brief') briefing();
+      info.textContent = 'Private draft restored.';
+    } catch {
+      info.textContent = 'Choose a Juniper Breaks private draft up to 1 MB. Nothing was replaced.';
+    } finally {
+      $('restore').disabled = false;
+      $('restore').value = '';
+    }
+  };
 
   // Outgoing and incoming copies never share the draft object.
 
@@ -364,6 +457,7 @@
   function compose() {
     modal('Invite your group');
     show('composer', true);
+    copyNotice();
     const cancel = $('edition').value === 'Canceled';
     show('proposal', !cancel);
     show('meeting', !cancel);
@@ -372,44 +466,136 @@
 
     show('personal', $('personalize').checked);
   }
-  click('share', compose);
-  $('edition').onchange = compose;
+  click('share', () => {
+    if (session.active?.source === 'Received' && !revising) viewEdition();
+    else compose();
+  });
+  let revising = false;
+  let earlierNotice = '';
+  let priorWelcome = '';
+  const contextKey = () => JSON.stringify([$('date').value, $('meet').value.trim()]);
+  let welcomeContext = contextKey();
+  $('message').oninput = () => {
+    if ($('message').value.trim() !== priorWelcome) {
+      priorWelcome = '';
+      welcomeContext = contextKey();
+    }
+  };
+  let formInUse = false;
+  $('composer').addEventListener('input', () => {
+    formInUse = true;
+  });
+  click('resumeInvite', () => {
+    if (
+      !confirm(
+        'Resume invitation ' + $('code').textContent + '? Previewing it will switch the group briefing.',
+      )
+    )
+      return;
+    revising = true;
+    compose();
+  });
+  function resetConsent() {
+    $('personalize').checked = $('include').checked = false;
+    show('personal', false);
+  }
+  $('meet').oninput = $('date').oninput = () => {
+    if (welcomeContext !== contextKey() && !priorWelcome) priorWelcome = $('message').value.trim();
+    resetConsent();
+  };
+  $('edition').onchange = () => {
+    resetConsent();
+    compose();
+  };
   $('personalize').onchange = () => show('personal', $('personalize').checked);
-  click('newCode', () => {
+  function newOuting() {
     if (!confirm('Start another outing? This clears the invitation form. Your personal plan will stay.'))
       return;
+    formInUse = false;
+    priorWelcome = '';
+    session.clear();
+    activeBanner();
+    revising = false;
     $('code').textContent = identifier();
     for (const k of ['date', 'host', 'message', 'meet']) $(k).value = '';
     $('edition').selectedIndex = 0;
     $('include').checked = $('personalize').checked = false;
     compose();
-  });
-  function viewEdition(e, editing = false) {
+  }
+  click('newCode', newOuting);
+  click('another', newOuting);
+  function resetManual() {
+    show('manual', false);
+    $('url').value = '';
+  }
+  function copyNotice(message = earlierNotice) {
+    const pending = session.pending;
+    $('copyLink').disabled = !!pending;
+    $('copy-state').textContent = pending
+      ? 'Copy in progress. Wait before copying another link.\n' + activeHeading(pending)
+      : message;
+    show('copy-state', !!$('copy-state').textContent);
+    $('compose-state').textContent = $('copy-state').textContent;
+    show('compose-state', !!$('compose-state').textContent);
+  }
+  function viewEdition() {
+    const owner = session.active;
+    const e = owner.edition;
+    const editing = owner.source === 'Your preview';
     modal(editing ? 'Preview invitation' : 'Your invitation');
     show('edition-view', true);
     $('edition-text').textContent = Outing.describe(e);
     $('copyAdvice').textContent = editing
-      ? 'Send a fresh link for changes or cancellation. Older copies won’t update.'
-      : 'Save a copy before leaving coverage. The sender’s name and details are unverified.';
+      ? 'Send a fresh copy for changes or cancellation. Older copies won’t update.'
+      : 'Save a copy before leaving coverage. Confirm the sender and details with your guide.';
     show('editInvite', editing);
     show('revise', !editing);
+    show('another', !editing);
+    show('resumeInvite', !editing && formInUse);
+    $('resumeInvite').textContent = 'Resume invitation form · ' + $('code').textContent;
     $('copyLink').hidden = location.protocol === 'file:';
     if (location.protocol === 'file:') $('copyAdvice').textContent += ' In a local file, use the text copy.';
     const link = location.origin + location.pathname + Outing.encode(e);
+    copyNotice();
     $('copyLink').onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(link);
-        $('modal-status').textContent = 'Link copied. Send it through your usual group channel.';
-      } catch {
+      if (session.pending || session.active !== owner) return;
+      resetManual();
+      $('modal-status').textContent = '';
+      earlierNotice = '';
+      if ($('status').firstElementChild.textContent.startsWith('Earlier ')) show('status', false);
+      const operation = session.copy(owner, () => navigator.clipboard.writeText(link));
+      copyNotice();
+      const result = await operation;
+      if (result === 'blocked') return;
+      const same = session.active === owner && $('modal').open && !$('edition-view').hidden;
+      if (!same) {
+        const message =
+          (result === 'copied' ? 'Earlier link copied. Check before pasting.' : 'Earlier copy failed.') +
+          '\n' +
+          activeHeading(owner);
+        earlierNotice = message + '\nCopy the edition you want before sharing.';
+        copyNotice();
+        if (!$('modal').open) report(message);
+        else if ($('edition-view').hidden && $('composer').hidden) {
+          $('other-copy').textContent = message;
+          show('other-copy', true);
+          $('modal').scrollTop = 0;
+        }
+        return;
+      }
+      if (result === 'copied') {
+        copyNotice('Link copied · ' + e.status + ' · ' + e.code);
+      } else {
+        copyNotice('Automatic copy failed. Copy the selected link manually.');
         show('manual', true);
         $('url').value = link;
+        $('url').focus();
         $('url').select();
-        $('modal-status').textContent = 'Automatic copy failed. Copy the selected link manually.';
       }
     };
     $('saveEdition').onclick = () =>
       download(
-        'juniper-' + e.code + '-' + e.status,
+        'juniper-' + e.code + '-' + e.status + '-' + e.issued.replace(/[:.]/g, '-'),
         'Juniper Breaks · Lake Pueblo\n' +
           Outing.describe(e) +
           '\n\nSite illustration only. Confirm navigation, limits and briefing with your team.',
@@ -423,10 +609,20 @@
     try {
       if (!$('date').value || !$('date').validity.valid) throw Error('Choose an outing date.');
       if (include && validate()) throw Error($('issue').textContent);
+      if (
+        opt &&
+        status !== 'Canceled' &&
+        priorWelcome &&
+        $('message').value.trim() === priorWelcome &&
+        contextKey() !== welcomeContext
+      ) {
+        $('message').focus();
+        throw Error('The date or meeting point changed. Update or remove the old welcome.');
+      }
       const outgoing = Outing.edition({
         code: $('code').textContent,
         date: $('date').value,
-        issued: new Date().toISOString(),
+        issued: session.issueTime(),
         status,
         host: opt ? $('host').value.trim() : '',
         message: opt && status !== 'Canceled' ? $('message').value.trim() : '',
@@ -435,12 +631,19 @@
         system: include ? system : 'US',
         profile: include ? structuredClone(profile) : {},
       });
-      viewEdition(outgoing, true);
+      if (outgoing.message) {
+        priorWelcome = '';
+        welcomeContext = contextKey();
+      }
+      session.activate(outgoing, 'Your preview');
+      activeBanner();
+      viewEdition();
     } catch (error) {
       $('modal-status').textContent = error.message;
     }
   });
   click('revise', () => {
+    const group = session.active?.edition;
     if (
       !group ||
       !confirm(
@@ -448,6 +651,9 @@
       )
     )
       return;
+    formInUse = true;
+    priorWelcome = '';
+    revising = true;
     $('date').value = group.date;
     $('code').textContent = group.code;
     $('edition').value = 'Changed';
@@ -456,31 +662,43 @@
     $('host').value = $('message').value = '';
     compose();
   });
-  click('received', () => viewEdition(group));
-  click('readGroup', () => viewEdition(group));
+  click('received', viewEdition);
+  click('readGroup', viewEdition);
   click('copyGroup', () => {
+    const group = session.active?.edition;
     if (!group || group.status === 'Canceled') return;
     if (!confirm('Replace your personal objective and profile with this proposal? Notes will stay.')) return;
     system = group.system;
     profile = structuredClone(group.profile);
+    $('include').checked = false;
     $('goal').value = group.goal;
     drawPlan();
     changed();
   });
-  function receive(e) {
-    group = e;
-    independent = false;
-    $('received').textContent = e.status + ' · ' + e.date + ' · ' + e.code + '  /  View dated copy';
-    $('received').classList.toggle('canceled', e.status === 'Canceled');
-    show('received', true);
-    show('group-tools', true);
-    show(
-      'copyGroup',
-      e.status !== 'Canceled' && (e.goal !== Outing.goals[0] || !!Object.keys(e.profile).length),
-    );
+  function activeBanner() {
+    const owner = session.active;
+    const e = owner?.edition;
+    show('received', !!owner);
+    show('group-tools', !!owner);
+    if (owner) {
+      $('received').textContent =
+        owner.source + ' · ' + e.status + ' · ' + e.date + ' · ' + e.code + '  /  View copy';
+      $('received').classList.toggle('canceled', e.status === 'Canceled');
+      show(
+        'copyGroup',
+        e.status !== 'Canceled' && (e.goal !== Outing.goals[0] || !!Object.keys(e.profile).length),
+      );
+    }
     if (document.body.dataset.mode === 'brief') briefing();
   }
+  function receive(e) {
+    revising = false;
+    resetConsent();
+    session.activate(e, 'Received');
+    activeBanner();
+  }
   function incoming() {
+    const group = session.active?.edition;
     const raw = location.hash;
     const legacy = Array.from(new URLSearchParams(location.search).keys()).some((k) =>
       /^(first|last|email|id|sweep|alt|gas|depth|time|start|turn|res|pool|hdg|units|night|pro)$/i.test(k),
@@ -537,28 +755,20 @@
       const old = group ? '\n\nAlready open\n' + Outing.describe(group) : '';
       if (
         confirm(
-          'View this dated copy instead? Your personal draft stays unchanged.\n\n' +
+          (group && group.code === next.code && (next.issued <= group.issued || group.status === 'Canceled')
+            ? 'This copy may be older or conflict with a cancellation. Check with your guide.\n\n'
+            : '') +
+            'Use this dated copy for the group briefing? Your personal draft stays unchanged.\n\n' +
             Outing.describe(next) +
             old,
         )
       ) {
         receive(next);
         if (welcome.open) welcome.close();
-        viewEdition(next);
+        viewEdition();
       }
     }
   }
-  document.body.classList.add('interactive');
-  const welcome = $('welcome');
-  welcome.close();
-  welcome.showModal();
-  click('enter', () =>
-    setTimeout(() => document.querySelector('nav button').focus({ preventScroll: true }), 0),
-  );
-  window.addEventListener('hashchange', incoming);
-  mode('explore');
-  incoming();
-  welcome.scrollTop = 0;
   // A single rehearsal cursor drives chart, phase label, camera and buddy positions.
   const mobile = matchMedia('(max-width:800px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -833,5 +1043,21 @@
       clearTimeout(timer);
     }
   }
+  document.body.classList.add('interactive');
+  const welcome = $('welcome');
+  const earlyNote = all('#notes textarea').find((n) => n.value);
+  if (welcome.open) {
+    welcome.close();
+    welcome.showModal();
+  }
+  if (earlyNote) changed();
+  click('enter', () =>
+    setTimeout(() => document.querySelector('nav button').focus({ preventScroll: true }), 0),
+  );
+  window.addEventListener('hashchange', incoming);
+  mode(earlyNote ? 'brief' : 'explore');
+  if (earlyNote) earlyNote.focus();
+  incoming();
+  welcome.scrollTop = 0;
   start();
 })();

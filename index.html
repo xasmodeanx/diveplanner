@@ -9,6 +9,16 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<script>
+  // Protect native notes even if a later script never arrives.
+  window.addEventListener('beforeunload', (event) => {
+    if (document.querySelector('#notes textarea') &&
+        Array.from(document.querySelectorAll('#notes textarea')).some(n => n.value)) {
+      event.preventDefault();
+      event.returnValue = true;
+    }
+  });
+</script>
 <dialog open id="welcome" aria-labelledby="welcome-title">
   <img class="panorama" src="assets/lake.svg" alt="Illustration of a boat flying the diver down flag between the bluffs at Lake Pueblo">
   <div class="pad">
@@ -78,22 +88,28 @@
       <p class="notice" role="alert" hidden id="issue"></p>
       <p class="fine">The worksheet checks pressure order. Review gas needs, oxygen exposure, altitude and decompression separately with your team.</p>
       <details open><summary>Getting ready</summary><div id="kit"></div></details>
-      <button class="primary wide" data-tab="brief">Review my briefing <span data-i="ArrowRight"></span></button>
+      <button class="primary wide" data-tab="brief">Open briefing <span data-i="ArrowRight"></span></button>
+      <details id="backups"><summary>Save or reopen a draft</summary>
+        <p class="fine">The private file keeps unfinished values, your checklist, personal rehearsal and notes. Keep it on a trusted device. Save the group invitation separately.</p>
+        <button class="outline wide" id="backup">Save private draft</button>
+        <label>Reopen a private draft<input type="file" id="restore" accept=".json,application/json"></label>
+        <p id="restore-status" role="status"></p>
+      </details>
       <button class="text" id="reset">Clear personal plan</button>
     </section>
     <section id="brief" hidden>
-      <small>Personal rehearsal</small><h1>Team briefing</h1>
+      <small id="brief-source">Personal rehearsal</small><h1>Team briefing</h1>
       <p>Use these prompts to prepare with your team. Private notes last until you leave this page.</p>
       <div id="brief-context"></div>
-      <label>Outing status<select id="outcome"><option>Preparing</option><option>Changed</option><option>Returned</option><option>Ended early</option><option>Canceled</option></select></label>
-      <label id="sweep-label">Team setup<select id="sweep"><option>To discuss</option><option>With a sweep</option><option>No sweep</option></select></label>
+      <label>Rehearsal scenario<select id="outcome"><option>Preparing</option><option>Changed</option><option>Returned</option><option>Ended early</option><option>Canceled</option></select></label>
+      <label id="sweep-label">Team setup for rehearsal<select id="sweep"><option>To discuss</option><option>With a sweep</option><option>No sweep</option></select></label>
       <div id="spoken" aria-live="polite"></div>
       <div id="notes">
         <label>Before the dive<textarea id="before" rows="3" autocomplete="off" placeholder="Questions for the guide"></textarea></label>
         <label>During the dive<textarea id="during" rows="3" autocomplete="off" placeholder="Signals and group checks to discuss"></textarea></label>
         <label>After the dive<textarea id="after" rows="3" autocomplete="off" placeholder="What changed? What did you see?"></textarea></label>
       </div>
-      <button id="saveNotes" class="outline wide"><span data-i="Download"></span>Save personal worksheet</button>
+      <button id="saveNotes" class="outline wide"><span data-i="Download"></span><span id="save-label">Save personal worksheet</span></button>
     </section>
     <div id="static-guide">
       <p>The interactive guide is unavailable. Shared links won’t fill in your notes. Reload with scripts enabled to open an invitation. Private notes disappear on reload.</p>
@@ -155,8 +171,10 @@
 <dialog id="modal" aria-labelledby="title"><div class="pad">
   <div class="row spaced"><small>Juniper Breaks</small><button class="icon" id="close" aria-label="Close" data-i="X"></button></div>
   <h2 id="title"></h2>
+  <div id="other-copy" class="notice" role="status" hidden></div>
   <div id="content"></div>
   <div id="composer" hidden>
+    <div id="compose-state" role="status" hidden></div>
     <div class="grid"><label>Outing date<input id="date" type="date" required></label>
       <label>Edition<select id="edition"></select></label></div>
     <p class="fine">Lake Pueblo local date · Outing <strong id="code"></strong> <button class="text" id="newCode">New outing</button></p>
@@ -168,22 +186,28 @@
     </div>
     <label class="check" id="proposal"><input type="checkbox" id="include">Include my objective and proposed values</label>
     <p>Anyone with the link can read and forward these details. Copies can’t be recalled. Leave private information out. Your notes and checklist stay here.</p>
+    <p class="fine">Preview sets the group briefing. Changed details reset the group rehearsal. You decide when to send the copy.</p>
     <button id="preview" class="primary wide">Preview invitation <span data-i="ArrowRight"></span></button>
   </div>
   <div id="edition-view" hidden>
     <div class="paper" id="edition-text"></div>
     <p id="copyAdvice"></p>
+    <div id="copy-state" role="status" hidden></div>
     <button class="primary wide" id="copyLink"><span data-i="Copy"></span>Copy link</button>
     <label hidden id="manual">Copy this link<input id="url" readonly></label>
     <button class="outline wide" id="saveEdition"><span data-i="Download"></span>Save offline copy</button>
     <button class="text" id="editInvite">Edit invitation</button>
     <button class="text" id="revise">Prepare a replacement</button>
+    <button class="text" id="resumeInvite" hidden>Resume invitation form</button>
+    <button class="text" id="another">Start another outing</button>
   </div>
   <div id="modal-status" role="status"></div>
 </div></dialog>
 <script id="scene-modules" type="application/json">["grid","terrain","geography","shore","lake","wreck","scenery","scene"]</script>
 <script src="vendor/icons.js"></script>
 <script src="src/outing.js"></script>
+<script src="src/session.js"></script>
+<script src="src/worksheet.js"></script>
 <script src="src/site.js"></script>
 <script src="src/app.js"></script>
 </body>

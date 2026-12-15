@@ -322,3 +322,85 @@ test('V33 suspended particles require submerged lake viewing and respect the cur
     }
   }
 });
+
+const createSession = require('../src/session.js');
+const Worksheet = require('../src/worksheet.js');
+test('V27 V29 a pending write belongs to one immutable edition', async () => {
+  const session = createSession(O);
+  const draft = structuredClone(sample);
+  session.activate(draft, 'Your preview');
+  const a = session.active;
+  draft.profile.depth[0] = '99';
+  assert.equal(a.edition.profile.depth[0], '14.2');
+  assert.ok(Object.isFrozen(a.edition.profile.depth));
+  let release;
+  const first = session.copy(a, () => new Promise((ok) => (release = ok)));
+  session.activate({ ...draft, status: 'Canceled' }, 'Your preview');
+  const b = session.active;
+  assert.equal(session.pending, a);
+  let calls = 0;
+  assert.equal(await session.copy(b, () => calls++), 'blocked');
+  assert.equal(calls, 0);
+  assert.equal(session.briefing.outcome, 'Canceled');
+  release();
+  assert.equal(await first, 'copied');
+  assert.equal(await session.copy(a, () => calls++), 'blocked');
+  assert.equal(
+    await session.copy(b, () => {
+      throw Error('unavailable');
+    }),
+    'manual',
+  );
+  assert.equal(await session.copy(b, () => calls++), 'copied');
+  assert.equal(calls, 1);
+  assert.ok(session.issueTime() < session.issueTime());
+  assert.match(O.describe(a.edition), /11\.888 UTC/);
+});
+test('V12 V28 displayed decimals can be entered again without changing a stored proposal', () => {
+  for (const [key, unit, system] of [
+    ['depth', 'ft', 'SI'],
+    ['depth', 'm', 'US'],
+    ['start', 'psi', 'SI'],
+    ['start', 'bar', 'US'],
+  ]) {
+    const target = O.unit(key, system);
+    for (const raw of ['0.000001', '0.000002', '1', '14.2', '200', '9999999.999999']) {
+      const q = [raw, unit];
+      const visible = O.display(q, target);
+      assert.ok(Number(visible) > 0 && !visible.includes('e'));
+      assert.deepEqual(O.quantity(key, visible, system, q), q);
+      const reentered = O.quantity(key, visible, system);
+      assert.equal(O.issue({ [key]: reentered }), '', visible);
+      assert.equal(O.display(reentered, target), visible);
+    }
+  }
+  assert.equal(O.display(['1', 'ft'], 'm'), '0.3048');
+  assert.equal(O.display(['1', 'bar'], 'psi'), '14.503774');
+  assert.ok(O.issue({ depth: O.quantity('depth', '1.', 'US') }));
+});
+test('V28 local backups accept incomplete text and reject ambiguous or foreign data', () => {
+  const draft = {
+    goal: O.goals[1],
+    profile: { depth: ['1.', 'm'], turn: ['oops', 'bar'] },
+    system: 'SI',
+    team: 'With a sweep',
+    outcome: 'Preparing',
+    kit: [true, false],
+    notes: { before: 'Ask me', during: 'two\nlines', after: '' },
+  };
+  const text = Worksheet.encode(draft, O);
+  const data = Worksheet.decode(text, O, 2);
+  assert.deepEqual(data.profile, draft.profile);
+  assert.throws(() => O.encode({ ...sample, profile: data.profile }));
+  for (const patch of [
+    { profile: { depth: ['oops', 'ft'] } },
+    { notes: {} },
+    { kit: [1, 2] },
+    { format: 'jb1' },
+    { host: 'Extra' },
+    { profile: { start: ['1', 'm'] } },
+    { team: 'Other' },
+  ])
+    assert.throws(() => Worksheet.decode(JSON.stringify({ ...data, ...patch }), O, 2));
+  assert.throws(() => Worksheet.decode('x'.repeat(Worksheet.limit + 1), O, 2));
+});

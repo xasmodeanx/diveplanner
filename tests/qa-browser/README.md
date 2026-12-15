@@ -16,7 +16,7 @@ python3 tests/qa-browser/firefox.py
 
 Chrome loads local files intercepted at an invented origin. The optional portable test uses an offline context. Firefox opens a local file and reports whether it exercised 3D or the text fallback. For a graphics run require the visible diver, overview, return, night and lake verification message. A zero exit alone can mean the browser used the text fallback.
 
-The active scene tests disable ambient motion, measure central image changes, test reset and verify the sample cursor and personal quantities. The Chromium suite checks selected dark-mode text contrast and control positions. Manually inspect the saved captures in both palettes. Real zoom, assistive technology and physical phones need separate review. The regular Chromium suite forces manual copy fallback. It cannot validate concurrent system clipboard writes. See the [known failure and V27 replay criteria](../../docs/VERIFICATION.md).
+The active scene tests disable ambient motion, measure central image changes, test reset and verify the sample cursor and personal quantities. The Chromium suite checks selected dark-mode text contrast and control positions. Manually inspect the saved captures in both palettes. Real zoom, assistive technology and physical phones need separate review. The default Chromium context forces manual copy fallback. V27 injects delayed synthetic writes and compares the resolved destination, feedback and manual selection. No system clipboard is used. See the [evidence and V27 replay criteria](../../docs/VERIFICATION.md).
 
 - Send a partial invitation, a changed proposal and a cancellation. Check optional fields, exact preview, forwarding, clipboard fallback, offline copy and independent edits. Reject an update while the welcome is still open. Reject a bad fragment inside an active dialog.
 - Rehearse with and without a sweep. Read the returned, shortened and canceled cases aloud. Verify no assumed sightings, scores, equipment readiness, dive approval or invented participant details. Test actual missing input paths, including conflicting pressures and a zero elevation.
@@ -24,6 +24,20 @@ The active scene tests disable ambient motion, measure central image changes, te
 - Break the scene independently at each dependency, on delayed startup and after a context loss. Check the guide and notes. With scripts disabled, use the native dismissal and three empty text areas. No invitation is imported in that state.
 - Rehearse weak reception using saved copies and a newer message in the original channel. Ask guests to distinguish an old saved copy from the latest message. A previously opened tab does not prove a cold offline visit.
 - Complete physical phone, bright-sun, field and human review before sign-off. See [verification](../../docs/VERIFICATION.md).
+
+## Outing integrity checks
+
+For a focused replay with Playwright available, run the following.
+
+```sh
+node --test-name-pattern="V0[12]|V27|V28|V29|V11–14|interrupted core|scripts off" tests/qa-browser/outing.cjs
+```
+
+- V27 admits a delayed automatic copy, then switches to cancellation, another outing or an incoming edition. Confirm the next click cannot issue a write while busy. Resolve or reject the first one. Compare the selected URL after manual fallback, the retry destination and guest download against the complete target. Also settle while editing and while another dialog is open.
+- V28 exercises invalid input, narrow layouts, deliberate backup, reload, rejected and accepted replacement, unit re-entry and late script arrival. Confirm the private file restores its notes, checklist and team without ever supplying a group code. The no-script fallback offers temporary notes only.
+- V29 switches between a changed proposal and the owner's private alternative. Check that re-enabling a stale welcome cannot bypass review. Compare the actual dated copy, the opening words and the downloaded briefing. Confirm a canceled rehearsal stays canceled until the person chooses an independent rehearsal or a different edition.
+
+Before real distribution, try two physical devices with invented details in an isolated channel. Test permission denial, backgrounding, app switching, older messages and independent tabs. The one-document guard cannot retract an external action. Check what the recipient actually sees.
 
 ## Geographic checks
 
