@@ -31,6 +31,12 @@ Continue the cove work with dry banks, vegetation, underwater light, wildlife an
 - [ ] Walk through the preview with a first-time guest and a local guide on physical phones. Test recognition, pacing, screen sharing and the return to notes. Rehearse a new edition while presenting.
 - [ ] Keep the original object interactions, specific historical claims, full presentation sequence, professional roles, coaching and evaluation inventory open. Field observations and questions cannot validate procedures or scores. See the detailed restoration decisions below.
 
+### Phase 4A · Bubbles
+
+- [x] Let the guest choose a first-person tour or a plain site guide. Include one recollection, respect reduced motion and keep the character off the map, worksheet and professional script.
+- [x] Give a host’s invitation priority and suppress the character on cancellation, even if styles are missing.
+- [ ] Ask guests to identify who is leading the dive and whether they expect a buoy. Check the optional log, clue, and return to the plain tour on real phones. Review each additional memory and its publication rights separately.
+
 Next, get the guide and guest rehearsal evidence. Operational calculations and script approval remain a separate phase.
 
 ## Current development preview

@@ -25,12 +25,16 @@ def script(name):
 
 
 page = read("index.html")
-art = "data:image/svg+xml;base64," + b64encode((root / "assets/field.svg").read_bytes()).decode("ascii")
+styles = read("style.css")
+for name, kind in (("assets/field.svg", "svg+xml"), ("assets/bubbles.webp", "webp")):
+    assert styles.count(name) == 1
+    encoded = b64encode((root / name).read_bytes()).decode("ascii")
+    styles = styles.replace(name, f"data:image/{kind};base64,{encoded}")
 for name in ("assets/lake.svg", "assets/flag.svg"):
     page = page.replace(name, "data:image/svg+xml;base64," +
                         b64encode((root / name).read_bytes()).decode("ascii"))
 page = re.sub(r'<link rel="stylesheet" href="style.css"\s*/?>',
-              lambda _: "<style>" + read("style.css").replace("assets/field.svg", art) + "</style>", page)
+              lambda _: "<style>" + styles + "</style>", page)
 page = re.sub(r'<script src="((?:vendor|src)/[a-z.]+)"></script>',
               lambda m: script(m[1]), page)
 notes = "".join(escape(read("vendor/" + key + "-LICENSE.txt"))

@@ -759,10 +759,46 @@
     drawPlan();
     changed();
   });
+  // The guest's display choice lasts only for this page. An active
+  // cancellation takes precedence without overwriting that choice.
+  let storyteller = true;
+  function logOpen(open) {
+    show('memory', open);
+    $('dive-log').setAttribute('aria-expanded', open);
+  }
+  function updateStoryteller() {
+    const canceled = session.active?.edition.status === 'Canceled';
+    const enabled = storyteller && !canceled;
+    document.body.classList.toggle('with-bubbles', enabled);
+    for (const node of all('.teller')) node.hidden = !enabled;
+    for (const node of all('.plain-guide')) node.hidden = enabled;
+    $('tour-label').textContent = enabled ? 'Explore with Bubbles' : 'Take the guided tour';
+    show('dive-log', enabled);
+    if (!enabled) logOpen(false);
+    for (const button of all('.storyteller-switch')) {
+      button.hidden = canceled;
+      button.textContent = enabled ? 'Hide Bubbles' : 'Show Bubbles';
+    }
+  }
+  for (const button of all('.storyteller-switch'))
+    button.onclick = () => {
+      storyteller = !storyteller;
+      updateStoryteller();
+    };
+  click('dive-log', () => {
+    logOpen($('memory').hidden);
+    if (!$('memory').hidden) $('memory').scrollIntoView({ block: 'nearest' });
+  });
+  $('bonus').ontoggle = () => {
+    if (!$('bonus').open) return;
+    $('bonus').scrollIntoView({ block: 'nearest' });
+  };
   function activeBanner() {
+    updateStoryteller();
     const owner = session.active;
     const e = owner?.edition;
     show('received', !!owner);
+    if (e?.status === 'Canceled' && document.body.dataset.mode === 'explore') top();
     show('group-tools', !!owner);
     if (owner) {
       $('received').textContent =
@@ -966,15 +1002,19 @@
     show('places', index < 0);
     document.querySelector('.hero').hidden = index >= 0;
     if (index >= 0) {
-      const [name, title, description] = Site.stops[index];
+      const [name, title, description, , , line] = Site.stops[index];
       $('step').textContent = index + 1 + ' / ' + Site.stops.length + '  ·  ' + name;
       $('place').textContent = title;
       $('storytext').textContent = description;
+      $('bubble-line').textContent = line;
       $('next').textContent = index === Site.stops.length - 1 ? 'Debrief' : 'Next stop →';
       $('previous').disabled = index === 0;
       show('jump', index > 0 && index < 5 && !!scene);
     }
     top();
+    if (index >= 0 && mobile.matches && session.active?.edition.status !== 'Canceled') {
+      $('next').scrollIntoView({ block: 'nearest' });
+    }
   }
   Site.stops.forEach(([name, title, , , symbol], i) => {
     function place(parent) {
@@ -1172,6 +1212,7 @@
   mode(earlyNote ? 'brief' : 'explore');
   if (earlyNote) earlyNote.focus();
   incoming();
+  updateStoryteller();
   welcome.scrollTop = 0;
   start();
 })();

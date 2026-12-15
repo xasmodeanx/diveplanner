@@ -24,7 +24,10 @@
   <div class="pad">
     <small>Lake Pueblo State Park &nbsp; / &nbsp; Colorado</small>
     <h1 id="welcome-title">Juniper Breaks</h1>
-    <p id="hello">Look for the upside-down pickup, follow the bluff underwater and get to know the cove before you meet your guide.</p>
+    <div id="hello">
+      <p class="plain-guide">Look for the upside-down pickup, follow the bluff underwater and get to know the cove before you meet your guide.</p>
+      <p class="teller" hidden><i class="pixel" aria-hidden="true"></i><span><strong>Hey, I’m Bubbles!</strong>There’s an upside-down pickup in this cove. I’ll show you what to look for before you meet your dive guide.</span></p>
+    </div>
     <div id="arrival" hidden></div>
     <div id="pending">Invitations need the interactive guide to load. Shared details have not been imported.</div>
     <div class="notice" id="link-error" hidden role="alert"></div>
@@ -57,12 +60,24 @@
       <div class="hero">
         <small>Picnic Road &nbsp; / &nbsp; Lake Pueblo</small>
         <h1>Juniper Breaks</h1>
-        <p>A hidden pickup, a rocky wall and a whole world tucked into one little cove.</p>
-        <button class="primary wide" id="walk"><span data-i="Footprints"></span>Take the guided tour <span data-i="ArrowRight"></span></button>
+        <p class="plain-guide">A hidden pickup, a rocky wall and a whole world tucked into one little cove.</p>
+        <p class="teller" hidden><i class="pixel" aria-hidden="true"></i><span><strong>Bubbles · Your cove storyteller</strong>I’ve dived here at least ten times. You’d think I could find that truck every time by now.</span></p>
+        <button class="primary wide" id="walk"><span data-i="Footprints"></span><span id="tour-label">Take the guided tour</span> <span data-i="ArrowRight"></span></button>
         <div id="books" class="row" hidden>
           <button id="spot" class="outline"><span data-i="Fish"></span>Spotter’s guide</button>
           <button id="tales" class="outline"><span data-i="BookOpen"></span>Cove stories</button>
         </div>
+        <div class="row spaced guide-tools">
+          <button id="dive-log" class="text" aria-expanded="false" aria-controls="memory" hidden><span data-i="BookOpen"></span>Bubbles’ dive log</button>
+          <button class="text storyteller-switch" hidden>Hide Bubbles</button>
+        </div>
+        <article id="memory" hidden>
+          <small>From Bubbles’ dive log</small>
+          <h2>Farther out than I thought</h2>
+          <p>A buddy found the pickup one day and sent up a buoy. I was already floating when I spotted it. I lined it up in my mind with the point on the bluff.</p>
+          <p>What surprised me was how far out it looked, even from the water.</p>
+          <p>That buoy was there for our dive. Some days I miss the truck completely. If you spot it, I’d love to know what gave it away first.</p>
+        </article>
       </div>
       <div id="journal" hidden>
         <div class="row spaced">
@@ -84,8 +99,12 @@
       </div>
       <div id="places"><small>Places to explore</small><div id="stops"></div></div>
       <div id="story" hidden>
-        <button id="back" class="text"><span data-i="ArrowLeft"></span>All places</button>
-        <article aria-live="polite"><small id="step"></small><h2 id="place"></h2><p id="storytext"></p></article>
+        <div class="row spaced"><button id="back" class="text"><span data-i="ArrowLeft"></span>All places</button><button class="text storyteller-switch" hidden>Hide Bubbles</button></div>
+        <article aria-live="polite">
+          <small id="step"></small><h2 id="place"></h2>
+          <p class="plain-guide" id="storytext"></p>
+          <p class="teller" hidden><i class="pixel" aria-hidden="true"></i><span><strong>Bubbles</strong><span id="bubble-line"></span></span></p>
+        </article>
         <button id="jump" hidden class="outline wide"><span data-i="Eye"></span>See this part of the swim</button>
         <div class="row"><button id="previous" class="outline"><span data-i="ChevronLeft"></span>Back</button><button id="next" class="primary">Next</button></div>
       </div>

@@ -1309,3 +1309,178 @@ test('V36 missing artwork leaves the camera story and clues readable', async (t)
   await p.click('#walk');
   assert.match(await p.innerText('#step'), /Picnic Road/i);
 });
+
+async function onScreen(p, selector) {
+  await p.waitForFunction(
+    (sel) => {
+      const rect = document.querySelector(sel).getBoundingClientRect();
+      return (
+        rect.height > 0 &&
+        rect.top >= document.querySelector('header').getBoundingClientRect().bottom - 1 &&
+        rect.bottom <= innerHeight + 1
+      );
+    },
+    selector,
+    { timeout: 3000 },
+  );
+}
+test('V39 Bubbles offline on a phone, first-person account, artwork and neutral return', async (t) => {
+  const p = await open(t, { phone: true, offline: !!process.env.PORTABLE });
+  await p.waitForSelector('body.ready');
+  assert.match(await p.innerText('#hello'), /I’m Bubbles/);
+  const art = await p.evaluate(async () => {
+    const css = getComputedStyle(document.querySelector('#hello .pixel'));
+    const image = new Image();
+    image.src = css.backgroundImage.slice(5, -2);
+    await image.decode();
+    return [image.naturalWidth, image.naturalHeight, css.animationName];
+  });
+  assert.deepEqual(art, [14 * 192, 208, 'none']);
+  await p.snap('wave');
+  await dismiss(p);
+  await p.snap('bubbles-home');
+  await p.tap('#dive-log');
+  assert.match(await p.innerText('#memory'), /A buddy.*buoy/);
+  await p.snap('bubbles-log');
+  await p.tap('#dive-log');
+  await p.tap('#walk');
+  for (let i = 0; i < 6; i++) {
+    assert.ok(await p.isVisible('#bubble-line'));
+    await onScreen(p, '#next');
+    assert.equal(await p.isVisible('#storytext'), false);
+    if (i === 4) {
+      await onScreen(p, '#water');
+      await p.snap('bubbles-wreck');
+      await p.click('#story .storyteller-switch');
+      assert.ok(await p.isVisible('#storytext'));
+      assert.ok(!(await p.isVisible('#bubble-line')));
+      assert.match(await p.innerText('#storytext'), /tires/);
+      await p.click('#story .storyteller-switch');
+    }
+    if (i < 5) await p.tap('#next');
+  }
+  await p.tap('#back');
+  await p.tap('#spot');
+  await p.tap('#bonus summary');
+  assert.ok(await p.isVisible('#bonus p'));
+  await onScreen(p, '#bonus p');
+  await onScreen(p, '#water');
+  await p.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))),
+  );
+  await p.snap('bubbles-clue');
+  await p.tap('#shelf');
+  await p.click('.hero .storyteller-switch');
+  assert.equal(await p.innerText('#tour-label'), 'Take the guided tour');
+  await p.tap('#walk');
+  assert.ok(await p.isVisible('#storytext'));
+  for (const tab of ['plan', 'brief']) {
+    await switchTo(p, tab);
+    assert.doesNotMatch(await p.innerText('#' + tab), /Bubbles|buddy found/);
+  }
+});
+
+test('V39 keyboard, both palettes, missing art and small screen text', async (t) => {
+  const p = await open(t, { missing: 'assets/bubbles.webp', hold: true });
+  await p.setViewportSize({ width: 320, height: 720 });
+  await dismiss(p);
+  await p.locator('#dive-log').press('Enter');
+  await p.snap('no-art');
+  assert.match(await p.innerText('#memory'), /floating/);
+  for (let i = 0; i < 2; i++) {
+    await contrast(p, '.hero .teller strong');
+    await p.click('#theme');
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  }
+  await p.locator('.hero .storyteller-switch').press('Enter');
+  assert.ok(!(await p.isVisible('#memory')));
+  await p.locator('.hero .storyteller-switch').press('Enter');
+  assert.ok(!(await p.isVisible('#memory')));
+  await p.click('#walk');
+  assert.match(await p.innerText('#story'), /Bubbles/);
+});
+
+test('V39 wave changes visible pixels only when motion is allowed', async (t) => {
+  const p = await open(t, { hold: true });
+  await p.emulateMedia({ reducedMotion: 'no-preference' });
+  const pose = p.locator('#hello .pixel');
+  await pose.evaluate(async (el) => {
+    const img = new Image();
+    img.src = getComputedStyle(el).backgroundImage.slice(5, -2);
+    await img.decode();
+    const a = el.getAnimations()[0];
+    a.pause();
+    a.currentTime = 0;
+  });
+  const still = await pose.screenshot();
+  await pose.evaluate((el) => (el.getAnimations()[0].currentTime = 550));
+  assert.ok((await changedPixels(p, still, await pose.screenshot())) > 100);
+  await p.emulateMedia({ reducedMotion: 'reduce' });
+  assert.equal(await pose.evaluate((el) => el.getAnimations().length), 0);
+});
+
+test('V40 cancellation wins on initial load, during a story and on return', async (t) => {
+  const cancel = O.encode({ ...received, status: 'Canceled' });
+  const p = await open(t, { url: cancel, missing: 'webgl', phone: true });
+  assert.match(await p.innerText('#arrival'), /canceled/i);
+  assert.doesNotMatch(await p.innerText('#welcome'), /Bubbles/);
+  await dismiss(p);
+  assert.doesNotMatch(await p.innerText('#explore'), /Bubbles/);
+  async function replace(url) {
+    p.once('dialog', (d) => d.accept());
+    await p.evaluate((h) => (location.hash = h), url);
+    await p.waitForSelector('#modal[open]');
+    await p.click('#close');
+  }
+  await replace(hash);
+  await p.click('#dive-log');
+  assert.ok(await p.isVisible('#memory'));
+  await replace(cancel);
+  await onScreen(p, '#received');
+  await p.snap('bubbles-canceled');
+  assert.ok(!(await p.isVisible('#memory')));
+  assert.doesNotMatch(await p.innerText('#explore'), /Bubbles/);
+  await replace(hash);
+  assert.ok(await p.isVisible('#dive-log'));
+  assert.ok(!(await p.isVisible('#memory')));
+  await p.click('#walk');
+  await replace(cancel);
+  assert.ok(await p.isVisible('#storytext'));
+  await switchTo(p, 'brief');
+  assert.match(await p.innerText('#spoken'), /canceled/);
+  await switchTo(p, 'explore');
+  assert.doesNotMatch(await p.innerText('#explore'), /Bubbles/);
+  await replace(hash);
+  await p.click('#story .storyteller-switch');
+  await replace(cancel);
+  await replace(hash);
+  assert.equal(await p.innerText('#story .storyteller-switch'), 'Show Bubbles');
+  assert.ok(await p.isVisible('#storytext'));
+});
+
+test('V40 waiting for the core cannot introduce Bubbles ahead of the host', async (t) => {
+  const p = await open(t, { url: hash, hold: 'src/app.js' });
+  await p.waitForSelector('#pending');
+  assert.doesNotMatch(await p.innerText('#welcome'), /Bubbles/);
+  p.release();
+  await p.waitForSelector('#arrival');
+  assert.match(await p.innerText('#arrival'), /Guide A/);
+  assert.doesNotMatch(await p.innerText('#welcome'), /Bubbles/);
+  await dismiss(p);
+  assert.ok(await p.isVisible('#dive-log'));
+});
+
+test('V40 missing styles cannot expose the storyteller on cancellation', async (t) => {
+  const p = await open(t, {
+    url: O.encode({ ...received, status: 'Canceled' }),
+    missing: 'style.css',
+    hold: true,
+  });
+  await dismiss(p);
+  assert.ok(await p.isVisible('.hero .plain-guide'));
+  assert.ok(!(await p.isVisible('.hero .teller')));
+  assert.doesNotMatch(await p.innerText('#explore'), /Bubbles/);
+  await p.click('#walk');
+  assert.ok(await p.isVisible('#storytext'));
+  assert.ok(!(await p.isVisible('#bubble-line')));
+});

@@ -52,6 +52,7 @@ const Site = (() => {
       'Find the row of parking bays on the lake side of the bend. The inlet is southeast of the cars. Follow the curve of the shore with your eyes, then check your invitation for the meeting spot.',
       'parking',
       'CarFront',
+      'Before I show you what’s underwater, find the bend in Picnic Road. See the parking bays on the lake side? The inlet is southeast of the cars. Check your invitation for the meeting spot.',
     ],
     [
       'The inlet',
@@ -59,6 +60,7 @@ const Site = (() => {
       'Watch the V move as you change Lake elevation in View options. The road stays put while the water reaches farther up the draw. Ask your guide where the group will enter and exit today.',
       'inlet',
       'Waves',
+      'I look for the V where the banks meet. Imagine the water rising. Where would the tip of the V go? Ask your guide about the entry and exit.',
     ],
     [
       'East wall',
@@ -66,6 +68,7 @@ const Site = (() => {
       'Look for the point of rock east of the inlet. Switch to clear water and follow the cliff face down. The pickup lies farther to the east, on the submerged slope.',
       'bluff',
       'Mountain',
+      'I remember looking back at that rocky point from the water. Find it east of the inlet. In clear water you can follow the wall down. The model puts the pickup farther east.',
     ],
     [
       'Rock garden',
@@ -73,6 +76,7 @@ const Site = (() => {
       'Look between the boulders. A catfish can look like a shadow until its whiskers move. Watch for walleye in open water and tiny crayfish among the rocks.',
       'rocks',
       'Fish',
+      'I’ve got a challenge for you. Pick out a catfish by its whiskers. Now imagine trying to spot a crayfish between those boulders. Which would you want to see up close?',
     ],
     [
       'The wreck',
@@ -80,6 +84,7 @@ const Site = (() => {
       'Look for the tires first, then the rails above the upside-down pickup. Local divers remember a folded trailer here. Switch off the wreck in View options to see the survey alone.',
       'wreck',
       'Truck',
+      'I’ve missed a whole pickup in this lake. More than once. See those wheels pointing up? In the model the trailer folds over the truck.',
     ],
     [
       'Back on shore',
@@ -87,6 +92,7 @@ const Site = (() => {
       'Picture the shoreline from the water. Back at the vehicles, compare what you actually saw with the preview. Save questions and observations for your debrief.',
       'parking',
       'MessageCircle',
+      'I want to hear what caught your eye. A wheel? A pair of whiskers? Something we didn’t draw? When you’re back on shore, compare notes with your buddy.',
     ],
   ];
   const chapters = [

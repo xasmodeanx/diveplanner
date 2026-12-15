@@ -1311,10 +1311,159 @@ body:not(.interactive) aside {
   body:not(.full):has(#journal:not([hidden])) #player {
     display: none;
   }
+  /* The expanded clue uses the sketch space on phones. */
+  #journal:has(#bonus[open]) .plate {
+    display: none;
+  }
   #journal article {
     padding-top: 0.4rem;
   }
   #caption {
     margin-bottom: 0.7rem;
+  }
+}
+
+/* A storyteller belongs beside the words. The 3D scene and the
+   professional rehearsal always have their own space. */
+.with-bubbles .teller {
+  display: flex;
+  gap: 0.42rem;
+  align-items: center;
+  color: var(--ink);
+  margin: 0.72rem 0;
+}
+.teller strong {
+  display: block;
+  color: var(--sea);
+  margin-bottom: 0.18rem;
+  font-size: 0.96rem;
+}
+#hello strong {
+  font-size: 1.13rem;
+}
+#story .teller {
+  align-items: flex-start;
+}
+@media (max-width: 800px) {
+  body[data-mode='explore']:not(.full):has(#story:not([hidden])) #viewer {
+    height: clamp(335px, 40dvh, 510px);
+  }
+  #story article {
+    padding: 0.2rem 0;
+  }
+  #story .teller {
+    font-size: 1rem;
+    margin: 0.45rem 0;
+  }
+  #story #next,
+  #bonus {
+    scroll-margin-bottom: 0.5rem;
+  }
+  #story article small {
+    margin-bottom: 0.4rem;
+  }
+}
+.pixel,
+.with-bubbles #bonus summary::before {
+  display: block;
+  width: 72px;
+  height: 78px;
+  flex: none;
+  margin-left: -0.55rem;
+  background: url('assets/bubbles.webp') no-repeat 0 0 / 1400% 100%;
+  image-rendering: pixelated;
+}
+#hello .pixel {
+  background-position-x: calc(600% / 13);
+}
+#story .pixel {
+  background-position-x: calc(1200% / 13);
+}
+.guide-tools {
+  gap: 0.18rem;
+}
+.storyteller-switch {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--quiet);
+  margin-left: auto;
+}
+#dive-log {
+  font-size: 0.91rem;
+}
+#memory {
+  border-top: 1px solid var(--line);
+  padding-bottom: 0.1rem;
+}
+#memory h2 {
+  font-size: 1.52rem;
+}
+.with-bubbles #bonus summary {
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+}
+.with-bubbles #bonus summary::before {
+  content: '';
+  width: 48px;
+  height: 52px;
+  margin-left: -0.28rem;
+}
+.with-bubbles #bonus[open] summary::before {
+  background-position-x: 100%;
+}
+.with-bubbles #bonus summary::after {
+  content: '+';
+  margin-left: auto;
+  font-size: 1.35rem;
+}
+.with-bubbles #bonus[open] summary::after {
+  content: '−';
+}
+@media (prefers-reduced-motion: no-preference) {
+  #hello .pixel {
+    animation: guide-wave 0.65s steps(3, end) 2 alternate;
+  }
+  .hero .pixel {
+    animation: guide-blink 1.3s steps(3, end) 2 alternate;
+  }
+  .with-bubbles #bonus[open] summary::before {
+    animation: guide-look 0.65s steps(5, end);
+  }
+}
+@keyframes guide-wave {
+  from {
+    background-position-x: calc(400% / 13);
+  }
+  to {
+    background-position-x: calc(700% / 13);
+  }
+}
+@keyframes guide-blink {
+  from {
+    background-position-x: 0;
+  }
+  to {
+    background-position-x: calc(300% / 13);
+  }
+}
+@keyframes guide-look {
+  from {
+    background-position-x: calc(800% / 13);
+  }
+  to {
+    background-position-x: 100%;
+  }
+}
+@media (max-width: 400px) {
+  #welcome .pad {
+    padding: 1.05rem 1.25rem;
+  }
+  #hello {
+    font-size: 0.94rem;
+  }
+  #story .pixel {
+    width: 60px;
+    height: 65px;
   }
 }

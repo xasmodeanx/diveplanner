@@ -421,3 +421,17 @@ test('V36 guide names the expected cameras, seven plates and five optional disco
       assert.ok(['www.usbr.gov', 'cpw.state.co.us'].includes(new URL(entry.source[1]).hostname));
   }
 });
+
+test('V39 six tour voices have neutral alternatives and the sprite contains only pixel data', () => {
+  assert.equal(Site.stops.length, 6);
+  for (const [, , neutral, , , line] of Site.stops) {
+    assert.ok(neutral && line && neutral !== line);
+    assert.doesNotMatch(line, /https?:|@|\d+\s*(?:ft|ffw|psi|bar)\b/i);
+  }
+  const art = fs.readFileSync(path.join(__dirname, '../assets/bubbles.webp'));
+  assert.equal(art.toString('ascii', 0, 4), 'RIFF');
+  assert.equal(art.toString('ascii', 8, 16), 'WEBPVP8L');
+  const size = art.readUInt32LE(16);
+  assert.equal(20 + size + (size % 2), art.length);
+  assert.equal(art.readUInt32LE(4) + 8, art.length);
+});

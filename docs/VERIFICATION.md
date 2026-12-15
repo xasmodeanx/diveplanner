@@ -6,6 +6,16 @@ Branch review of the Juniper Breaks rewrite, 14 December 2026. See the [design a
 
 **Hold release.** Local regression tests cover the earlier duplicate-write and draft failures. Physical clipboard behavior, guide and guest review, field evidence and operational sign-off remain open. Use synthetic invitations only.
 
+### Phase 4A · Bubbles
+
+Node 24 passed 18 domain checks. Chrome 159 passed all 48 scenarios across four groups with no skips. Compare the 42 earlier test names and six new cases to ensure complete coverage. Two long runs stopped early and three grouped checks initially timed out. The affected group passed separately with the same timeouts. Firefox 162 opened the local log, switched the storyteller off and back on, and checked the existing scene, invitation and private draft paths.
+
+An interim phone layout changed two pixels by one color step in the restored rock garden view. With a little more vertical space for the story controls, the original exact image checks passed unchanged. The observation applies to these browser sizes and rendering settings.
+
+- **V39.** The character is decorative. Compare the actual wave frames and confirm that reduced motion leaves a still pose. The original phone layout put Next and the expanded answer below the fold. A visible element can be outside the viewport. Test bounds relative to the sticky header and the bottom of the screen. The compact view keeps the wreck in sight and trades the sketch for the answer while a clue is open.
+- **V40.** An early cancellation interrupted the story but left the banner above the visible page. With the stylesheet unavailable, both voices were visible. The application now returns the guest to the status banner when a cancellation arrives during exploration and explicitly hides the unselected voice even without CSS. The host, private worksheet, shared edition and presentation cards keep their existing contracts.
+- **Evidence boundary.** The buoy story describes one past visit and a subjective distance impression. The model illustrates a possible trailer arrangement. Neither supplies a current marker, a position fix or an operational judgment. Keep physical phones, assistive technology, guest interpretation and permission for publication open.
+
 ### Phase 4 · Discovery and guiding
 
 Node 24 passed 17 domain checks. Chrome 159 passed all 42 scenarios with no skips, including the five focused discovery and rehearsal checks. Firefox 162 opened the raw folder, showed the catfish and guide cards, and passed the existing invitation and visible scene checks. All data was synthetic. No physical phones or live sharing were involved.

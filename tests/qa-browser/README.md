@@ -56,6 +56,23 @@ On a phone with reduced motion, compare still frames, explicitly opt into motion
 - V38 opens cards from a synthetic received edition. Check no sweep, private note exclusion, missing details, malformed and rejected links, changed meeting and cancellation. Cover the page before reviewing an incoming link and after finishing. Compare each personal card with its written rehearsal. Firefox also visits a sketch and the personal prompts.
 - On two physical devices, include a second incoming link before returning to private review. Verify which one is offered. Stop screen sharing before returning to the briefing. Review every spoken branch with a guide and guest.
 
+## Guest storyteller
+
+- V39 opens the portable guide offline. Compare the pixels in the greeting poses, disable motion, walk all six stops and switch voices in place. Check both palettes, keyboard access, missing art and a narrow phone. Inspect the Next control, water controls and expanded answer relative to the actual viewport. On phones, close an expanded clue to see the sketch again.
+- V40 delays the core script before a host invitation and checks that the guest first sees the host. Open a cancellation directly and accept one while reading the log and during the tour. Verify the banner, plain voice, closed log, professional script and retained display choice after changing editions. Drop the stylesheet separately.
+- Real guest check. Ask who is leading the dive and whether a marker will be there today. Check touch, readable text at enlarged sizes, motion settings, and the distinction between the story and personal notes.
+
+### Smaller browser runs
+
+On a memory-constrained host, the current 48 Chrome scenarios can run in fresh sessions. Use the same portable file and compare the reported test names with the full inventory after adding or renaming tests. A name filter can silently omit new cases.
+
+```sh
+for group in '^V(01|02|06|11|13|17|18)' '^V(09|20|30)' '^V(27|28|29|37|38)' '^V(32|36|39|40)'
+do
+  PORTABLE="$work/Juniper.html" node --test-name-pattern="$group" tests/qa-browser/outing.cjs || exit 1
+done
+```
+
 ## Historical suite
 
 The [containment replay](containment/QA_PLAN.md) explicitly reads the HTML from checkpoint `141ddd5` via Git. It requires that commit locally. The two static checks or all eleven historical checks describe that build alone. Do not run them as a substitute for the active tests.
