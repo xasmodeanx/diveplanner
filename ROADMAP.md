@@ -44,6 +44,11 @@ Continue the cove work with dry banks, vegetation, underwater light, wildlife an
 - [ ] Try the [copy review](docs/VOICE.md) with a first-time guest and a working guide. Ask what the buddy offered, who is leading their trip and what remains undecided. Review permission for recognizable stories and artwork before public use.
 - [ ] Consider recurring buddies in future guides after testing this one. Evaluate whether a second illustrated exchange helps a guest notice something new. Keep a plain tour available.
 
+### Phase 4C · Wink and Bubbles
+
+- [x] Establish Wink as Bubbles’ recurring dive buddy. Give him a knowing wink when the log opens and let Bubbles react when the guest reveals the ending. Keep replay optional and support a still picture or a text-only reading.
+- [ ] Ask a guest opening a guide’s invitation on their own phone what they noticed about the buddies. Watch whether they catch the timing without prompting. Test at their usual text size and motion setting before extending the pair to another story.
+
 Next, get the guide and guest rehearsal evidence. Operational calculations and script approval remain a separate phase.
 
 ## Current development preview

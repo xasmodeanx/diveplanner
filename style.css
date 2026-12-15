@@ -1489,3 +1489,103 @@ body:not(.interactive) aside {
 #memory summary {
   min-height: 44px;
 }
+.buddy-portrait {
+  position: relative;
+}
+/* A failed, pending or unstyled image must never leave a pair of floating eyes. */
+@media (prefers-reduced-motion: no-preference) {
+  #buddies.decoded:not([hidden]) + .expressions {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .offer .wink-eye {
+    animation: offer 2.4s step-end;
+  }
+  .offer .wink-glint {
+    animation: twinkle 2.4s step-end;
+  }
+  .wink-glint,
+  .bubbles-laugh,
+  .exhale {
+    opacity: 0;
+  }
+  #memory:has(#punchline[open]) .wink-eye {
+    animation: knowing 1.8s step-end both;
+  }
+  #memory:has(#punchline[open]) .wink-glint {
+    animation: glint 1.8s step-end;
+  }
+  #memory:has(#punchline[open]) .bubbles-laugh {
+    animation: laugh 1.8s step-end;
+  }
+  #memory:has(#punchline[open]) .exhale {
+    animation: exhale 0.95s steps(14) 0.72s;
+  }
+}
+@keyframes offer {
+  0%,
+  76% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0;
+  }
+}
+@keyframes twinkle {
+  0%,
+  73% {
+    opacity: 0;
+  }
+  57% {
+    opacity: 1;
+  }
+}
+@keyframes knowing {
+  0% {
+    opacity: 1;
+  }
+  16%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes glint {
+  0%,
+  41% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+}
+@keyframes laugh {
+  0%,
+  77% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+@keyframes exhale {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(15px, -26px);
+  }
+  60% {
+    opacity: 1;
+    transform: translate(61px, -161px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(78px, -298px);
+  }
+}

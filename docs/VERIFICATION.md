@@ -6,6 +6,14 @@ Branch review of the Juniper Breaks rewrite, 14 December 2026. See the [design a
 
 **Hold release.** Local regression tests cover the earlier duplicate-write and draft failures. Physical clipboard behavior, guide and guest review, field evidence and operational sign-off remain open. Use synthetic invitations only.
 
+### Phase 4C · The knowing wink
+
+Node 24 passed all 18 domain checks. Chrome 159 passed all 57 scenarios in five groups, including five new expression checks. Firefox 162 opened both stories under reduced motion and exercised the existing scene and outing workflow.
+
+**V43.** The original portrait provided a still wink. In the offline preview at 390 × 844, the opening changed 61 pixels inside one eye. The other eye and Bubbles stayed still. A separate pair of samples confirmed the wink after the reader opened the ending. Then 149 pixels changed inside Bubbles’ eye region. A control region below the divers’ faces stayed unchanged. These counts describe the observed render. Preserve the sequence, voluntary reveal and readable alternatives across future artwork changes.
+
+Independent review caught an incomplete test of the second wink, a replay on collapse and a lost text alternative when the image failed. The final checks sample both sides of each transition, verify no active motion after collapse and read the fallback. The keyboard path includes hiding the pair and accepting a cancellation. At 320 × 568 with 150% story text, the picture can scroll away so the whole ending fits. The guest can still read the exchange. The still image remains available under reduced motion. No physical phone or guest timing trial has been completed.
+
 ### Phase 4B · Buddies and guest copy
 
 Node 24 passed all 18 domain checks. Chrome 159 passed 52 scenarios in five groups, including four focused checks with invented outing details. Firefox 162 opened both disclosures in the local guide. The copy review covered the opening, tour voices, field book, fallback, worksheet, invitations, spoken prompts and saved text. Two independent readers flagged a meeting promise on the plain tour, a reference to an instructor guests might not know, and invented detail in the buoy story. Those lines changed. The [writing guide](VOICE.md) describes the guest exercise still to do.

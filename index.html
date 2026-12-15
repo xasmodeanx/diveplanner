@@ -73,7 +73,35 @@
         <article id="memory" hidden>
           <small>From Bubbles’ dive log</small>
           <h2>Meet Wink</h2>
-          <img id="buddies" loading="lazy" width="1536" height="1024" src="assets/buddies.webp" alt="Bubbles and Wink spot a crayfish. Pip, a little robot with a slate, floats beside them.">
+          <div class="buddy-portrait">
+            <img id="buddies" loading="lazy" width="1536" height="1024" src="assets/buddies.webp" alt="Bubbles spots a crayfish. His buddy winks at him. Pip floats nearby with a slate.">
+            <!-- The picture supplies the wink. Draw the other expressions on its original grid. -->
+            <svg class="expressions" viewBox="0 0 1536 1024" display="none" aria-hidden="true" focusable="false">
+              <g class="wink-eye">
+                <path fill="#ffc398" d="M855 236Q862 206 892 214L901 231Q889 249 863 246Z"/>
+                <path fill="#fff8e8" d="M860 234Q864 215 879 216Q895 215 896 235Q887 249 866 246Z"/>
+                <ellipse cx="871" cy="234" rx="10" ry="14" fill="#102737" transform="rotate(-15 871 234)"/>
+                <ellipse cx="871" cy="234" rx="7" ry="11" fill="#1da7cf"/>
+                <ellipse cx="869" cy="236" rx="5" ry="8" fill="#09121e"/>
+                <circle cx="873" cy="229" r="3.5" fill="white"/>
+                <path fill="#281812" d="M857 236Q859 215 876 213Q895 211 898 233Q891 217 878 218Q865 218 857 236Z"/>
+              </g>
+              <g class="wink-glint" stroke="#3f251b" stroke-width="5" fill="#ffda53" stroke-linejoin="round">
+                <path d="M895 62L904 33L915 37L905 66ZM916 75L944 57L952 69L922 84ZM928 98L955 96L956 109L929 107Z"/>
+              </g>
+              <g class="bubbles-laugh">
+                <path fill="#ffc79d" d="M491 266Q496 244 517 244Q538 243 539 269L530 284Q510 296 493 278ZM561 265Q564 245 578 245Q595 246 593 272L586 284Q565 289 561 277Z"/>
+                <path fill="#271810" d="M495 273Q515 234 534 270L530 273Q515 255 499 276ZM562 271Q578 240 591 269L588 273Q576 258 566 274Z"/>
+                <path stroke="#e58362" stroke-width="5" stroke-linecap="round" d="M501 281h13m58-2h10"/>
+              </g>
+              <g class="exhale" fill="#85dfff" stroke="#064560" stroke-width="5">
+                <circle cx="607" cy="318" r="13"/>
+                <circle cx="631" cy="284" r="19"/>
+                <circle cx="603" cy="251" r="9"/>
+                <path stroke="white" stroke-width="7" fill="none" d="M602 318l5-6m14-27q0-10 11-11m-33-22 4-5"/>
+              </g>
+            </svg>
+          </div>
           <p><strong>Bubbles</strong> I was brand new to diving when my instructor Wink invited me to Pueblo in October. I was worried about the cold. I didn’t have a drysuit.</p>
           <p><strong>Wink</strong> “If you wear a wetsuit, I’ll wear a wetsuit.”</p>
           <details id="punchline">

@@ -766,6 +766,7 @@
   let storyteller = true;
   function logOpen(open) {
     show('memory', open);
+    $('memory').classList.toggle('offer', open);
     if (!open) for (const entry of all('#memory details')) entry.open = false;
     $('dive-log').setAttribute('aria-expanded', open);
   }
@@ -792,10 +793,32 @@
     logOpen($('memory').hidden);
     if (!$('memory').hidden) $('memory').scrollIntoView({ block: 'start' });
   });
-  $('buddies').onerror = () => show('buddies', false);
+  const portrait = $('buddies');
+  function missingPortrait() {
+    show('buddies', false);
+    portrait.parentElement.append(document.createTextNode(portrait.alt));
+  }
+  function preparePortrait() {
+    // The expressions fit only this illustration. A different aspect or a
+    // failed animation decode leaves the normal image and the dialogue intact.
+    if (!portrait.naturalWidth) return missingPortrait();
+    if (portrait.naturalWidth !== 1536 || portrait.naturalHeight !== 1024) return;
+    portrait.decode?.().then(
+      () => portrait.classList.add('decoded'),
+      () => {},
+    );
+  }
+  if (portrait.complete) preparePortrait();
+  else {
+    portrait.onload = preparePortrait;
+    portrait.onerror = missingPortrait;
+  }
   for (const entry of all('#memory details, #bonus'))
     entry.ontoggle = () => {
-      if (entry.open) entry.scrollIntoView({ block: 'nearest' });
+      if (!entry.open) return;
+      // Returning to the setup should not replay the offer.
+      if (entry === $('punchline')) $('memory').classList.remove('offer');
+      entry.scrollIntoView({ block: 'nearest' });
     };
   function activeBanner() {
     updateStoryteller();

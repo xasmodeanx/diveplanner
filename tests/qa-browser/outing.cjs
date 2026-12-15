@@ -1076,9 +1076,9 @@ async function visiblePlate(p) {
 }
 // Compare decoded pixels across two separate CSS resizes. GPU rounding
 // can change one color channel by one step in an otherwise identical crop.
-async function changedPixels(p, left, right) {
+async function changedPixels(p, left, right, region = null) {
   return p.evaluate(
-    async (sources) => {
+    async ([sources, crop]) => {
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
       async function decode(source) {
@@ -1088,6 +1088,12 @@ async function changedPixels(p, left, right) {
         canvas.width = img.width;
         canvas.height = img.height;
         ctx.drawImage(img, 0, 0);
+        if (crop) {
+          const [x, y, w, h] = crop.map((v, i) =>
+            Math.round(v * (i % 2 ? img.height / 1024 : img.width / 1536)),
+          );
+          return ctx.getImageData(x, y, w, h).data;
+        }
         return ctx.getImageData(0, 0, img.width, img.height).data;
       }
       const a = await decode(sources[0]),
@@ -1099,7 +1105,7 @@ async function changedPixels(p, left, right) {
       }
       return changed;
     },
-    [left.toString('base64'), right.toString('base64')],
+    [[left.toString('base64'), right.toString('base64')], region],
   );
 }
 test('V36 offline spotter on a phone changes the rendered view and preserves the rehearsal', async (t) => {
@@ -1555,4 +1561,126 @@ test('V42 an early invitation leaves the meeting open and shows the proposal onc
   await p.click('#walk');
   await p.click('#story .storyteller-switch');
   assert.doesNotMatch(await p.innerText('#storytext'), /invitation has the meeting/);
+});
+
+// Seek the browser's own animations. An accent or air bubble alone cannot pass either face check.
+test('V43 wink, response and still pose in the portable phone guide', async (t) => {
+  const p = await open(t, { phone: true, offline: !!process.env.PORTABLE, missing: 'webgl' });
+  await p.emulateMedia({ reducedMotion: 'no-preference' });
+  await dismiss(p);
+  await p.tap('#dive-log');
+  const art = p.locator('.buddy-portrait');
+  await p.waitForSelector('.expressions');
+  const eye = [858, 215, 40, 32],
+    other = [802, 233, 31, 35],
+    face = [493, 246, 98, 40];
+  async function frame(ms, name) {
+    await art.evaluate((el, time) => {
+      const poses = el.getAnimations({ subtree: true });
+      if (!poses.length) throw Error('No expressions');
+      for (const a of poses) {
+        a.pause();
+        a.currentTime = time;
+      }
+    }, ms);
+    await onScreen(p, '#buddies');
+    if (name) await p.snap(name);
+    return art.screenshot();
+  }
+  const start = await frame(0, 'offer'),
+    wink = await frame(1500, 'knowing-wink'),
+    end = await frame(2300);
+  const eyeChange = await changedPixels(p, start, wink, eye);
+  assert.ok(eyeChange > 15);
+  assert.equal(await changedPixels(p, start, wink, other), 0);
+  assert.equal(await changedPixels(p, start, wink, face), 0);
+  assert.equal(await changedPixels(p, start, end), 0);
+  await p.tap('#punchline summary');
+  await onScreen(p, '#punchline p:last-child');
+  const ready = await frame(100),
+    pause = await frame(560),
+    laugh = await frame(1050, 'reaction'),
+    finish = await frame(1780);
+  assert.ok((await changedPixels(p, ready, pause, eye)) > 15);
+  assert.equal(await changedPixels(p, ready, pause, other), 0);
+  assert.equal(await changedPixels(p, ready, pause, face), 0);
+  const response = await changedPixels(p, pause, laugh, face);
+  console.log('Phone changed pixels within the wink and laugh', eyeChange, response);
+  assert.ok(response > 40);
+  assert.equal(await changedPixels(p, pause, laugh, eye), 0);
+  assert.equal(await changedPixels(p, pause, laugh, [110, 550, 1200, 340]), 0);
+  assert.equal(await changedPixels(p, pause, finish, face), 0);
+  await p.tap('#punchline summary');
+  assert.equal(await art.evaluate((el) => el.getAnimations({ subtree: true }).length), 0);
+  await p.tap('#punchline summary');
+  await frame(900);
+  await p.emulateMedia({ reducedMotion: 'reduce' });
+  assert.equal(await art.evaluate((el) => el.getAnimations({ subtree: true }).length), 0);
+  assert.ok(!(await p.isVisible('.expressions')));
+  assert.equal(await changedPixels(p, finish, await art.screenshot()), 0);
+});
+test('V43 keyboard replay stops on hide and incoming cancellation', async (t) => {
+  const p = await open(t, { missing: 'webgl' });
+  await p.emulateMedia({ reducedMotion: 'no-preference' });
+  await p.setViewportSize({ width: 320, height: 720 });
+  await dismiss(p);
+  const key = (sel) => p.locator(sel).press('Enter');
+  await key('#dive-log');
+  await p.waitForSelector('.expressions');
+  const reveal = '#punchline summary';
+  for (let i = 0; i < 2; i++) {
+    await key(reveal);
+    await p.waitForSelector('#punchline[open]');
+    assert.ok(await p.locator(reveal).evaluate((el) => el === document.activeElement));
+    await onScreen(p, '#punchline p:last-child');
+    await onScreen(p, '#buddies');
+    assert.ok(await p.locator('.bubbles-laugh').evaluate((el) => el.getAnimations().length === 1));
+    if (i === 0) {
+      await key('.hero .storyteller-switch');
+      assert.ok(!(await p.isVisible('.expressions')));
+      await key('.hero .storyteller-switch');
+      await key('#dive-log');
+      assert.ok(!(await p.locator('#punchline').evaluate((el) => el.open)));
+    }
+  }
+  await p.snap('keyboard-wink');
+  p.once('dialog', (d) => d.accept());
+  await p.evaluate((h) => (location.hash = h), O.encode({ ...received, status: 'Canceled' }));
+  await p.waitForSelector('#modal[open]');
+  await p.click('#close');
+  await onScreen(p, '#received');
+  assert.ok(!(await p.isVisible('#memory')));
+  assert.equal(
+    await p.locator('.buddy-portrait').evaluate((el) => el.getAnimations({ subtree: true }).length),
+    0,
+  );
+});
+for (const missing of ['assets/buddies.webp', 'style.css']) {
+  test('V43 no floating expressions without ' + missing, async (t) => {
+    const p = await open(t, { missing, hold: true });
+    await p.emulateMedia({ reducedMotion: 'no-preference' });
+    await dismiss(p);
+    await p.click('#dive-log');
+    await p.click('#punchline summary');
+    assert.match(await p.innerText('#memory'), /always wears/);
+    await p.waitForSelector(missing === 'style.css' ? '#buddies.decoded' : '#buddies[hidden]', {
+      state: 'attached',
+    });
+    assert.ok(!(await p.isVisible('.expressions')));
+    if (missing !== 'style.css') assert.match(await p.innerText('.buddy-portrait'), /buddy winks/);
+  });
+}
+
+test('V43 short phone with enlarged story text keeps the reveal readable', async (t) => {
+  const p = await open(t, { phone: true, missing: 'webgl' });
+  await p.setViewportSize({ width: 320, height: 568 });
+  await dismiss(p);
+  await p.addStyleTag({ content: '#memory {font-size: 150%}' });
+  await p.tap('#dive-log');
+  await onScreen(p, '#buddies');
+  await p.tap('#punchline summary');
+  await onScreen(p, '#punchline p:last-child');
+  await p.snap('large-text');
+  assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  assert.match(await p.innerText('#punchline'), /always wears/);
 });
