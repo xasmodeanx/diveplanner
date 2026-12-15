@@ -1981,3 +1981,14 @@ body:has(#player:not([hidden])) .top-left #overview {
 #finish {
   margin-top: 0.6rem;
 }
+.scan {
+  display: block;
+  width: min(100%, 320px);
+  height: auto;
+  image-rendering: pixelated;
+  margin: 1rem auto;
+}
+#leader-fields,
+#qr-preview {
+  overflow-wrap: anywhere;
+}

@@ -54,6 +54,8 @@
         <details id="pro"><summary>Pro</summary>
           <button id="share" class="text">Create an invitation</button>
         </details>
+        <button class="text" id="codes">MySSI codes</button>
+        <button class="text" id="offline-link">Open saved invitation</button>
         <button id="help" class="text">Site info &amp; feedback</button>
         <button id="theme" class="text" aria-label="Use light theme">Use light theme</button>
         <button class="text storyteller-switch" hidden>Hide Bubbles</button>
@@ -369,13 +371,6 @@
     <a id="offline-guide" hidden download="Juniper-Breaks-Beta-2.html">Download the offline guide</a>
   </section>
   <div id="content"></div>
-  <details id="transfer" hidden>
-    <summary>Open an invitation file</summary>
-    <p class="fine">Choose a juniper-invite file from your guide. Check the date and sender before switching outings.</p>
-    <label>Invitation file<input type="file" id="load-invite" accept=".txt,text/plain"></label>
-    <p role="status" id="file-status"></p>
-    <button class="outline wide" id="review-file" hidden>Review this invitation</button>
-  </details>
   <div id="composer" hidden>
     <h3>Invite your group</h3>
     <div id="compose-state" role="status" hidden></div>
@@ -388,6 +383,14 @@
       <label>Display name<input id="host" maxlength="40" autocomplete="off"></label>
       <label>Message<input id="message" maxlength="180" autocomplete="off"></label>
     </div>
+    <label class="check" id="leader-consent"><input type="checkbox" id="add-leader" autocomplete="off">Share a MySSI buddy QR code</label>
+    <div id="leader-fields" hidden>
+      <p>Use a fictional leader for testing. Anyone with the link can read and forward the name, ID and email.</p>
+      <div class="grid"><label>First name<input id="first-name" autocomplete="off" maxlength="32"></label>
+        <label>Last name<input id="last-name" autocomplete="off" maxlength="32"></label></div>
+      <label>Member ID<input id="member" autocomplete="off" maxlength="24"></label>
+      <label>Email<input id="mail" autocomplete="off" type="email" maxlength="80"></label>
+    </div>
     <label class="check" id="proposal"><input type="checkbox" id="include">Include my objective and proposed values</label>
     <p>Anyone can forward the link. You can’t recall a copy. Leave out private details. Your notes and checklist stay here.</p>
     <p class="fine">Preview sets the group briefing. Changes reset the group rehearsal. You send the link yourself.</p>
@@ -395,6 +398,7 @@
   </div>
   <div id="edition-view" hidden>
     <div class="paper" id="edition-text"></div>
+    <div id="qr-preview"></div>
     <p id="copyAdvice"></p>
     <div id="copy-state" role="status" hidden></div>
     <button class="primary wide" id="copyLink"><span data-i="Copy"></span>Copy link</button>
@@ -402,7 +406,7 @@
     <button class="outline wide" id="saveEdition"><span data-i="Download"></span>Save readable text</button>
     <details id="pack">
       <summary>Take this invitation offline</summary>
-      <p class="fine">Anyone with this file can read or change the invitation. In a saved guide, choose Invite → Open an invitation file.</p>
+      <p class="fine">Anyone with this file can read or change the invitation. In a saved guide, choose Settings → Open saved invitation.</p>
       <button class="outline wide" id="pack-invite"><span data-i="Download"></span>Save invitation file</button>
     </details>
     <button class="text" id="editInvite">Edit invitation</button>
@@ -410,9 +414,17 @@
     <button class="text" id="resumeInvite" hidden>Resume invitation form</button>
     <button class="text" id="another">Start another outing</button>
   </div>
+  <details id="transfer" hidden>
+    <summary>Open an invitation file</summary>
+    <p class="fine">Choose a juniper-invite file from your guide. Check the date and sender before switching outings.</p>
+    <label>Invitation file<input type="file" id="load-invite" accept=".txt,text/plain"></label>
+    <p role="status" id="file-status"></p>
+    <button class="outline wide" id="review-file" hidden>Review this invitation</button>
+  </details>
   <div id="modal-status" role="status"></div>
 </div></dialog>
 <script id="scene-modules" type="application/json">["grid","terrain","geography","shore","lake","wreck","scenery","crew","journey","scene"]</script>
+<script src="vendor/qrcode.js"></script>
 <script src="vendor/icons.js"></script>
 <script src="src/outing.js"></script>
 <script src="src/session.js"></script>

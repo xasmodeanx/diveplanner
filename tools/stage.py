@@ -19,7 +19,7 @@ FILES = (
     )),
     "assets/buddies.webp", "assets/bubbles.webp", "assets/field.svg",
     "assets/flag.svg", "assets/lake.svg",
-    "vendor/OrbitControls.js", "vendor/icons.js", "vendor/three.min.js",
+    "vendor/qrcode.js", "vendor/qrcode-LICENSE.txt", "vendor/OrbitControls.js", "vendor/icons.js", "vendor/three.min.js",
     "vendor/three-LICENSE.txt", "vendor/lucide-LICENSE.txt",
 )
 

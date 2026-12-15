@@ -42,7 +42,7 @@ page = re.sub(r'<link rel="stylesheet" href="style.css"\s*/?>',
 page = re.sub(r'<script src="((?:vendor|src)/[a-z.]+)"></script>',
               lambda m: script(m[1]), page)
 notes = "".join(escape(read("vendor/" + key + "-LICENSE.txt"))
-                for key in ("lucide", "three"))
+                for key in ("lucide", "three", "qrcode"))
 # Reuse the graphics manifest, so the file and hosted editions stay in sync.
 modules = json.loads(re.search(r'<script id="scene-modules"[^>]*>(.*?)</script>', page, re.S)[1])
 assert all(re.fullmatch("[a-z]+", name) for name in modules)

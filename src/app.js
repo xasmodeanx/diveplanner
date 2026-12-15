@@ -136,6 +136,7 @@
     $('modal-status').textContent = '';
     show('other-copy', false);
     $('content').replaceChildren();
+    $('qr-preview').replaceChildren();
     resetTransfer();
     show('transfer', false);
     $('pack').open = false;
@@ -209,7 +210,7 @@
     el('h3', 'Taking it with you', dest);
     el(
       'p',
-      'Save readable text for a quick look. To open an invitation offline, take both the invitation file and a saved guide. Choose Invite in the guide to open the file.',
+      'Save readable text for a quick look. To open an invitation offline, take both the invitation file and a saved guide. Choose Settings → Open saved invitation.',
       dest,
     );
   }
@@ -694,17 +695,24 @@
   $('code').textContent = identifier();
   function compose() {
     modal('Invitations');
-    show('transfer', true);
+    show('transfer', location.protocol === 'file:');
     show('composer', true);
     copyNotice();
     const cancel = $('edition').value === 'Canceled';
     show('proposal', !cancel);
+    show('leader-consent', !cancel);
+    show('leader-fields', !cancel && $('add-leader').checked);
     show('meeting', !cancel);
     $('message').parentElement.hidden = cancel;
     $('personal-label').textContent = cancel ? 'Include display name' : 'Include a name and welcome';
 
     show('personal', $('personalize').checked);
   }
+  click('offline-link', () => {
+    modal('Saved invitation');
+    show('transfer', true);
+    $('transfer').open = true;
+  });
   click('share', () => {
     if (session.active?.source === 'Received' && !revising) viewEdition();
     else compose();
@@ -734,7 +742,15 @@
     revising = true;
     compose();
   });
+  $('add-leader').checked = false;
+  $('add-leader').onchange = () => show('leader-fields', $('add-leader').checked);
+  function clearLeader() {
+    $('add-leader').checked = false;
+    show('leader-fields', false);
+    for (const input of all('#leader-fields input')) input.value = '';
+  }
   function resetConsent() {
+    clearLeader();
     $('personalize').checked = $('include').checked = false;
     show('personal', false);
   }
@@ -758,6 +774,7 @@
     $('code').textContent = identifier();
     for (const k of ['date', 'host', 'message', 'meet']) $(k).value = '';
     $('edition').selectedIndex = 0;
+    clearLeader();
     $('include').checked = $('personalize').checked = false;
     compose();
   }
@@ -777,14 +794,58 @@
     $('compose-state').textContent = $('copy-state').textContent;
     show('compose-state', !!$('compose-state').textContent);
   }
+  // Render locally with a four-module quiet zone. Never send QR fields to a service.
+  function codeCard(parent, label, value) {
+    el('h3', label, parent);
+    try {
+      const code = qrcode(0, 'M');
+      qrcode.stringToBytes = qrcode.stringToBytesFuncs['UTF-8'];
+      code.addData(value, 'Byte');
+      code.make();
+      const size = code.getModuleCount();
+      const canvas = el('canvas', '', parent, 'scan');
+      canvas.width = canvas.height = (size + 8) * 6;
+      canvas.setAttribute('aria-label', label);
+      const c = canvas.getContext('2d');
+      c.fillStyle = '#fff';
+      c.fillRect(0, 0, canvas.width, canvas.height);
+      c.fillStyle = '#000';
+      for (let y = 0; y < size; y++)
+        for (let x = 0; x < size; x++) if (code.isDark(y, x)) c.fillRect(6 * (x + 4), 6 * (y + 4), 6, 6);
+    } catch {
+      el('p', 'QR image unavailable. Reopen the guide to try again.', parent);
+    }
+  }
+  function showLeader(dest, e) {
+    if (!e?.leader) return;
+    const { first, last, email, id } = e.leader;
+    el('p', first + ' ' + last + ' · ' + id + ' · ' + email, dest, 'paper');
+    const details = el('details', '', dest);
+    el('summary', 'View buddy code', details);
+    codeCard(details, 'Buddy · ' + first + ' ' + last, Outing.buddyPayload(e.leader));
+  }
+  click('codes', () => {
+    const dest = modal('MySSI codes');
+    el(
+      'p',
+      'Preview only. Check the site and buddy in MySSI before saving anything. Scanning a code doesn’t verify a dive.',
+      dest,
+    );
+    codeCard(dest, 'Juniper Breaks · 916052', 'site;916052');
+    showLeader(dest, session.active?.edition);
+  });
   function viewEdition() {
     const owner = session.active;
     const e = owner.edition;
     const editing = owner.source === 'Your preview';
     modal(editing ? 'Preview invitation' : 'Your invitation');
-    show('transfer', true);
+    show('transfer', location.protocol === 'file:');
     show('edition-view', true);
     $('edition-text').textContent = Outing.describe(e);
+    if (e.leader) {
+      el('strong', 'This link shares the buddy’s contact details', $('qr-preview'));
+      showLeader($('qr-preview'), e);
+    }
     $('copyAdvice').textContent =
       e.status === 'Canceled'
         ? editing
@@ -882,6 +943,15 @@
         code: $('code').textContent,
         date: $('date').value,
         issued: session.issueTime(),
+        leader:
+          $('add-leader').checked && status !== 'Canceled'
+            ? {
+                first: $('first-name').value.trim(),
+                last: $('last-name').value.trim(),
+                id: $('member').value.trim(),
+                email: $('mail').value.trim(),
+              }
+            : undefined,
         status,
         host: opt ? $('host').value.trim() : '',
         message: opt && status !== 'Canceled' ? $('message').value.trim() : '',
@@ -890,6 +960,7 @@
         system: include ? system : 'US',
         profile: include ? structuredClone(profile) : {},
       });
+      Outing.decode(Outing.encode(outgoing));
       if (outgoing.message) {
         priorWelcome = '';
         welcomeContext = contextKey();
@@ -917,6 +988,7 @@
     $('code').textContent = group.code;
     $('edition').value = 'Changed';
     $('meet').value = group.meet;
+    clearLeader();
     $('personalize').checked = $('include').checked = false;
     $('host').value = $('message').value = '';
     compose();
@@ -1076,7 +1148,7 @@
     status.textContent = file ? 'Reading invitation…' : '';
     if (!file) return;
     try {
-      if (file.size > 2600) throw Error();
+      if (file.size > 4800) throw Error();
       const raw = await file.text();
       if (!current()) return;
       const next = Outing.decode(raw);

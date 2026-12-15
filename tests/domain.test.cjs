@@ -619,3 +619,20 @@ test('JB-G3 one complete orbit and an exact retrace at every lake level', () => 
     assert.ok(Math.abs(angle + 2 * Math.PI) < 1e-6);
   }
 });
+
+test('JB-G4 old links stay canonical, QR fields are deliberate and drop on cancellation', () => {
+  const leader = { id: 'TEST111', first: 'River', last: 'Lake', email: 'test@example.invalid' };
+  const e = O.edition({ ...sample, leader });
+  assert.deepEqual(O.decode(O.encode(e)).leader, leader);
+  assert.ok(Object.isFrozen(e.leader));
+  assert.match(O.encode(e), /^#jb2=/);
+  assert.equal(
+    O.buddyPayload(e.leader),
+    'buddy;TEST111;firstName:River;lastName:Lake;email:test@example.invalid',
+  );
+  assert.match(O.encode({ ...e, status: 'Canceled' }), /^#jb1=/);
+  assert.equal(O.edition({ ...e, status: 'Canceled' }).leader, undefined);
+  assert.throws(() => O.decode(O.encode(e).replace('#jb2=', '#jb1=')));
+  for (const invalid of [{ first: 'Fake;email:' }, { email: 'no' }, { id: 'a b' }, { last: 'x\ny' }])
+    assert.throws(() => O.edition({ ...sample, leader: { ...leader, ...invalid } }));
+});
