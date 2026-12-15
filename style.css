@@ -1589,3 +1589,34 @@ body:not(.interactive) aside {
     transform: translate(78px, -298px);
   }
 }
+#crew-view {
+  margin-top: 0.65rem;
+}
+#crew-view[aria-pressed='true'] {
+  background: var(--foam);
+  border-color: var(--sea);
+}
+.light-study {
+  margin: 0.6rem 0 1.1rem;
+}
+#memory-feet {
+  float: right;
+  font-variant-numeric: tabular-nums;
+}
+#memory-light {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.65rem;
+}
+#memory-depth {
+  width: 100%;
+  min-height: 44px;
+  padding-inline: 0;
+  accent-color: var(--sea);
+}
+#memory-note {
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--quiet);
+}

@@ -165,11 +165,13 @@ test('V17 static assets and scripts are local and parse independently', () => {
   const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   const html = read('index.html');
   for (const [, file] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
-    if (!file.startsWith('https:')) assert.ok(read(file));
+    if (file.startsWith('#')) assert.ok(html.includes(' id="' + file.slice(1) + '"'));
+    else if (!file.startsWith('https:')) assert.ok(read(file));
   }
   for (const file of [
     'src/app.js',
     'src/scene.js',
+    'src/crew.js',
     'src/site.js',
     'src/outing.js',
     'vendor/icons.js',
@@ -434,4 +436,78 @@ test('V39 six tour voices have neutral alternatives and the sprite contains only
   const size = art.readUInt32LE(16);
   assert.equal(20 + size + (size % 2), art.length);
   assert.equal(art.readUInt32LE(4) + 8, art.length);
+});
+
+test('V45 remembered daylight is bounded, monotonic and separate from route depth', () => {
+  assert.equal(Site.daylight(-1), 1);
+  assert.equal(Site.daylight(0), 1);
+  assert.equal(Site.daylight(NaN), 1);
+  assert.ok(Site.daylight(45) > 0.1 && Site.daylight(45) < 0.25);
+  assert.equal(Site.daylight(60), 0);
+  assert.equal(Site.daylight(66), 0);
+  for (let d = 1; d <= 60; d++) assert.ok(Site.daylight(d) < Site.daylight(d - 1));
+  const { reference, origin, max } = Site.level;
+  const deepest = (pool) =>
+    Math.max(...Array.from({ length: 1001 }, (_, i) => pool - origin - Site.position(i / 1000, pool)[1]));
+  assert.ok(Math.abs(deepest(reference) - 44.41) < 0.01);
+  assert.ok(deepest(max) < 57);
+});
+test('V44 two articulated swimmers have independent kicks and repeatable poses', () => {
+  const T = require('../vendor/three.min.js');
+  require('../src/crew.js');
+  const crew = createSwimPair(T);
+  const { root, bubbles, wink } = crew;
+  function sample(t) {
+    crew.place(t, new T.Vector3(), new T.Vector3(0, 0, 1), false);
+    root.updateMatrixWorld(true);
+    return [bubbles, wink].map((diver) => {
+      const ankles = [];
+      diver.traverse((o) => {
+        if (o.name === 'Ankle') ankles.push(o.getWorldPosition(new T.Vector3()));
+      });
+      assert.equal(ankles.length, 2);
+      return ankles;
+    });
+  }
+  const first = sample(0),
+    next = sample(0.008);
+  for (let i = 0; i < 2; i++) {
+    const offsets = next[i].map((p, j) => p.y - first[i][j].y);
+    assert.ok(offsets[0] * offsets[1] < 0);
+  }
+  assert.notEqual(next[0][0].y, next[1][0].y);
+  assert.deepEqual(sample(0), first);
+});
+test('V44 paired camera and both swimmer placements clear the sampled lakebed', () => {
+  const T = require('../vendor/three.min.js');
+  require('../src/crew.js');
+  const crew = createSwimPair(T);
+  const { min, max, reference, origin } = Site.level;
+  const corner = new T.Vector3();
+  for (const pool of [min, reference, max]) {
+    const point = (t) => new T.Vector3(...Site.position(t, pool));
+    const check = ({ x, y, z }) => {
+      assert.ok(y < pool - origin);
+      assert.ok(y > Math.max(terrain.surface(x, z), terrain.surface(x, z, false)));
+    };
+    for (let i = 0; i <= 1000; i++) {
+      const t = i / 1000,
+        forward = point(Math.min(1, t + 0.019)).sub(point(Math.max(0, t - 0.019)));
+      for (const solo of [false, true]) {
+        crew.place(t, point(t), forward, solo);
+        crew.root.updateMatrixWorld(true);
+        if (!solo) check(crew.lens(pool - origin));
+        for (const diver of solo ? [crew.wink] : [crew.bubbles, crew.wink]) {
+          diver.traverse((obj) => {
+            if (!obj.isMesh || obj.parent.name === 'Exhale') return;
+            if (!obj.geometry.boundingBox) obj.geometry.computeBoundingBox();
+            const { min, max } = obj.geometry.boundingBox;
+            for (const x of [min.x, max.x])
+              for (const y of [min.y, max.y])
+                for (const z of [min.z, max.z]) check(corner.set(x, y, z).applyMatrix4(obj.matrixWorld));
+          });
+        }
+      }
+    }
+  }
 });

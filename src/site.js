@@ -106,6 +106,12 @@ const Site = (() => {
     [1, 'Back at the inlet'],
   ];
   const chapter = (t) => chapters.filter((p) => p[0] <= t).at(-1)[1];
-  return { level, wreck, position, stops, chapter, knots };
+  // Artistic screen brightness for a murky day. Feet below the simulated
+  // waterline in, unitless multiplier out. Never a visibility or dive limit.
+  function daylight(feet) {
+    if (!Number.isFinite(feet)) return 1;
+    return Math.pow(1 - Math.min(60, Math.max(0, feet)) / 60, 1.25);
+  }
+  return { level, wreck, position, stops, chapter, knots, daylight };
 })();
 if (typeof module !== 'undefined') module.exports = Site;

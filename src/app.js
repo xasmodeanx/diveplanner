@@ -81,7 +81,11 @@
     for (const id of ['explore', 'plan', 'brief']) show(id, tab === id);
     all('nav button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tab === tab));
     if (tab === 'brief') briefing();
-    if (tab !== 'explore') pause();
+    if (tab !== 'explore') {
+      pause();
+      if (following) perspective(false);
+    }
+    updateStoryteller();
     top();
   }
   all('button[data-tab]').forEach((b) => (b.onclick = () => mode(b.dataset.tab)));
@@ -778,6 +782,13 @@
     for (const node of all('.plain-guide')) node.hidden = enabled;
     $('tour-label').textContent = enabled ? 'Explore with Bubbles' : 'Take the guided tour';
     show('dive-log', enabled);
+    flags.characters = enabled && document.body.dataset.mode === 'explore';
+    if (!flags.characters && following) {
+      pause();
+      perspective(false);
+    }
+    show('crew-view', !!scene?.hasCrew && flags.characters);
+    scene?.layers();
     if (!enabled) logOpen(false);
     for (const button of all('.storyteller-switch')) {
       button.hidden = canceled;
@@ -793,6 +804,15 @@
     logOpen($('memory').hidden);
     if (!$('memory').hidden) $('memory').scrollIntoView({ block: 'start' });
   });
+  const memoryDepth = $('memory-depth');
+  function rememberedLight() {
+    const feet = memoryDepth.valueAsNumber;
+    $('memory-feet').textContent = feet + ' ft';
+    memoryDepth.setAttribute('aria-valuetext', feet + ' feet');
+    $('memory-light').style.filter = 'brightness(' + Site.daylight(feet) + ')';
+  }
+  memoryDepth.oninput = rememberedLight;
+  rememberedLight();
   const portrait = $('buddies');
   function missingPortrait() {
     show('buddies', false);
@@ -928,6 +948,8 @@
   let t = 0,
     playing = false,
     diver = false,
+    following = false,
+    previousDiver = false,
     night = false,
     clarity = 0,
     frame,
@@ -1002,15 +1024,27 @@
     t = Number($('progress').value) / 1000;
     draw();
   };
-  function perspective(first) {
+  function perspective(first, withCrew = false) {
+    following = withCrew;
+    $('layer-buddies').checked = following || flags.buddies;
+    $('crew-view').setAttribute('aria-pressed', following);
     diver = first;
     $('perspective').lastElementChild.textContent = first ? 'Site view' : 'Diver view';
     icon($('perspective').firstElementChild, first ? 'Map' : 'Eye');
-    scene?.perspective(first);
-    if (!first) scene?.overview();
+    scene?.perspective(first, withCrew);
     draw();
   }
   click('perspective', () => perspective(!diver));
+  click('crew-view', () => {
+    pause();
+    if (following) perspective(previousDiver);
+    else {
+      previousDiver = diver;
+      perspective(true, true);
+    }
+    top();
+    $('play').focus({ preventScroll: true });
+  });
   let journal;
   function focusStop(index) {
     pause();
@@ -1151,6 +1185,7 @@
     const input = check('options', 'layer-' + k, name, flags[k]);
     input.onchange = () => {
       flags[k] = input.checked;
+      if (k === 'buddies' && !flags.buddies && following) perspective(previousDiver);
       scene?.layers();
     };
   }
@@ -1166,6 +1201,8 @@
     expand(false);
     document.body.classList.remove('ready');
     scene = null;
+    following = false;
+    show('crew-view', false);
     show('jump', false);
     $('scene-status').textContent = '3D is unavailable. Explore the stops below or continue with your plan.';
     $('map').replaceChildren();
@@ -1208,13 +1245,21 @@
       const modules = JSON.parse($('scene-modules').textContent);
       if (typeof createScene === 'undefined') {
         await Promise.all(
-          modules.map((name) =>
-            location.protocol === 'file:' ? script('src/' + name + '.js') : import('./' + name + '.js'),
-          ),
+          modules.map(async (name) => {
+            try {
+              await (location.protocol === 'file:'
+                ? script('src/' + name + '.js')
+                : import('./' + name + '.js'));
+            } catch (error) {
+              if (name !== 'crew') throw error;
+              // The original plain swimmers still work without the character art.
+            }
+          }),
         );
       }
       scene = createScene($('map'), pins, flags, pause, unavailable, reduced.matches);
       document.body.classList.add('ready');
+      updateStoryteller();
       if (selected >= 0) scene.focus(selected);
       show('jump', selected > 0 && selected < 5);
     } catch (e) {

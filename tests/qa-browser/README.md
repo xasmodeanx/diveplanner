@@ -63,14 +63,16 @@ On a phone with reduced motion, compare still frames, explicitly opt into motion
 - V41 opens the log in the portable file. Check the title and both faces against the sticky header, open the reveal, hide and reopen the log, and check the private export. Repeat on a keyboard with the illustration missing.
 - V42 checks the expanded welcome and a downloaded cancellation. Open an early invitation and check for a single proposal, an unconfirmed meeting and one reminder. Follow the [copy review](../../docs/VOICE.md) for the human reading.
 - V43 compares rendered eye regions before, during and after the two expressions. Look for one eye closing on Wink and then a separate response from Bubbles. Check the unchanged eye and background. Test reduced motion mid-reaction, a collapsed ending, keyboard replay, cancellation, missing art or styles and a short phone with enlarged story text. Frame sampling establishes visible changes. A first-time guest must assess pacing.
+- V44 follows the pair offline, interrupts playback and returns from the paired camera. Check the keyboard, zoomed map, layer restoration, missing module and cancellation. Compare both divers at the inlet and wreck. Examine a paused frame to distinguish camera movement from fin movement.
+- V45 compares the separate illustration at the surface, 45 and 60 feet with 3D unavailable. Check the export and cursor. The combined swim tests also compare actual screen brightness in Lake water across water levels, lamp use and the return to clear. Use a browser screenshot because the canvas filter is applied after WebGL drawing.
 - Real guest check. Ask who is leading the dive and whether a marker will be there today. Check touch, readable text at enlarged sizes, motion settings, and the distinction between the story and personal notes.
 
 ### Smaller browser runs
 
-On a memory-constrained host, the current 57 Chrome scenarios can run in fresh sessions. Use the same portable file and compare the reported test names with the full inventory after adding or renaming tests. A name filter can silently omit new cases.
+On a memory-constrained host, the current 62 Chrome scenarios can run in fresh sessions. Use the same portable file and compare the reported test names with the full inventory after adding or renaming tests. A name filter can silently omit new cases.
 
 ```sh
-for group in '^V(01|02|06|11|13|17|18)' '^V(09|20|30)' '^V(27|28|29|37|38)' '^V(32|36|39|40)' '^V(41|42|43)'
+for group in '^V(01|02|06|11|13|17|18)' '^V(09|20|30)' '^V(27|28|29|37|38)' '^V(32|36|39|40)' '^V(41|42|43)' '^V(44|45)'
 do
   PORTABLE="$work/Juniper.html" node --test-name-pattern="$group" tests/qa-browser/outing.cjs || exit 1
 done

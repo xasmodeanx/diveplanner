@@ -66,6 +66,7 @@
           <button id="spot" class="outline"><span data-i="Fish"></span>Spotter’s guide</button>
           <button id="tales" class="outline"><span data-i="BookOpen"></span>Cove stories</button>
         </div>
+        <button class="outline wide" id="crew-view" hidden aria-pressed="false"><span data-i="Eye"></span>Bubbles &amp; Wink in 3D</button>
         <div class="row spaced guide-tools">
           <button id="dive-log" class="text" aria-expanded="false" aria-controls="memory" hidden><span data-i="BookOpen"></span>Meet my buddy</button>
           <button class="text storyteller-switch" hidden>Hide Bubbles</button>
@@ -113,6 +114,33 @@
             <summary>Farther out than I thought</summary>
             <p>A buddy found the pickup and sent up a buoy for our dive. I was already floating when I spotted it. I lined it up with the point on the bluff in my head.</p>
             <p>Even from the water, it looked a long way out. Some days I miss the truck completely.</p>
+          </details>
+          <details id="twilight">
+            <summary>A night dive in broad daylight</summary>
+            <p><strong>Bubbles</strong> On murky days at Pueblo, I’ve seen twilight at 45 feet. Too dark to read. By 60 feet it was pitch black.</p>
+            <p>I joke that I got a day dive and a night dive in one.</p>
+            <div class="light-study">
+              <label for="memory-depth">Light as I remember it <output id="memory-feet" for="memory-depth">45 ft</output></label>
+              <svg id="memory-light" viewBox="0 0 320 110" aria-hidden="true" width="320" height="110">
+                <defs>
+                  <linearGradient id="green-water" x2="0" y2="1">
+                    <stop stop-color="#82dbb1"/><stop offset="1" stop-color="#116368"/>
+                  </linearGradient>
+                  <path id="perch" d="M0 0Q9-8 17-6L24-11 23-6Q33-6 42 0L50-6 49 7 42 2Q29 9 17 7L15 10 13 6Q7 6 0 0Z"/>
+                </defs>
+                <path fill="url(#green-water)" d="M0 0h320v110H0z"/>
+                <path fill="#e3fff1" opacity=".23" d="M76 0h21L46 110H0ZM110 0H115L92 110H72ZM204 0h9l52 110h-38ZM218 0h3l77 110h-9Z"/>
+                <path fill="#286964" d="M0 19l49 9 5 17 44 12-1 13 37 17 84-21 74-43 28 2v85H0Z"/>
+                <path fill="#0c3e46" d="M0 54l26 7 10 11 31 5 15 17 55 6 73-4 5-10 18-2 33-16 13-2 41-28v72H0Z"/>
+                <path fill="#082e37" d="M0 74L28 80l24 13 46 6 14 11H0ZM235 110l21-21 27-4 9-12 28-3v40Z"/>
+                <g fill="#103e44">
+                  <use href="#perch" transform="translate(144 51)"/><use href="#perch" transform="translate(211 33) scale(.6)"/><use href="#perch" transform="translate(116 67) scale(.44)"/>
+                </g>
+                <path fill="#e3fff1" d="M155 49h2v2h-2zM133 32h2v2h-2zM86 48h2v2h-2zM259 21h2v2h-2zM211 66h3v3h-3zM51 29h2v2h-2z"/>
+              </svg>
+              <input id="memory-depth" type="range" min="0" max="60" value="45" aria-describedby="memory-note">
+              <small id="memory-note">A memory from my log · Separate from the sample swim</small>
+            </div>
           </details>
         </article>
       </div>
@@ -291,7 +319,7 @@
   </div>
   <div id="modal-status" role="status"></div>
 </div></dialog>
-<script id="scene-modules" type="application/json">["grid","terrain","geography","shore","lake","wreck","scenery","scene"]</script>
+<script id="scene-modules" type="application/json">["grid","terrain","geography","shore","lake","wreck","scenery","crew","scene"]</script>
 <script src="vendor/icons.js"></script>
 <script src="src/outing.js"></script>
 <script src="src/session.js"></script>

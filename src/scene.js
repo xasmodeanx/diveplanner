@@ -28,6 +28,7 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
   controls.maxPolarAngle = Math.PI * 0.51;
   let flight = null,
     first = false,
+    following = false,
     t = 0,
     focusIndex = -1,
     night = false,
@@ -124,6 +125,14 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
   }
   const lead = swimmer(0xfbb631),
     buddy = swimmer(0xe34f24);
+  let crew, savedMap;
+  try {
+    crew = globalThis.createSwimPair?.(THREE);
+    if (crew) scene.add(crew.root);
+  } catch {
+    crew = null;
+    console.warn('Using the plain buddy pair.');
+  }
   function layers() {
     redraw = true;
     treesLayerGroup.visible = flags.trees;
@@ -131,7 +140,12 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
     animals.visible = flags.animals;
     // Keep the paused route cursor and divers from masking the illustration.
     const inspecting = flags.reading && !first && focusIndex >= 0;
-    pair.visible = flags.buddies && !inspecting;
+    const characters = !!crew && flags.characters;
+    pair.visible = flags.buddies && !inspecting && !characters;
+    if (crew) {
+      crew.root.visible = characters && (following || flags.buddies) && !inspecting;
+      crew.bubbles.visible = !first || following;
+    }
     path.visible = flags.route && !first && focusIndex < 0;
     ring.visible = !first && flags.route && !inspecting;
     lead.visible = !first;
@@ -245,7 +259,13 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
     pair.lookAt(point.clone().add(forward));
     ring.position.copy(point);
     buddy.position.set(-3.1, -0.45, 3.6);
-    if (first) {
+    crew?.place(t, point, forward, first && !following);
+    if (following) {
+      camera.position.copy(crew.lens(pool - Site.level.origin));
+      controls.target.copy(point);
+      controls.target.y += 0.42;
+      camera.lookAt(controls.target);
+    } else if (first) {
       camera.position.copy(point);
       const look = point.clone().addScaledVector(forward, 18);
       const weight =
@@ -271,6 +291,7 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
       h = container.clientHeight;
     if (!w || !h) return;
     camera.aspect = w / h;
+    if (following) camera.fov = crewFov();
     frameView();
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
@@ -372,6 +393,11 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
       const angle = geo.north - Math.atan2(facing.x, -facing.z);
       needle.style.transform = 'rotate(' + angle + 'rad)';
     }
+    // Apply the same daylight loss to the complete rendered image, including
+    // custom shaders, animals and particles. Text and controls are separate.
+    const depth = pool - Site.level.origin - camera.position.y;
+    const brightness = first && waterMode === 1 && !night ? Site.daylight(depth) : 1;
+    renderer.domElement.style.filter = brightness < 1 ? 'brightness(' + brightness + ')' : '';
     renderer.render(scene, camera);
     if (project) labelPoints();
   }
@@ -389,7 +415,11 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
   seek(0);
   overview(true);
   requestAnimationFrame(frame);
+  function crewFov() {
+    return Math.max(53, THREE.MathUtils.radToDeg(2 * Math.atan(0.58 / camera.aspect)));
+  }
   return {
+    hasCrew: !!crew,
     seek,
     focus,
     overview,
@@ -414,14 +444,40 @@ globalThis.createScene = function createScene(container, pins, flags, pause, los
       waterMode = mode;
       tint();
     },
-    perspective(on) {
+    perspective(on, withCrew = false) {
+      // A quick look at the pair should preserve a hand-orbited site view.
+      const restore = !on && following && savedMap;
+      savedMap =
+        withCrew && !first
+          ? {
+              position: camera.position.clone(),
+              target: controls.target.clone(),
+              view: { ...camera.view },
+              width: container.clientWidth,
+              height: container.clientHeight,
+            }
+          : null;
+      following = !!crew && on && withCrew;
       first = on;
       flight = null;
       controls.enabled = !first;
-      camera.fov = first ? 78 : 44;
+      camera.fov = following ? crewFov() : first ? 78 : 44;
       frameView();
       camera.updateProjectionMatrix();
       if (first) seek(t);
+      else if (
+        restore &&
+        restore.width === container.clientWidth &&
+        restore.height === container.clientHeight
+      ) {
+        camera.position.copy(restore.position);
+        controls.target.copy(restore.target);
+        if (restore.view.enabled) {
+          camera.view = restore.view;
+          camera.updateProjectionMatrix();
+        }
+        controls.update();
+      } else overview();
       tint();
     },
     zoom(factor) {

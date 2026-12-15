@@ -10,6 +10,10 @@ Open `index.html` locally with its assets alongside. Everything used in the 3D s
 
 Choose **Explore with Bubbles** to hear the pixel diver’s side of the story in six short passages. Open **Meet my buddy** for the October wetsuit story. Watch Wink make his offer, then choose **What I found out later** for Bubbles’ reaction. Close and reopen the punchline to play it again. With reduced motion, the picture holds the wink. The buoy story has its own entry below it. **Hide Bubbles** switches to plain directions for this visit. A group invitation opens with the host’s details. Your dive professional leads the outing.
 
+In **Explore**, choose **Bubbles & Wink in 3D**. Press Play to swim with them or drag the profile to see their fin kicks. Try **Wreck** and switch **Clear water** to **Lake water**. Daylight fades with the underwater camera’s depth. Cycle through **Cutaway** to get the clear view back at the same point. The moon still gives you the separate night view.
+
+Open **Meet my buddy → A night dive in broad daylight** for a memory from a murky day. Try the slider at 45 and 60 feet. It changes only the little illustration. The sample swim follows its own route.
+
 In **Explore**, open **Spotter’s guide** for seven sketches. Look for five questions that open into clues. **Cove stories** follows six short readings. Turn the pages yourself or choose **Play** for 20 seconds per story. Interacting with the map pauses the stories. On a phone, expand the view for the sample swim controls.
 
 1. Choose **The wreck** and **See this part of the swim**. Move between the diver and site views. Change clarity or lighting. Drag to orbit in the site view. Tap the compass at lower left to see the road and cove together with north up. The graph shows relative depth and progress on the sample swim. In **View options**, move **Lake elevation** or hide **Wreck reconstruction** to reveal the underlying survey. The header sun switches page palettes. The moon on the map changes the lighting in the scene.

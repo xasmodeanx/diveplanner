@@ -10,8 +10,12 @@ This is a restoration list for features in [the original planner](https://github
 2. **The cove.** Integrate the [2023 survey](docs/TERRAIN.md), moving shoreline, reversible wreck reconstruction, tour, clear water, lake haze, night lighting, two page palettes and offline delivery. Demonstrate visible changes, return to the same point and preservation of personal work. Field accuracy and mobile usability remain separate checks.
 3. **Outing integrity.** Address delayed delivery first. Bind copies, saved editions and spoken actions to an explicit outing. Prove cancellation and replacement under competing operations. Preserve incomplete private drafts, handle late startup and resolve unit re-entry before real sharing.
 4. **Discovery and guiding.** Restore the stories, interactive discoveries and full professional workflow below. Review pacing, accessibility, optional hands-free presentation and the wording of every briefing branch with guides and guests.
-5. **Operational planning.** Validate the entire planning chain and its consumers independently. Reintroduce capabilities only within reviewed methods and conditions. Require a separate operational decision even if the preview passes.
-6. **Release.** Rehearse the Pages subpath, offline files, old links, upgrades and rollback. Seek explicit approval for an exact reviewed revision before publication. Recheck any part changed after review.
+5. **The virtual swim.** Bring Bubbles and Wink into the cove. Show the difference between clear inspection and a diver’s recollection of limited visibility. Keep the swim independent of planning.
+6. **Operational planning.** Validate the entire planning chain and its consumers independently. Reintroduce capabilities only within reviewed methods and conditions. Require a separate operational decision even if the preview passes.
+7. **Professional workflow.** Check the script against the verified plan and actual group decisions with a qualified guide.
+8. **Personalization and portability.** Revisit invitations, disconnected use and reuse across sites.
+9. **Field and guest trials.** Validate device performance, accessibility and interpretation with guides and guests.
+10. **Release.** Rehearse the Pages subpath, offline files, old links, upgrades and rollback. Seek explicit approval for an exact reviewed revision before publication. Recheck any part changed after review.
 
 ### Phase 2B · Environmental realism
 
@@ -49,7 +53,14 @@ Continue the cove work with dry banks, vegetation, underwater light, wildlife an
 - [x] Establish Wink as Bubbles’ recurring dive buddy. Give him a knowing wink when the log opens and let Bubbles react when the guest reveals the ending. Keep replay optional and support a still picture or a text-only reading.
 - [ ] Ask a guest opening a guide’s invitation on their own phone what they noticed about the buddies. Watch whether they catch the timing without prompting. Test at their usual text size and motion setting before extending the pair to another story.
 
-Next, get the guide and guest rehearsal evidence. Operational calculations and script approval remain a separate phase.
+### Phase 5 · First swim
+
+- [x] Introduce two recognizable 3D buddies with separate fin kicks, glances and bubbles. Let visitors watch from ahead, use diver view or return to the site without changing the swim position.
+- [x] Illustrate lost daylight in murky water. Keep the clear view, night lighting and a personal comparison outside the swim available.
+- [ ] Check motion comfort, recognition and the return to clear water on physical phones with a guide and a first-time guest. Include the earlier rehearsal exercises.
+- [ ] Explore a guided arrival from the road, a surface transition, optional underwater sound, a small discovery among the rocks and an optional wreck search. Keep the truck’s origin speculative. Decide which ideas earn a place before expanding this phase.
+
+Operational calculations and script approval retain their own review gates.
 
 ## Current development preview
 

@@ -6,6 +6,16 @@ Branch review of the Juniper Breaks rewrite, 14 December 2026. See the [design a
 
 **Hold release.** Local regression tests cover the earlier duplicate-write and draft failures. Physical clipboard behavior, guide and guest review, field evidence and operational sign-off remain open. Use synthetic invitations only.
 
+### Phase 5 · First swim
+
+Node 24 passed all 21 domain checks. Chrome 159 passed 62 scenarios across six groups with no skips. Firefox 162 passed its existing local scene, water, draft and invitation checks. Physical phones and actual guest review remain open.
+
+**V44.** An independent pair of moving legs on each diver follows the sample position. Check that both poses repeat on seek, that pausing freezes them and that the map and buddy layer return after inspection. Sampled bounding-box corners for the swimmers and camera positions cleared the terrain at 1,001 cursor positions for each of three lake levels. This is a finite geometry check. Continuous collision testing, real-world scale confirmation and physical-device performance remain open.
+
+The missing-module check originally judged the central inlet crop by compressed file size. Open water produced a small image despite successful rendering. The test now compares the inlet to a detailed wreck frame and verifies the exact return. The ordinary map still works without the character module. A missing graphics context leaves the log and worksheet available.
+
+**V45.** At the reference waterline the deepest sampled diver viewpoint is about 44.4 feet. Even the highest simulated pool gives about 56.6 feet. The 60-foot scene belongs only to the memory illustration. Composited screenshots of the daytime Lake water view showed a darker wreck than inlet, a further decline as the pool rose and a clear return at the same cursor. The separate illustration responded at the surface, 45 and 60 feet with WebGL unavailable. These comparisons establish rendered behavior, not field optics.
+
 ### Phase 4C · The knowing wink
 
 Node 24 passed all 18 domain checks. Chrome 159 passed all 57 scenarios in five groups, including five new expression checks. Firefox 162 opened both stories under reduced motion and exercised the existing scene and outing workflow.
