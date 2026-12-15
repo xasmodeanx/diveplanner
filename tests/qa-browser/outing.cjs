@@ -2536,7 +2536,7 @@ test('V52 isolated Pages project path, holding page and return', async (t) => {
   assert.equal(stage('--check').status, 0);
 
   const manifest = JSON.parse(readFileSync(join(bundle, 'manifest.json')));
-  const prefix = 'https://lake.invalid/diveplanner/';
+  const prefix = 'https://lake.invalid/diveplanner-beta/';
   const context = await browser.newContext({
     reducedMotion: 'reduce',
     viewport: { width: 390, height: 844 },
@@ -2560,6 +2560,10 @@ test('V52 isolated Pages project path, holding page and return', async (t) => {
   const p = await context.newPage();
   p.setDefaultTimeout(25000);
   p.on('pageerror', (e) => errors.push(e.message));
+  assert.ok(Object.hasOwn(manifest, 'site/.nojekyll'));
+  assert.ok(Object.hasOwn(manifest, 'site/offline.html'));
+  if (process.env.PORTABLE)
+    assert.deepEqual(readFileSync(join(bundle, 'site/offline.html')), readFileSync(process.env.PORTABLE));
   await p.goto(prefix + hash);
   await p.waitForSelector('body.ready');
   assert.match(await p.innerText('#arrival'), /Bay A/);
@@ -2567,6 +2571,15 @@ test('V52 isolated Pages project path, holding page and return', async (t) => {
   await p.click('#share');
   await p.click('#copyLink');
   assert.equal(await p.inputValue('#url'), prefix + hash);
+  const reopen = await context.newPage();
+  await reopen.goto(await p.inputValue('#url'));
+  await reopen.waitForSelector('#arrival');
+  assert.match(await reopen.innerText('#arrival'), /Bay A/);
+  await dismiss(reopen);
+  await reopen.click('#help');
+  const offline = await reopen.locator('#offline-guide').evaluate((a) => a.href);
+  assert.equal(offline, prefix + 'offline.html');
+  await reopen.close();
   await p.click('#close');
   const existing = p;
   source = 'hold';
@@ -2586,4 +2599,47 @@ test('V52 isolated Pages project path, holding page and return', async (t) => {
   assert.equal(await fresh.isVisible('#copyGroup'), false);
   assert.deepEqual(rejected, []);
   assert.deepEqual(errors, []);
+});
+
+test('V53 beta identity, synthetic feedback and offline cancellation stay separate', async (t) => {
+  for (const canceled of [false, true]) {
+    const p = await open(t, {
+      phone: true,
+      missing: 'webgl',
+      offline: canceled && !!process.env.PORTABLE,
+      url: canceled ? O.encode({ ...received, status: 'Canceled' }) : '',
+    });
+    assert.match(await p.innerText('#welcome'), /BETA 1/);
+    assert.match(await p.innerText('#trial-note'), /fictional details/);
+    await p.snap(canceled ? 'beta-canceled' : 'beta-arrival');
+    if (canceled)
+      assert.match(await p.innerText('#arrival'), /practice outing is canceled.*no effect on real trips/);
+    await dismiss(p);
+    await switchTo(p, 'brief');
+    await p.fill('#before', 'PRIVATE');
+    await p.click('#help');
+    assert.match(await p.innerText('#title'), /Beta 1/);
+    assert.ok(await p.isHidden('#offline-guide'));
+    await p.click('#feedback summary');
+    await p.fill('#thoughts', '   ');
+    assert.ok(await p.isDisabled('#save-feedback'));
+    await p.fill('#thoughts', 'The catfish surprised me.');
+    await p.click('#close');
+    await p.click('#help');
+    await p.click('#feedback summary');
+    assert.equal(
+      await textDownload(p, '#save-feedback'),
+      'Juniper Breaks · Beta 1\n\nThe catfish surprised me.',
+    );
+    assert.match(await p.innerText('#saved-feedback'), /Nothing was sent/);
+    await p.snap(canceled ? 'offline-feedback' : 'feedback');
+    await p.click('#close');
+    assert.equal(await p.inputValue('#before'), 'PRIVATE');
+    if (canceled) {
+      await p.click('#received');
+      const txt = await textDownload(p, '#saveEdition');
+      assert.match(txt, /Beta 1 · Fictional outing/);
+      assert.doesNotMatch(txt, /catfish|PRIVATE/);
+    }
+  }
 });

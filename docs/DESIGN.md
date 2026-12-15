@@ -165,3 +165,7 @@ A guide can enlarge the prompts without losing the current card or exposing priv
 ### JB-052 · Isolate delivery and rehearse interruption (S1, S6)
 
 A maintainer can reproduce an exact application inventory, detect stale files, and show an interruption notice without asserting an outing status. The local staging tool takes a fresh external folder, emits allowlisted static files, licenses, a separate holding page and a SHA-256 manifest. Check mode compares all names and bytes against current sources, without writes. A failed preparation is disposable. V52 tests the nested path with local interception. See [release rehearsal](RELEASE.md).
+
+### JB-053 · Recognize a test visit (S1, S6)
+
+A guest can distinguish practice from an actual outing even on cancellation or in a saved copy. A guest can write feedback, leave and reopen the panel in the same page and save a text file containing only the build label and their own words. Sending it is a separate decision. See V53.

@@ -99,7 +99,10 @@
     b.click();
     b.focus();
   };
+  const version = $('edition-label').textContent;
   function modal(title) {
+    show('testing', false);
+    $('feedback').open = false;
     pause();
     const box = $('modal');
     $('title').textContent = title;
@@ -117,8 +120,27 @@
     return $('content');
   }
   click('close', () => $('modal').close());
+  // Keep a tester's note for this page only. Never infer a report from
+  // the active outing, private worksheet, device or current link.
+  $('thoughts').oninput = () => {
+    changed();
+    $('save-feedback').disabled = !$('thoughts').value.trim();
+    $('saved-feedback').textContent = '';
+  };
+  click('save-feedback', () => {
+    const text = $('thoughts').value.trim();
+    if (!text) return;
+    download('juniper-feedback', 'Juniper Breaks · ' + version + '\n\n' + text);
+    $('saved-feedback').textContent = 'Look for juniper-feedback.txt in Downloads. Nothing was sent.';
+  });
   function help() {
-    const dest = modal('At the lake');
+    const dest = modal('Site info · ' + version);
+    show('testing', true);
+    if (location.protocol === 'https:' && location.pathname.startsWith('/diveplanner-beta/')) {
+      $('offline-guide').href = 'offline.html';
+      show('offline-guide', true);
+    }
+    el('h3', 'At the lake', dest);
     el(
       'p',
       'Juniper Breaks is on Picnic Road in Lake Pueblo State Park. Check the meeting spot, park access, fees, gear and conditions with your guide.',
@@ -804,7 +826,9 @@
     $('saveEdition').onclick = () =>
       download(
         'juniper-' + e.code + '-' + e.status + '-' + e.issued.replace(/[:.]/g, '-'),
-        'Juniper Breaks · Lake Pueblo\n' +
+        'Juniper Breaks · Lake Pueblo · ' +
+          version +
+          ' · Fictional outing for testing\n' +
           Outing.describe(e) +
           (e.status === 'Canceled' ? '' : '\n\nConfirm the route and limits with your team at the briefing.'),
       );
@@ -1070,9 +1094,7 @@
       if (next.host) el('strong', 'From ' + next.host + ' (sender supplied)', panel);
       el(
         'p',
-        next.status === 'Canceled'
-          ? 'This outing is canceled.'
-          : next.message || 'Join us at Juniper Breaks.',
+        next.status === 'Canceled' ? Outing.cancellation : next.message || 'Join us at Juniper Breaks.',
         panel,
       );
       if (next.status !== 'Canceled')

@@ -208,6 +208,7 @@ const Outing = (() => {
     if (encode(clean) !== hash) throw Error('Invalid edition');
     return clean;
   }
+  const cancellation = 'Only this practice outing is canceled. This notice has no effect on real trips.';
   const reminder = 'This copy won’t update. Check for changes in your conversation with your guide.';
   // Arrival already shows the sender and meeting. Only expand the remaining facts.
   function details(e) {
@@ -219,7 +220,7 @@ const Outing = (() => {
   function describe(e) {
     const lines = [e.status + ' · ' + e.date + ' · Mountain time'];
     if (e.host) lines.push('From ' + e.host + ' (sender supplied)');
-    if (e.status === 'Canceled') lines.push('This outing is canceled.');
+    if (e.status === 'Canceled') lines.push(cancellation);
     else {
       if (e.message) lines.push(e.message);
       lines.push(e.meet ? 'Meet · ' + e.meet : 'Meeting details to come', 'Objective · ' + e.goal);
@@ -243,6 +244,7 @@ const Outing = (() => {
     decode,
     details,
     describe,
+    cancellation,
     reminder,
   };
 })();

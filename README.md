@@ -2,7 +2,7 @@
 
 An illustrated site guide for people joining a guided dive at Juniper Breaks in Colorado. Explore the cove, prepare a personal draft or rehearse a team briefing. This development build does not evaluate a dive, establish navigation or verify conditions.
 
-**Local review only.** Use synthetic invitations and notes. The delayed-copy checks use a simulated clipboard in one tab. A dated copy cannot revoke an earlier one. See the [open issues](docs/VERIFICATION.md) before testing.
+**Beta 1 · Human testing only.** Use fictional invitations and notes. Open Site info for a private feedback download. Share it yourself with the person who invited you to test. The delayed-copy checks use a simulated clipboard in one tab. A dated copy cannot revoke an earlier one. See the [open issues](docs/VERIFICATION.md) before testing.
 
 ## Try it
 
