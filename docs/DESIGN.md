@@ -145,3 +145,9 @@ The [terrain record](TERRAIN.md) documents the survey, coordinate system, local 
 ### JB-048 · Compare two proposals (S4)
 
 Before adopting a group proposal, a guest can compare objectives and all seven entries without replacing either copy. The editor passes the active edition, editable values and display system to `Outing.proposals`. Each cell preserves the entered text and unit. Approximate conversions never imply agreement. A draft issue suppresses its numeric comparison. A replacement refreshes both columns and a cancellation clears them. No new data enters links, exports or guide cards. See V48.
+
+### JB-049 · Return and reflection (S5, S6)
+
+A guide can ask the group to explain a changed plan and rehearse an early return with or without a sweep. Each diver can record an independent dated account, including a missed wreck. Cards and script share prompts. The private log exports only the visitor’s own form as text. Date and outcome are required. Measurements stay verbatim with user-supplied units. A download leaves the form intact. Closing the page discards it. Neither invitation, shared personal scratch notes, worksheet backup nor rehearsal supplies log data. The personal notes stay labeled across outings.
+
+The file reader captures the draft revision and edition before awaiting bytes. It must still be in the uninterrupted editor with no open dialog before asking to replace a draft. Otherwise the user can start a new read. See V49.

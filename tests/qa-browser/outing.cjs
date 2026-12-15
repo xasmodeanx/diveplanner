@@ -2199,3 +2199,105 @@ test('V48 personal edits, group changes and cancellation refresh both columns', 
   assert.equal(await table.locator('tbody').textContent(), '');
   assert.equal(await p.isVisible('#copyGroup'), false);
 });
+for (const task of ['guide cards', 'reset'])
+  test('V49 a late private draft cannot interrupt ' + task, async (t) => {
+    const p = await open(t, { missing: 'webgl', phone: true });
+    await dismiss(p);
+    await switchTo(p, 'plan');
+    await p.click('#backups summary');
+    await p.fill('#depth', '11');
+    const draft = await textDownload(p, '#backup');
+    await p.evaluate(() => {
+      const pending = new Promise((resolve) => (window.finishRead = resolve));
+      const native = File.prototype.text;
+      File.prototype.text = async function () {
+        await pending;
+        return native.call(this);
+      };
+    });
+    await p.setInputFiles('#restore', {
+      name: 'example.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(draft),
+    });
+    if (task === 'reset') {
+      p.once('dialog', (d) => d.accept());
+      await p.click('#reset');
+    } else {
+      await switchTo(p, 'brief');
+      await p.fill('#before', 'PRIVATE');
+      await p.click('#present');
+    }
+    const prompts = [];
+    p.on('dialog', async (d) => {
+      prompts.push(d.message());
+      await d.accept();
+    });
+    await p.evaluate(() => window.finishRead());
+    await p.waitForFunction(() => !document.querySelector('#restore').disabled);
+    if (task === 'reset') {
+      assert.deepEqual(prompts, []);
+      assert.equal(await p.inputValue('#depth'), '');
+      return;
+    }
+    assert.deepEqual(
+      { prompts, cards: await p.isVisible('#cards'), note: await p.inputValue('#before') },
+      { prompts: [], cards: true, note: 'PRIVATE' },
+    );
+    await p.click('#end-cards');
+    await p.click('#return-private');
+    await switchTo(p, 'plan');
+    assert.match(await p.innerText('#restore-status'), /choose the file again/i);
+  });
+
+test('V49 separate account, changed plan and early return work offline', async (t) => {
+  const p = await open(t, {
+    phone: true,
+    url: O.encode({ ...received, status: 'Changed' }),
+    offline: !!process.env.PORTABLE,
+  });
+  await dismiss(p);
+  await switchTo(p, 'brief');
+  await p.selectOption('#sweep', 'With a sweep');
+  assert.match(await p.innerText('#spoken'), /Ask the sweep/);
+  await p.click('#present');
+  await p.click('#cue-next');
+  await p.click('#cue-next');
+  assert.match(await p.innerText('#cards'), /earlier plan/);
+  assert.match(await p.innerText('#cue-source'), /Practice setup · With a sweep/);
+  await p.snap('changed');
+  await p.click('#end-cards');
+  await p.click('#return-private');
+  await p.selectOption('#outcome', 'Ended early');
+  await p.fill('#after', 'SCRATCH');
+  await p.click('#logbook summary');
+  assert.equal(await p.inputValue('#log-date'), '');
+  assert.equal(await p.inputValue('#log-result'), '');
+  await p.fill('#log-date', '2027-06-16');
+  await p.selectOption('#log-result', 'Ended early');
+  await p.selectOption('#log-truck', 'I didn’t see it');
+  await p.fill('#log-story', 'Catfish under a ledge');
+  await p.locator('#logbook summary').scrollIntoViewIfNeeded();
+  await p.evaluate(() => document.querySelector('#logbook').scrollIntoView());
+  await p.snap('log');
+  const save = () => textDownload(p, '#entry [type=submit]');
+  const first = await save();
+  assert.match(await p.innerText('#log-status'), /juniper-log-2027-06-16/);
+  assert.match(first, /2027-06-16/);
+  assert.match(first, /I didn’t see it/);
+  assert.match(first, /Catfish under a ledge/);
+  assert.doesNotMatch(first, /SCRATCH|14\.2|ABC123|Guide A|2027-06-15/);
+  p.once('dialog', (d) => d.accept());
+  await p.evaluate((h) => (location.hash = h), O.encode({ ...received, code: 'XYZ123', status: 'Canceled' }));
+  await p.waitForSelector('#modal[open]');
+  assert.doesNotMatch(await p.innerText('#edition-text'), /Catfish|SCRATCH/);
+  await p.click('#close');
+  assert.equal(await save(), first);
+  const sheet = await textDownload(p, '#saveNotes');
+  assert.match(sheet, /across outings[^]*SCRATCH/);
+  assert.doesNotMatch(sheet, /Catfish/);
+  p.once('dialog', (d) => d.accept());
+  await p.click('#clear-log');
+  assert.equal(await p.inputValue('#log-date'), '');
+  assert.equal(await p.inputValue('#after'), 'SCRATCH');
+});

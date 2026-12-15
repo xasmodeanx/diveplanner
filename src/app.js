@@ -58,7 +58,9 @@
   let system = 'US',
     profile = {},
     selected = -1;
+  let draftRevision = 0;
   function changed() {
+    draftRevision++;
     dirty = true;
   }
   window.addEventListener('beforeunload', (event) => {
@@ -76,6 +78,7 @@
     window.scrollTo(0, 0);
   }
   function mode(tab) {
+    draftRevision++;
     if (document.body.classList.contains('full')) expand(false);
     document.body.dataset.mode = tab;
     for (const id of ['explore', 'plan', 'brief']) show(id, tab === id);
@@ -262,6 +265,7 @@
       )
     )
       return;
+    changed();
     profile = {};
     $('include').checked = false;
     $('goal').selectedIndex = 0;
@@ -427,6 +431,12 @@
             : 'Decide whether anyone will act as sweep.',
         'Which limits and gas plan has the team agreed on? What still needs a decision?',
       ]);
+      if (state === 'Changed') {
+        prompts('What’s different?', [
+          'Which part of the earlier plan should people set aside?',
+          'Ask a buddy pair to talk through the new plan. Who still needs the update?',
+        ]);
+      }
       prompts('At the water', [
         'Compare the entry, exit and alternatives with conditions here. Discuss visibility, temperature, boat traffic, lines and other hazards.',
         'Confirm the dive flag arrangement, signals, recalls and lost buddy plan. Include light signals if applicable.',
@@ -434,7 +444,16 @@
       ]);
       prompts('Rehearse the swim', [
         'How will you check in on comfort, spacing and gas? What would change or end the plan?',
-        'Which landmarks can you point out? What if the group never sees the pickup?',
+        team === 'With a sweep'
+          ? 'Ask the sweep to talk through a handoff if a buddy pair wants to return early.'
+          : 'If one pair wants to return early, who stays with each part of the group?',
+        [
+          'What would each pair like to look for?',
+          'What could we explore together if we never find the wheels?',
+          'Where does the wall change shape? Ask a buddy to point it out on the model.',
+          'What shapes would give away a fish tucked among the rocks?',
+          'Which two features would you use to describe this inlet to a friend?',
+        ][Outing.goals.indexOf(goal)],
       ]);
     }
     prompts(
@@ -455,6 +474,10 @@
       ]);
     }
     if (state === 'Returned' || state === 'Ended early') {
+      prompts('Your own dive', [
+        'What did your own instruments show? Leave gaps in your log for anything you don’t know.',
+        'Where did you feel most at ease? Is there a skill you’d like to practice with an instructor?',
+      ]);
       prompts('Compare sightings', [
         'What did each buddy notice? If the wreck stayed out of sight, what stood out instead?',
         'Which detail in the preview would you draw differently now?',
@@ -464,7 +487,8 @@
       prompts('Guide feedback', ['What helped you picture the dive? What could I show you another way?']);
     }
     const label = group ? activeHeading(owner) : 'Personal rehearsal · Independent of any group copy';
-    $('present').onclick = () => present(cards, label + '\n' + state + (prep ? ' · ' + team : ''));
+    $('present').onclick = () =>
+      present(cards, label + '\n' + state + (prep ? '\nPractice setup · ' + team : ''));
   }
   $('sweep').onchange = $('outcome').onchange = () => {
     session.briefing.team = $('sweep').value;
@@ -507,8 +531,29 @@
       for (const box of all('#kit input'))
         text.push((box.checked ? '[x] ' : '[ ] ') + box.parentElement.textContent);
     }
-    text.push($('spoken').innerText, ...notesText());
+    text.push($('spoken').innerText, 'Personal notes across outings · No assigned outing', ...notesText());
     download('juniper-private-worksheet', text.join('\n\n'));
+  });
+  // A dated personal account never reads a proposal, rehearsal, or simulated dive.
+  const entry = $('entry');
+  entry.onsubmit = (event) => {
+    event.preventDefault();
+    const date = $('log-date').value;
+    const lines = ['Juniper Breaks · Personal log', date + ' · Lake Pueblo'];
+    for (const field of entry.querySelectorAll('select, textarea')) {
+      lines.push(field.labels[0].firstChild.textContent + '\n' + (field.value.trim() || 'Unrecorded'));
+    }
+    download('juniper-log-' + date, lines.join('\n\n'));
+    $('log-status').textContent =
+      'Check Downloads for juniper-log-' + date + '.txt before clearing this entry.';
+  };
+  entry.oninput = entry.onreset = () => {
+    $('log-status').textContent = '';
+  };
+  click('clear-log', () => {
+    if (!confirm('Clear this log entry? Save a copy first if you want to keep it.')) return;
+    entry.reset();
+    $('log-date').focus();
   });
   click('backup', () => {
     try {
@@ -533,11 +578,23 @@
     if (!file) return;
     $('restore').disabled = true;
     const info = $('restore-status');
+    const revision = draftRevision,
+      owner = session.active;
     info.textContent = 'Reading draft…';
     try {
       if (file.size > Worksheet.limit) throw Error();
       const kit = all('#kit input');
       const draft = Worksheet.decode(await file.text(), Outing, kit.length);
+      if (
+        revision !== draftRevision ||
+        session.active !== owner ||
+        document.body.dataset.mode !== 'plan' ||
+        document.querySelector('dialog[open]')
+      ) {
+        info.textContent =
+          'Restore stopped because the page changed. Nothing was replaced. Choose the file again.';
+        return;
+      }
       if (
         !confirm(
           'Replace the personal plan, checklist, rehearsal and all notes with this private draft? Your group invitation stays the same.',
@@ -556,7 +613,6 @@
       for (const id of Worksheet.stages) $(id).value = draft.notes[id];
       drawPlan();
       changed();
-      if (document.body.dataset.mode === 'brief') briefing();
       info.textContent = 'Private draft restored.';
     } catch {
       info.textContent = 'Choose a Juniper Breaks private draft up to 1 MB. Nothing was replaced.';

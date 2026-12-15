@@ -158,3 +158,8 @@ Work through the entire workflow before releasing operational guidance. Restore 
 
 - [x] Compare both proposals in Plan, including original units and unfinished work.
 - [ ] Review the complete calculation chain and the decisions it feeds. A comparison cannot establish gas adequacy, a safe profile or a decompression limit.
+
+### Phase 7 · Briefing through debrief
+
+- [x] Rehearse changes and team handoffs. Save a dated personal log even after an early return or a missed wreck. Protect the cards from a late file read.
+- [ ] Walk through actual roles, emergency arrangements and verified limits with a local guide. Check coaching with an evaluator. Rehearsal prompts convey no sign-off.
