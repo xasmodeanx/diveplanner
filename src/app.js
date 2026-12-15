@@ -104,8 +104,16 @@
     if (tab === 'brief') briefing();
     if (tab !== 'explore') show('player', false);
     if (tab !== 'explore') {
+      flags.detail = null;
+      $('play').hidden = false;
+      if (guided) {
+        guided = false;
+        show('story', false);
+        document.querySelector('.hero').hidden = false;
+        show('places', true);
+      }
       pause();
-      if (following) perspective(false);
+      if (diver) perspective(false);
     }
     updateStoryteller();
     top();
@@ -941,7 +949,22 @@
     document.body.classList.toggle('with-bubbles', enabled);
     for (const node of all('.teller')) node.hidden = !enabled;
     for (const node of all('.plain-guide')) node.hidden = enabled;
-    $('tour-label').textContent = enabled ? 'Explore with Bubbles' : 'Take the guided tour';
+    $('tour-label').textContent =
+      bookmark && !canceled
+        ? 'Resume adventure'
+        : finished
+          ? 'Replay adventure'
+          : enabled
+            ? 'Explore with Bubbles'
+            : 'Take the guided tour';
+    show('finish', finished && !canceled && !bookmark);
+    if (canceled) {
+      bookmark = null;
+      if (guided) explore(-1);
+      pause();
+      show('player', false);
+    }
+    if (!$('story').hidden) paintGuide();
     show('dive-log', enabled);
     flags.characters = enabled && document.body.dataset.mode === 'explore';
     if (!flags.characters && following) {
@@ -1072,6 +1095,7 @@
     }
   };
   function incoming() {
+    pause();
     resetTransfer();
     journey?.exit();
     journal?.pause();
@@ -1187,10 +1211,11 @@
   function draw() {
     $('progress').value = Math.round(t * 1000);
     const chapter = Site.chapter(t);
-    $('chapter').textContent = chapter;
+    $('chapter').textContent = flags.detail === 'fish' ? 'Catfish' : chapter;
     $('progress').setAttribute('aria-valuetext', chapter + ' · ' + Math.round(t * 100) + '%');
     $('cursor').setAttribute('x1', 1 + 498 * t);
     $('cursor').setAttribute('x2', 1 + 498 * t);
+    if (guided && bookmark && bookmark.at !== undefined) bookmark.at = t;
     scene?.seek(t);
   }
   function pause() {
@@ -1201,48 +1226,62 @@
   }
   function tick(now) {
     if (!playing) return;
-    t = Math.min(1, t + Math.min(now - prior, 120) / 60000);
+    const end = guided ? Site.adventure[bookmark.index][5] : 1;
+    t = Math.min(end, t + Math.min(now - prior, 180) / 55000);
     prior = now;
     draw();
-    if (t === 1) pause();
+    if (t >= end) pause();
     else frame = requestAnimationFrame(tick);
   }
-  click('play', () => {
+  click('play', play);
+  function play() {
     if (playing) return pause();
-    if (t >= 1) t = 0;
+    if (guided && t >= Site.adventure[bookmark.index][5]) t = Site.adventure[bookmark.index][4];
+    else if (t >= 1) t = 0;
     if (!diver) perspective(true, !!scene.hasCrew && flags.characters);
     playing = true;
     prior = performance.now();
     icon($('play'), 'Pause');
     $('play').setAttribute('aria-label', 'Pause swim');
     frame = requestAnimationFrame(tick);
-  });
+  }
+  function manualSwim(at) {
+    pause();
+    if (guided) {
+      flags.detail = null;
+      $('play').hidden = false;
+      guided = false;
+      show('story', false);
+      document.querySelector('.hero').hidden = false;
+      show('places', true);
+    }
+    t = at;
+    if (!diver) perspective(true, !!scene.hasCrew && flags.characters);
+    draw();
+  }
   all('#seekmarks button').forEach(
     (b) =>
       (b.onclick = () => {
-        pause();
-        t = Number(b.dataset.position) / 1000;
-        if (!diver) perspective(true, !!scene.hasCrew && flags.characters);
-        draw();
+        manualSwim(Number(b.dataset.position) / 1000);
       }),
   );
-  $('progress').oninput = () => {
-    pause();
-    t = Number($('progress').value) / 1000;
-    draw();
-  };
+  $('progress').oninput = () => manualSwim(Number($('progress').value) / 1000);
   function perspective(first, withCrew = false) {
     following = withCrew;
     $('layer-buddies').checked = following || flags.buddies;
     $('crew-view').setAttribute('aria-pressed', following);
     if (first) show('player', true);
     diver = first;
-    $('perspective').lastElementChild.textContent = first ? 'Site view' : 'Diver view';
+    $('perspective').lastElementChild.textContent = first ? 'Map' : 'Diver view';
     icon($('perspective').firstElementChild, first ? 'Map' : 'Eye');
     scene?.perspective(first, withCrew);
     draw();
   }
-  click('perspective', () => perspective(!diver));
+  click('perspective', () => {
+    pause();
+    if (guided) explore(-1);
+    else perspective(!diver);
+  });
   click('crew-view', () => {
     pause();
     if (following) perspective(previousDiver);
@@ -1254,7 +1293,93 @@
     $('play').focus({ preventScroll: true });
   });
   let journal, journey;
+  let finished = false;
+  const greeting = $('intro').textContent;
+  let guided = false,
+    bookmark = null;
+  function paintGuide() {
+    const face = $('guide-face');
+    face.hidden = !scene?.hasCrew;
+    if (!face.hidden) scene.portrait(face, $('speaker').textContent === 'Wink');
+  }
+  function tell(speaker, line) {
+    $('speaker').textContent = speaker;
+    $('bubble-line').textContent = line;
+    paintGuide();
+  }
+  function startAdventure() {
+    if (bookmark) visit(bookmark.index, true);
+    else visit(flags.characters ? 0 : 1);
+  }
+  function visit(index, resume = false) {
+    const beat = Site.adventure[index];
+    if (!beat) {
+      bookmark = null;
+      finished = true;
+      $('intro').textContent =
+        'You’ve seen the cove! Tap a pin to look around, or open the briefing for your outing.';
+      $('walk').classList.replace('primary', 'outline');
+      explore(-1);
+      updateStoryteller();
+      $('finish').focus({ preventScroll: true });
+      return;
+    }
+    const [stop, who, line, action, start, end] = beat;
+    const underwater = start !== undefined;
+    const at = resume ? bookmark.at : start;
+    finished = false;
+    $('intro').textContent = greeting;
+    $('walk').classList.replace('outline', 'primary');
+    show('finish', false);
+    flags.detail = index === 6 ? 'fish' : index === 9 ? 'truck' : null;
+    show('back', index !== Site.adventure.length - 1 && !underwater);
+    pause();
+    journal?.pause();
+    show('journal', false);
+    document.querySelector('.hero').hidden = true;
+    show('places', false);
+    show('story', true);
+    guided = true;
+    bookmark = { index, at };
+    if (!underwater || !scene) focusStop(stop);
+    else {
+      selected = stop;
+      pins.forEach((p, i) => p.classList.toggle('active', i === stop));
+      t = at;
+      perspective(
+        true,
+        !!scene.hasCrew && flags.characters && flags.buddies && index !== 6 && index !== 9 && index !== 10,
+      );
+      if (t < end && !reduced.matches && !resume && !flags.detail) play();
+      if (reduced.matches && !resume) {
+        t = index === 10 ? 0.5 : end;
+        draw();
+      }
+    }
+    const place = Site.stops[stop];
+    $('step').textContent = underwater && scene ? '' : place?.[0] || 'Meet my buddy';
+    $('place').hidden = true;
+    $('storytext').textContent =
+      index === 13
+        ? 'Back at the V. Tap a landmark to explore it.'
+        : place?.[2] || 'Meet your guides for a tour of the cove.';
+    tell(who, line);
+    $('next').textContent = action;
+    $('tour-label').textContent = 'Resume adventure';
+    show('directions', stop === 0);
+    show('jump', false);
+    $('play').hidden = start === end || !!flags.detail;
+    if (underwater && !playing) $('play').setAttribute('aria-label', 'Play this scene');
+    show('previous', index > (flags.characters ? 0 : 1));
+    show('inspect', underwater && !!scene);
+    $('inspect').textContent = stop === 4 ? 'Look around the truck' : 'Look around';
+    top();
+    $('next').focus({ preventScroll: true });
+  }
+  click('inspect', () => explore(selected));
+
   function focusStop(index) {
+    flags.detail = null;
     pause();
     if (diver) perspective(false);
     show('player', false);
@@ -1266,6 +1391,9 @@
     else scene?.overview();
   }
   function explore(index) {
+    guided = false;
+    $('play').hidden = false;
+    show('back', true);
     journal?.pause();
     show('journal', false);
     focusStop(index);
@@ -1274,14 +1402,16 @@
     document.querySelector('.hero').hidden = index >= 0;
     if (index >= 0) {
       const [name, title, description, , , line] = Site.stops[index];
-      $('step').textContent = index + 1 + ' / ' + Site.stops.length + '  ·  ' + name;
+      $('step').textContent = name;
+      $('place').hidden = false;
       $('place').textContent = title;
       $('storytext').textContent = description;
       show('directions', index === 0);
-      $('bubble-line').textContent = line;
-      $('next').textContent = index === Site.stops.length - 1 ? 'Debrief' : 'Next stop →';
-      $('previous').disabled = index === 0;
-      show('jump', index > 0 && index < 5 && !!scene);
+      tell(index === 3 ? 'Wink' : 'Bubbles', line);
+      show('previous', false);
+      show('inspect', false);
+      $('next').textContent = bookmark ? 'Resume adventure' : 'Start the adventure';
+      show('jump', index > 0 && !!scene);
     }
     top();
     if (index >= 0 && mobile.matches && session.active?.edition.status !== 'Canceled') {
@@ -1306,30 +1436,17 @@
     pin.append(name);
     pins.push(pin);
   });
-  click('walk', () => explore(0));
+  click('walk', startAdventure);
   click('back', () => explore(-1));
   click('jump', () => {
-    pause();
-    t = [0, 0, 0.23, 0.31, 0.535][selected];
+    const location = selected;
+    explore(-1);
+    t = [0, 0, 0.085, 0.2, 0.4, 0.14][location];
     perspective(true);
     top();
   });
-  click('next', () => {
-    if (selected !== Site.stops.length - 1) return explore(selected + 1);
-    const body = modal('Back on shore');
-    el(
-      'p',
-      'Who saw something unexpected? What changed from the original plan? Start with each person’s own account.',
-      body,
-    );
-    el('p', 'Compare observations with the preview and note questions for your next visit.', body);
-    el('button', 'Open debrief notes', body, 'primary wide').onclick = () => {
-      $('modal').close();
-      mode('brief');
-      $('after').focus();
-    };
-  });
-  click('previous', () => explore(selected - 1));
+  click('next', () => (guided ? visit(bookmark.index + 1) : startAdventure()));
+  click('previous', () => visit(bookmark.index - 1));
   click('overview', () => {
     pause();
     if (document.body.dataset.mode === 'explore') explore(-1);
@@ -1407,6 +1524,7 @@
   });
   draw();
   function loaded(percent) {
+    if (!$('loading')) return;
     $('loading').style.width = percent + '%';
     $('loading').classList.toggle('complete', percent === 100);
   }
@@ -1421,6 +1539,9 @@
     following = false;
     show('crew-view', false);
     show('jump', false);
+    show('inspect', false);
+    show('player', false);
+    diver = false;
     $('scene-status').textContent = '3D is unavailable. Explore the stops below or continue with your plan.';
     $('map').replaceChildren();
   }
@@ -1485,8 +1606,11 @@
       document.body.classList.add('ready');
       $('map').addEventListener('painted', () => loaded(100), { once: true });
       updateStoryteller();
-      if (selected >= 0) scene.focus(selected);
-      show('jump', selected > 0 && selected < 5);
+      if (guided) visit(bookmark.index, true);
+      else {
+        if (selected >= 0) scene.focus(selected);
+        show('jump', selected > 0);
+      }
     } catch (e) {
       unavailable();
       console.warn('Scene unavailable', e);

@@ -1905,3 +1905,79 @@ header {
     height: clamp(185px, min(46dvh, calc(100dvh - 407px)), 500px);
   }
 }
+#story {
+  display: flex;
+  flex-direction: column;
+}
+#story > .row:first-child {
+  order: 6;
+}
+#story #back {
+  margin-top: 0.25rem;
+}
+#actions #previous {
+  flex: 0 0 46px;
+}
+#actions #next {
+  flex: 1;
+}
+#guide-face {
+  width: 70px;
+  height: auto;
+  flex: none;
+  image-rendering: pixelated;
+}
+#story #directions {
+  display: block;
+  margin: 0.4rem 0 1rem;
+}
+#story .teller {
+  align-items: center;
+}
+#story #step {
+  color: var(--quiet);
+}
+#profile-toggle {
+  padding: 0.2rem 0 0;
+  border: 0;
+  margin: 0;
+}
+#profile-toggle summary {
+  font-size: 0.87rem;
+  color: inherit;
+}
+#profile-toggle summary::after {
+  color: inherit;
+}
+body[data-mode='explore']:has(#player:not([hidden])) .zoom {
+  display: none;
+}
+@media (max-width: 800px) {
+  body[data-mode='explore'].ready:not(.full):has(#story:not([hidden])) #viewer {
+    height: clamp(270px, min(50dvh, calc(100dvh - 360px)), 560px);
+  }
+  body[data-mode='explore'].ready:not(.full):has(#profile-toggle[open]):has(#player:not([hidden])) #viewer {
+    height: clamp(365px, 60dvh, 630px);
+  }
+  #story #step {
+    margin: 0;
+  }
+  #story #actions {
+    margin: 0.3rem 0;
+  }
+}
+#step:empty {
+  display: none;
+}
+#player:has(#play[hidden]) .track {
+  margin-left: 0;
+}
+body:has(#player:not([hidden])) .top-left #overview {
+  display: none;
+}
+#story #directions {
+  margin: 0.1rem 0 0.45rem;
+}
+#finish {
+  margin-top: 0.6rem;
+}

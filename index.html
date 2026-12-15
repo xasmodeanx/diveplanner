@@ -35,7 +35,7 @@
     <div class="notice" id="link-error" hidden role="alert"></div>
     <details id="limits" open>
       <summary>Before you explore</summary>
-      <p>The truck’s location is approximate. The swim and visibility are examples. Feedback is under Settings.</p>
+      <p>The sunken truck’s location is approximate. The swim and visibility are examples. Feedback is under Settings.</p>
     </details>
     <form method="dialog"><button class="primary wide" id="enter" autofocus><i id="loading" aria-hidden="true"></i>Explore the site <span data-i="ArrowRight"></span></button></form>
   </div>
@@ -67,7 +67,8 @@
   <aside aria-label="Dive guide">
     <section id="explore">
       <div class="hero">
-        <p class="teller" hidden><i class="pixel" aria-hidden="true"></i><span><strong>Bubbles</strong>See that little V in the shore? That’s where our adventure starts. First, meet my buddy!</span></p>
+        <p class="teller" hidden><i class="pixel" aria-hidden="true"></i><span><strong>Bubbles</strong><span id="intro">See that little V in the shore? That’s where our adventure starts. First, meet my buddy!</span></span></p>
+        <button id="finish" class="primary wide" data-tab="brief" hidden>Open briefing</button>
         <p class="plain-guide">Tap a pin to look around or take the guided tour.</p>
         <button class="primary wide" id="walk"><span data-i="Footprints"></span><span id="tour-label">Take the guided tour</span> <span data-i="ArrowRight"></span></button>
         <details id="extras"><summary>More to discover</summary>
@@ -175,15 +176,16 @@
       </div>
       <details id="places"><summary>All map locations</summary><div id="stops"></div></details>
       <div id="story" hidden>
-        <div class="row spaced"><button id="back" class="text"><span data-i="ArrowLeft"></span>All places</button></div>
+        <div class="row spaced"><button id="back" class="text"><span data-i="ArrowLeft"></span>Explore freely</button></div>
         <article aria-live="polite">
           <small id="step"></small><h2 id="place"></h2>
           <p class="plain-guide" id="storytext"></p>
-          <p class="teller" hidden><i class="pixel" aria-hidden="true"></i><span><strong>Bubbles</strong><span id="bubble-line"></span></span></p>
+          <p class="teller" hidden><canvas id="guide-face" width="144" height="168" aria-hidden="true"></canvas><span><strong id="speaker">Bubbles</strong><span id="bubble-line"></span></span></p>
         </article>
         <a id="directions" hidden href="https://www.google.com/maps/dir/?api=1&amp;destination=38.2714019,-104.7580870" target="_blank" rel="noopener noreferrer">Directions to parking · Google Maps ↗</a>
+        <div id="actions" class="row"><button id="previous" class="outline" aria-label="Previous chapter"><span data-i="ChevronLeft"></span></button><button id="next" class="primary">Next</button></div>
         <button id="jump" hidden class="outline wide"><span data-i="Eye"></span>See this part of the swim</button>
-        <div class="row"><button id="previous" class="outline"><span data-i="ChevronLeft"></span>Back</button><button id="next" class="primary">Next</button></div>
+        <button class="text" id="inspect" hidden>Look around</button>
       </div>
       <details id="field"><summary><span data-i="BookOpen"></span>Field notes</summary>
         <h3>A lake with two watersheds</h3>
@@ -304,17 +306,17 @@
     <div id="player" hidden>
       <div class="row spaced">
         <button class="primary icon" id="play" aria-label="Play swim" data-i="Play"></button>
-        <div class="track"><small>Sample swim</small><strong id="chapter">The inlet</strong></div>
+        <div class="track"><small>Virtual swim</small><strong id="chapter">The inlet</strong></div>
         <button id="perspective" class="outline"><span data-i="Eye"></span><span>Diver view</span></button>
       </div>
-      <div id="scrub">
+      <details id="profile-toggle"><summary>Depth profile</summary><div id="scrub">
         <svg viewBox="0 0 500 40" preserveAspectRatio="none" aria-hidden="true">
           <path id="profile" fill="#d0ebe4" stroke="#197c73" stroke-width="1.8" vector-effect="non-scaling-stroke"/>
           <line id="cursor" y1="0" y2="40" stroke="#e95626" stroke-width="2"/>
         </svg>
         <input type="range" aria-label="Virtual swim progress" id="progress" min="0" max="1000" value="0">
       </div>
-      <div id="seekmarks" class="row spaced fine"><button data-position="0">Inlet</button><button data-position="535">Wreck</button><button data-position="910">Return</button></div>
+      <div id="seekmarks" class="row spaced fine"><button data-position="0">Inlet</button><button data-position="535">Wreck</button><button data-position="910">Return</button></div></details>
     </div>
   </section>
 </main>

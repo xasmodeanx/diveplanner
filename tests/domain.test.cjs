@@ -452,7 +452,7 @@ test('V45 remembered daylight is bounded, monotonic and separate from route dept
   const { reference, origin, max } = Site.level;
   const deepest = (pool) =>
     Math.max(...Array.from({ length: 1001 }, (_, i) => pool - origin - Site.position(i / 1000, pool)[1]));
-  assert.ok(Math.abs(deepest(reference) - 44.41) < 0.01);
+  assert.ok(Math.abs(deepest(reference) - 44.37) < 0.01);
   assert.ok(deepest(max) < 57);
 });
 test('V44 original art stays identical and both fin pivots repeat on seek', () => {
@@ -489,7 +489,7 @@ test('V44 paired camera and both swimmer placements clear the sampled lakebed', 
     };
     for (let i = 0; i <= 1000; i++) {
       const t = i / 1000,
-        forward = point(Math.min(1, t + 0.019)).sub(point(Math.max(0, t - 0.019)));
+        forward = new T.Vector3(...Site.facing(t, pool));
       for (const solo of [false, true]) {
         crew.place(t, point(t), forward, solo);
         crew.root.updateMatrixWorld(true);
@@ -596,4 +596,26 @@ test('V48 keep distinct sources even when a conversion looks identical', () => {
   assert.deepEqual({ group, mine }, snapshot);
   for (const missing of [null, { ...group, status: 'Canceled' }, { ...group, profile: {}, goal: O.goals[0] }])
     assert.deepEqual(O.proposals(missing, O.goals[0], mine, 'SI'), []);
+});
+
+test('JB-G3 one complete orbit and an exact retrace at every lake level', () => {
+  for (const pool of [Site.level.min, Site.level.reference, Site.level.max]) {
+    let previous = 0,
+      angle = 0;
+    for (let i = 0; i <= 1000; i++) {
+      const t = i / 1000,
+        p = Site.position(t, pool);
+      assert.ok(Math.hypot(...Site.facing(t, pool)) > 0.1);
+      if (i <= 360) assert.ok(p.every((v, k) => Math.abs(v - Site.position(1 - t, pool)[k]) < 1e-8));
+      if (i >= 360 && i <= 640) {
+        const x = p[0] - Site.wreck.x,
+          z = p[2] - Site.wreck.z;
+        assert.ok(Math.abs(Math.hypot(x, z) - 19.5) < 1e-6);
+        const a = Math.atan2(z, x);
+        if (i > 360) angle += Math.atan2(Math.sin(a - previous), Math.cos(a - previous));
+        previous = a;
+      }
+    }
+    assert.ok(Math.abs(angle + 2 * Math.PI) < 1e-6);
+  }
 });
