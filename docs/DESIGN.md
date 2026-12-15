@@ -141,3 +141,7 @@ Each accepted decimal becomes integer millionths in its entered unit. Express bo
 Start with the original navy and cyan identity. Bright cyan identifies the selected workspace or primary action. Warm orange marks playback and the moving point. The alternative uses paper, deep green and natural shore colors for readers who prefer a field guide in daylight. Both share the same artwork and geometry. Changing palette must never turn on a dive light. The opening window carries the general limitations once. Specific errors and changed outing status remain visible when relevant.
 
 The [terrain record](TERRAIN.md) documents the survey, coordinate system, local observations and limits of the reconstruction. Neither a known position in the model nor its displayed depth qualifies as a field fix.
+
+### JB-048 · Compare two proposals (S4)
+
+Before adopting a group proposal, a guest can compare objectives and all seven entries without replacing either copy. The editor passes the active edition, editable values and display system to `Outing.proposals`. Each cell preserves the entered text and unit. Approximate conversions never imply agreement. A draft issue suppresses its numeric comparison. A replacement refreshes both columns and a cancellation clears them. No new data enters links, exports or guide cards. See V48.

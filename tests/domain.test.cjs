@@ -582,3 +582,16 @@ test('V47 exact hundredths and decimal ties agree across both systems', () => {
     assert.deepEqual(compare('0002.0', '.5', '.1'), ['1.5', '0.4']);
   }
 });
+
+test('V48 keep distinct sources even when a conversion looks identical', () => {
+  const group = O.edition({ ...sample, profile: { start: ['1', 'bar'], altitude: ['0', 'ft'] } });
+  const mine = { start: ['14.503774', 'psi'] };
+  const snapshot = structuredClone({ group, mine });
+  const rows = O.proposals(group, O.goals[0], mine, 'US');
+  assert.equal(rows.length, 8);
+  assert.deepEqual(rows[1], ['Elevation', '0 ft', 'Blank']);
+  assert.deepEqual(rows[5], ['Start', '1 bar\n≈ 14.503774 psi', '14.503774 psi']);
+  assert.deepEqual({ group, mine }, snapshot);
+  for (const missing of [null, { ...group, status: 'Canceled' }, { ...group, profile: {}, goal: O.goals[0] }])
+    assert.deepEqual(O.proposals(missing, O.goals[0], mine, 'SI'), []);
+});

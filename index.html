@@ -187,7 +187,15 @@
     <section id="plan" hidden>
       <small>Personal draft</small><h1>Plan a dive</h1>
       <p>Sketch your own dive here. Your numbers won’t change the sample swim. Save your draft before you leave or reload.</p>
-      <div id="group-tools" hidden><button id="readGroup" class="outline wide">View invitation</button><button id="copyGroup" class="text">Copy proposal to my draft</button></div>
+      <div id="group-tools" hidden><button id="readGroup" class="outline wide">View invitation</button><details id="side-by-side" hidden>
+        <summary>Compare with my draft</summary>
+        <table id="proposals">
+          <caption></caption>
+          <thead><tr><th scope="col">Proposal</th><th scope="col">Group</th><th scope="col">Mine</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="fine">Original entries appear first. ≈ marks a conversion.</p>
+      </details><button id="copyGroup" class="text">Copy proposal to my draft</button></div>
       <label>Objective<select id="goal"></select></label>
       <button class="text" id="findGoal" hidden><span data-i="Focus"></span>Explore this objective</button>
       <div class="row spaced"><h3>Proposed profile</h3><select id="units" aria-label="Display units"><option value="US">ft / psi</option><option value="SI">m / bar</option></select></div>

@@ -2166,3 +2166,36 @@ test('V47 offline worksheet refreshes when the received proposal is copied', asy
   assert.match(await p.innerText('#comparison'), /Enter start/);
   assert.equal(await p.inputValue('#depth'), '14.2');
 });
+
+test('V48 personal edits, group changes and cancellation refresh both columns', async (t) => {
+  const p = await open(t, { phone: true, missing: 'vendor/three.min.js', url: hash });
+  await dismiss(p);
+  await switchTo(p, 'plan');
+  await p.selectOption('#goal', O.goals[2]);
+  await p.fill('#depth', '42');
+  await p.click('#side-by-side summary');
+  const table = p.locator('#proposals');
+  assert.match(await table.innerText(), /14.2 m\s*≈ 46.587927 ft/);
+  assert.match(await table.innerText(), /East wall/);
+  await p.locator('#side-by-side').scrollIntoViewIfNeeded();
+  await p.snap('proposal');
+  await p.selectOption('#units', 'SI');
+  assert.match(await table.innerText(), /42 ft\s*≈ 12.8016 m/);
+  await p.fill('#depth', '-');
+  assert.match(await table.innerText(), /Check draft/);
+  assert.doesNotMatch(await table.innerText(), /12.8016/);
+  for (const status of ['Changed', 'Canceled']) {
+    p.once('dialog', (d) => d.accept());
+    await p.evaluate(
+      (h) => (location.hash = h),
+      O.encode({ ...received, status, goal: O.goals[3], profile: { duration: ['21', 'min'] } }),
+    );
+    await p.waitForSelector('#modal[open]');
+    await p.click('#close');
+    assert.equal(await p.inputValue('#depth'), '-');
+    if (status === 'Changed') assert.match(await table.innerText(), /21 min/);
+  }
+  assert.equal(await table.isVisible(), false);
+  assert.equal(await table.locator('tbody').textContent(), '');
+  assert.equal(await p.isVisible('#copyGroup'), false);
+});

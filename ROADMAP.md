@@ -153,3 +153,8 @@ Work through the entire workflow before releasing operational guidance. Restore 
 - [ ] Compare each supported scenario against independent references. Cover changed conditions, missing equipment, different diver outcomes and a missed wreck. Recheck every dependent screen, shared plan and script tab after an input changes.
 - [ ] Obtain separate qualified diving, local site and SSI review for the complete operational build. Resolve findings and repeat browser and field tests on the release candidate.
 - [ ] Prepare a tested fallback page and rollback procedure. Obtain release approval before merging to the Pages publishing branch. Verify the deployed files, old links and first visit after publication.
+
+### Phase 6B · Compare before copying
+
+- [x] Compare both proposals in Plan, including original units and unfinished work.
+- [ ] Review the complete calculation chain and the decisions it feeds. A comparison cannot establish gas adequacy, a safe profile or a decompression limit.

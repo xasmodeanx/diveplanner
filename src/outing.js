@@ -103,6 +103,31 @@ const Outing = (() => {
     }
     return result;
   }
+  // Compare a validated group edition with an editable draft. A rounded
+  // conversion cannot establish equality. Never convert unfinished text.
+  function proposals(group, goal, profile, system) {
+    if (
+      !group ||
+      group.status === 'Canceled' ||
+      (group.goal === goals[0] && !Object.keys(group.profile).length)
+    )
+      return [];
+    const result = [['Objective', group.goal, goal]];
+    const problem = issue(profile);
+    for (const [key, [name]] of Object.entries(fields)) {
+      function cell(pair) {
+        if (!pair) return 'Blank';
+        const target = unit(key, system);
+        return pair.join(' ') + (target === pair[1] ? '' : '\n≈ ' + display(pair, target) + ' ' + target);
+      }
+      result.push([
+        name,
+        cell(group.profile[key]),
+        problem && profile[key] ? 'Check draft' : cell(profile[key]),
+      ]);
+    }
+    return result;
+  }
   function rows(profile, system) {
     return Object.entries(fields)
       .filter(([k]) => profile[k])
@@ -211,6 +236,7 @@ const Outing = (() => {
     quantity,
     issue,
     comparePressures,
+    proposals,
     rows,
     edition,
     encode,

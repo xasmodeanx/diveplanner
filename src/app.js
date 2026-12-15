@@ -197,10 +197,28 @@
     }
     if (missing.length) el('p', 'Still blank · ' + missing.join(', '), box, 'fine');
   }
+  function compareDraft() {
+    const group = session.active?.edition;
+    const rows = Outing.proposals(group, $('goal').value, profile, system);
+    const table = $('proposals');
+    const body = table.tBodies[0];
+    body.replaceChildren();
+    table.caption.textContent = rows.length ? activeHeading(session.active) : '';
+    show('side-by-side', !!rows.length);
+    show('copyGroup', !!rows.length);
+    if (!rows.length) $('side-by-side').open = false;
+    for (const [name, groupValue, mine] of rows) {
+      const row = el('tr', '', body);
+      el('th', name, row).scope = 'row';
+      el('td', groupValue, row);
+      el('td', mine, row);
+    }
+  }
   function validate() {
     const message = Outing.issue(profile);
     $('issue').textContent = message;
     compare();
+    compareDraft();
     show('issue', !!message);
     return message;
   }
@@ -208,6 +226,7 @@
     show('findGoal', $('goal').selectedIndex > 0);
   }
   $('goal').addEventListener('change', goalLink);
+  $('goal').addEventListener('change', compareDraft);
   click('findGoal', () => explore([0, 4, 2, 3, 1][$('goal').selectedIndex]));
   function drawPlan() {
     goalLink();
@@ -869,11 +888,8 @@
       $('received').textContent =
         owner.source + ' · ' + e.status + ' · ' + e.date + ' · ' + e.code + '  /  View copy';
       $('received').classList.toggle('canceled', e.status === 'Canceled');
-      show(
-        'copyGroup',
-        e.status !== 'Canceled' && (e.goal !== Outing.goals[0] || !!Object.keys(e.profile).length),
-      );
     }
+    compareDraft();
     if (document.body.dataset.mode === 'brief') briefing();
   }
   function receive(e) {
