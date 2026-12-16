@@ -207,8 +207,7 @@ test('V01–05 V13 V18 V24 send, revise, cancel, save and reject updates', async
   const canceled = await readCopy();
   assert.equal(original.code, canceled.code);
   assert.deepEqual(canceled.profile, {});
-  const [down] = await Promise.all([p.waitForEvent('download'), p.click('#saveEdition')]);
-  const txt = readFileSync(await down.path(), 'utf8');
+  const txt = await p.innerText('#edition-text');
   assert.match(txt, /canceled/);
   assert.doesNotMatch(txt, /Bay A|Meet at A|PRIVATE|14\.2|#jb1/);
   await p.evaluate(() => (location.hash = 'bad=edition'));
@@ -465,7 +464,7 @@ if (process.env.PORTABLE)
     await dismiss(p);
     await p.click('#received');
     assert.ok(await p.isHidden('#copyLink'));
-    assert.ok(await p.isVisible('#saveEdition'));
+    assert.equal(await p.locator('#saveEdition').count(), 0);
   });
 
 async function contrast(p, selector) {
@@ -801,7 +800,7 @@ async function textDownload(p, selector) {
   const [download] = await Promise.all([p.waitForEvent('download'), p.click(selector)]);
   return readFileSync(await download.path(), 'utf8');
 }
-for (const how of ['late success', 'late failure', 'close and new', 'received replacement']) {
+for (const how of ['late success', 'late failure', 'close and new', 'incoming link']) {
   test('V27 V29 delayed copy · ' + how, async (t) => {
     const p = await open(t, { missing: 'vendor/three.min.js', phone: true });
     const clip = await delayedClipboard(p);
@@ -818,7 +817,7 @@ for (const how of ['late success', 'late failure', 'close and new', 'received re
     assert.equal(await clip.count(), 1);
     assert.ok(await p.isDisabled('#copyLink'));
     assert.doesNotMatch(await p.innerText('#copy-state'), /copied/i);
-    if (how === 'received replacement') {
+    if (how === 'incoming link') {
       p.once('dialog', (d) => d.accept());
       await p.evaluate((h) => (location.hash = h), hash);
       await p.waitForFunction(() => document.querySelector('#edition-text').innerText.includes('ABC123'));
@@ -846,6 +845,11 @@ for (const how of ['late success', 'late failure', 'close and new', 'received re
     if (how === 'late success') await p.snap('pending-cancel');
     const ok = how !== 'late failure';
     await clip.finish(0, ok);
+    if (how === 'incoming link') {
+      assert.ok(await p.isHidden('#copyLink'));
+      await p.click('#close');
+      await menu(p, '#share');
+    }
     await p.waitForSelector('#copyLink:enabled');
     assert.equal(await clip.count(), 1);
     assert.match(await p.innerText('#copy-state'), ok ? /Earlier link copied/ : /Earlier copy failed/);
@@ -860,7 +864,7 @@ for (const how of ['late success', 'late failure', 'close and new', 'received re
       assert.equal(target.code, old.code);
       assert.doesNotMatch(visible, /Bay A|Meet at A/);
     }
-    if (how === 'received replacement') assert.deepEqual(target, received);
+    if (how === 'incoming link') assert.deepEqual(target, received);
     if (how === 'close and new') assert.notEqual(target.code, old.code);
     await clip.finish(1, false);
     await p.waitForSelector('#manual');
@@ -876,11 +880,11 @@ for (const how of ['late success', 'late failure', 'close and new', 'received re
     await p.waitForSelector('#copyLink:enabled');
     assert.deepEqual(await clip.read(), target);
     assert.match(await p.innerText('#copy-state'), /Link copied/);
-    const txt = await textDownload(p, '#saveEdition');
+    const txt = await p.innerText('#edition-text');
     assert.ok(txt.includes(visible));
     console.log(
       how,
-      'admitted one pending write, blocked overlap, decoded manual selection, retry and dated text',
+      'admitted one pending write, blocked overlap, decoded manual selection, retry and preview',
       target.status,
     );
     await p.click('#close');
@@ -1080,6 +1084,9 @@ test('V27 V29 editing, Help and incoming links cannot hide or replace a pending 
   await p.fill('#meet', 'Unfinished update');
   p.once('dialog', (d) => d.accept());
   await p.evaluate((h) => (location.hash = h), hash);
+  await p.waitForSelector('#edition-view');
+  await p.click('#close');
+  await menu(p, '#share');
   await p.waitForSelector('#resumeInvite');
   p.once('dialog', (d) => d.accept());
   await p.click('#resumeInvite');
@@ -1608,7 +1615,7 @@ test('V41 keyboard and missing crew art preserve both stories', async (t) => {
   assert.match(await p.innerText('#memory'), /always wears[\s\S]*buoy/);
   assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });
-test('V42 cancellation stays clear on arrival and in the text file', async (t) => {
+test('V42 cancellation stays clear on arrival and in outing details', async (t) => {
   const p = await open(t, {
     url: O.encode({ ...received, status: 'Canceled' }),
     phone: true,
@@ -1622,7 +1629,7 @@ test('V42 cancellation stays clear on arrival and in the text file', async (t) =
   await p.snap('canceled-notice');
   await dismiss(p);
   await p.click('#received');
-  const saved = await textDownload(p, '#saveEdition');
+  const saved = await p.innerText('#edition-text');
   assert.match(saved, /outing is canceled/);
   assert.doesNotMatch(saved, /navigation|briefing|limits|route|Bay A|Wink/);
   assert.doesNotMatch(await p.innerText('#copyAdvice'), /for the lake|coverage/);
@@ -2386,111 +2393,6 @@ test('V49 outside logging, changed plan and early return work offline', async (t
   assert.doesNotMatch(sheet, /test@example.invalid/);
 });
 
-async function loadInvite(p, data) {
-  await p.setInputFiles('#load-invite', {
-    name: 'juniper-invite-example.txt',
-    mimeType: 'text/plain',
-    buffer: Buffer.from(data),
-  });
-}
-test('V50 carry a dated file between offline guides and review a conflicting copy', async (t) => {
-  const a = await open(t, { phone: true, url: hash, offline: !!process.env.PORTABLE });
-  await dismiss(a);
-  await menu(a, '#share');
-  await a.click('#pack summary');
-  const file = await textDownload(a, '#pack-invite');
-  assert.equal(file, hash);
-  await a.snap('pack');
-  const p = await open(t, { phone: true, offline: !!process.env.PORTABLE });
-  await dismiss(p);
-  await switchTo(p, 'plan');
-  await p.fill('#depth', '42');
-  await menu(p, '#share');
-  await p.fill('#meet', 'UNSENT');
-  await p.click('#transfer summary');
-  for (const broken of ['not a file', hash + hash, 'x'.repeat(2601), hash.slice(0, -2)]) {
-    await loadInvite(p, broken);
-    await p.waitForFunction(() => document.getElementById('file-status').textContent.includes('didn’t open'));
-    assert.ok(await p.isHidden('#review-file'));
-  }
-  await loadInvite(p, file);
-  await p.waitForSelector('#review-file');
-  assert.ok(await p.isHidden('#received'));
-  assert.ok(await p.isHidden('#meet'));
-  assert.match(await p.inputValue('#load-invite'), /juniper-invite-example/);
-  assert.match(await p.innerText('#file-status'), /Guide A/);
-  await p.snap('file');
-  p.once('dialog', (d) => d.dismiss());
-  await p.click('#review-file');
-  assert.equal(await p.inputValue('#meet'), 'UNSENT');
-  for (const status of ['Invitation', 'Canceled']) {
-    if (status === 'Canceled') {
-      await p.click('#transfer summary');
-      await loadInvite(p, O.encode({ ...received, status, issued: '2027-06-01T22:02:01.000Z' }));
-    }
-    p.once('dialog', (d) => d.accept());
-    await p.click('#review-file');
-    assert.match(await p.innerText('#edition-text'), new RegExp(status));
-    assert.equal(await p.inputValue('#depth'), '42');
-  }
-  await p.click('#transfer summary');
-  await loadInvite(p, file);
-  let warning = '';
-  p.once('dialog', (d) => {
-    warning = d.message();
-    return d.dismiss();
-  });
-  await p.click('#review-file');
-  assert.match(warning, /older or conflict/);
-  await p.click('#transfer summary');
-  assert.match(await p.innerText('#edition-text'), /Canceled/);
-  await p.click('#pack summary');
-  assert.deepEqual(O.decode(await textDownload(p, '#pack-invite')).profile, {});
-  assert.doesNotMatch(await textDownload(p, '#saveEdition'), /#jb1|UNSENT|Bay A/);
-});
-
-test('V50 late file reads cannot compete with a new choice, close or cancellation', async (t) => {
-  const p = await open(t, { missing: 'webgl' });
-  await dismiss(p);
-  await menu(p, '#share');
-  await p.evaluate(() => {
-    const native = File.prototype.text;
-    File.prototype.text = async function () {
-      const text = await native.call(this);
-      if (text.length === 0) return text;
-      if (window.holdFile) await new Promise((resolve) => (window.releaseFile = resolve));
-      return text;
-    };
-  });
-  for (const action of ['replace', 'close', 'cancel']) {
-    await p.click('#transfer summary');
-    await p.evaluate(() => {
-      window.holdFile = true;
-      window.releaseFile = null;
-    });
-    await loadInvite(p, hash);
-    await p.waitForFunction(() => !!window.releaseFile);
-    await p.evaluate(() => (window.holdFile = false));
-    if (action === 'replace') {
-      await loadInvite(p, O.encode({ ...received, code: 'XYZ123' }));
-      await p.waitForSelector('#review-file');
-    } else if (action === 'close') {
-      await p.click('#close');
-      await menu(p, '#share');
-    } else {
-      p.once('dialog', (d) => d.accept());
-      await p.evaluate((h) => (location.hash = h), O.encode({ ...received, status: 'Canceled' }));
-      await p.waitForSelector('#edition-text');
-    }
-    await p.evaluate(() => window.releaseFile());
-    if (action === 'replace') {
-      assert.match(await p.innerText('#file-status'), /XYZ123/);
-      await p.click('#transfer summary');
-    } else assert.equal(await p.textContent('#file-status'), '');
-  }
-  assert.match(await p.innerText('#edition-text'), /Canceled/);
-});
-
 test('V51 read larger guide cards in both palettes without losing the current question', async (t) => {
   const p = await open(t, { phone: true, missing: 'webgl', url: hash });
   await dismiss(p);
@@ -2549,43 +2451,6 @@ test('V51 guest and facilitator print on separate sheets', async (t) => {
     require('node:fs').writeFileSync(join(process.env.CAPTURES, 'shore.pdf'), pdf);
     await p.screenshot({ path: join(process.env.CAPTURES, 'guest.png') });
   }
-});
-
-test('V50 distinguish a delayed copy while reviewing another file for the same outing', async (t) => {
-  const p = await open(t, { missing: 'vendor/three.min.js', phone: true, url: hash });
-  const clip = await delayedClipboard(p);
-  await dismiss(p);
-  await menu(p, '#share');
-  for (const ok of [false, true]) {
-    await p.click('#copyLink');
-    const index = Number(ok);
-    assert.deepEqual(await clip.write(index), received);
-    await p.click('#transfer summary');
-    await loadInvite(p, O.encode({ ...received, meet: 'Bay B', issued: '2027-06-14T19:20:21.000Z' }));
-    await p.waitForSelector('#review-file');
-    assert.match(await p.innerText('#copy-state'), /progress/);
-    await clip.finish(index, ok);
-    assert.match(await p.innerText('#file-status'), /2027-06-14 19:20:21.000 UTC/);
-    const message = await p.innerText('#copy-state');
-    assert.match(message, ok ? /Earlier link copied/ : /Earlier copy failed/);
-    assert.match(message, /2027-05-05 22:02:01.000 UTC/);
-    assert.doesNotMatch(message, /selected link/);
-    assert.equal(await p.inputValue('#url'), '');
-    if (ok) assert.deepEqual(await clip.read(), received);
-    await p.snap(ok ? 'earlier-success' : 'earlier-failure');
-    await p.click('#transfer summary');
-  }
-  await p.click('#copyLink');
-  await clip.finish(2, false);
-  await p.waitForSelector('#manual');
-  await p.click('#transfer summary');
-  await p.waitForFunction(() => !document.querySelector('#url').value);
-  assert.doesNotMatch(await p.innerText('#copy-state'), /selected link/);
-  await p.click('#transfer summary');
-  await p.click('#copyLink');
-  await clip.finish(3, false);
-  await p.waitForSelector('#manual');
-  assert.deepEqual(O.decode(new URL(await p.inputValue('#url')).hash), received);
 });
 
 test('V52 isolated Pages project path, holding page and return', async (t) => {
@@ -2661,7 +2526,7 @@ test('V52 isolated Pages project path, holding page and return', async (t) => {
   assert.match(await reopen.innerText('#arrival'), /Bay A/);
   await dismiss(reopen);
   await menu(reopen, '#help');
-  assert.equal(await reopen.getAttribute('#offline-guide', 'download'), 'Juniper-Breaks-Beta-4.html');
+  assert.equal(await reopen.getAttribute('#offline-guide', 'download'), 'Juniper-Breaks-Beta-5.html');
   const offline = await reopen.locator('#offline-guide').evaluate((a) => a.href);
   assert.equal(offline, prefix + 'offline.html');
   await reopen.close();
@@ -2694,7 +2559,7 @@ test('V53 beta identity, retired feedback and offline cancellation stay separate
       offline: canceled && !!process.env.PORTABLE,
       url: canceled ? O.encode({ ...received, status: 'Canceled' }) : '',
     });
-    assert.match(await p.innerText('#welcome'), /BETA 4/);
+    assert.match(await p.innerText('#welcome'), /BETA 5/);
     assert.doesNotMatch(await p.innerText('#welcome'), /fictional details|truck|feedback/i);
     await p.snap(canceled ? 'beta-canceled' : 'beta-arrival');
     if (canceled)
@@ -2703,15 +2568,15 @@ test('V53 beta identity, retired feedback and offline cancellation stay separate
     await switchTo(p, 'brief');
     await p.fill('#before', 'PRIVATE');
     await menu(p, '#help');
-    assert.match(await p.innerText('#title'), /Beta 4/);
+    assert.match(await p.innerText('#title'), /Beta 5/);
     assert.ok(await p.isHidden('#offline-guide'));
     assert.equal(await p.locator('#feedback').count(), 0);
     await p.click('#close');
     assert.equal(await p.inputValue('#before'), 'PRIVATE');
     if (canceled) {
       await p.click('#received');
-      const txt = await textDownload(p, '#saveEdition');
-      assert.match(txt, /Beta 4 · Fictional outing/);
+      const txt = await p.innerText('#edition-text');
+      assert.match(txt, /canceled/);
       assert.doesNotMatch(txt, /catfish|PRIVATE/);
     }
   }
@@ -2914,7 +2779,7 @@ test('JB-G8 public links are unavailable until a private copy settles', async (t
     [0, true],
     [1, false],
   ]) {
-    await p.click('#received');
+    await menu(p, '#share');
     await p.click('#copyLink');
     await p.click('#close');
     await p.click('#settings > summary');
@@ -3610,7 +3475,7 @@ test('JB-G12 prepare a group dive and keep private questions off the cards', asy
   }
   assert.ok(seen.has('Emergency roles'));
 });
-test('JB-G12 see buddy changes before switching by link or file, then cancel', async (t) => {
+test('JB-G12 see buddy changes before switching by link, then cancel', async (t) => {
   const leader = { id: 'TEST111', first: 'River', last: 'Lake', email: 'test@example.invalid' };
   const first = { ...received, leader };
   const next = { ...first, leader: { ...leader, id: 'TEST222', email: 'new@example.invalid' } };
@@ -3656,9 +3521,7 @@ test('JB-G12 see buddy changes before switching by link or file, then cancel', a
   await p.click('#close');
   await menu(p, '#guide-desk');
   await p.locator('.guide-step').filter({ hasText: 'Invitation' }).click();
-  await p.click('#transfer summary');
-  await loadInvite(p, O.encode(next));
-  assert.match(await decide(() => p.click('#review-file'), true), /member ID and email changed/);
+  assert.match(await decide(link(next), true), /member ID and email changed/);
   await p.waitForSelector('#edition-view');
   assert.match(await p.textContent('#qr-preview'), /TEST222/);
   await p.click('#close');
@@ -3716,5 +3579,256 @@ test('JB-G12 a delayed result identifies earlier contact details even with match
     assert.match(message, /earlier buddy/);
     assert.doesNotMatch(message, /TEST|@/);
     assert.deepEqual(await clip.read(), a);
+    if (i === 0) {
+      await p.click('#close');
+      await menu(p, '#share');
+    }
   }
+});
+test('JB-G13 personal walkthrough and group cards follow their own objectives, even without WebGL', async (t) => {
+  const p = await open(t, { phone: true, url: hash, missing: 'vendor/three.min.js' });
+  await p.setViewportSize({ width: 320, height: 568 });
+  await dismiss(p);
+  await switchTo(p, 'plan');
+  await p.selectOption('#goal', { label: 'Wildlife' });
+  await p.click('#preview-places summary');
+  await p.waitForSelector('#plan-places canvas');
+  await p.click('#plan-places button:last-child');
+  await p.locator('#plan-places').scrollIntoViewIfNeeded();
+  assert.match(await p.innerText('#plan-places'), /Rocks/);
+  assert.doesNotMatch(await p.getAttribute('#plan-places canvas', 'aria-label'), /Wreck/);
+  await p.snap('wildlife');
+  await switchTo(p, 'brief');
+  await p.click('#present');
+  await p.waitForSelector('#cue-map canvas');
+  await p.snap('opening');
+  assert.match(await p.innerText('#cue-source'), /Received[\s\S]*Your rehearsal · Preparing/);
+  assert.match(await p.innerText('#cue-issued'), /22:02:01.000 UTC/);
+  assert.match(await p.getAttribute('#cue-map canvas', 'aria-label'), /Wreck/);
+  const map = p.locator('#cue-map');
+  for (let i = 0; i < 3; i++) await map.locator('button:last-child').click();
+  assert.match(await map.innerText(), /Wreck area/);
+  await map.scrollIntoViewIfNeeded();
+  await p.snap('wreck-map');
+  for (let step = 0; step < 4; step++) await p.click('#cue-next');
+  assert.equal(await p.innerText('#cue-heading'), 'Rehearse the swim');
+  assert.match(await p.getAttribute('#cue-map canvas', 'aria-label'), /Highlighted: Wreck area/);
+  const replace = (h) => p.evaluate((h) => (location.hash = h), h);
+  await replace(O.encode({ ...received, meet: 'Try A' }));
+  await p.waitForSelector('#return-private');
+  assert.equal(await map.innerHTML(), '');
+  assert.equal(await p.textContent('#cue-issued'), '');
+  await replace(O.encode({ ...received, meet: 'Try B', status: 'Canceled' }));
+  await p.waitForFunction(() => !location.hash);
+  assert.equal(await map.innerHTML(), '');
+  let prompt;
+  p.once('dialog', (d) => {
+    prompt = d.message();
+    d.accept();
+  });
+  await p.click('#return-private');
+  await p.waitForSelector('#edition-view');
+  assert.match(prompt, /canceled/i);
+  assert.doesNotMatch(prompt, /Try A/);
+  await p.click('#close');
+  await p.click('#present');
+  assert.equal(await map.innerHTML(), '');
+  await p.keyboard.press('Escape');
+  await p.waitForSelector('#return-private');
+});
+test('JB-G13 lake level comparison is reversible offline and changes real shore pixels', async (t) => {
+  const p = await open(t, { phone: true, offline: !!process.env.PORTABLE });
+  await dismiss(p);
+  await p.tap('#own');
+  await openSection(p, 'extras');
+  await p.click('#levels');
+  const c = p.locator('#content canvas');
+  const photo = () => c.screenshot();
+  const base = await photo();
+  await p.snap('level-base');
+  await p.getByRole('button', { name: 'Low', exact: true }).click();
+  assert.equal(await p.inputValue('#pool'), '4845');
+  const low = await photo();
+  await p.snap('level-low');
+  await p.getByRole('button', { name: 'High', exact: true }).click();
+  assert.equal(await p.inputValue('#pool'), '4870');
+  const high = await photo();
+  await p.snap('level-high');
+  assert.ok((await changedPixels(p, low, high)) > 10000);
+  await p.getByRole('button', { name: 'Reset', exact: true }).click();
+  assert.equal(await p.inputValue('#pool'), '4857.83');
+  assert.deepEqual(await photo(), base);
+  await p.click('#close');
+});
+
+test('JB-G14 a single message link opens the outing for a fresh guest without a file or setup', async (t) => {
+  const guide = await open(t, { phone: true, missing: 'vendor/three.min.js' });
+  await dismiss(guide);
+  await menu(guide, '#share');
+  await guide.fill('#date', '2027-06-15');
+  await guide.fill('#meet', 'Picnic Road at 9 AM MT');
+  await guide.click('#preview');
+  await guide.click('#copyLink');
+  const url = await guide.inputValue('#url');
+  assert.equal(url, base + new URL(url).hash);
+  await guide.snap('guide-link');
+  for (const status of ['Invitation', 'Changed', 'Canceled']) {
+    if (status !== 'Invitation') {
+      await guide.click('#editInvite');
+      await guide.selectOption('#edition', status);
+      if (status === 'Changed') await guide.fill('#meet', 'Picnic Road at 10 AM MT');
+      await guide.click('#preview');
+      await guide.click('#copyLink');
+    }
+    const href = await guide.inputValue('#url');
+    const guest = await open(t, { phone: true, missing: 'vendor/three.min.js' });
+    await guest.goto('about:blank');
+    await guest.setContent('<a href="' + href + '">Our dive</a>');
+    await guest.tap('a');
+    await guest.waitForSelector('#arrival');
+    const panel = await guest.innerText('#arrival');
+    assert.ok(
+      panel.toLowerCase().includes(status === 'Changed' ? 'updated invitation' : status.toLowerCase()),
+      panel,
+    );
+    assert.match(panel, /test outing/i);
+    if (status === 'Canceled') assert.doesNotMatch(panel, /Picnic Road/);
+    else
+      assert.ok(
+        panel.includes(status === 'Invitation' ? 'Picnic Road at 9 AM MT' : 'Picnic Road at 10 AM MT'),
+      );
+    assert.equal(guest.url(), base);
+    await guest.snap('guest-' + status);
+    await dismiss(guest);
+    await guest.click('#received');
+    await guest.snap('guest-details-' + status);
+    assert.equal(
+      await guest.locator('#transfer,#pack-invite,#saveEdition,#load-invite,#offline-link').count(),
+      0,
+    );
+    assert.equal(await guest.locator('#edition-view button:visible').count(), 0);
+    await guest.click('#close');
+    await guest.goto('about:blank');
+    await guest.goto(url);
+    await guest.waitForSelector('#arrival');
+    assert.match(await guest.innerText('#arrival'), /Picnic Road at 9 AM MT/);
+  }
+});
+test('JB-G15 pause to find the V, surface, swim with friends and jump to different finds', async (t) => {
+  const p = await open(t, { phone: true, localDate: '2026-02-15T19:00:00Z' });
+  await p.setViewportSize({ width: 320, height: 568 });
+  await dismiss(p);
+  await p.tap('#own');
+  await p.tap('#swim');
+  const reading = () => p.getAttribute('#instruments', 'aria-label');
+  await p.waitForSelector('#instruments');
+  const initial = await reading();
+  await p.tap('#pocket');
+  await p.waitForSelector('#pocket-chart');
+  assert.match(await p.getAttribute('#pocket-chart', 'aria-label'), /points SE/);
+  await p.snap('pocket');
+  const overlay = () => p.locator('#foreground').evaluate((c) => c.toDataURL());
+  const empty = await overlay();
+  await p.check('#swim-pair');
+  await p.tap('#resume-swim');
+  await p.waitForFunction((old) => document.querySelector('#foreground').toDataURL() !== old, empty);
+  await p.tap('#lamp');
+  await p.waitForFunction(() => document.querySelector('#lamp').innerText === 'Light on');
+  await p.waitForTimeout(320);
+  await p.snap('pair-swim');
+  await p.tap('#pocket');
+  await p.uncheck('#swim-pair');
+  await p.keyboard.press('Escape');
+  await p.waitForSelector('#cinema[open]');
+  await p.tap('#lamp');
+  for (let i = 0; i < 5; i++) await p.locator('[data-fin="up"]').press('Enter');
+  await p.waitForSelector('#lamp:disabled');
+  assert.match(await reading(), /0 ft/);
+  await p.snap('surface');
+  for (let i = 0; i < 3; i++) await p.locator('[data-fin="down"]').press('Enter');
+  await p.waitForSelector('#lamp:enabled');
+  assert.doesNotMatch(await reading(), /about 0 ft/);
+  const seen = new Set();
+  for (let i = 0; i < 4; i++) {
+    await p.tap('#pocket');
+    const previous = await reading();
+    await p.tap('#find');
+    await p.waitForFunction((old) => document.querySelector('#instruments').ariaLabel !== old, previous);
+    await p.waitForSelector('#lamp:enabled');
+    await p.snap('find-' + i);
+    seen.add(await reading());
+  }
+  assert.equal(seen.size, 4);
+  await p.tap('#pocket');
+  await p.tap('#reset-v');
+  await p.waitForFunction((x) => document.querySelector('#instruments').ariaLabel === x, initial);
+  await p.setViewportSize({ width: 568, height: 320 });
+  await p.tap('#pocket');
+  await p.snap('map-wide');
+  await p.tap('#resume-swim');
+  await p.tap('#leave-swim');
+  assert.ok(await p.isHidden('#swim-map'));
+});
+test('JB-G14 a late Pro clipboard result cannot open manual sharing in the same guest outing', async (t) => {
+  const url = O.encode({
+    ...received,
+    leader: { first: 'River', last: 'Lake', id: 'TEST111', email: 'test@example.invalid' },
+  });
+  const p = await open(t, { phone: true, url, missing: 'vendor/three.min.js' });
+  await dismiss(p);
+  const clip = await delayedClipboard(p);
+  for (const i of [0, 1]) {
+    await menu(p, '#share');
+    await p.click('#copyLink');
+    await clip.write(i);
+    await p.click('#close');
+    await p.tap('#received');
+    await clip.finish(i, i === 1);
+    await p.waitForSelector('#copyLink:enabled', { state: 'attached' });
+    assert.ok(await p.isHidden('#manual'));
+    assert.equal(await p.inputValue('#url'), '');
+    assert.match(await p.innerText('#copy-state'), i === 1 ? /Earlier link copied/ : /Earlier copy failed/);
+    assert.ok(await p.isHidden('#copyLink'));
+    await p.click('#close');
+  }
+});
+test('JB-G14 only Pro can start an update from the received URL, with a fresh sharing choice', async (t) => {
+  const p = await open(t, { phone: true, url: hash, missing: 'vendor/three.min.js' });
+  await dismiss(p);
+  await p.tap('#received');
+  assert.ok(await p.isHidden('#revise'));
+  await p.tap('#close');
+  await menu(p, '#share');
+  p.once('dialog', (d) => d.accept());
+  await p.tap('#revise');
+  assert.equal(await p.inputValue('#meet'), received.meet);
+  assert.equal(await p.inputValue('#message'), '');
+  assert.ok(!(await p.isChecked('#include')));
+  await p.fill('#meet', 'Bay B at 10 AM');
+  await p.tap('#preview');
+  await p.tap('#copyLink');
+  const url = new URL(await p.inputValue('#url'));
+  const updated = O.decode(url.hash);
+  assert.equal(updated.code, received.code);
+  assert.equal(updated.status, 'Changed');
+  assert.deepEqual(updated.profile, {});
+  assert.equal(updated.meet, 'Bay B at 10 AM');
+  assert.equal(updated.host, '');
+  await p.tap('#close');
+  await switchTo(p, 'brief');
+  await p.tap('#present');
+  assert.match(await p.innerText('#cue-source'), /Your preview[\s\S]*Changed/);
+});
+test('JB-G15 a swimmer can recover without the atlas or visible buddies', async (t) => {
+  const p = await open(t, { phone: true, missing: 'src/atlas.js' });
+  await dismiss(p);
+  await p.tap('#own');
+  await menu(p, '#settings .storyteller-switch');
+  await p.tap('#swim');
+  await p.tap('#pocket');
+  assert.ok(await p.isHidden('#pocket-chart'));
+  assert.ok(await p.isHidden('#with-buddies'));
+  assert.match(await p.innerText('#pocket-reading'), /Map unavailable/);
+  await p.tap('#reset-v');
+  await p.tap('#leave-swim');
 });

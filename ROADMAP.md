@@ -28,9 +28,9 @@ Continue the cove work with dry banks, vegetation, underwater light, wildlife an
 ### Phase 3 · Outing integrity
 
 - [x] Separate the active dated group copy from invitation edits and a personal rehearsal. Preserve the existing link format. Carry the same outing code through revisions and clear the invitation form for a new one.
-- [x] Prevent two automatic copies from starting together in one document. Preserve fallback, retry, offline text and the warning for an earlier result. Test the actual simulated destination.
+- [x] Prevent two automatic copies from starting together in one document. Preserve fallback, retry and the warning for an earlier result. Test the actual simulated destination.
 - [x] Preserve an unfinished private plan in a deliberate backup. Check re-entry, delayed startup, cancellation, changed meeting and recovery on synthetic data.
-- [ ] Rehearse with a guide and guest on two physical devices. Check clipboard permissions, interrupted apps, independent tabs, saved copies, local file handling and interpretation of superseded messages. See the [verification record](docs/VERIFICATION.md). Keep real sharing on hold.
+- [ ] Rehearse with a guide and guest on two physical devices. Check clipboard permissions, interrupted apps, independent tabs, older messages and interpretation of superseded messages. See the [verification record](docs/VERIFICATION.md). Keep real sharing on hold.
 
 ### Phase 4 · Discovery and guiding
 
@@ -97,7 +97,7 @@ Each row below applies to the corresponding original groups in the inventory. Pa
 | Simulated computer | Relative sample profile only. Prior readouts presented invented values. | Each instrument has a validated source or method and a common timebase. | V22 for every display across diver, overview, pause, replay and changed inputs. |
 | DM pre-dive, guiding, post-dive and coaching | Conditional script, private notes, guide cards and feedback questions. Procedures and evaluation scores remain unverified. | Local guide and current evaluator review the complete spoken and coaching paths. | V15–16, V23 including no sweep, missed wreck, alternate outcome and cancellation. |
 | Emergency panel | Preparation questions and reference link only. No onsite roles, resources or contacts assumed. | Confirm current response plan and ownership of updates. | V23 plus disconnected access, missing personnel, failed communications and backup exercise. |
-| Sharing and old links | Dated editions, preview, cancellation and offline text. Old links may contain unrelated private fields. | Review compatibility, units and consent before supporting another format. | V01–05, V13, V18, V24 plus per-version compatibility and copy failures. |
+| Sharing and old links | Dated editions, preview, cancellation and one link per update. Old links may contain unrelated private fields. | Review compatibility, units and consent before supporting another format. | V01–05, V13, V18, V24 plus per-version compatibility and copy failures. |
 | MySSI and QR | Paused because identity, consent and site association require independent validation. | Verify format, site identifier and opt-in workflow. | Scan synthetic cases on both devices with permission. No inferred dive, sign-off or log values. |
 
 ### Site evidence to preserve
@@ -168,10 +168,10 @@ Work through the entire workflow before releasing operational guidance. Restore 
 - [x] Rehearse changes and team handoffs. Keep logging in the diver’s own app, including after an early return or missed wreck. Protect the cards from a late file read.
 - [ ] Walk through actual roles, emergency arrangements and verified limits with a local guide. Check coaching with an evaluator. Rehearsal prompts convey no sign-off.
 
-### Phase 8 · Carry a copy
+### Phase 8 · Open a message
 
-- [x] Carry a dated invitation between offline guides and review it before switching. Keep readable text, private drafts and invitations separate.
-- [ ] Test file handling with actual guest devices. Preserve jb1 and jb2 links. Reject unsupported parameters explicitly until migration. Revisit reusable site data, preference profiles, identity consent and MySSI interoperability separately.
+- [x] Send one URL per outing update. A guest can read it directly. Invitation files retired in Beta 5.
+- [ ] Open links from actual email and messaging apps on guest devices. Preserve jb1 and jb2 links. Reject unsupported parameters explicitly until migration. Revisit reusable site data, preference profiles, identity consent and MySSI interoperability separately.
 
 ### Phase 9 · Shore rehearsal
 
@@ -190,13 +190,20 @@ Work through the entire workflow before releasing operational guidance. Restore 
 ## Beta 3 review and next milestone
 
 - Guest review covers both entry paths, underwater visibility, orientation on exit, the story’s three-to-five-minute pacing target and comfortable sound on physical devices. Check the cliff, east side of the inlet, slope and estimated wreck with local divers.
-- Refine shore outfits, wildlife, in-water fin movement and small-object clearance after phone review. Consider additional reservoir species and a free-swim companion. Keep the speculative wreck history optional.
+- Refine shore outfits, wildlife, in-water fin movement and small-object clearance after phone review. Consider additional reservoir species. Keep the speculative wreck history optional.
 - Beta 4 focuses on the professional’s invitation, worksheet, briefing, identity and QR handoff. Validate operational claims independently before any operational release. Keep the original site available during beta testing.
 
 ## Beta 4 · Guide rehearsal
 
 - **Phase 6** Review your personal proposal and compare pressure entries before rounding. The worksheet supplies no operational recommendation.
 - **Phase 7** Rehearse the group’s open questions, buddy checks and emergency roles. Keep notes and personal gear off the cards.
-- **Phase 8** Compare replacement invitations and review the selected buddy privately. Test refusal, cancellation, late clipboard results and opening an older copy.
+- **Phase 8** Compare outing links and review the selected buddy privately. Test refusal, cancellation, late clipboard results and opening an older copy.
 - **Phase 9** Use the [shore exercise](docs/shore.html) with a guide and guest on different phones. Ask each person whose proposal is on screen. Check offline access and scan both codes with a consenting test account.
 - **Phase 10** Rehearse delivery and rollback on the separate test site. Production stays on the original application pending field checks, independent operational review and approval.
+
+
+## Beta 5 · Phone trial
+
+- [ ] Send a test link to a second phone. Can a guest spot the changed meeting, distinguish a test outing and find the guide’s latest message again?
+- [ ] Ask a guest to surface, find the V, turn back and use the map to describe their view. Compare the two shorelines and ask which level is showing.
+- [ ] Rehearse different personal and group objectives. Verify that a guide can tell an example from an agreed route. Retain the field and operational reviews before release.

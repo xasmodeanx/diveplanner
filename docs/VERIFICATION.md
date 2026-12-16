@@ -169,11 +169,11 @@ Treat a new renderer, grid, pose, camera path, units or briefing algorithm as a 
 
 **V49 · Permanent.** An awaited file read could outlive the editor. Accepting its confirmation during guide cards replaced newer notes and closed the presentation. Hold the read, start presenting, complete the read and require no prompt, cover loss or note change. Retry from Plan. Exercise changed roles, an early return and an independent dated log offline. Replace the invitation and confirm byte-identical log text. Compare the worksheet and group copy for disclosure.
 
-**V50 · Permanent.** Export one canonical invitation, open it in another offline guide, reject a malformed or ambiguous file, decline a change, accept a cancellation and challenge an older copy. Inspect the readable text separately. Delay a file across reselection, close and an incoming cancellation. Exercise both Invite screens. Browser-selected synthetic files leave physical picker, cross-device storage and delivery checks open.
+**V50 · Retired in Beta 5.** The file handoff and readable invitation export were removed. JB-G14 retains the URL round trip and checks that a first visit needs only a tap. V13, V27 and JB-G12 retain malformed link, delayed clipboard and changed contact checks.
 
 **V51 · Permanent.** Toggle larger text with a keyboard. Verify the rendered size, stationary question, text contrast in both palettes, narrow reflow, escape cover and return to notes. Print the independent guest and facilitator pages separately on letter paper. Record real device, glare, motion and interpretation checks privately with consent. A replay counts only as a rehearsal.
 
-**V50 · Copy overlap.** Opening file review hides the active edition without changing its identity. A delayed clipboard rejection therefore offered a hidden manual selection. Require a visible edition before offering fallback. On transfer clear any prior manual selection. Test both delayed outcomes with a different issue of the same code, inspect the synthetic destination and confirm manual retry works.
+**V50 · Copy overlap.** Superseded by JB-G14. Reopen the same outing as a guest while a Pro write is pending. A late failure used to select the organizer’s full URL in guest mode. Verify that the guest sees no manual field on either outcome.
 
 **V52 · Permanent.** Refuse reuse of the output folder, added files, symlinks and changed bytes. Verify inventory and a complete static round trip under /diveplanner-beta/ without network access. Keep an existing tab during fallback. Check a fresh launch during interruption and return with old parameters and cancellation. Hosted publishing rules, caches, installed clients and actual rollback remain release checks.
 
@@ -192,3 +192,8 @@ Have a guest use a physical phone in daylight. Ask them to recognize the point a
 **Permanent protections** include source separation, explicit consent, disclosure of changes, preservation of prior files, exact pressure ordering before rounding, consistent camera bearings and protection of notes. Recheck both sides of a disagreement with the historical pressure comparison. Keep a conflicting proposal readable without letting it overwrite a draft.
 
 **Temporary checks** cover this beta’s download name, rehearsal copy, card sequence and blocked operational outputs. Update them only with the corresponding design decision and replacement coverage. Keep the separate release review for gas, altitude, decompression, local conditions, emergency arrangements and the full briefing. A QR payload match leaves recognition in MySSI open.
+
+
+## Beta 5 · Message, shoreline and swim
+
+Exercise JB-G13–15 in the [browser runbook](../tests/qa-browser/README.md). Keep URL interoperability, explicit consent, source identity, privacy on interruption and recovery from delayed clipboard writes as permanent protections. Treat button text, preview labels, illustrated stops and seasonal order as changeable design choices. A browser replay demonstrates behavior on the fixture. Physical devices, independent local observations and qualified dive review remain separate.

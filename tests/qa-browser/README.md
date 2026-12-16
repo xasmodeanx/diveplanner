@@ -18,11 +18,11 @@ Chrome loads local files intercepted at an invented origin. The optional portabl
 
 The active scene tests disable ambient motion, measure central image changes, test reset and verify the sample cursor and personal quantities. The Chromium suite checks selected dark-mode text contrast and control positions. Manually inspect the saved captures in both palettes. Real zoom, assistive technology and physical phones need separate review. The default Chromium context forces manual copy fallback. V27 injects delayed synthetic writes and compares the resolved destination, feedback and manual selection. No system clipboard is used. See the [evidence and V27 replay criteria](../../docs/VERIFICATION.md).
 
-- Send a partial invitation, a changed proposal and a cancellation. Check optional fields, exact preview, forwarding, clipboard fallback, offline copy and independent edits. Reject an update while the welcome is still open. Reject a bad fragment inside an active dialog.
+- Send a partial invitation, a changed proposal and a cancellation. Check optional fields, exact preview, forwarding, clipboard fallback, original link and independent edits. Reject an update while the welcome is still open. Reject a bad fragment inside an active dialog.
 - Rehearse with and without a sweep. Read the returned, shortened and canceled cases aloud. Verify no assumed sightings, scores, equipment readiness, dive approval or invented participant details. Test actual missing input paths, including conflicting pressures and a zero elevation.
 - Follow the site tour by phone and keyboard. Jump to the wreck, pause and return from the overview. Check light, water and camera changes against the original draft. Compare profile cursor and scene. Exercise reduced motion and enlarged text.
 - Break the scene independently at each dependency, on delayed startup and after a context loss. Check the guide and notes. With scripts disabled, use the native dismissal and three empty text areas. No invitation is imported in that state.
-- Rehearse weak reception using saved copies and a newer message in the original channel. Ask guests to distinguish an old saved copy from the latest message. A previously opened tab does not prove a cold offline visit.
+- Rehearse weak reception using a previously opened link and a newer message in the original channel. Ask guests to distinguish an earlier link from the latest message. A previously opened tab does not prove a cold offline visit.
 - Complete physical phone, bright-sun, field and human review before sign-off. See [verification](../../docs/VERIFICATION.md).
 
 ## Outing integrity checks
@@ -61,7 +61,7 @@ On a phone with reduced motion, compare still frames, explicitly opt into motion
 - V39 opens the portable guide offline. Compare the pixels in the greeting poses, disable motion, walk through the opening chapters and switch voices in place. Check both palettes, keyboard access, missing art and a narrow phone. Inspect the Next control, water controls and expanded answer relative to the actual viewport. On phones, close an expanded clue to see the sketch again.
 - V40 delays the core script before a host invitation and checks that the guest first sees the host. Open a cancellation directly and accept one while reading the log and during the tour. Verify the banner, plain voice, closed log, professional script and retained display choice after changing editions. Drop the stylesheet separately.
 - V41 opens the log in the portable file. Check the title and both faces against the sticky header, open the reveal, hide and reopen the log, and check the private export. Repeat on a keyboard with the illustration missing.
-- V42 checks the expanded welcome and a downloaded cancellation. Open an early invitation and check for a single proposal, an unconfirmed meeting and one reminder. Follow the [copy review](../../docs/VOICE.md) for the human reading.
+- V42 checks the expanded welcome and a cancellation in outing details. Open an early invitation and check for a single proposal, an unconfirmed meeting and one reminder. Follow the [copy review](../../docs/VOICE.md) for the human reading.
 - V43 compares rendered eye regions before, during and after the two expressions. Look for one eye closing on Wink and then a separate response from Bubbles. Check the unchanged eye and background. Test reduced motion mid-reaction, a collapsed ending, keyboard replay, cancellation, missing art or styles and a short phone with enlarged story text. Frame sampling establishes visible changes. A first-time guest must assess pacing.
 - V44 follows the pair offline, interrupts playback and returns from the paired camera. Check the keyboard, zoomed map, layer restoration, missing module and cancellation. Compare both divers at the inlet and wreck. Examine a paused frame to distinguish camera movement from fin movement.
 - V45 compares the separate illustration at the surface, 45 and 60 feet with 3D unavailable. Check the export and cursor. The combined swim tests also compare actual screen brightness in Lake water across water levels, lamp use and the return to clear. Use a browser screenshot because the canvas filter is applied after WebGL drawing.
@@ -69,7 +69,7 @@ On a phone with reduced motion, compare still frames, explicitly opt into motion
 
 ### Smaller browser runs
 
-On a memory-constrained host, the current 62 Chrome scenarios can run in fresh sessions. Use the same portable file and compare the reported test names with the full inventory after adding or renaming tests. A name filter can silently omit new cases.
+On a memory-constrained host, the Chrome scenarios can run in fresh sessions. Use the same portable file and compare the reported test names with the full inventory after adding or renaming tests. A name filter can silently omit new cases.
 
 ```sh
 for group in '^V(01|02|06|11|13|17|18)' '^V(09|20|30)' '^V(27|28|29|37|38)' '^V(32|36|39|40)' '^V(41|42|43)' '^V(44|45|46)' '^V(47|48|49|50|51|52|53)' '^JB'
@@ -90,7 +90,7 @@ The [containment replay](containment/QA_PLAN.md) explicitly reads the HTML from 
 
 - V47 compares private pressure differences on a phone without WebGL and in an offline proposal. Use different original units, an unfinished entry, a reversed pair and a tiny positive difference. Check recalculation on restore and on proposal replacement, then inspect the actual saved files, proposed fields and briefing for derived values.
 
-For V48–51 include a saved guide via PORTABLE. Keep invitation text, invitation file, private backup and log downloads in temporary storage. Chrome can print [the shore exercise](../../docs/shore.html) to two letter pages. Give a guest only page one. Use fictional copies throughout.
+For V48–51 include a saved guide via PORTABLE. Keep private backup and log downloads in temporary storage. Chrome can print [the shore exercise](../../docs/shore.html) to two letter pages. Give a guest only page one. Use fictional copies throughout.
 
 V52 needs Python 3 on PATH and a temporary directory. The intercepted project origin serves only the verified inventory. Clipboard access is disabled. Nothing is uploaded. See [local release rehearsal](../../docs/RELEASE.md).
 
@@ -124,4 +124,11 @@ In Free Swim drag across the scale and turn through north. Look toward and away 
 
 Check the entry and first descent against the north-up shoreline. At the default level look for open water SE, then the banks and V flag NW on return. Try the minimum and maximum pool as well. Check the device calendar around local midnight at a season boundary. A new visit uses the new season. Both swims in one visit keep the same temperatures.
 
-JB-G12 exercises the pro menu, group and personal questions, link refusal, file acceptance, cancellation, late clipboard results and protection from a conflicting historical proposal. With CAPTURES set, decode site-code.png and buddy-code.png independently using the synthetic fixture in outing.cjs. Check association in MySSI separately on a phone.
+JB-G12 exercises the pro menu, group and personal questions, link refusal and acceptance, cancellation, late clipboard results and protection from a conflicting historical proposal. With CAPTURES set, decode site-code.png and buddy-code.png independently using the synthetic fixture in outing.cjs. Check association in MySSI separately on a phone.
+
+
+## Beta 5 · On two phones
+
+- JB-G13. Compare low, reference and high water. Look for visible shoreline movement and reset. Select Wildlife privately with a truck group. Check the rehearsal starts at the correct place. Interrupt cards twice and verify only the newest link waits for private review.
+- JB-G14. Tap the actual URL from a message on a fresh phone. Try a changed meeting and cancellation. Reopen the first message. Check that no invitation file or Pro action appears. Hold a clipboard write, reopen the same outing as a guest, then release or reject it. The manual URL must stay hidden. Repeat from email and after a real interruption.
+- JB-G15. Open Free Swim at 320 × 568. Compare the arrow and compass before and after turning. Resume with both buddies, toggle light, surface, descend and try four surprises. Return to the V and exit in landscape. Check visible changes, hidden-guide preference, reduced motion and map controls without the atlas.
