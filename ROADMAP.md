@@ -97,8 +97,8 @@ Each row below applies to the corresponding original groups in the inventory. Pa
 | Simulated computer | Relative sample profile only. Prior readouts presented invented values. | Each instrument has a validated source or method and a common timebase. | V22 for every display across diver, overview, pause, replay and changed inputs. |
 | DM pre-dive, guiding, post-dive and coaching | Conditional script, private notes, guide cards and feedback questions. Procedures and evaluation scores remain unverified. | Local guide and current evaluator review the complete spoken and coaching paths. | V15–16, V23 including no sweep, missed wreck, alternate outcome and cancellation. |
 | Emergency panel | Preparation questions and reference link only. No onsite roles, resources or contacts assumed. | Confirm current response plan and ownership of updates. | V23 plus disconnected access, missing personnel, failed communications and backup exercise. |
-| Sharing and old links | Dated editions, preview, cancellation and one link per update. Old links may contain unrelated private fields. | Review compatibility, units and consent before supporting another format. | V01–05, V13, V18, V24 plus per-version compatibility and copy failures. |
-| MySSI and QR | Paused because identity, consent and site association require independent validation. | Verify format, site identifier and opt-in workflow. | Scan synthetic cases on both devices with permission. No inferred dive, sign-off or log values. |
+| Sharing and old links | One self-contained invitation per message. JB-002 retired. | Retain historical link reading, deliberate consent and clipboard recovery. | JB-054–057, V27 and two-phone trial. |
+| MySSI and QR | Site and optional buddy codes are available. Independent MySSI recognition is open. | Verify format, site identifier and opt-in workflow. | Scan synthetic cases on both devices with permission. No inferred dive, sign-off or log values. |
 
 ### Site evidence to preserve
 
@@ -180,7 +180,7 @@ Work through the entire workflow before releasing operational guidance. Restore 
 
 ### Phase 8A · Overlapping invitation actions
 
-- [x] Distinguish a delayed link result from the file under review, including two editions of the same outing. Clear a hidden manual selection and allow retry.
+- [x] Keep automatic copy feedback and manual selection tied to their preview. Check blocked overlaps, navigation and retry. File-based invitations retired in Beta 5.
 
 ### Phase 10 · Local release rehearsal
 
@@ -197,13 +197,13 @@ Work through the entire workflow before releasing operational guidance. Restore 
 
 - **Phase 6** Review your personal proposal and compare pressure entries before rounding. The worksheet supplies no operational recommendation.
 - **Phase 7** Rehearse the group’s open questions, buddy checks and emergency roles. Keep notes and personal gear off the cards.
-- **Phase 8** Compare outing links and review the selected buddy privately. Test refusal, cancellation, late clipboard results and opening an older copy.
+- **Phase 8** Check the shared details and optional buddy privately. Test damaged links, late clipboard results and separation from private work.
 - **Phase 9** Use the [shore exercise](docs/shore.html) with a guide and guest on different phones. Ask each person whose proposal is on screen. Check offline access and scan both codes with a consenting test account.
 - **Phase 10** Rehearse delivery and rollback on the separate test site. Production stays on the original application pending field checks, independent operational review and approval.
 
 
-## Beta 5 · Phone trial
+## Beta 5.1 · Phone trial
 
-- [ ] Send a test link to a second phone. Can a guest spot the changed meeting, distinguish a test outing and find the guide’s latest message again?
+- [ ] Send one test link to a second phone. Can a guest find the meeting, distinguish the example and tell where to look for changes? Check both pockets in motion during the descent and Free Swim.
 - [ ] Ask a guest to surface, find the V, turn back and use the map to describe their view. Compare the two shorelines and ask which level is showing.
 - [ ] Rehearse different personal and group objectives. Verify that a guide can tell an example from an agreed route. Retain the field and operational reviews before release.

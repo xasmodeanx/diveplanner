@@ -122,7 +122,7 @@ The first graphics pass caught a missing shader line break. The corrected progra
 
 | Scenarios and checks | Implementation | Evidence and limits |
 | --- | --- | --- |
-| S1 · V01–05 | [Edition rules](../src/outing.js), invitation form, arrival and replacement in [app](../src/app.js) | Synthetic early invite, opt-in and opt-out, receiver, alternate draft, same-tab choice, update and cancellation. Text download and clipboard fallback exercised. Real delivery, identity and freshness are outside the product. |
+| S1 · V01–05, V54–57 | [Link encoding and validation](../src/outing.js), [arrival and draft separation](../src/session.js), [preview, copy and guest view](../src/app.js) | Open two messages with different meeting times. Each must retain its own details. Check optional fields, clipboard fallback, damaged links, the public example and an independent draft. Read historical cancellations using [saved fixtures](../tests/beta5-links.json). The guide communicates changes and cancellations directly. |
 | S2 · V06–07, V19–20 | [Guide](../index.html), [content](../src/site.js), [styles](../style.css) | Desktop, touch emulation, keyboard and reduced motion exercised. Physical phone, large text, sunlight, assistive technology and first-visitor interviews remain open. |
 | S3 · V08–11 | [One rehearsal timeline](../src/site.js), [renderer](../src/scene.js), player in [app](../src/app.js) | Pause, inspect, jump, return and resume in Chrome. Firefox smoke replay. 1,001 cursor samples against the model floor and a horizontal wreck exclusion radius. This does not check real clearances, actual contact, a complete swept volume, buddy placement or navigation. |
 | S4 · V12–14 | [Profile and units](../src/outing.js), personal editor in [app](../src/app.js) | Metric round trip, zero, adjacent pressures, conflicting pressures, malformed and unsupported links. Unit conversion and input consistency only. |
@@ -136,8 +136,8 @@ The original app could present an unrelated sample if the scene failed before li
 
 | Enduring behavior | Temporary measure in 141ddd5 | Successor test or open gate |
 | --- | --- | --- |
-| No unrelated values after startup, malformed input or scene failure | Refuse every link | V01–05, V13, V17, V19. Accept only the versioned edition, reject old links, preserve the independent draft. |
-| Private data is shared only by deliberate choice | Ban all clipboard code, storage and personal fields | V05 inspect allowlisted preview, recipient and file content. No default identities or automatic persistence. |
+| No unrelated values after startup, malformed input or scene failure | Refuse every link | V01–05, V13, V17, V19. Read supported formats, including older invitations. Identify the example on damage. Preserve the independent draft. |
+| Private data is shared only by deliberate choice | Ban all clipboard code, storage and personal fields | V05 inspect allowlisted preview, recipient and file content. The public example never supplies identity to an invitation. No automatic persistence. |
 | A general notice appears once and specific errors still surface | Match exact dialog text and form structure | V19, V24 exercise dismissal, import failure, loss warning and cancel. |
 | Draft survives mode and graphics changes | Exactly three blank controls and no other planner | V04, V16–17 cover all three notes, personal inputs, no-script fallback and failed requests. |
 | Visual settings cannot alter planning or observations | Suppress all planning fields, route and instruments | V09–12 compare source quantities across views. Real instrument and water-level coverage remains blocked by V21–22. |
@@ -177,7 +177,7 @@ Treat a new renderer, grid, pose, camera path, units or briefing algorithm as a 
 
 **V52 · Permanent.** Refuse reuse of the output folder, added files, symlinks and changed bytes. Verify inventory and a complete static round trip under /diveplanner-beta/ without network access. Keep an existing tab during fallback. Check a fresh launch during interruption and return with old parameters and cancellation. Hosted publishing rules, caches, installed clients and actual rollback remain release checks.
 
-**V53 · Permanent for test editions.** Check fresh arrival, cancellation and forwarded readable text for the test label. The Beta 2 tester form and its export test are retired. Preserve note isolation, offline use and the separate Pages project path. Repeat V52 for each package.
+**V53 · Permanent for test builds.** Check the beta label on arrival, including historical notices. Forwarded text exports retired in Beta 5. Keep the test context visible on the site.
 
 ## Beta 3 checks
 
@@ -187,9 +187,9 @@ Have a guest use a physical phone in daylight. Ask them to recognize the point a
 
 ## Beta 4 · Group handoff
 
-**JB-G12** A guide and guest can distinguish a personal proposal from a dated group copy and recognize a change of buddy before switching. Private information stays off group cards. Check an invitation and a replacement with the same name and time but different ID or email. Refuse the link, accept the file, then cancel. Read both QR payloads independently. Confirm that reopening codes hides buddy details. Test delayed copy success and failure as the active edition changes.
+**JB-G12** The dated group copy and personal proposal stay distinct. Beta 5 retired the invitation file. Beta 5.1 retires the change comparison prompt. Check the selected buddy and exclude all contact data from public cards.
 
-**Permanent protections** include source separation, explicit consent, disclosure of changes, preservation of prior files, exact pressure ordering before rounding, consistent camera bearings and protection of notes. Recheck both sides of a disagreement with the historical pressure comparison. Keep a conflicting proposal readable without letting it overwrite a draft.
+**Permanent protections** include source separation, explicit consent, faithful display of each sent link, recovery of private worksheets, exact pressure ordering before rounding, consistent camera bearings and protection of notes. Recheck both sides of a disagreement with the historical pressure comparison. Keep a conflicting proposal readable without letting it overwrite a draft.
 
 **Temporary checks** cover this beta’s download name, rehearsal copy, card sequence and blocked operational outputs. Update them only with the corresponding design decision and replacement coverage. Keep the separate release review for gas, altitude, decompression, local conditions, emergency arrangements and the full briefing. A QR payload match leaves recognition in MySSI open.
 
@@ -197,3 +197,9 @@ Have a guest use a physical phone in daylight. Ask them to recognize the point a
 ## Beta 5 · Message, shoreline and swim
 
 Exercise JB-G13–15 in the [browser runbook](../tests/qa-browser/README.md). Keep URL interoperability, explicit consent, source identity, privacy on interruption and recovery from delayed clipboard writes as permanent protections. Treat button text, preview labels, illustrated stops and seasonal order as changeable design choices. A browser replay demonstrates behavior on the fixture. Physical devices, independent local observations and qualified dive review remain separate.
+
+## Beta 5.1 · Invitation and character continuity
+
+Use the [acceptance plan](../tests/qa-browser/one-link/QA_PLAN.md) with synthetic contacts. V54–58 cover JB-054–058. Keep one-tap access, compatibility of sent links, deliberate disclosure, source separation, recovery from interrupted writes and equipment continuity permanent. Treat exact labels, checksum format and pixel coordinates as implementation choices. The issue clock, invite comparison prompt and cancellation composer are historical at 21bbb15. Continue testing read-only notices with original fixtures.
+
+The old kick sheet left both pockets out of every intermediate pose. The upper-body and fin tests missed that band. Render the assembled frame before measuring each thigh. The regression must fail for frames 2, 4, 6 and 8 with the previous renderer. Physical phone motion, real clipboard permissions, MySSI recognition and operational review remain separate checks.

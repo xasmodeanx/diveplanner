@@ -4,6 +4,8 @@ Run from the repository root. Current checks and historical containment answer d
 
 ## Active suite
 
+See [Beta 5.1 invitation and animation acceptance](one-link/QA_PLAN.md) for JB-054–058.
+
 Node 24 runs the domain tests without packages. For the browser replay use locally available Playwright and Chromium or Chrome. Set `NODE_PATH` if Playwright lives outside the usual lookup path. Set `CHROME_PATH` for a specific executable. Firefox smoke checks use Python 3 and geckodriver. Set `GECKODRIVER` and `FIREFOX` if needed. Set `CAPTURES` to an existing external directory for screenshots.
 
 ```sh
@@ -18,7 +20,7 @@ Chrome loads local files intercepted at an invented origin. The optional portabl
 
 The active scene tests disable ambient motion, measure central image changes, test reset and verify the sample cursor and personal quantities. The Chromium suite checks selected dark-mode text contrast and control positions. Manually inspect the saved captures in both palettes. Real zoom, assistive technology and physical phones need separate review. The default Chromium context forces manual copy fallback. V27 injects delayed synthetic writes and compares the resolved destination, feedback and manual selection. No system clipboard is used. See the [evidence and V27 replay criteria](../../docs/VERIFICATION.md).
 
-- Send a partial invitation, a changed proposal and a cancellation. Check optional fields, exact preview, forwarding, clipboard fallback, original link and independent edits. Reject an update while the welcome is still open. Reject a bad fragment inside an active dialog.
+- Send a partial invitation and a new meeting in separate messages. Compare selection, preview, original link and private draft. Check a damaged invitation and a historical cancellation.
 - Rehearse with and without a sweep. Read the returned, shortened and canceled cases aloud. Verify no assumed sightings, scores, equipment readiness, dive approval or invented participant details. Test actual missing input paths, including conflicting pressures and a zero elevation.
 - Follow the site tour by phone and keyboard. Jump to the wreck, pause and return from the overview. Check light, water and camera changes against the original draft. Compare profile cursor and scene. Exercise reduced motion and enlarged text.
 - Break the scene independently at each dependency, on delayed startup and after a context loss. Check the guide and notes. With scripts disabled, use the native dismissal and three empty text areas. No invitation is imported in that state.
@@ -33,7 +35,7 @@ For a focused replay with Playwright available, run the following.
 node --test-name-pattern="V0[12]|V27|V28|V29|V11–14|interrupted core|scripts off" tests/qa-browser/outing.cjs
 ```
 
-- V27 admits a delayed automatic copy, then switches to cancellation, another outing or an incoming edition. Confirm the next click cannot issue a write while busy. Resolve or reject the first one. Compare the selected URL after manual fallback, the retry destination and guest download against the complete target. Also settle while editing and while another dialog is open.
+- V27 holds a delayed automatic copy while switching previews and roles. Verify exclusion, selected URL, retry and destination after success or failure. Keep old manual selection out of guest views.
 - V28 exercises invalid input, narrow layouts, deliberate backup, reload, rejected and accepted replacement, unit re-entry and late script arrival. Confirm the private file restores its notes, checklist and team without ever supplying a group code. The no-script fallback offers temporary notes only.
 - V29 switches between a changed proposal and the owner's private alternative. Check that re-enabling a stale welcome cannot bypass review. Compare the actual dated copy, the opening words and the downloaded briefing. Confirm a canceled rehearsal stays canceled until the person chooses an independent rehearsal or a different edition.
 
@@ -124,11 +126,11 @@ In Free Swim drag across the scale and turn through north. Look toward and away 
 
 Check the entry and first descent against the north-up shoreline. At the default level look for open water SE, then the banks and V flag NW on return. Try the minimum and maximum pool as well. Check the device calendar around local midnight at a season boundary. A new visit uses the new season. Both swims in one visit keep the same temperatures.
 
-JB-G12 exercises the pro menu, group and personal questions, link refusal and acceptance, cancellation, late clipboard results and protection from a conflicting historical proposal. With CAPTURES set, decode site-code.png and buddy-code.png independently using the synthetic fixture in outing.cjs. Check association in MySSI separately on a phone.
+JB-G12 checks Pro, group and personal questions, and conflicting historical proposals. JB-056 covers delayed writes.
 
 
 ## Beta 5 · On two phones
 
 - JB-G13. Compare low, reference and high water. Look for visible shoreline movement and reset. Select Wildlife privately with a truck group. Check the rehearsal starts at the correct place. Interrupt cards twice and verify only the newest link waits for private review.
-- JB-G14. Tap the actual URL from a message on a fresh phone. Try a changed meeting and cancellation. Reopen the first message. Check that no invitation file or Pro action appears. Hold a clipboard write, reopen the same outing as a guest, then release or reject it. The manual URL must stay hidden. Repeat from email and after a real interruption.
+- JB-G14. Tap each URL from a message on a fresh phone. Reopen the first message. Check that no invitation file or Pro action appears. Hold a clipboard write, reopen the same outing as a guest, then release or reject it. Manual sharing stays hidden.
 - JB-G15. Open Free Swim at 320 × 568. Compare the arrow and compass before and after turning. Resume with both buddies, toggle light, surface, descend and try four surprises. Return to the V and exit in landscape. Check visible changes, hidden-guide preference, reduced motion and map controls without the atlas.

@@ -8,7 +8,7 @@ A dive professional shares one link. A guest opening it on a phone should recogn
 | JB-G2 Stay oriented | Distinguish the V, cliff and submerged wall. See which feature a guide means. Open the parking destination independently from a shared meeting point. |
 | JB-G3 Enjoy the dive | Meet both guides. Spend most of the adventure underwater. Notice movement, pause, inspect a landmark and resume. See a complete circuit of the pickup and recognize returning terrain. |
 | JB-G4 Share deliberately | Create a link without exchanging files. Preserve previous invitations. Preview optional identity fields and verify the QR payloads independently. Require a separate MySSI scan before relying on them. |
-| JB-G5 Keep boundaries | Separate the simulation, private draft and team rehearsal. Leave logging to external apps. Preserve private drafts, changes, cancellations and failed-copy recovery. |
+| JB-G5 Keep boundaries | Separate the simulation, private draft and team rehearsal. Leave logging to external apps. Preserve private drafts, historical notices and failed-copy recovery. |
 | JB-G6 Try it safely | Serve an isolated beta and offline copy. Keep the original site and old links working. Verify the published bytes against the reviewed build. |
 
 The adventure owns a scene bookmark in memory. Map inspection changes no script position. The free swim and rehearsal cameras have independent positions. An invitation owns only deliberately shared fields. The worksheet owns private entries. External directions receive only a parking destination.
@@ -17,7 +17,7 @@ For a first-visit test, give a guest the link without a walkthrough. Ask them to
 
 ## Beta 3 guest visit
 
-An instructor can share the site, the adventure or one public view. A guest chooses between the buddies and the map on their first visit. They can read without sound, leave at any moment, go swimming or go directly to a landmark. They can discuss a proposed outing separately. A changed or canceled invitation interrupts the story.
+An instructor can share the site, the adventure or one public view. A guest chooses between the buddies and the map on their first visit. They can read without sound, leave at any moment, go swimming or go directly to a landmark. They can discuss a proposed outing separately. Opening another invitation interrupts the story.
 
 | Need | Acceptance evidence |
 |---|---|
@@ -52,7 +52,7 @@ The foreground and dialogue portraits share the lossless 1024 × 944 sheet in `a
 | Guest’s right glove | 0, 344 | 256 × 256 | OK, pointing, torch |
 | Following the buddies | 0, 600 | 128 × 172 | Eight frames each for Bubbles and Wink, one row each |
 
-Keep the tanks and hoses fixed through the kick. Lift each knee and tilt the attached blade independently. Mirroring a finished leg reverses the markings on Wink’s fins. The first greeting row also supplies `assets/bubbles.webp` for the welcome and Explore screens. The map uses its own swimming illustration. Text descriptions carry the action if the image is unavailable. The hidden-guide option keeps the guest’s light and pointing hand.
+JB-058 overlays the level pose’s original pocket tiles on the four intermediate kicks before scaling. Keep the tanks and hoses fixed through the kick. Lift each knee and tilt the attached blade independently. Mirroring a finished leg reverses the markings on Wink’s fins. The first greeting row also supplies `assets/bubbles.webp` for the welcome and Explore screens. The map uses its own swimming illustration. Text descriptions carry the action if the image is unavailable. The hidden-guide option keeps the guest’s light and pointing hand.
 
 ### Reading the water
 

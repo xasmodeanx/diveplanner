@@ -5,15 +5,13 @@ const vm = require('node:vm');
 const path = require('node:path');
 const O = require('../src/outing.js');
 const Site = require('../src/site.js');
+const old = require('./beta5-links.json');
 const sample = {
-  code: 'BADA55',
   date: '2027-05-15',
-  issued: '2027-05-02T09:10:11.888Z',
   host: 'Example guest leader',
   message: 'Meet in place A',
   meet: 'A',
   goal: O.goals[1],
-  status: 'Invitation',
   system: 'SI',
   profile: { altitude: ['0', 'm'], depth: ['14.2', 'm'] },
 };
@@ -23,12 +21,12 @@ test('V01 V02 V05 dated, bounded and explicit fields only', () => {
   assert.deepEqual(got, O.edition(edition));
   assert.equal(got.notes, undefined);
   assert.equal(got.email, undefined);
-  assert.match(O.describe(got), /BADA55.*UTC/);
+  assert.match(O.describe(got), /2027-05-15/);
   assert.doesNotMatch(O.describe(got), /Depth limit/);
 });
 test('V03 cancellation purges both narrative and numerical instructions', () => {
-  const e = O.decode(O.encode({ ...sample, status: 'Canceled' }));
-  assert.equal(e.host, sample.host);
+  const e = O.decode(old.canceled);
+  assert.equal(e.host, 'Guide A');
   assert.equal(e.message, '');
   assert.equal(e.meet, '');
   assert.deepEqual(e.profile, {});
@@ -70,9 +68,7 @@ test('V13 unsupported, truncated, contradictory and incomplete inputs fail as a 
     assert.throws(() => O.encode({ ...sample, profile: p }));
   }
   for (const patch of [
-    { code: 'a' },
     { date: '2027-02-29' },
-    { issued: 'bad' },
     { status: 'Final' },
     { profile: null },
     { host: 'A'.repeat(41) },
@@ -388,8 +384,7 @@ test('V27 V29 a pending write belongs to one immutable edition', async () => {
   );
   assert.equal(await session.copy(b, () => calls++), 'copied');
   assert.equal(calls, 1);
-  assert.ok(session.issueTime() < session.issueTime());
-  assert.match(O.describe(a.edition), /11\.888 UTC/);
+  assert.match(O.describe(a.edition), /2027-05-15/);
 });
 test('V12 V28 displayed decimals can be entered again without changing a stored proposal', () => {
   for (const [key, unit, system] of [
@@ -655,14 +650,14 @@ test('JB-G4 old links stay canonical, QR fields are deliberate and drop on cance
   const e = O.edition({ ...sample, leader });
   assert.deepEqual(O.decode(O.encode(e)).leader, leader);
   assert.ok(Object.isFrozen(e.leader));
-  assert.match(O.encode(e), /^#jb2=/);
+  assert.match(O.encode(e), /^#invite=1[.]/);
   assert.equal(
     O.buddyPayload(e.leader),
     'buddy;TEST111;firstName:River;lastName:Lake;email:test@example.invalid',
   );
-  assert.match(O.encode({ ...e, status: 'Canceled' }), /^#jb1=/);
-  assert.equal(O.edition({ ...e, status: 'Canceled' }).leader, undefined);
-  assert.throws(() => O.decode(O.encode(e).replace('#jb2=', '#jb1=')));
+  assert.throws(() => O.encode({ ...e, status: 'Canceled' }));
+  assert.deepEqual(O.decode(old.buddy).leader, leader);
+  assert.throws(() => O.decode(old.buddy.replace('#jb2=', '#jb1=')));
   for (const invalid of [{ first: 'Fake;email:' }, { email: 'no' }, { id: 'a b' }, { last: 'x\ny' }])
     assert.throws(() => O.edition({ ...sample, leader: { ...leader, ...invalid } }));
 });
@@ -810,28 +805,53 @@ test('JB-G12 mixed units preserve historical invitations and compare private dra
   const inverted = { start: ['70.580689', 'bar'], turn: ['1023.686346', 'psi'], reserve: ['600', 'psi'] };
   assert.equal(O.issue(small), '');
   assert.equal(O.comparePressures(small, 'SI').rows[0].gap, '< 0.01');
-  assert.throws(() => O.encode({ ...sample, profile: small }));
-  const h = O.encode({ ...sample, profile: inverted });
-  const edition = O.decode(h);
-  assert.equal(O.encode(edition), h);
+  assert.deepEqual(O.decode(O.encode({ ...sample, profile: small })).profile, small);
+  assert.throws(() => O.encode({ ...sample, profile: inverted }));
+  const edition = O.decode(old.conflict);
+  assert.deepEqual(edition.profile, inverted);
   assert.match(O.details(edition), /Check the pressures/);
   assert.equal(O.comparePressures(inverted, 'SI').invalid, true);
   assert.deepEqual(O.comparePressures(inverted, 'SI').rows, []);
 });
-test('JB-G12 distinguish the sender from the buddy and disclose changes without contacts', () => {
-  const leader = { id: 'TEST111', first: 'River', last: 'Lake', email: 'test@example.invalid' };
-  const a = O.edition({ ...sample, leader });
-  assert.match(O.changes(sample, a), /River Lake/);
-  assert.match(O.changes(a, sample), /removed/);
-  const b = O.edition({
-    ...a,
-    host: 'New guide',
-    leader: { ...leader, id: 'TEST222', email: 'b@example.invalid' },
-    profile: {},
-  });
-  const text = O.changes(a, b);
-  assert.match(text, /member ID and email changed/);
-  assert.match(text, /sender.*depth/i);
-  assert.doesNotMatch(text, /TEST|@/);
-  assert.match(O.changes(a, { ...a, leader: { ...leader, last: 'Pond' } }), /River Lake → River Pond/);
+test('JB-054 JB-055 accept old links, reject damaged copies, omit workflow and private fields', () => {
+  assert.throws(() => O.edition(O.decode(old.canceled)));
+  assert.equal(O.decode(old.invite).meet, 'Bay A');
+  assert.equal(O.decode(old.changed).meet, 'Bay B');
+  const oversized = JSON.parse(Buffer.from(old.invite.slice(5), 'base64url'));
+  // Isolated surrogates serialize as six ASCII characters each.
+  for (const [key, length] of [
+    ['message', 180],
+    ['host', 40],
+    ['meet', 70],
+  ])
+    oversized[key] = String.fromCharCode(0xd800).repeat(length);
+  oversized.profile.start = ['3000', 'psi'];
+  oversized.profile.turn = ['1500', 'psi'];
+  const large = '#jb1=' + Buffer.from(JSON.stringify(oversized)).toString('base64url');
+  assert.ok(large.length > 2600 && large.length < 4800);
+  assert.throws(() => O.decode(large));
+  // Even an intact checksum cannot make a malformed plan valid.
+  const invalid = JSON.parse(Buffer.from(O.encode(sample).split('.')[1], 'base64url'));
+  invalid[0] = null;
+  const body = Buffer.from(JSON.stringify(invalid)).toString('base64url');
+  let sum = 2166136261;
+  for (const byte of Buffer.from(body)) sum = Math.imul(sum ^ byte, 16777619);
+  assert.throws(() => O.decode('#invite=1.' + body + '.' + (sum >>> 0).toString(36)));
+
+  const e = { ...sample, host: '海'.repeat(40), message: '🐟'.repeat(90), meet: 'é'.repeat(70) };
+  const h = O.encode({ ...e, issued: 'never', code: 'BADBAD', notes: 'never' });
+  assert.equal(h, O.encode(e));
+  assert.deepEqual(O.decode(h), e);
+  for (const invalid of [
+    h + '&invite=x',
+    h.slice(0, -1),
+    h.replace('1.', '2.'),
+    h + 'x'.repeat(4801),
+    h.replace(/1[.]./, '1.!'),
+    '#invite=',
+    old.canceled.slice(0, -3),
+  ])
+    assert.throws(() => O.decode(invalid));
+  assert.throws(() => O.encode({ ...e, date: '' }));
+  assert.throws(() => O.encode({ ...e, message: e.message + 'x' }));
 });

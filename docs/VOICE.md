@@ -15,7 +15,7 @@ Picture a first-time guest opening a link from their instructor on the way home 
 
 Have a second reader start with the guest’s situation. Let them use the phone view before explaining the design. Ask what they think happens next and which words gave them that impression.
 
-Read the arrival, the plain tour, the personal story, the rehearsal cards and the message link in context. Try a guest with no invitation, an early invitation, a change and a cancellation. Remove repeated cautions. Keep a consequence wherever someone can act on it or receive a standalone copy.
+Read the arrival, the plain tour, the personal story, the rehearsal cards and the message link in context. Try a guest with no invitation, a dated invitation, a damaged link and a historical notice. Remove repeated cautions. Keep a consequence wherever someone can act on it or receive a standalone copy.
 
 Check the smallest supported screen, missing artwork, missing 3D and keyboard access. A new guest must still understand the story and find the next action. Recheck every affected version after an edit, including what a guide says aloud. Record what changed and which questions still need a guest or qualified guide.
 
@@ -23,4 +23,4 @@ For the guest adventure, let Bubbles and Wink talk to the guest as their third b
 
 Keep the swim readouts short. Explain seasonal examples once in Site info. Distinguish what the guest sees from where the group is going. Put the source beside a proposal or open question, and name the contact fields a person will reveal before they open them.
 
-A guest opens a link. A guide sends an update. Reserve editing and copying for Settings → Pro. Keep the test context visible on the first invitation as well as on cancellation.
+A guest opens one link. Lead with the meeting and the guide’s own greeting. The professional handles changes through messages. Keep copy instructions in Pro. Name the example when a link fails, and let guests keep exploring. A historical cancellation must still be unmistakable.

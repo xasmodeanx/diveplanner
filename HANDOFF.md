@@ -1,11 +1,11 @@
-# Juniper Breaks · Beta 5
+# Juniper Breaks · Beta 5.1
 
 Working branch `feature/juniper-breaks-review` in `xasmodeanx/diveplanner`.
 
-Guests open one message link. Organizers preview, update and copy links in Settings → Pro. An old message retains its original details. Invitation files were retired because the extra handoff got in the way. Keep private worksheet recovery separate.
+Guests open a single message link. Guides use Settings → Pro to preview and copy it. A link keeps the details it was sent with, so guides communicate changes and cancellations in their own messages. Anyone with the link can read, change or forward its contents. Keep contact sharing optional and personal worksheets separate.
 
-Explore now compares lake levels. Free Swim adds a cove map, companions and a way back to the V. Rehearsals use an illustrated sequence for the chosen objective. No agreed route or local lake elevation travels in an outing link.
+An ordinary visit shows the original public example. A damaged link opens that example with a notice. Older invitations and cancellation notices remain readable. Bubbles now keeps both thigh pockets through every frame of the swim cycle.
 
-Use the [browser runbook](tests/qa-browser/README.md) with Node, Playwright, Chrome, Firefox and the standalone guide. JB-G13–15 cover shoreline changes, interrupted cards, guest links, delayed clipboard results and swim recovery. See [verification](docs/VERIFICATION.md) for scope.
+Use the [browser runbook](tests/qa-browser/README.md) and [focused checks](tests/qa-browser/one-link/QA_PLAN.md). The local candidate passed 35 domain checks and 113 Chromium checks, including two groups rerun separately after timeouts. Firefox exercised the text fallback. Its 3D path remains open. See [verification](docs/VERIFICATION.md) for the permanent protections.
 
-Next, try the [shore exercise](docs/shore.html) on two phones. Check an earlier message, a changed meeting, cancellation, orientation, MySSI recognition and real connectivity loss. Human acceptance, field confirmation and operational dive review remain open. Keep production separate. Remove this note before merging.
+Next, try the [shore exercise](docs/shore.html) with two phones and synthetic details. Check clipboard permissions, opening both messages from a real conversation, MySSI scanning and the kick in motion. Human acceptance, field confirmation and operational dive review remain open. Keep production separate. Remove this note before merging.
