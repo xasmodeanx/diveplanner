@@ -804,3 +804,34 @@ test('JB-G11 marker bearings cross north and respect projection, pitch and actua
   cam.lookAt(1, 0, 10);
   assert.ok(Math.abs(delta(-1, 0, 10) - (2 * Math.atan(0.1) * 8) / Math.PI) < 1e-6);
 });
+
+test('JB-G12 mixed units preserve historical invitations and compare private drafts exactly', () => {
+  const small = { start: ['2948.280706', 'psi'], turn: ['203.276799', 'bar'], reserve: ['100', 'bar'] };
+  const inverted = { start: ['70.580689', 'bar'], turn: ['1023.686346', 'psi'], reserve: ['600', 'psi'] };
+  assert.equal(O.issue(small), '');
+  assert.equal(O.comparePressures(small, 'SI').rows[0].gap, '< 0.01');
+  assert.throws(() => O.encode({ ...sample, profile: small }));
+  const h = O.encode({ ...sample, profile: inverted });
+  const edition = O.decode(h);
+  assert.equal(O.encode(edition), h);
+  assert.match(O.details(edition), /Check the pressures/);
+  assert.equal(O.comparePressures(inverted, 'SI').invalid, true);
+  assert.deepEqual(O.comparePressures(inverted, 'SI').rows, []);
+});
+test('JB-G12 distinguish the sender from the buddy and disclose changes without contacts', () => {
+  const leader = { id: 'TEST111', first: 'River', last: 'Lake', email: 'test@example.invalid' };
+  const a = O.edition({ ...sample, leader });
+  assert.match(O.changes(sample, a), /River Lake/);
+  assert.match(O.changes(a, sample), /removed/);
+  const b = O.edition({
+    ...a,
+    host: 'New guide',
+    leader: { ...leader, id: 'TEST222', email: 'b@example.invalid' },
+    profile: {},
+  });
+  const text = O.changes(a, b);
+  assert.match(text, /member ID and email changed/);
+  assert.match(text, /sender.*depth/i);
+  assert.doesNotMatch(text, /TEST|@/);
+  assert.match(O.changes(a, { ...a, leader: { ...leader, last: 'Pond' } }), /River Lake → River Pond/);
+});

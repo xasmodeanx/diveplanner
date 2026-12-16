@@ -2,7 +2,7 @@
 
 An illustrated site guide for people joining a guided dive at Juniper Breaks in Colorado. Explore the cove, prepare a personal draft or rehearse a team briefing. This development build does not evaluate a dive, establish navigation or verify conditions.
 
-**Beta 3 · Guest preview.** Use fictional invitations and notes in this test build. An organizer can forward an updated copy but cannot recall the old one. See [verification](docs/VERIFICATION.md) for limits.
+**Beta 4 · Guest and guide preview.** Use fictional invitations and notes in this test build. An organizer can forward an updated copy but cannot recall the old one. See [verification](docs/VERIFICATION.md) for limits.
 
 ## Try it
 
@@ -14,8 +14,8 @@ Choose **Explore with Bubbles** or open [the adventure](https://xasmodeanx.githu
 - **More to discover** holds field stories, the optional wreck hunt, the original sample swim and the buddies’ recollections. **Settings → Share a view** gives you a selectable link for the adventure, a landmark or the current orbit. Copy it with your device. A view carries no invitation or notes.
 - **Plan** keeps a private draft. Compare pressures in either unit. The differences are arithmetic only. The swim supplies no planning figures. A private draft download includes unfinished entries, the checklist, rehearsal and notes. Keep it private.
 - **Briefing** uses the selected invitation unless you choose a personal rehearsal. Show guide cards to rehearse without putting notes, welcome text or proposals on screen. Stop screen sharing before returning to the private view. Only the latest incoming link waits for review.
-- **Settings → Pro** lets an organizer preview and copy one dated invitation link. Optional contact details, proposals and buddy codes start off. Anyone with the link can read, modify or forward it. A replacement cannot recall previous links. Confirm changes directly with your group. A guest can revisit their received copy at the top of the page.
-- **Settings → MySSI codes** shows the site and any explicitly included buddy. The QR images use the original guide’s payload format. Recognition and association in MySSI still need physical testing. Log dives in your own app.
+- **Settings → Pro → Prepare a group dive** brings together the personal draft, invitation, group briefing and codes. Review open questions before showing the guide cards. An organizer can preview and copy one dated invitation link. Optional contact details, proposals and buddy codes start off. Anyone with the link can read, modify or forward it. A replacement cannot recall previous links. Confirm changes directly with your group. A guest can revisit their received copy at the top of the page.
+- **Settings → MySSI codes** shows the site. Open a buddy’s details privately to see the shared ID, email and QR. The QR images use the original guide’s payload format. Recognition and association in MySSI still need physical testing. Log dives in your own app.
 
 A local file offers text exports instead of web links. For a self-contained offline preview, run `python3 tools/portable.py /tmp/Juniper.html` with an unused destination outside the checkout. Use **Save readable text** for a quick reference. For a working offline invitation, choose **Take this invitation offline → Save invitation file**. Carry that file separately from the standalone HTML. In the saved guide select **Settings → Open saved invitation**, then choose the juniper-invite text file and review it. Any recipient can read, change or forward it. Confirm the details with the sender. External resource links require connectivity. No service worker or account is needed.
 

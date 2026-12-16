@@ -163,15 +163,15 @@ Work through the entire workflow before releasing operational guidance. Restore 
 - [x] Compare both proposals in Plan, including original units and unfinished work.
 - [ ] Review the complete calculation chain and the decisions it feeds. A comparison cannot establish gas adequacy, a safe profile or a decompression limit.
 
-### Phase 7 · Briefing through debrief
+### Phase 7 · Team briefing and return
 
-- [x] Rehearse changes and team handoffs. Save a dated personal log even after an early return or a missed wreck. Protect the cards from a late file read.
+- [x] Rehearse changes and team handoffs. Keep logging in the diver’s own app, including after an early return or missed wreck. Protect the cards from a late file read.
 - [ ] Walk through actual roles, emergency arrangements and verified limits with a local guide. Check coaching with an evaluator. Rehearsal prompts convey no sign-off.
 
 ### Phase 8 · Carry a copy
 
-- [x] Carry a dated invitation between offline guides and review it before switching. Keep readable text, private drafts and log entries separate.
-- [ ] Test file handling with actual guest devices. Preserve older links as explicit unsupported cases pending migration. Revisit reusable site data, preference profiles, identity consent and MySSI interoperability separately.
+- [x] Carry a dated invitation between offline guides and review it before switching. Keep readable text, private drafts and invitations separate.
+- [ ] Test file handling with actual guest devices. Preserve jb1 and jb2 links. Reject unsupported parameters explicitly until migration. Revisit reusable site data, preference profiles, identity consent and MySSI interoperability separately.
 
 ### Phase 9 · Shore rehearsal
 
@@ -192,3 +192,11 @@ Work through the entire workflow before releasing operational guidance. Restore 
 - Guest review covers both entry paths, underwater visibility, orientation on exit, the story’s three-to-five-minute pacing target and comfortable sound on physical devices. Check the cliff, east side of the inlet, slope and estimated wreck with local divers.
 - Refine shore outfits, wildlife, in-water fin movement and small-object clearance after phone review. Consider additional reservoir species and a free-swim companion. Keep the speculative wreck history optional.
 - Beta 4 focuses on the professional’s invitation, worksheet, briefing, identity and QR handoff. Validate operational claims independently before any operational release. Keep the original site available during beta testing.
+
+## Beta 4 · Guide rehearsal
+
+- **Phase 6** Review your personal proposal and compare pressure entries before rounding. The worksheet supplies no operational recommendation.
+- **Phase 7** Rehearse the group’s open questions, buddy checks and emergency roles. Keep notes and personal gear off the cards.
+- **Phase 8** Compare replacement invitations and review the selected buddy privately. Test refusal, cancellation, late clipboard results and opening an older copy.
+- **Phase 9** Use the [shore exercise](docs/shore.html) with a guide and guest on different phones. Ask each person whose proposal is on screen. Check offline access and scan both codes with a consenting test account.
+- **Phase 10** Rehearse delivery and rollback on the separate test site. Production stays on the original application pending field checks, independent operational review and approval.

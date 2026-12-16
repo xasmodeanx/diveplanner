@@ -136,7 +136,8 @@ async function open(
 async function menu(p, button) {
   if (!(await p.isVisible(button))) {
     if (!(await p.locator('#settings').evaluate((e) => e.open))) await p.click('#settings > summary');
-    if (button === '#share' && !(await p.isVisible(button))) await p.click('#pro summary');
+    if (['#share', '#guide-desk'].includes(button) && !(await p.isVisible(button)))
+      await p.click('#pro summary');
   }
   await p.click(button);
 }
@@ -1342,12 +1343,14 @@ test('V38 cards follow live edition changes, private notes stay off screen', asy
       const written = await p.innerText('#spoken');
       for (const line of await p.locator('#cue-lines p').allTextContents()) assert.ok(written.includes(line));
       headings.push(await p.innerText('#cue-heading'));
-      assert.ok(headings.length < 9);
+      assert.equal(new Set(headings).size, headings.length, 'A card must never loop back on itself');
+      assert.ok(headings.length <= (outcome === 'Changed' ? 9 : 8));
       await p.click('#cue-next');
     }
     await p.click('#return-private');
     assert.equal(headings[0], outcome);
-    assert.equal(headings.includes('Before entering'), ['Preparing', 'Changed'].includes(outcome));
+    for (const title of ['Before entering', 'Buddy check', 'Emergency roles'])
+      assert.equal(headings.includes(title), ['Preparing', 'Changed'].includes(outcome));
     assert.equal(headings.includes('Compare sightings'), ['Ended early', 'Returned'].includes(outcome));
     assert.equal(headings.includes('What changed?'), outcome === 'Ended early');
     assert.equal(headings.includes('Guide feedback'), outcome !== 'Canceled');
@@ -2658,6 +2661,7 @@ test('V52 isolated Pages project path, holding page and return', async (t) => {
   assert.match(await reopen.innerText('#arrival'), /Bay A/);
   await dismiss(reopen);
   await menu(reopen, '#help');
+  assert.equal(await reopen.getAttribute('#offline-guide', 'download'), 'Juniper-Breaks-Beta-4.html');
   const offline = await reopen.locator('#offline-guide').evaluate((a) => a.href);
   assert.equal(offline, prefix + 'offline.html');
   await reopen.close();
@@ -2690,7 +2694,7 @@ test('V53 beta identity, retired feedback and offline cancellation stay separate
       offline: canceled && !!process.env.PORTABLE,
       url: canceled ? O.encode({ ...received, status: 'Canceled' }) : '',
     });
-    assert.match(await p.innerText('#welcome'), /BETA 3/);
+    assert.match(await p.innerText('#welcome'), /BETA 4/);
     assert.doesNotMatch(await p.innerText('#welcome'), /fictional details|truck|feedback/i);
     await p.snap(canceled ? 'beta-canceled' : 'beta-arrival');
     if (canceled)
@@ -2699,7 +2703,7 @@ test('V53 beta identity, retired feedback and offline cancellation stay separate
     await switchTo(p, 'brief');
     await p.fill('#before', 'PRIVATE');
     await menu(p, '#help');
-    assert.match(await p.innerText('#title'), /Beta 3/);
+    assert.match(await p.innerText('#title'), /Beta 4/);
     assert.ok(await p.isHidden('#offline-guide'));
     assert.equal(await p.locator('#feedback').count(), 0);
     await p.click('#close');
@@ -2707,7 +2711,7 @@ test('V53 beta identity, retired feedback and offline cancellation stay separate
     if (canceled) {
       await p.click('#received');
       const txt = await textDownload(p, '#saveEdition');
-      assert.match(txt, /Beta 3 · Fictional outing/);
+      assert.match(txt, /Beta 4 · Fictional outing/);
       assert.doesNotMatch(txt, /catfish|PRIVATE/);
     }
   }
@@ -3560,4 +3564,157 @@ test('JB-G11 losing the underwater view clears the last readings from the text g
   assert.equal(await p.getAttribute('#instruments', 'aria-label'), null);
   await p.click('#advance');
   assert.match(await p.innerText('#speech'), /OK/);
+});
+
+test('JB-G12 prepare a group dive and keep private questions off the cards', async (t) => {
+  const leader = { id: 'TEST111', first: 'River', last: 'Lake', email: 'test@example.invalid' };
+  const p = await open(t, {
+    phone: true,
+    url: O.encode({ ...received, leader }),
+    missing: 'vendor/three.min.js',
+  });
+  await dismiss(p);
+  await menu(p, '#guide-desk');
+  await p.snap('guide-desk');
+  await p.locator('.guide-step').filter({ hasText: 'Plan' }).click();
+  await p.fill('#depth', '19');
+  await p.click('#draft-review summary');
+  assert.match(await p.innerText('#draft-values'), /19/);
+  await p.snap('draft-review');
+  await switchTo(p, 'brief');
+  await p.click('#brief-context button');
+  assert.match(await p.innerText('#brief-source'), /Personal/i);
+  await p.setViewportSize({ width: 320, height: 568 });
+  await menu(p, '#guide-desk');
+  await p.locator('.guide-step').filter({ hasText: 'Group briefing' }).click();
+  assert.match(await p.innerText('#brief-source'), /Group/i);
+  assert.ok(await p.locator('#brief h1:focus').isVisible());
+  const heading = await p.locator('#brief h1').boundingBox();
+  assert.ok(heading.y >= 0 && heading.y + heading.height < 568);
+  await p.snap('open-briefing');
+  await p.click('#open-items summary');
+  const questions = await p.innerText('#questions');
+  assert.match(questions, /ABC123.*2027-06-15/);
+  assert.match(questions, /back of the group/);
+  assert.doesNotMatch(questions, /Depth limit/i);
+  await p.snap('questions');
+  await p.click('#present');
+  await p.snap('brief-card');
+  const seen = new Set();
+  while (await p.isVisible('#cue-next')) {
+    const heading = await p.innerText('#cue-heading');
+    assert.ok(!seen.has(heading));
+    seen.add(heading);
+    assert.doesNotMatch(await p.innerText('#cards'), /Which values|19 (?:ft|m)|14\.2 m|@|TEST111|River Lake/);
+    await p.click('#cue-next');
+  }
+  assert.ok(seen.has('Emergency roles'));
+});
+test('JB-G12 see buddy changes before switching by link or file, then cancel', async (t) => {
+  const leader = { id: 'TEST111', first: 'River', last: 'Lake', email: 'test@example.invalid' };
+  const first = { ...received, leader };
+  const next = { ...first, leader: { ...leader, id: 'TEST222', email: 'new@example.invalid' } };
+  const p = await open(t, { phone: true, url: O.encode(first), missing: 'vendor/three.min.js' });
+  assert.match(await p.innerText('#arrival'), /Guide A[\s\S]*MySSI logbook QR · River Lake/);
+  await p.snap('invited');
+  await dismiss(p);
+  async function decide(action, accept) {
+    let prompt;
+    p.once('dialog', async (d) => {
+      prompt = d.message();
+      await (accept ? d.accept() : d.dismiss());
+    });
+    await action();
+    await p.waitForFunction(() => !location.hash);
+    assert.doesNotMatch(prompt, /TEST|@/);
+    return prompt;
+  }
+  const link = (edition) => () => p.evaluate((h) => (location.hash = h), O.encode(edition));
+  assert.match(await decide(link(next), false), /member ID and email changed/);
+  await menu(p, '#guide-desk');
+  await p.locator('.guide-step').filter({ hasText: 'MySSI codes' }).click();
+  await p.click('#content summary');
+  assert.match(await p.innerText('#content'), /TEST111/);
+  await p.click('#close');
+  await menu(p, '#codes');
+  assert.ok(await p.isHidden('#content details canvas'));
+  assert.doesNotMatch(await p.innerText('#content'), /TEST111|@/);
+  await p.snap('site-only');
+  await p.click('#content summary');
+  await p.snap('buddy-detail');
+  if (process.env.CAPTURES)
+    for (const [i, name] of ['site', 'buddy'].entries()) {
+      const data = await p
+        .locator('#content canvas')
+        .nth(i)
+        .evaluate((c) => c.toDataURL());
+      require('node:fs').writeFileSync(
+        join(process.env.CAPTURES, name + '-code.png'),
+        Buffer.from(data.split(',')[1], 'base64'),
+      );
+    }
+  await p.click('#close');
+  await menu(p, '#guide-desk');
+  await p.locator('.guide-step').filter({ hasText: 'Invitation' }).click();
+  await p.click('#transfer summary');
+  await loadInvite(p, O.encode(next));
+  assert.match(await decide(() => p.click('#review-file'), true), /member ID and email changed/);
+  await p.waitForSelector('#edition-view');
+  assert.match(await p.textContent('#qr-preview'), /TEST222/);
+  await p.click('#close');
+  await menu(p, '#codes');
+  await p.click('#content summary');
+  assert.match(await p.innerText('#content'), /TEST222/);
+  await p.click('#close');
+  assert.match(await decide(link({ ...first, status: 'Canceled' }), true), /removed/);
+  await p.waitForSelector('#edition-view');
+  await p.click('#close');
+  await menu(p, '#codes');
+  assert.equal(await p.locator('#content canvas').count(), 0);
+});
+
+test('JB-G12 a pressure conflict in an old invitation cannot replace my draft', async (t) => {
+  const profile = { start: ['70.580689', 'bar'], turn: ['1023.686346', 'psi'], reserve: ['600', 'psi'] };
+  const p = await open(t, {
+    phone: true,
+    url: O.encode({ ...received, profile }),
+    missing: 'vendor/three.min.js',
+  });
+  await dismiss(p);
+  await switchTo(p, 'plan');
+  await p.fill('#depth', '18');
+  assert.match(await p.innerText('#group-issue'), /corrected copy/);
+  assert.ok(await p.isHidden('#copyGroup'));
+  assert.ok(await p.isVisible('#side-by-side'));
+  await p.evaluate(() => document.getElementById('copyGroup').click());
+  assert.equal(await p.inputValue('#depth'), '18');
+});
+
+test('JB-G12 a delayed result identifies earlier contact details even with matching dates and names', async (t) => {
+  const leader = { id: 'TEST111', first: 'River', last: 'Lake', email: 'test@example.invalid' };
+  const a = { ...received, leader },
+    b = { ...received, leader: { ...leader, id: 'TEST222' } };
+  const p = await open(t, { phone: true, url: O.encode(a), missing: 'vendor/three.min.js' });
+  await dismiss(p);
+  const clip = await delayedClipboard(p);
+  await menu(p, '#share');
+  for (const [i, previous, next] of [
+    [0, a, b],
+    [1, b, a],
+  ]) {
+    await p.click('#copyLink');
+    assert.deepEqual(await clip.write(i), previous);
+    p.once('dialog', (d) => d.accept());
+    await p.evaluate((h) => (location.hash = h), O.encode(next));
+    await p.waitForFunction(
+      (id) => document.querySelector('#qr-preview').textContent.includes(id),
+      next.leader.id,
+    );
+    await clip.finish(i, i === 0);
+    const message = await p.innerText('#copy-state');
+    assert.match(message, i === 0 ? /Earlier link copied/ : /Earlier copy failed/);
+    assert.match(message, /earlier buddy/);
+    assert.doesNotMatch(message, /TEST|@/);
+    assert.deepEqual(await clip.read(), a);
+  }
 });

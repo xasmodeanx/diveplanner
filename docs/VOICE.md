@@ -20,3 +20,5 @@ Read the arrival, the plain tour, the personal story, the rehearsal cards and th
 Check the smallest supported screen, missing artwork, missing 3D and keyboard access. A new guest must still understand the story and find the next action. Recheck every affected version after an edit, including what a guide says aloud. Record what changed and which questions still need a guest or qualified guide.
 
 For the guest adventure, let Bubbles and Wink talk to the guest as their third buddy. Save the parking joke for the first full view of the truck. Give the guest time to look around it in silence. When a still replaces motion, name what the next tap can actually show. In the text version let the guest hear the observation before naming the animal.
+
+Keep the swim readouts short. Explain seasonal examples once in Site info. Distinguish what the guest sees from where the group is going. Put the source beside a proposal or open question, and name the contact fields a person will reveal before they open them.

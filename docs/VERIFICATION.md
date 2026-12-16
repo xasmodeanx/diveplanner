@@ -184,3 +184,11 @@ Treat a new renderer, grid, pose, camera path, units or briefing algorithm as a 
 The [guest acceptance exercises](ADVENTURE.md) replace Beta 2’s guided transport and feedback expectations. Keep V09 on the sample swim. Test exact still-frame return separately in JB-G3. The first view should offer both paths without the free map toolbox. Check the word and image together at the V, the gesture, the whiskers and the wheels. Validate actual movement as well as reduced motion. Try a cold visit without optional art, 3D or sound. Exit at the wreck, inspect another landmark, resume and finish. Test the public link parser and its interaction with a pending invitation copy. Rehearsal and external verification remain separate.
 
 Have a guest use a physical phone in daylight. Ask them to recognize the point and to describe what they saw first. Record their time without prompting. Check audio comfort on a speaker and headphones. No emulated screen, synthetic clipboard or rendered frame establishes physical usability, site accuracy, a safe route or real MySSI acceptance.
+
+## Beta 4 · Group handoff
+
+**JB-G12** A guide and guest can distinguish a personal proposal from a dated group copy and recognize a change of buddy before switching. Private information stays off group cards. Check an invitation and a replacement with the same name and time but different ID or email. Refuse the link, accept the file, then cancel. Read both QR payloads independently. Confirm that reopening codes hides buddy details. Test delayed copy success and failure as the active edition changes.
+
+**Permanent protections** include source separation, explicit consent, disclosure of changes, preservation of prior files, exact pressure ordering before rounding, consistent camera bearings and protection of notes. Recheck both sides of a disagreement with the historical pressure comparison. Keep a conflicting proposal readable without letting it overwrite a draft.
+
+**Temporary checks** cover this beta’s download name, rehearsal copy, card sequence and blocked operational outputs. Update them only with the corresponding design decision and replacement coverage. Keep the separate release review for gas, altitude, decompression, local conditions, emergency arrangements and the full briefing. A QR payload match leaves recognition in MySSI open.
