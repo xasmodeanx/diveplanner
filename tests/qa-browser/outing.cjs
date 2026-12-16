@@ -2710,6 +2710,30 @@ test('V53 beta identity, retired feedback and offline cancellation stay separate
   }
 });
 
+// Phase changes follow discoveries, even when several shots share a map landmark.
+const storyPhases = [
+  ...Array(6).fill('Gearing up'),
+  ...Array(3).fill('Entry'),
+  ...Array(4).fill('Descent'),
+  ...Array(9).fill('Bottom'),
+  'The truck',
+  'The truck',
+  'The turn',
+  'Return',
+  'Return',
+  'Ascent',
+  'Ascent',
+  'Surface',
+  'Surface',
+  'Surface',
+];
+async function checkPhase(p, i) {
+  assert.equal(await p.textContent('#dive-phase'), storyPhases[i]);
+  await onScreen(p, '#dive-phase');
+  if (i === 9) assert.match(await p.innerText('#speech'), /deeper.*darker/i);
+  if (i === 28) assert.match(await p.innerText('#speech'), /bright.*back up/i);
+}
+
 test('JB-G1 G2 G3 adventure, reveal and exact reduced-motion detour on a phone', async (t) => {
   const p = await open(t, { phone: true });
   await p.setViewportSize({ width: 360, height: 700 });
@@ -2722,6 +2746,7 @@ test('JB-G1 G2 G3 adventure, reveal and exact reduced-motion detour on a phone',
   assert.equal(await p.innerText('#audio-toggle'), 'Sound off');
   for (let i = 0; i < 32; i++) {
     await onScreen(p, '#advance');
+    await checkPhase(p, i);
     const line = await p.innerText('#lines');
     if (i < 20) assert.doesNotMatch(line, /truck|trailer|tire|wreck/i);
     if (i === 0) assert.ok(await p.isDisabled('#prev-beat'));
@@ -2760,6 +2785,7 @@ test('JB-G7 public entry links, cancellation and free movement', async (t) => {
   await p.keyboard.press('Escape');
   await p.tap('#overview');
   await p.tap('#swim');
+  assert.ok(await p.isHidden('#dive-phase'));
   const view = p.locator('#vista canvas');
   const first = await view.screenshot();
   await p.keyboard.down('w');
@@ -3106,6 +3132,7 @@ test('JB-G9 text adventure keeps the reveal in order and the exit in reach', asy
   await dismiss(p);
   await p.waitForSelector('#cinema.reading');
   for (let i = 0; i < 32; i++) {
+    await checkPhase(p, i);
     const words = await p.innerText('#lines');
     if (i < 16) assert.doesNotMatch(words, /catfish|whiskers/i);
     if (i === 16) assert.match(words, /whiskers.*catfish/i);
@@ -3227,6 +3254,7 @@ for (const delayed of [true, false])
       for (let i = 0; i < 15; i++) document.querySelector('#advance').click();
     });
     assert.ok(await p.isHidden('#face'));
+    await checkPhase(p, 15);
     assert.match(await p.innerText('#speech'), /open palm.*Stop\./);
     if (delayed) {
       p.release();
@@ -3238,6 +3266,7 @@ for (const delayed of [true, false])
           .getImageData(0, 0, c.width, c.height)
           .data.some((v, i, d) => i % 4 === 0 && v > 194 && d[i + 1] < 90);
       });
+      await checkPhase(p, 15);
       assert.equal(await p.innerText('#speech'), 'Stop. See that shadow between the rocks?');
     }
     await p.tap('#advance');
@@ -3258,6 +3287,8 @@ test('JB-G9 hiding the guides keeps the guest’s light and removes buddy cues',
       }
       return false;
     }, text);
+  assert.ok(await visit('water gets darker'));
+  assert.equal(await p.textContent('#dive-phase'), 'Descent');
   assert.ok(await visit('two stones'));
   assert.ok(await p.isHidden('#face'));
   assert.doesNotMatch(await p.textContent('#lines'), /Wink|Bubbles|open palm/);
@@ -3304,6 +3335,12 @@ test('JB-G9 hiding the guides keeps the guest’s light and removes buddy cues',
       );
     }),
   );
+  assert.ok(await visit('swim up'));
+  assert.equal(await p.textContent('#dive-phase'), 'Ascent');
+  await p.tap('#prev-beat');
+  assert.equal(await p.textContent('#dive-phase'), 'Return');
+  await p.tap('#advance');
+  assert.equal(await p.textContent('#dive-phase'), 'Ascent');
 });
 
 test('JB-G10 the opening holds and the guest carries the light for the entire dive', async (t) => {

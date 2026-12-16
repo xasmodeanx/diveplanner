@@ -113,3 +113,5 @@ Check the light in portrait and landscape. At the first glint, follow the beam f
 ### Adventure continuity
 
 Visit the adventure at phone width with motion enabled and again with reduced motion. Compare the initial frame with the held view at each line. Watch the car bays through the opening, the boats across a tap and the waterline under both buddies. Follow the light from the first descent through the last submerged reply. Check that the fish leaves, the wheel appears before the whole truck, and the return shows the discarded gear before the crayfish. Repeat in short landscape. Exit from the wall and the return and check the free swim for leftover scenery. Ask a guest what they saw before naming the objects.
+
+Check the phase beside each speaker in both phone orientations, text mode and the shorter tour. At the first underwater shot and before surfacing, ask a new guest where the buddies are going and how they can tell. Verify that the label waits for the truck reveal, stays visible through the quiet turn, follows Back and resume, and disappears in free swim.

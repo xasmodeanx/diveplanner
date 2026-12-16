@@ -52,7 +52,7 @@ const CoveStory = [
     'sink',
     1,
     'Bubbles',
-    'There go those red fins.',
+    'The deeper we go, the darker it gets. See Wink’s red fins?',
     'Follow Wink',
     'dive',
     'Your light cuts through the green as you follow Wink’s red fins.',
@@ -125,7 +125,7 @@ const CoveStory = [
     'dim',
     5,
     'Bubbles',
-    'Gets dark pretty quick down here, doesn’t it?',
+    'It’s like twilight down here, isn’t it?',
     'Sweep the slope',
     null,
     'The slope drops into twilight.',
@@ -191,7 +191,7 @@ const CoveStory = [
     'sun',
     1,
     'Bubbles',
-    'Look how bright it’s getting.',
+    'Look how bright it gets on the way back up!',
     'Surface',
     'ok',
     'You signal OK as the ripples come into view.',
@@ -240,6 +240,43 @@ const CoveLink = {
   },
 };
 
+// A landmark can appear on both legs of the dive. Use the current shot
+// so Back, resume and the shorter tour all pick up the right phase.
+const divePhase = {
+  meet: 'Gearing up',
+  pair: 'Gearing up',
+  october: 'Gearing up',
+  deal: 'Gearing up',
+  catch: 'Gearing up',
+  laugh: 'Gearing up',
+  inlet: 'Entry',
+  point: 'Entry',
+  float: 'Entry',
+  sink: 'Descent',
+  check: 'Descent',
+  okay: 'Descent',
+  wall: 'Descent',
+  shells: 'Bottom',
+  claws: 'Bottom',
+  shadow: 'Bottom',
+  fish: 'Bottom',
+  away: 'Bottom',
+  dim: 'Bottom',
+  beam: 'Bottom',
+  tire: 'Bottom',
+  axle: 'Bottom',
+  joke: 'The truck',
+  trailer: 'The truck',
+  circle: 'The turn',
+  return: 'Return',
+  friend: 'Return',
+  rise: 'Ascent',
+  sun: 'Ascent',
+  oct: 'Surface',
+  punch: 'Surface',
+  end: 'Surface',
+};
+
 function createAdventure($, reduced, onLeave) {
   const neutral = {
     meet: 'The parking bays are on the lake side of the bend in Picnic Road.',
@@ -248,12 +285,13 @@ function createAdventure($, reduced, onLeave) {
     check: 'Two divers check in underwater.',
     okay: 'An OK signal.',
     float: 'At the surface of the V.',
-    sun: 'Light filters through the surface.',
-    sink: 'Your light cuts through the green water.',
+    sun: 'Sunlight filters through the ripples as you swim up.',
+    sink: 'Your light cuts through the green as the water gets darker.',
     rise: 'The shoreline is getting closer.',
     dim: 'The light fades with depth.',
     beam: 'Something catches the edge of your light.',
     tire: 'A tire rests on the slope.',
+    axle: 'An upside-down pickup comes into view.',
     oct: 'Back in the inlet.',
     end: 'The cove from above.',
   };
@@ -289,6 +327,7 @@ function createAdventure($, reduced, onLeave) {
     const [key, , speaker, line, action, sfx, alt] = CoveStory[index];
     const voice = plain ? '' : speaker;
     $('talker').textContent = voice;
+    $('dive-phase').textContent = divePhase[key];
     $('face').hidden = !voice || !globalThis.CoveCels?.portrait($('face'), voice === 'Wink', key);
     // Let the guest see the wreck in silence. Keep the description for audio
     // and reading. Let Bubbles make the discovery before the fish is named.
