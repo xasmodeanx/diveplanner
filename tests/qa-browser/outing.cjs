@@ -1389,9 +1389,26 @@ test('V39 Bubbles offline on a phone, first-person account, artwork and neutral 
     const image = new Image();
     image.src = css.backgroundImage.slice(5, -2);
     await image.decode();
-    return [image.naturalWidth, image.naturalHeight, css.animationName];
+    const sheet = document.querySelector('#diver-cels');
+    await sheet.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = 512;
+    canvas.height = 172;
+    const ctx = canvas.getContext('2d');
+    const row = (img) => {
+      ctx.clearRect(0, 0, 512, 172);
+      ctx.drawImage(img, 0, 0);
+      return ctx.getImageData(0, 0, 512, 172).data;
+    };
+    const greeting = row(sheet);
+    return [
+      image.naturalWidth,
+      image.naturalHeight,
+      css.animationName,
+      row(image).every((v, i) => v === greeting[i]),
+    ];
   });
-  assert.deepEqual(art, [14 * 192, 208, 'none']);
+  assert.deepEqual(art, [512, 172, 'none', true]);
   await p.snap('wave');
   await dismiss(p);
   await p.snap('bubbles-home');
@@ -3044,7 +3061,36 @@ test('JB-G9 the guest follows moving fins, returns OK and sees a held Stop', asy
   const before = await count();
   await jump(1);
   assert.ok((await count()).blue > before.blue + 5, 'added guest computer');
-  await p.snap('return-ok');
+  // On a short phone, the fingers used to merge into Wink's ankle.
+  const checkReply = async (width, height, name) => {
+    await p.setViewportSize({ width, height });
+    await p.waitForFunction((width) => document.querySelector('#foreground').width === width, width);
+    const bands = await p.locator('#foreground').evaluate((c) => {
+      const bottom = Math.floor(document.querySelector('#lines').getBoundingClientRect().top);
+      const data = c.getContext('2d').getImageData(0, 0, c.width, bottom).data;
+      const rows = [];
+      for (let y = 0; y < bottom; y++) {
+        const start = 4 * c.width * y;
+        for (let i = start + 3; i < start + 4 * c.width; i += 4) {
+          if (data[i] < 250) continue;
+          const last = rows.at(-1);
+          if (last && y === last.end + 1) last.end = y;
+          else rows.push({ start: y, end: y });
+          break;
+        }
+      }
+      return { rows, bottom };
+    });
+    await p.snap(name);
+    assert.equal(bands.rows.length, 2, JSON.stringify(bands));
+    const [buddy, hand] = bands.rows;
+    assert.ok(hand.start - buddy.end > 8, 'clear water above the glove');
+    assert.ok(hand.end - hand.start > 40 && hand.end === bands.bottom - 1, 'sleeve reaches dialogue');
+  };
+  await checkReply(320, 568, 'return-ok');
+  await checkReply(568, 320, 'reply-landscape');
+  await p.setViewportSize({ width: 320, height: 568 });
+  await p.waitForFunction(() => document.querySelector('#foreground').width === 320);
   await jump(4);
   assert.match(await p.innerText('#speech'), /^Stop\./);
   assert.match(await p.textContent('#visual-cue'), /open palm/);

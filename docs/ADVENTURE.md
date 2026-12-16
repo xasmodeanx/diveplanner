@@ -37,4 +37,14 @@ An instructor can share the site, the adventure or one public view. A guest choo
 
 Wink faces the guest for a check-in. Choosing **I’m OK** brings the guest’s black glove into view. At the rocks Wink holds an open palm. The camera stays put until **Look closer**. The next shot gives the shadow whiskers. The rest of the story uses the same stops and bookmarks.
 
-The foreground and small portraits use one lossless image. Each cell in `assets/divers.webp` is 160 × 172 pixels. The first two rows contain the buddies’ greeting and signals. The third contains first-person hands and underwater poses. The last two contain eight swim frames each. Keep each tank fixed relative to its wearer. The map uses its own swimming illustration. Text descriptions carry the action if the image is unavailable. The hidden-guide option keeps the guest’s light and pointing hand.
+The foreground and dialogue portraits share the lossless 1536 × 1120 sheet in `assets/divers.webp`. The rectangles in `src/pixels.js` use source pixels. Scale each frame uniformly. Leave open water between Wink’s fins and the guest’s fingertips on short screens.
+
+| Pose | First pixel (x, y) | Frame size | Layout |
+| --- | --- | --- | --- |
+| Greeting | 0, 0 | 128 × 172 | Four frames each for Bubbles and Wink, one row each |
+| Descent at the surface | 512, 0 | 256 × 256 | Bubbles, Wink |
+| Wink in profile | 0, 352 | 384 × 256 | OK, Stop |
+| Guest’s right glove | 768, 352 | 256 × 256 | OK, pointing, torch |
+| Following the buddies | 0, 608 | 192 × 256 | Eight frames each for Bubbles and Wink, one row each |
+
+Keep the tanks and hoses fixed through the kick. The first greeting row also supplies `assets/bubbles.webp` for the welcome and Explore screens. The map uses its own swimming illustration. Text descriptions carry the action if the image is unavailable. The hidden-guide option keeps the guest’s light and pointing hand.

@@ -463,14 +463,14 @@ test('V45 remembered daylight is bounded, monotonic and separate from route dept
   assert.ok(Math.abs(deepest(reference) - 44.37) < 0.01);
   assert.ok(deepest(max) < 57);
 });
-test('V44 original art stays identical and both fin pivots repeat on seek', () => {
+test('V44 the buddy illustration and approved greeting stay identical and both fin pivots repeat on seek', () => {
   const { createHash } = require('node:crypto');
   const hash = (name) =>
     createHash('sha256')
       .update(fs.readFileSync(path.join(__dirname, '../assets/' + name + '.webp')))
       .digest('hex');
   assert.equal(hash('buddies'), 'dd7d38cb4770c6167b513cab435e0963ecb0b1d6865feb0bbf47183dace0cb3c');
-  assert.equal(hash('bubbles'), '708fd6dd8cb6aeca06d5873565cc5c2b3e022aad37a284ac20b7c8466a2c5117');
+  assert.equal(hash('bubbles'), '9530cf05d93449651367504419b0f335bded90008da61f354128a65a1012bee5');
   const T = require('../vendor/three.min.js');
   require('../src/crew.js');
   const crew = createSwimPair(T);
@@ -677,6 +677,6 @@ test('JB-G9 diver sheet is one lossless image without metadata', () => {
   assert.equal(art.readUInt32LE(4) + 8, art.length);
   assert.equal(art[20], 47);
   const bits = art.readUInt32LE(21);
-  assert.equal((bits & 16383) + 1, 1280);
-  assert.equal(((bits >>> 14) & 16383) + 1, 860);
+  assert.equal((bits & 16383) + 1, 1536);
+  assert.equal(((bits >>> 14) & 16383) + 1, 1120);
 });
