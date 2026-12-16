@@ -55,7 +55,7 @@ const CoveStory = [
     'The deeper we go, the darker it gets. See Wink’s red fins?',
     'Follow Wink',
     'dive',
-    'Your light cuts through the green as you follow Wink’s red fins.',
+    'You hold a flashlight in your black glove and follow Wink’s red fins.',
   ],
   ['check', 5, 'Wink', 'All good?', 'I’m OK', null, 'Wink turns and gives you the OK signal.'],
   [
@@ -74,7 +74,7 @@ const CoveStory = [
     'On my first dive here I could barely see a thing.',
     'Closer to the rocks',
     null,
-    'The rock wall beside the inlet fades into green water.',
+    'Your beam lights the rock wall beside the inlet.',
   ],
   [
     'shells',
@@ -128,7 +128,7 @@ const CoveStory = [
     'It’s like twilight down here, isn’t it?',
     'Sweep the slope',
     null,
-    'The slope drops into twilight.',
+    'Your beam cuts through the twilight.',
   ],
   [
     'beam',
@@ -194,7 +194,7 @@ const CoveStory = [
     'Look how bright it gets on the way back up!',
     'Surface',
     'ok',
-    'You signal OK as the ripples come into view.',
+    'You signal OK. Bubbles and Wink both give a thumbs-up as you head for the surface.',
   ],
   [
     'oct',
@@ -280,7 +280,7 @@ const divePhase = {
 function createAdventure($, reduced, onLeave) {
   const neutral = {
     meet: 'The parking bays are on the lake side of the bend in Picnic Road.',
-    wall: 'The east wall of the inlet slopes away beneath the surface.',
+    wall: 'Your beam lights the east wall of the inlet.',
     shadow: 'Something stirs between two stones.',
     check: 'Two divers check in underwater.',
     okay: 'An OK signal.',

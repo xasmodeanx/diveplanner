@@ -2764,6 +2764,18 @@ test('JB-G1 G2 G3 adventure, reveal and exact reduced-motion detour on a phone',
       await p.snap('after-return');
       assert.equal(await changedPixels(p, image, await view.screenshot()), 0);
     }
+    if ([9, 12, 18].includes(i)) {
+      const rim = await p.locator('#foreground').evaluate((c) => {
+        const bottom = Math.floor(document.querySelector('#lines').getBoundingClientRect().top);
+        const data = c
+          .getContext('2d')
+          .getImageData(0, Math.floor(bottom * 0.65), c.width, Math.floor(bottom * 0.35)).data;
+        return data.some(
+          (v, j) => j % 4 === 0 && v > 220 && data[j + 1] > 160 && data[j + 2] < 60 && data[j + 3] === 255,
+        );
+      });
+      assert.ok(rim, 'visible flashlight rim at ' + i);
+    }
     if (i === 20) assert.match(line, /tire/);
     if (i === 22) assert.match(line, /parking/);
     if (i === 30) assert.match(line, /wetsuit/);
@@ -3138,7 +3150,9 @@ test('JB-G9 text adventure keeps the reveal in order and the exit in reach', asy
     if (i === 16) assert.match(words, /whiskers.*catfish/i);
     if (i < 20) assert.doesNotMatch(words, /truck|trailer|wreck|tire/i);
     if (i === 24) assert.match(words, /pickup/);
-    if ([10, 16, 23, 24, 30].includes(i)) await p.snap('reading-' + i);
+    if (i === 9) assert.match(words, /flashlight in your black glove/);
+    if (i === 28) assert.match(words, /You signal OK.*Bubbles and Wink both give a thumbs-up/);
+    if ([10, 16, 23, 24, 28, 30].includes(i)) await p.snap('reading-' + i);
     await onScreen(p, '#exit-beat');
     await p.locator('#advance').press('Enter');
   }
@@ -3196,6 +3210,14 @@ test('JB-G9 the guest follows moving fins, returns OK and sees a held Stop', asy
   const checkReply = async (width, height, name) => {
     await p.setViewportSize({ width, height });
     await p.waitForFunction((width) => document.querySelector('#foreground').width === width, width);
+    // A backing-store resize clears the canvas until the new frame is drawn.
+    await p.waitForFunction(() => {
+      const c = document.querySelector('#foreground');
+      return c
+        .getContext('2d')
+        .getImageData(0, 0, c.width, c.height)
+        .data.some((v, i) => i % 4 === 3 && v === 255);
+    });
     const bands = await p.locator('#foreground').evaluate((c) => {
       const bottom = Math.floor(document.querySelector('#lines').getBoundingClientRect().top);
       const data = c.getContext('2d').getImageData(0, 0, c.width, bottom).data;
@@ -3220,6 +3242,33 @@ test('JB-G9 the guest follows moving fins, returns OK and sees a held Stop', asy
   };
   await checkReply(320, 568, 'return-ok');
   await checkReply(568, 320, 'reply-landscape');
+  await jump(17);
+  await checkPhase(p, 28);
+  assert.match(await p.textContent('#visual-cue'), /Bubbles and Wink both give a thumbs-up/);
+  for (const [width, height] of [
+    [320, 568],
+    [480, 320],
+    [568, 320],
+  ]) {
+    await checkReply(width, height, 'ascent-' + width);
+    // Look for the green and red gloves near the middle, excluding tanks and fins.
+    const hands = await p.locator('#foreground').evaluate((c) => {
+      const image = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+      const bottom = document.querySelector('#lines').getBoundingClientRect().top;
+      let green = 0,
+        red = 0;
+      for (let y = 0; y < bottom * 0.69; y++)
+        for (let x = Math.floor(c.width * 0.436); x < c.width * 0.564; x++) {
+          const i = (y * c.width + x) * 4;
+          if (image[i + 3] < 250) continue;
+          if (x < c.width / 2 && image[i + 1] > 120 && image[i] < 70) green++;
+          if (x > c.width / 2 && image[i] > 120 && image[i + 1] < 90) red++;
+        }
+      return { green, red };
+    });
+    assert.ok(hands.green > 9 && hands.red > 9, JSON.stringify(hands));
+  }
+  await jump(-17);
   await p.setViewportSize({ width: 320, height: 568 });
   await p.waitForFunction(() => document.querySelector('#foreground').width === 320);
   await jump(4);
@@ -3336,6 +3385,8 @@ test('JB-G9 hiding the guides keeps the guest’s light and removes buddy cues',
     }),
   );
   assert.ok(await visit('swim up'));
+  assert.doesNotMatch(await p.textContent('#lines'), /Wink|Bubbles|thumbs-up/);
+  await p.snap('plain-ascent');
   assert.equal(await p.textContent('#dive-phase'), 'Ascent');
   await p.tap('#prev-beat');
   assert.equal(await p.textContent('#dive-phase'), 'Return');

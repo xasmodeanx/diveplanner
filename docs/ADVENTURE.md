@@ -32,13 +32,13 @@ An instructor can share the site, the adventure or one public view. A guest choo
 - Each shot supplies the current phase, even when the shorter tour skips a conversation. A guest sees Descent as the light comes on and Ascent as daylight returns. Name the truck only after the discovery line. The story selects named shots and optional audio cues. The lens receives local coordinates, the pool elevation and motion preference. It returns a bookmark and a map focus. An elevation change recomputes the shot. The renderer is lent to one dialog at a time. Exit restores clear inspection. The field book, rehearsal cursor and drafts never receive a story depth.
 - Travel between shots is cinematic. Close-ups, visibility, wildlife, equipment and positions are illustrative. The opening holds on the parking lot. A wide view introduces the V before a cut to visitors waving from the point. [Colorado park rules](https://cpw.state.co.us/sites/default/files/dam/vi2pyt8gw3/ch_p1_as-approved-sept-2026.pdf#page=6) prohibit cliff jumping at Lake Pueblo.
 - The free camera stays inside a bounded underwater part of the model and above sampled terrain. It avoids a conservative box around the wreck. Small props and individual rocks have no collision model. Check clearance visually. Free movement is independent of the illustrative route and of the visitor’s real position.
-- The torch comes on at submersion and follows the guest’s glove during the reveal. The camera projects its lens into the scene, then the wreck, bottom and suspended particles use the same aim. Depth-tested slices draw the shaft. The light sits just outside the frame in other shots. Free swim has its own switch. Brightness and falloff are artistic choices. They do not predict visibility or torch range.
+- At submersion the guest sees both buddies ahead and a flashlight in their own black glove. The beam follows the glove down, along the wall, into twilight and over to the wheel. The camera projects its lens into the scene, then the wreck, bottom and suspended particles use the same aim. Depth-tested slices draw the shaft. The light sits just outside the frame during signals and the other close-ups. Free swim has its own switch. Brightness and falloff are artistic choices. They do not predict visibility or torch range.
 - The habitat uses local feet and two clocks in seconds. Water and boats keep moving across taps. Shot time controls the crayfish raising its claws and the catfish turning away. Reduced motion holds a representative pose. The wall close-up and the return finds are story props. They disappear on exit and never change the surveyed bed or add map locations.
 - Audio is synthesized locally. Shore music and waves fade at submersion. Underwater, individual cues play once and leave quiet between them. The loops resume at the surface. Only consent and gain preferences persist in local storage. Source cues may be skipped. Device output volume remains under the visitor’s control.
 
 ### Buddy signals
 
-Wink faces the guest for a check-in. Choosing **I’m OK** brings the guest’s black glove into view. At the rocks Wink holds an open palm. The camera stays put until **Look closer**. The next shot gives the shadow whiskers. The rest of the story uses the same stops and bookmarks.
+Wink faces the guest for a check-in. Choosing **I’m OK** brings the guest’s black glove into view. At the rocks Wink holds an open palm. The camera stays put until **Look closer**. The next shot gives the shadow whiskers. On the ascent, both buddies signal up above the guest’s OK reply. The rest of the story uses the same stops and bookmarks.
 
 The foreground and dialogue portraits share the lossless 1024 × 944 sheet in `assets/divers.webp`. The rectangles in `src/pixels.js` use source pixels. Scale each frame uniformly. Leave open water between Wink’s fins and the guest’s fingertips on short screens.
 
@@ -46,6 +46,7 @@ The foreground and dialogue portraits share the lossless 1024 × 944 sheet in `a
 | --- | --- | --- | --- |
 | Greeting | 0, 0 | 128 × 172 | Four frames each for Bubbles and Wink, one row each |
 | Descent at the surface | 512, 0 | 136 × 172 | Bubbles signals down. Wink uses the first greeting frame. |
+| Ascent | 648, 0 and 768, 344 | 256 × 152 | Bubbles on the left and Wink on the right, both signaling up |
 | Wink in profile | 512, 172 | 256 × 152 | OK, Stop |
 | Guest’s right glove | 0, 344 | 256 × 256 | OK, pointing, torch |
 | Following the buddies | 0, 600 | 128 × 172 | Eight frames each for Bubbles and Wink, one row each |
