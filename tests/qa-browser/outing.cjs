@@ -2747,6 +2747,14 @@ test('JB-G1 G2 G3 adventure, reveal and exact reduced-motion detour on a phone',
   for (let i = 0; i < 32; i++) {
     await onScreen(p, '#advance');
     await checkPhase(p, i);
+    const instrument = await p.getAttribute('#instruments', 'aria-label');
+    assert.equal(await p.isVisible('#instruments'), i >= 8 && i <= 30, 'display at ' + i);
+    if (i < 21) assert.doesNotMatch(instrument || '', /wreck|pickup|truck/i);
+    if (i === 21) assert.match(instrument, /wreck/);
+    if (i === 8) assert.match(instrument, /View ENE, about 0 ft deep, simulated water 58°F/);
+    if (i === 9) assert.match(instrument, /View ENE, about 5 ft deep, simulated water 58°F/);
+    if (i === 12) assert.match(instrument, /View E, about 26 ft deep, simulated water 52°F, East wall/);
+    if (i === 18) assert.match(instrument, /48°F/);
     const line = await p.innerText('#lines');
     if (i < 20) assert.doesNotMatch(line, /truck|trailer|tire|wreck/i);
     if (i === 0) assert.ok(await p.isDisabled('#prev-beat'));
@@ -3145,6 +3153,7 @@ test('JB-G9 text adventure keeps the reveal in order and the exit in reach', asy
   await p.waitForSelector('#cinema.reading');
   for (let i = 0; i < 32; i++) {
     await checkPhase(p, i);
+    assert.ok(await p.isHidden('#instruments'));
     const words = await p.innerText('#lines');
     if (i < 16) assert.doesNotMatch(words, /catfish|whiskers/i);
     if (i === 16) assert.match(words, /whiskers.*catfish/i);
@@ -3435,4 +3444,95 @@ test('JB-G10 the opening holds and the guest carries the light for the entire di
   for (const shot of frames.slice(1, 7)) assert.deepEqual(shot.view, frames[0].view);
   for (const shot of frames) assert.equal(shot.light, shot.wet);
   assert.equal(frames.filter((s) => s.light).length, 21);
+});
+
+test('JB-G11 compass stays with the camera offline, through Back, Free Swim, rotation and exit', async (t) => {
+  const p = await open(t, { phone: true, url: '#adventure', offline: !!process.env.PORTABLE });
+  await p.setViewportSize({ width: 320, height: 568 });
+  await dismiss(p);
+  await p.waitForSelector('#vista canvas');
+  const read = () => p.getAttribute('#instruments', 'aria-label');
+  const jump = (n) =>
+    p.evaluate((n) => {
+      for (let i = 0; i < n; i++) document.getElementById('advance').click();
+    }, n);
+  await jump(9);
+  const fit = async () => {
+    const info = await p.evaluate(() => {
+      const c = document.querySelector('#bearings'),
+        box = c.getBoundingClientRect();
+      const pixels = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+      const opacity = pixels.filter((v, i) => i % 4 === 3 && v > 0).length / (c.width * c.height);
+      const sound = document.getElementById('audio-toggle').getBoundingClientRect();
+      return {
+        gap: box.left - sound.right,
+        center: (box.left + box.right - window.innerWidth) / 2,
+        opacity,
+        edge: document.querySelector('#instruments div').getBoundingClientRect().right - window.innerWidth,
+      };
+    });
+    assert.ok(info.gap >= 4 && Math.abs(info.center) < 1 && info.edge <= 0, JSON.stringify(info));
+    assert.ok(info.opacity > 0.03 && info.opacity < 0.65, JSON.stringify(info));
+  };
+  await fit();
+  await p.snap('compass-down');
+  await p.setViewportSize({ width: 568, height: 320 });
+  await p.waitForFunction(() => document.querySelector('#bearings').width > 250);
+  await fit();
+  await p.snap('compass-wide');
+  await jump(12);
+  assert.match(await read(), /wreck/);
+  await p.click('#prev-beat');
+  assert.doesNotMatch(await read(), /wreck/);
+  await p.click('#exit-beat');
+  assert.equal(await read(), null);
+  await p.tap('#overview');
+  await p.tap('#swim');
+  await p.waitForSelector('#instruments');
+  assert.match(await read(), /View ENE, about 5 ft/);
+  const picture = () => p.locator('#bearings').screenshot();
+  const initial = await picture();
+  await p.mouse.move(280, 20);
+  await p.mouse.down();
+  await p.mouse.move(70, 20);
+  await p.mouse.up();
+  await p.waitForFunction(() => document.querySelector('#instruments').ariaLabel.startsWith('View SE,'));
+  assert.notDeepEqual(initial, await picture());
+  await p.locator('[data-fin="down"]').press('Enter');
+  await p.waitForFunction(() => document.querySelector('#view-depth').textContent === '≈6 ft');
+  await p.snap('compass-free');
+  await p.click('#leave-swim');
+  assert.equal(await read(), null);
+});
+
+test('JB-G11 a missing compass leaves the 3D dive available', async (t) => {
+  const p = await open(t, { phone: true, url: '#adventure', missing: 'src/compass.js' });
+  await dismiss(p);
+  await p.waitForSelector('#vista canvas');
+  await p.evaluate(() => {
+    for (let i = 0; i < 9; i++) document.getElementById('advance').click();
+  });
+  assert.ok(await p.isHidden('#instruments'));
+  assert.match(await p.innerText('#speech'), /fins/);
+  await p.click('#exit-beat');
+});
+
+test('JB-G11 losing the underwater view clears the last readings from the text guide', async (t) => {
+  const p = await open(t, { phone: true, url: '#adventure' });
+  await dismiss(p);
+  await p.waitForSelector('#vista canvas');
+  await p.evaluate(() => {
+    for (let i = 0; i < 9; i++) document.getElementById('advance').click();
+  });
+  await p.waitForSelector('#instruments');
+  await p
+    .locator('#vista canvas')
+    .evaluate((c) =>
+      (c.getContext('webgl2') || c.getContext('webgl')).getExtension('WEBGL_lose_context').loseContext(),
+    );
+  await p.waitForSelector('#cinema.reading');
+  assert.ok(await p.isHidden('#instruments'));
+  assert.equal(await p.getAttribute('#instruments', 'aria-label'), null);
+  await p.click('#advance');
+  assert.match(await p.innerText('#speech'), /OK/);
 });

@@ -25,6 +25,7 @@ An instructor can share the site, the adventure or one public view. A guest choo
 | JB-G8 Public view sharing cannot include private or outing details. | Reject extra fields and mixed fragments. Hold an invitation copy pending during public sharing, then finish it with success and failure separately. Keep the invitation and private notes intact after a missing script or graphics loss. |
 | JB-G9 Guests decide when to advance and whether to listen. | Confirm a silent first visit. Listen to the two themes, submersion and return. Interrupt sound with mute, a cancellation, backgrounding and exit. Confirm a visible gesture, moving fins and a circuit of the pickup. Repeat with reduced motion and no graphics. |
 | JB-G10 Guests can follow the action without chasing a moving camera. | Hold the opening composition through the conversation. Check surface reflections, continuous boat travel, the beam from descent to ascent, animal reveals and new finds on the return. Inspect each shot in portrait, landscape and reduced motion. |
+| JB-G11 Guests can tell which way they are looking, how deep they are and how cold the simulated water is during the swim. | Check all sixteen headings against geographic north, compare depth and temperature at the surface and underwater, turn toward and away from landmarks, and verify entry, exit and replay in both modes. |
 
 ### Ownership and limits
 
@@ -52,3 +53,11 @@ The foreground and dialogue portraits share the lossless 1024 × 944 sheet in `a
 | Following the buddies | 0, 600 | 128 × 172 | Eight frames each for Bubbles and Wink, one row each |
 
 Keep the tanks and hoses fixed through the kick. Lift each knee and tilt the attached blade independently. Mirroring a finished leg reverses the markings on Wink’s fins. The first greeting row also supplies `assets/bubbles.webp` for the welcome and Explore screens. The map uses its own swimming illustration. Text descriptions carry the action if the image is unavailable. The hidden-guide option keeps the guest’s light and pointing hand.
+
+### Reading the water
+
+The gold index follows the view, including the camera's turn around the pickup. It appears when the group floats in the V and leaves as the view lifts out of the water. Free Swim has the same display. Depth is the camera's approximate distance below the selected water level. It can jump across a cut to a close-up. The original preview supplies an example of fall water at 58°F through 20 ft, 52°F from 21 through 35 ft and 48°F below that. These simulated values describe the scene. The app takes no instrument readings.
+
+The map's north arrow alone cannot show where a landmark lies in a tilted view. [Compass](../src/compass.js) uses the [lens](../src/lens.js) after the renderer updates the camera. It subtracts the map's north rotation from the eye direction, rounds depth to whole feet before selecting a band and draws on a transparent surface. A quiet accessible description follows the view. No readings enter the map bookmark, worksheets or invitations.
+
+The flag marks the V, the peaked outline marks the cliff and the steps mark the East wall. Boulders mark the rock garden. The pickup appears only from its reveal or during Free Swim. These are bearings to five cove landmarks. Water and terrain can hide a landmark. Each anchor must project inside the offset camera frame, clear the dialogue and fit on the heading scale. At a steep pitch the scale can exclude a point almost directly below. Where symbols would overlap, the pickup takes priority, then the V, rocks, wall and cliff.

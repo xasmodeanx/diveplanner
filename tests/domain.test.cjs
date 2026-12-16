@@ -725,3 +725,69 @@ test('JB-G10 surface wakes and shot-specific habitat stay in their own scenes', 
     assert.equal(visible('Story wall'), key === 'wall');
   }
 });
+
+test('JB-G11 camera headings use true north and the same water bands as the original preview', () => {
+  require('../src/compass.js');
+  const { reading } = CoveCompass;
+  const north = JuniperGeography.north;
+  const labels = 'N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW'.split(' ');
+  function view(degrees, depth = 0) {
+    const radians = (degrees * Math.PI) / 180 + north;
+    return reading({ x: Math.sin(radians) * 0.2, z: -Math.cos(radians) * 0.2 }, north, depth);
+  }
+  for (const [i, label] of labels.entries()) {
+    for (const d of [-11.249, 0, 11.249]) assert.equal(view(i * 22.5 + d).label, label);
+  }
+  assert.equal(view(359.9).label, 'N');
+  assert.equal(reading({ x: 0.19, z: -0.98 }, north, 0).label, 'NNE');
+  for (const [depth, feet, water] of [
+    [-1, 0, 58],
+    [4.7, 5, 58],
+    [20, 20, 58],
+    [20.1, 20, 58],
+    [20.5, 21, 52],
+    [35, 35, 52],
+    [35.1, 35, 52],
+    [35.5, 36, 48],
+    [52.9, 53, 48],
+  ]) {
+    const r = view(0, depth);
+    assert.deepEqual([r.feet, r.water], [feet, water]);
+  }
+});
+
+test('JB-G11 marker bearings cross north and respect projection, pitch and actual dialogue bounds', () => {
+  const T = require('../vendor/three.min.js');
+  require('../src/compass.js');
+  const cam = new T.PerspectiveCamera(90, 1, 0.1, 100);
+  const delta = (x, y, z) => {
+    cam.updateMatrixWorld();
+    return CoveCompass.offset(cam, cam.getWorldDirection(new T.Vector3()), new T.Vector3(x, y, z), {
+      halfWidth: 0.5,
+      top: -0.5,
+    });
+  };
+  assert.equal(delta(0, 0, -10), 0);
+  assert.ok(delta(-9.99, 0, -10) < 0);
+  assert.ok(delta(9.99, 0, -10) > 0);
+  for (const args of [
+    [10.1, 0, -10],
+    [0, 10.1, -10],
+    [0, 0, 10],
+    [0, 0, -101],
+    [0, 0, -0.01],
+    [0, 0, 0],
+    [0, -6, -10],
+  ])
+    assert.equal(delta(...args), null);
+  assert.ok(delta(6, -6, -10) > 0);
+  cam.setViewOffset(100, 100, 0, 20, 100, 100);
+  assert.equal(delta(0, 8, -10), null);
+  cam.clearViewOffset();
+  cam.lookAt(0, 10, -1);
+  assert.equal(delta(0, 0, -10), null);
+  cam.lookAt(-1, 0, -10);
+  assert.ok(Math.abs(delta(1, 0, -10) - (2 * Math.atan(0.1) * 8) / Math.PI) < 1e-6);
+  cam.lookAt(1, 0, 10);
+  assert.ok(Math.abs(delta(-1, 0, 10) - (2 * Math.atan(0.1) * 8) / Math.PI) < 1e-6);
+});
