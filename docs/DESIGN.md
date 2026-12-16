@@ -118,7 +118,7 @@ The deployment target remains a static GitHub Pages subpath with local assets, a
 | [Swimmers](../src/crew.js) | Three.js, sample progress, position and forward vector, observer mode and local water height in feet | Clips original portrait art, pivots fins, updates pose and returns a submerged lens position | Scene and geometry checks |
 | [Grid](../src/grid.js) and [terrain](../src/terrain.js) | Survey payload and proposed wreck center | Checked elevation samples, optional modeled bed and triangle heights | Lake, scenery, vehicle seating and tests |
 | [Geography](../src/geography.js) and [shore](../src/shore.js) | Aerial traces, survey, visual level and named stop keys | Fixed reference points, shoreline crossing, geographic north, curved road and footpaths | Tour cameras, compass, scenery and tests |
-| [Lake](../src/lake.js), [wreck](../src/wreck.js), [scenery](../src/scenery.js) | Geometry, visual level, eye height, common lighting and motion time | Meshes, illustration and visibility of underwater effects | [Scene](../src/scene.js) and regression tests |
+| [Lake](../src/lake.js), [wreck](../src/wreck.js), [scenery](../src/scenery.js) and [habitat](../src/habitat.js) | Geometry, visual level, eye height, common lighting and motion time | Meshes, illustration and visibility of underwater effects | [Scene](../src/scene.js) and regression tests |
 | Scene | Camera, cursor, level, layer flags, pause and loss callbacks | Rendering, framing and projected labels | UI requests a view and receives no planning quantities |
 | [Portable tool](../tools/portable.py) | Public HTML, styles, scripts, icons and license notices | An external, single-file snapshot | Offline reader and review suite |
 

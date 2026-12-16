@@ -369,6 +369,7 @@ for (const missing of [
   'src/terrain.js',
   'src/geography.js',
   'src/shore.js',
+  'src/habitat.js',
   'src/scenery.js',
   'src/wreck.js',
   'src/lake.js',
@@ -3303,4 +3304,47 @@ test('JB-G9 hiding the guides keeps the guest’s light and removes buddy cues',
       );
     }),
   );
+});
+
+test('JB-G10 the opening holds and the guest carries the light for the entire dive', async (t) => {
+  const p = await open(t, { phone: true, url: '#adventure', offline: !!process.env.PORTABLE });
+  await p.setViewportSize({ width: 320, height: 568 });
+  await dismiss(p);
+  await p.waitForSelector('#vista canvas');
+  const frames = await p.evaluate(() => {
+    const proto = THREE.Scene.prototype;
+    const original = proto.onAfterRender;
+    let frame;
+    const results = [];
+    proto.onAfterRender = function (renderer, scene, camera) {
+      original.call(this, renderer, scene, camera);
+      if (!renderer.domElement.closest('#vista')) return;
+      const shaft = scene.getObjectByName('Torch in suspended silt');
+      frame = {
+        view: [...camera.matrixWorld.elements, ...camera.projectionMatrix.elements],
+        light: shaft.visible && shaft.material.uniforms.aperture.value > 0,
+        wet: camera.position.y < shaft.material.uniforms.water.value,
+      };
+    };
+    try {
+      const tap = (id) => {
+        frame = null;
+        document.getElementById(id).click();
+        if (!frame) throw new Error('Missing adventure frame');
+        results.push(frame);
+      };
+      tap('advance');
+      tap('prev-beat');
+      for (let i = 1; i < 32; i++) tap('advance');
+      tap('prev-beat');
+      tap('prev-beat');
+      tap('prev-beat');
+      return results;
+    } finally {
+      proto.onAfterRender = original;
+    }
+  });
+  for (const shot of frames.slice(1, 7)) assert.deepEqual(shot.view, frames[0].view);
+  for (const shot of frames) assert.equal(shot.light, shot.wet);
+  assert.equal(frames.filter((s) => s.light).length, 21);
 });

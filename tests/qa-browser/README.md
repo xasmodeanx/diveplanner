@@ -109,3 +109,7 @@ Follow both divers for a full kick. Check that the markings on both red blades r
 With sound enabled, wait through two former breathing cycles (nine seconds) at the wall. Expect quiet there, short cues at entry, OK and the light, then music and waves at the surface. Check Back, mute, re-enable and Exit. A muted browser alone cannot confirm this change.
 
 Check the light in portrait and landscape. At the first glint, follow the beam from the glove to the wheel. In free swim, switch the light on and off without moving. The dark view should return. The phone test samples the shaft between the glove and wreck independently of the illustrated hand.
+
+### Adventure continuity
+
+Visit the adventure at phone width with motion enabled and again with reduced motion. Compare the initial frame with the held view at each line. Watch the car bays through the opening, the boats across a tap and the waterline under both buddies. Follow the light from the first descent through the last submerged reply. Check that the fish leaves, the wheel appears before the whole truck, and the return shows the discarded gear before the crayfish. Repeat in short landscape. Exit from the wall and the return and check the free swim for leftover scenery. Ask a guest what they saw before naming the objects.

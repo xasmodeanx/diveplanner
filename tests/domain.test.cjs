@@ -194,6 +194,13 @@ test('V30 road, apron and distinct wet and dry landmarks agree in world feet', (
   const drive = createShore(scene, terrain, geography);
   drive(0);
   scene.updateMatrixWorld(true);
+  for (const kind of ['Wagon', 'Pickup']) {
+    const vehicle = scene.getObjectByName(kind);
+    const body = vehicle.children[0];
+    body.geometry.computeBoundingBox();
+    const size = body.geometry.boundingBox.getSize(new T.Vector3()).multiply(vehicle.scale);
+    assert.ok(size.z > 15 && size.z < 18 && size.y > 5 && size.y < 7 && size.x > 6 && size.x < 8, kind);
+  }
   const marks = geography.landmarks(terrain, Site, Site.level.reference);
   assert.equal(Site.stops[0][3], 'parking');
   assert.equal(Site.stops[5][3], 'wall');
@@ -250,6 +257,7 @@ test('V30 inlet follows the shoreline while the pullout, cliff and wreck stay fi
   }
 });
 
+require('../src/habitat.js');
 require('../src/scenery.js');
 require('../src/lake.js');
 test('V32 vegetation has complete colors and stays off roads, parking and trails', () => {
@@ -301,7 +309,11 @@ test('V32 fish size, motion and clearance use world feet', () => {
     }
   }
   assert.ok(fish.position.distanceTo(start) < 0.1);
-  const barbel = fish.children.find((o) => o.geometry.type === 'TubeGeometry');
+  let barbel;
+  fish.traverse((o) => {
+    if (o.geometry?.type === 'TubeGeometry') barbel = o;
+  });
+  assert.ok(barbel, 'catfish has a barbel');
   const prior = barbel.rotation.z;
   update(1, pool, 'fish', 1);
   assert.notEqual(barbel.rotation.z, prior);
@@ -679,4 +691,37 @@ test('JB-G9 diver sheet is one lossless image without metadata', () => {
   const bits = art.readUInt32LE(21);
   assert.equal((bits & 16383) + 1, 1024);
   assert.equal(((bits >>> 14) & 16383) + 1, 944);
+});
+
+test('JB-G10 surface wakes and shot-specific habitat stay in their own scenes', () => {
+  const T = (global.THREE = require('../vendor/three.min.js'));
+  const scene = new T.Scene();
+  const { boats, update } = createScenery(scene, terrain, geography);
+  for (const boat of boats.children.slice(0, 2)) {
+    const wake = boat.getObjectByName('Stern ripples');
+    assert.ok(wake.isLineSegments);
+    const points = wake.geometry.attributes.position;
+    for (let i = 0; i < points.count; i++) assert.ok(Math.abs(points.getY(i)) < 0.025);
+    for (const t of [28.333, 41, 90]) {
+      update(t - 0.01, 50, 'meet');
+      const prior = boat.position.clone();
+      update(t + 0.01, 50, 'pair');
+      assert.ok(prior.distanceTo(boat.position) < 0.05);
+    }
+  }
+  const visible = (name) => {
+    let node = scene.getObjectByName(name);
+    assert.ok(node, name);
+    for (; node; node = node.parent) if (!node.visible) return false;
+    return true;
+  };
+  for (const key of ['shells', 'claws', 'shadow', 'fish', 'away', 'dim', 'wall', 'return', 'friend', '']) {
+    update(1, 50, key, 4);
+    for (const name of ['Crushed can', 'Lost fishing pole', 'Overturned camp chair'])
+      assert.equal(visible(name), key === 'return', name);
+    assert.equal(visible('Crayfish'), ['claws', 'friend', ''].includes(key));
+    assert.equal(visible('Catfish'), ['shadow', 'fish', 'away', ''].includes(key));
+    assert.equal(visible('Catfish eyes'), ['fish', 'away', ''].includes(key));
+    assert.equal(visible('Story wall'), key === 'wall');
+  }
 });
