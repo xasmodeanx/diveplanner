@@ -246,6 +246,16 @@ test('V30 inlet follows the shoreline while the pullout, cliff and wreck stay fi
   for (let n = min * 100; n <= max * 100; n++) {
     const pool = n / 100;
     const { parking, inlet, bluff, wreck } = geography.landmarks(terrain, Site, pool);
+    const shots = geography.approach(terrain, pool - origin, inlet);
+    const [x, , z] = shots.entry[0];
+    const distance = Math.hypot(x - inlet.x, z - inlet.z);
+    assert.ok(distance >= 14 && distance <= 32);
+    assert.ok(pool - origin - terrain.surface(x, z) >= 5);
+    const [sx, sy, sz] = shots.descent[0];
+    assert.ok(sy - terrain.surface(sx, sz) > 4);
+    assert.deepEqual(shots.back[0], shots.entry[0]);
+    assert.equal(shots.back[1][0], inlet.x);
+    assert.equal(shots.back[1][2], inlet.z);
     assert.ok(Math.abs(terrain.surface(inlet.x, inlet.z) + origin - pool) < 1e-6);
     assert.ok(inlet.z <= last + 0.001);
     last = inlet.z;
@@ -726,7 +736,7 @@ test('JB-G10 surface wakes and shot-specific habitat stay in their own scenes', 
   }
 });
 
-test('JB-G11 camera headings use true north and the same water bands as the original preview', () => {
+test('JB-G11 camera headings use true north and seasonal readings follow the original ranges', () => {
   require('../src/compass.js');
   const { reading } = CoveCompass;
   const north = JuniperGeography.north;
@@ -740,20 +750,23 @@ test('JB-G11 camera headings use true north and the same water bands as the orig
   }
   assert.equal(view(359.9).label, 'N');
   assert.equal(reading({ x: 0.19, z: -0.98 }, north, 0).label, 'NNE');
-  for (const [depth, feet, water] of [
-    [-1, 0, 58],
-    [4.7, 5, 58],
-    [20, 20, 58],
-    [20.1, 20, 58],
-    [20.5, 21, 52],
-    [35, 35, 52],
-    [35.1, 35, 52],
-    [35.5, 36, 48],
-    [52.9, 53, 48],
-  ]) {
-    const r = view(0, depth);
-    assert.deepEqual([r.feet, r.water], [feet, water]);
+  assert.equal(view(0, -1).feet, 0);
+  assert.equal(view(0, 4.7).feet, 5);
+  const profiles = [
+    [42, 41, 40],
+    [56, 48, 45],
+    [76, 62, 54],
+    [60, 52, 47],
+  ];
+  for (const [month, season] of [0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 0].entries()) {
+    const at = (d) => CoveCompass.waterAt(d, month);
+    assert.deepEqual([at(0), at(25), at(45)], profiles[season]);
+    assert.equal(at(-1), at(0));
+    assert.equal(at(90), at(45));
   }
+  assert.equal(CoveCompass.waterAt(5, 6), 73);
+  assert.equal(CoveCompass.waterAt(35, 6), 58);
+  assert.equal(CoveCompass.waterAt(35, 2), 46);
 });
 
 test('JB-G11 marker bearings cross north and respect projection, pitch and actual dialogue bounds', () => {

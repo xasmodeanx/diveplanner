@@ -188,6 +188,11 @@
       'Local divers helped place the pickup. Its position, direction and trailer shape are estimates. Hide it to see the surveyed slope. The road and parking bays follow USGS aerial photos. Only some trails appear. North is true north. We drew the wildlife, light and water clarity for the tour.',
       dest,
     );
+    el(
+      'p',
+      'The compass points where you look. Depth follows the camera. Water temperatures come from the guide’s seasonal ranges for the month you open it.',
+      dest,
+    );
     el('h3', 'Taking it with you', dest);
     el(
       'p',

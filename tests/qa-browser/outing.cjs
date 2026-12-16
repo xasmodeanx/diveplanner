@@ -42,9 +42,11 @@ async function open(
     offline = false,
     hold = false,
     rawFile = false,
+    localDate,
   } = {},
 ) {
   const context = await browser.newContext({
+    ...(localDate ? { timezoneId: 'America/Denver' } : {}),
     javaScriptEnabled: !noJS,
     viewport: phone ? { width: 390, height: 844 } : { width: 1366, height: 850 },
     isMobile: phone,
@@ -53,6 +55,7 @@ async function open(
     offline,
   });
   const p = await context.newPage();
+  if (localDate) await p.clock.setFixedTime(new Date(localDate));
   p.setDefaultTimeout(15000);
   const errors = [];
   p.on('pageerror', (e) => errors.push(e.message));
@@ -2735,7 +2738,7 @@ async function checkPhase(p, i) {
 }
 
 test('JB-G1 G2 G3 adventure, reveal and exact reduced-motion detour on a phone', async (t) => {
-  const p = await open(t, { phone: true });
+  const p = await open(t, { phone: true, localDate: '2027-03-01T02:00:00Z' });
   await p.setViewportSize({ width: 360, height: 700 });
   await dismiss(p);
   await onScreen(p, '#walk');
@@ -2751,10 +2754,12 @@ test('JB-G1 G2 G3 adventure, reveal and exact reduced-motion detour on a phone',
     assert.equal(await p.isVisible('#instruments'), i >= 8 && i <= 30, 'display at ' + i);
     if (i < 21) assert.doesNotMatch(instrument || '', /wreck|pickup|truck/i);
     if (i === 21) assert.match(instrument, /wreck/);
-    if (i === 8) assert.match(instrument, /View ENE, about 0 ft deep, simulated water 58°F/);
-    if (i === 9) assert.match(instrument, /View ENE, about 5 ft deep, simulated water 58°F/);
-    if (i === 12) assert.match(instrument, /View E, about 26 ft deep, simulated water 52°F, East wall/);
-    if (i === 18) assert.match(instrument, /48°F/);
+    if (i === 8) assert.match(instrument, /View SE, about 0 ft deep, water 42°F/);
+    if (i === 9) assert.match(instrument, /View SE, about 5 ft deep, water 42°F/);
+    if (i === 12) assert.match(instrument, /View E, about 26 ft deep, water 41°F, East wall/);
+    if (i === 18) assert.match(instrument, /40°F/);
+    if (i === 29) assert.match(instrument, /View NW, about 0 ft deep, water 42°F, The V/);
+    if (i === 8) assert.doesNotMatch(await p.innerText('#instruments'), /sim/i);
     const line = await p.innerText('#lines');
     if (i < 20) assert.doesNotMatch(line, /truck|trailer|tire|wreck/i);
     if (i === 0) assert.ok(await p.isDisabled('#prev-beat'));
@@ -3428,6 +3433,7 @@ test('JB-G10 the opening holds and the guest carries the light for the entire di
         frame = null;
         document.getElementById(id).click();
         if (!frame) throw new Error('Missing adventure frame');
+        frame.tape = document.getElementById('instruments').ariaLabel;
         results.push(frame);
       };
       tap('advance');
@@ -3442,12 +3448,29 @@ test('JB-G10 the opening holds and the guest carries the light for the entire di
     }
   });
   for (const shot of frames.slice(1, 7)) assert.deepEqual(shot.view, frames[0].view);
+  // Independent of the compass: recover camera forward from its world
+  // matrix and resolve it in the north-up photo's surveyed grid basis.
+  const points = 'N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW'.split(' ');
+  for (const { view: m, tape } of frames.filter((f) => f.tape)) {
+    const east = -m[8] * 0.81795664 + m[10] * 0.00648897;
+    const north = m[8] * 0.00648897 + m[10] * 0.81795664;
+    const cardinal = points[(Math.round((Math.atan2(east, north) * 8) / Math.PI) + 16) % 16];
+    assert.equal(tape.split(',')[0], 'View ' + cardinal);
+  }
+  const entry = frames[9].view;
+  assert.ok(Math.abs(entry[12] + 197) < 0.3 && Math.abs(entry[14] + 66.72) < 0.3);
+  assert.ok(-entry[8] > 0 && -entry[10] > 0);
   for (const shot of frames) assert.equal(shot.light, shot.wet);
   assert.equal(frames.filter((s) => s.light).length, 21);
 });
 
 test('JB-G11 compass stays with the camera offline, through Back, Free Swim, rotation and exit', async (t) => {
-  const p = await open(t, { phone: true, url: '#adventure', offline: !!process.env.PORTABLE });
+  const p = await open(t, {
+    phone: true,
+    url: '#adventure',
+    offline: !!process.env.PORTABLE,
+    localDate: '2027-06-01T07:00:00Z',
+  });
   await p.setViewportSize({ width: 320, height: 568 });
   await dismiss(p);
   await p.waitForSelector('#vista canvas');
@@ -3457,6 +3480,8 @@ test('JB-G11 compass stays with the camera offline, through Back, Free Swim, rot
       for (let i = 0; i < n; i++) document.getElementById('advance').click();
     }, n);
   await jump(9);
+  assert.match(await read(), /water 73°F/);
+  await p.clock.setFixedTime(new Date('2027-12-24T12:00:00Z'));
   const fit = async () => {
     const info = await p.evaluate(() => {
       const c = document.querySelector('#bearings'),
@@ -3489,14 +3514,14 @@ test('JB-G11 compass stays with the camera offline, through Back, Free Swim, rot
   await p.tap('#overview');
   await p.tap('#swim');
   await p.waitForSelector('#instruments');
-  assert.match(await read(), /View ENE, about 5 ft/);
+  assert.match(await read(), /View SE, about 5 ft deep, water 73°F/);
   const picture = () => p.locator('#bearings').screenshot();
   const initial = await picture();
   await p.mouse.move(280, 20);
   await p.mouse.down();
   await p.mouse.move(70, 20);
   await p.mouse.up();
-  await p.waitForFunction(() => document.querySelector('#instruments').ariaLabel.startsWith('View SE,'));
+  await p.waitForFunction(() => document.querySelector('#instruments').ariaLabel.startsWith('View SSW,'));
   assert.notDeepEqual(initial, await picture());
   await p.locator('[data-fin="down"]').press('Enter');
   await p.waitForFunction(() => document.querySelector('#view-depth').textContent === '≈6 ft');
