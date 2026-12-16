@@ -97,3 +97,7 @@ V52 needs Python 3 on PATH and a temporary directory. The intercepted project or
 For Beta 3 run the JB-G checks with PORTABLE supplied. Verify desktop and phone views of both routes. Observe actual animation with motion enabled and exact return in reduced motion. With a guest phone, check the opening, orientation on leaving the adventure, real audio levels and progress without instructions. The feedback download was removed. Keep cancellation and forwarded practice copy checks in V53.
 
 For Beta 3, advance quickly through the shore scenes. Inspect both captured catfish frames for a moving fish in the same close-up and both orbit frames for a changed wreck angle. Check the first glimpse before the whiskers, the hand signals and the quiet view around the truck. Read the text alternative at 320 × 568. Send the current wreck view to a fresh browser and confirm the route does not cover it. A matching camera URL alone cannot establish that.
+
+### JB-G9 character checks
+
+Run the JB-G9 cases with the portable file available. Compare the phone and short landscape captures. At the surface, check the entire thumb clears the waterline. Underwater, confirm the fins alternate while the cylinders stay fixed. Read Wink’s palm against the lake and check the guest’s glove never covers his hand. Step backward from the whiskers and verify the same palm. Repeat with reduced motion and with the image held back, then blocked. Hide the guides and confirm the rock scene names neither buddy. Check the remaining lamp and pointing hand at the wreck.

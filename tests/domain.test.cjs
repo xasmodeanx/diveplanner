@@ -667,3 +667,16 @@ test('JB-G7 public fragments reject extra fields, bounds and legacy edits', () =
   assert.equal(parse('#adventure').adventure, true);
   assert.equal(parse('#view=-44.1,4,50,-90,17,34,4857.83,0,0').values.length, 9);
 });
+
+test('JB-G9 diver sheet is one lossless image without metadata', () => {
+  const art = fs.readFileSync(path.join(__dirname, '../assets/divers.webp'));
+  assert.equal(art.toString('ascii', 0, 4), 'RIFF');
+  assert.equal(art.toString('ascii', 8, 16), 'WEBPVP8L');
+  const size = art.readUInt32LE(16);
+  assert.equal(20 + size + (size % 2), art.length);
+  assert.equal(art.readUInt32LE(4) + 8, art.length);
+  assert.equal(art[20], 47);
+  const bits = art.readUInt32LE(21);
+  assert.equal((bits & 16383) + 1, 1280);
+  assert.equal(((bits >>> 14) & 16383) + 1, 860);
+});

@@ -17,7 +17,7 @@ FILES = (
         "outing", "scene", "scenery", "session", "shore", "site", "terrain",
         "worksheet", "wreck",
     )),
-    "assets/buddies.webp", "assets/bubbles.webp", "assets/field.svg",
+    "assets/divers.webp", "assets/buddies.webp", "assets/bubbles.webp", "assets/field.svg",
     "assets/flag.svg", "assets/lake.svg",
     "vendor/qrcode.js", "vendor/qrcode-LICENSE.txt", "vendor/OrbitControls.js", "vendor/icons.js", "vendor/three.min.js",
     "vendor/three-LICENSE.txt", "vendor/lucide-LICENSE.txt",

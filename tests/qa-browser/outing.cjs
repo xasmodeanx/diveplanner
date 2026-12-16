@@ -2996,3 +2996,130 @@ test('JB-G9 text adventure keeps the reveal in order and the exit in reach', asy
   }
   assert.ok(await p.isHidden('#cinema'));
 });
+
+test('JB-G9 the guest follows moving fins, returns OK and sees a held Stop', async (t) => {
+  const p = await open(t, { phone: true, url: '#adventure' });
+  await p.setViewportSize({ width: 320, height: 568 });
+  await dismiss(p);
+  await p.waitForSelector('#vista canvas');
+  await p.waitForFunction(() => CoveCels.ready);
+  const jump = async (steps) =>
+    p.evaluate((n) => {
+      for (let i = 0; i < Math.abs(n); i++) document.querySelector(n > 0 ? '#advance' : '#prev-beat').click();
+    }, steps);
+  // Inspect just the story overlay. The lake, sound button and portrait cannot pass this test.
+  const count = () =>
+    p.evaluate(() => {
+      const c = document.querySelector('#foreground'),
+        ctx = c.getContext('2d');
+      const bytes = ctx.getImageData(0, 0, c.width, c.height).data;
+      const counts = { red: 0, green: 0, blue: 0 };
+      for (let j = 0; j < bytes.length; j += 4) {
+        if (bytes[j] > 194 && bytes[j + 1] < 90 && bytes[j + 2] < 96) counts.red++;
+        if (bytes[j] < 110 && bytes[j + 1] > 195 && bytes[j + 2] < 85) counts.green++;
+        if (bytes[j] < 120 && bytes[j + 1] > 160 && bytes[j + 2] > 230) counts.blue++;
+      }
+      return counts;
+    });
+  let pixels = await count();
+  assert.ok(pixels.green > 80 && pixels.red > 20);
+  await p.snap('new-crew');
+  await jump(8);
+  await p.snap('down');
+  await jump(1);
+  await p.emulateMedia({ reducedMotion: 'no-preference' });
+  const fins = await count();
+  assert.ok(fins.red > 130);
+  // A kick can move both fins while the total area of red stays constant.
+  await p.waitForFunction(() => {
+    const c = document.querySelector('#foreground');
+    const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+    const red = [];
+    for (let i = 0; i < d.length; i += 4) if (d[i] > 194 && d[i + 1] < 90 && d[i + 2] < 96) red.push(i);
+    if (!window.firstFinPixels) window.firstFinPixels = new Set(red);
+    return red.filter((i) => !window.firstFinPixels.has(i)).length > 70;
+  });
+  await p.emulateMedia({ reducedMotion: 'reduce' });
+  await jump(1);
+  const before = await count();
+  await jump(1);
+  assert.ok((await count()).blue > before.blue + 5, 'added guest computer');
+  await p.snap('return-ok');
+  await jump(4);
+  assert.match(await p.innerText('#speech'), /^Stop\./);
+  assert.match(await p.textContent('#visual-cue'), /open palm/);
+  const frame = () => p.locator('#foreground').evaluate((c) => c.toDataURL());
+  const held = await frame();
+  assert.ok((await count()).red > 50);
+  await p.snap('stop');
+  await jump(1);
+  assert.equal((await count()).red, 0);
+  await jump(-1);
+  assert.equal(await frame(), held);
+  await p.setViewportSize({ width: 568, height: 320 });
+  await p.waitForFunction(() => document.querySelector('#foreground').width === 568);
+  await onScreen(p, '#advance');
+  await p.snap('stop-landscape');
+  await p.tap('#exit-beat');
+  assert.ok(await p.isHidden('#cinema'));
+});
+for (const delayed of [true, false])
+  test('JB-G9 Stop with ' + (delayed ? 'late' : 'missing') + ' diver art', async (t) => {
+    const image = 'assets/divers.webp';
+    const p = await open(t, {
+      phone: true,
+      url: '#adventure',
+      ...(delayed ? { hold: image } : { missing: image }),
+    });
+    await dismiss(p);
+    await p.waitForSelector('#vista canvas');
+    await p.evaluate(() => {
+      for (let i = 0; i < 15; i++) document.querySelector('#advance').click();
+    });
+    assert.ok(await p.isHidden('#face'));
+    assert.match(await p.innerText('#speech'), /open palm.*Stop\./);
+    if (delayed) {
+      p.release();
+      await p.waitForSelector('#face');
+      await p.waitForFunction(() => {
+        const c = document.querySelector('#foreground');
+        return c
+          .getContext('2d')
+          .getImageData(0, 0, c.width, c.height)
+          .data.some((v, i, d) => i % 4 === 0 && v > 194 && d[i + 1] < 90);
+      });
+      assert.equal(await p.innerText('#speech'), 'Stop. See that shadow between the rocks?');
+    }
+    await p.tap('#advance');
+    assert.match(await p.innerText('#speech'), /whiskers/);
+  });
+
+test('JB-G9 hiding the guides keeps the guest’s light and removes buddy cues', async (t) => {
+  const p = await open(t, { phone: true, offline: !!process.env.PORTABLE });
+  await dismiss(p);
+  await menu(p, '#settings .storyteller-switch');
+  await p.tap('#walk');
+  await p.waitForSelector('#vista canvas');
+  const visit = async (text) =>
+    p.evaluate((phrase) => {
+      for (let i = 0; i < 24; i++) {
+        if (document.querySelector('#speech').textContent.includes(phrase)) return true;
+        document.querySelector('#advance').click();
+      }
+      return false;
+    }, text);
+  assert.ok(await visit('two stones'));
+  assert.ok(await p.isHidden('#face'));
+  assert.doesNotMatch(await p.textContent('#lines'), /Wink|Bubbles|open palm/);
+  await p.snap('plain-shadow');
+  assert.ok(await visit('edge of your light'));
+  await p.snap('plain-beam');
+  assert.ok(
+    await p.locator('#foreground').evaluate((c) => {
+      const pixels = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+      return pixels.some(
+        (r, i, d) => i % 4 === 0 && r > 225 && d[i + 1] > 165 && d[i + 2] < 50 && d[i + 3] === 255,
+      );
+    }),
+  );
+});

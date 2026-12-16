@@ -32,3 +32,9 @@ An instructor can share the site, the adventure or one public view. A guest choo
 - Travel between shots is cinematic. Close-ups, visibility, wildlife, equipment and positions are illustrative. The opening overlooks the point, with visitors waving from shore. [Colorado park rules](https://cpw.state.co.us/sites/default/files/dam/vi2pyt8gw3/ch_p1_as-approved-sept-2026.pdf#page=6) prohibit cliff jumping at Lake Pueblo.
 - The free camera stays inside a bounded underwater part of the model and above sampled terrain. It avoids a conservative box around the wreck. Small props and individual rocks have no collision model. Check clearance visually. Free movement is independent of the illustrative route and of the visitor’s real position.
 - Audio is synthesized locally. Only consent and gain preferences persist in local storage. Source cues may be skipped. Device output volume remains under the visitor’s control.
+
+### Buddy signals
+
+Wink faces the guest for a check-in. Choosing **I’m OK** brings the guest’s black glove into view. At the rocks Wink holds an open palm. The camera stays put until **Look closer**. The next shot gives the shadow whiskers. The rest of the story uses the same stops and bookmarks.
+
+The foreground and small portraits use one lossless image. Each cell in `assets/divers.webp` is 160 × 172 pixels. The first two rows contain the buddies’ greeting and signals. The third contains first-person hands and underwater poses. The last two contain eight swim frames each. Keep each tank fixed relative to its wearer. The map uses its own swimming illustration. Text descriptions carry the action if the image is unavailable. The hidden-guide option keeps the guest’s light and pointing hand.

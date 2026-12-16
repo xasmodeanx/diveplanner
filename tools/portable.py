@@ -26,9 +26,9 @@ def script(name):
 
 page = read("index.html")
 styles = read("style.css")
-portrait = "assets/buddies.webp"
-assert page.count(portrait) == 1
-page = page.replace(portrait, "data:image/webp;base64," +
+for portrait in ("assets/buddies.webp", "assets/divers.webp"):
+    assert page.count(portrait) == 1
+    page = page.replace(portrait, "data:image/webp;base64," +
                     b64encode((root / portrait).read_bytes()).decode("ascii"))
 for name, kind in (("assets/field.svg", "svg+xml"), ("assets/bubbles.webp", "webp")):
     assert styles.count(name) == 1
