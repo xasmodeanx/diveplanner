@@ -2766,7 +2766,15 @@ test('JB-G7 public entry links, cancellation and free movement', async (t) => {
   await p.keyboard.up('w');
   assert.ok((await changedPixels(p, first, await view.screenshot())) > 1000);
   await p.click('#wet');
+  // The two controls change hover colour. Compare only water above the deck.
+  const frame = await view.boundingBox();
+  const deck = await p.locator('#deck').boundingBox();
+  const water = () => p.screenshot({ clip: { ...frame, height: deck.y - frame.y } });
+  const unlit = await water();
   await p.click('#lamp');
+  assert.ok((await changedPixels(p, unlit, await water())) > 1000);
+  await p.click('#lamp');
+  assert.equal(await changedPixels(p, unlit, await water()), 0);
   await p.click('#leave-swim');
   await menu(p, '#send-view');
   const input = p.locator('#content input');
@@ -2921,6 +2929,101 @@ test('JB-G9 quiet start, playback and exit in landscape', async (t) => {
   await p.tap('#exit-beat');
   await p.waitForTimeout(500);
   assert.ok(await p.evaluate(() => gains[0].gain.value < 0.001));
+});
+
+test('JB-G9 shore loops stop underwater while individual cues and the return still play', async (t) => {
+  const p = await open(t, { phone: true, url: '#adventure', offline: !!process.env.PORTABLE });
+  await dismiss(p);
+  await p.waitForSelector('#cinema[open]');
+  // Observe actual Web Audio nodes, including the scheduled end of the shore fade.
+  await p.evaluate(() => {
+    window.sources = [];
+    const start = AudioBufferSourceNode.prototype.start;
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      sources.push(this);
+      this.onended = () => {
+        this.ended = true;
+      };
+      return start.apply(this, args);
+    };
+  });
+  await p.tap('#audio-toggle');
+  const loops = () => p.evaluate(() => sources.filter((s) => s.loop).length);
+  await p.waitForFunction(() => sources.some((s) => s.loop));
+  const advance = async (steps) =>
+    p.evaluate((n) => {
+      for (let i = 0; i < Math.abs(n); i++) document.querySelector(n < 0 ? '#prev-beat' : '#advance').click();
+    }, steps);
+  await advance(8);
+  await p.waitForFunction(() => sources.filter((s) => s.loop).length >= 4);
+  const shore = await loops();
+  await advance(1);
+  await p.waitForFunction(() => sources.some((s) => !s.loop));
+  await p.waitForFunction(() => sources.slice(0, 4).every((s) => s.ended));
+  assert.equal(await loops(), shore);
+  await advance(1);
+  await p.tap('#audio-toggle');
+  await p.tap('#audio-toggle');
+  await advance(1);
+  await p.waitForFunction(() =>
+    sources.some(
+      (s) => !s.loop && s.buffer.duration < 1 && s.buffer.getChannelData(0).some((v) => Math.abs(v) > 0.001),
+    ),
+  );
+  await advance(-2);
+  await p.waitForFunction(() => sources.filter((s) => !s.loop).length >= 3);
+  await advance(19);
+  await p.waitForFunction(() => sources.filter((s) => !s.loop).length >= 4);
+  assert.equal(await loops(), shore, 'no repeating sound on the dive, even after mute or replay');
+  await advance(1);
+  await p.waitForFunction((n) => sources.filter((s) => s.loop).length > n, shore);
+  await p.tap('#exit-beat');
+  await p.waitForFunction(() => sources.every((s) => s.ended));
+});
+
+test('JB-G9 cylinders stay fixed and both white stripes keep their direction through the kick', async (t) => {
+  const p = await open(t, { phone: true });
+  await p.waitForFunction(() => CoveCels.ready);
+  const result = await p.evaluate(() => {
+    const sheet = document.querySelector('#diver-cels');
+    const c = document.createElement('canvas');
+    c.width = 128;
+    c.height = 172;
+    const ctx = c.getContext('2d', { willReadFrequently: true });
+    const frames = [];
+    for (const wink of [false, true]) {
+      let top;
+      for (let col = 0; col < 8; col++) {
+        ctx.clearRect(0, 0, 128, 172);
+        ctx.drawImage(sheet, ...CoveCels.swim(wink, col), 0, 0, 128, 172);
+        const tank = ctx.getImageData(0, 0, 128, 70).data;
+        top ??= tank;
+        const fins = [[], []];
+        if (wink) {
+          const d = ctx.getImageData(0, 105, 128, 67).data;
+          for (let i = 0; i < d.length; i += 4) {
+            if (d[i + 3] && Math.min(d[i], d[i + 1], d[i + 2]) > 210) {
+              const x = (i / 4) % 128;
+              fins[Number(x >= 64)].push([x, Math.floor(i / 512)]);
+            }
+          }
+        }
+        // On either blade, the bright stripes rise to the right in screen coordinates.
+        const stripes =
+          !wink ||
+          fins.every((points) => {
+            const mean = points.reduce((v, [x]) => v + x, 0) / points.length;
+            return points.length > 100 && points.reduce((v, [x, y]) => v + (x - mean) * y, 0) < 0;
+          });
+        frames.push({ wink, col, fixed: tank.every((v, i) => v === top[i]), stripes });
+      }
+    }
+    return frames;
+  });
+  assert.deepEqual(
+    result.filter((f) => !f.fixed || !f.stripes),
+    [],
+  );
 });
 
 test('JB-G9 rendered catfish movement and wreck orbit without foreground effects', async (t) => {
@@ -3160,6 +3263,38 @@ test('JB-G9 hiding the guides keeps the guest’s light and removes buddy cues',
   await p.snap('plain-shadow');
   assert.ok(await visit('edge of your light'));
   await p.snap('plain-beam');
+  // Between the wheel and the glove, the shaft should stand out from the
+  // adjacent water on multiple rows. A bright spot on the wheel alone fails.
+  const frame = await p.locator('#vista canvas').screenshot();
+  const rows = await p.evaluate(async (png) => {
+    const image = new Image();
+    image.src = 'data:image/png;base64,' + png;
+    await image.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = image.width;
+    canvas.height = image.height;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(image, 0, 0);
+    let bright = 0;
+    for (let j = 0; j < 10; j++) {
+      const y = Math.round(image.height * (0.465 + j * 0.009));
+      const row = ctx.getImageData(0, y, image.width, 1).data;
+      // Average the green channel over a narrow strip to reject individual motes.
+      const sample = (x) => {
+        let sum = 0;
+        for (let k = -4; k <= 4; k++) sum += row[(x + k) * 4 + 1];
+        return sum / 9;
+      };
+      for (let x = Math.round(image.width * 0.31); x < image.width * 0.6; x += 3) {
+        if (sample(x) > Math.max(sample(x - 58), sample(x + 58)) + 25) {
+          bright++;
+          break;
+        }
+      }
+    }
+    return bright;
+  }, frame.toString('base64'));
+  assert.ok(rows >= 6, 'Visible torch shaft in ' + rows + ' of 10 rows');
   assert.ok(
     await p.locator('#foreground').evaluate((c) => {
       const pixels = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;

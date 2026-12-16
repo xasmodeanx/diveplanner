@@ -31,20 +31,21 @@ An instructor can share the site, the adventure or one public view. A guest choo
 - The story selects named shots and optional audio cues. The lens receives local coordinates, the pool elevation and motion preference. It returns a bookmark and a map focus. An elevation change recomputes the shot. The renderer is lent to one dialog at a time. Exit restores clear inspection. The field book, rehearsal cursor and drafts never receive a story depth.
 - Travel between shots is cinematic. Close-ups, visibility, wildlife, equipment and positions are illustrative. The opening overlooks the point, with visitors waving from shore. [Colorado park rules](https://cpw.state.co.us/sites/default/files/dam/vi2pyt8gw3/ch_p1_as-approved-sept-2026.pdf#page=6) prohibit cliff jumping at Lake Pueblo.
 - The free camera stays inside a bounded underwater part of the model and above sampled terrain. It avoids a conservative box around the wreck. Small props and individual rocks have no collision model. Check clearance visually. Free movement is independent of the illustrative route and of the visitor’s real position.
-- Audio is synthesized locally. Only consent and gain preferences persist in local storage. Source cues may be skipped. Device output volume remains under the visitor’s control.
+- The torch follows the guest’s glove during the reveal. The camera projects its lens into the scene, then the wreck, bottom and suspended particles use the same aim. Depth-tested slices draw the shaft. The guest holds the torch offscreen in later shots and free swim. Brightness and falloff are artistic choices. They do not predict visibility or torch range.
+- Audio is synthesized locally. Shore music and waves fade at submersion. Underwater, individual cues play once and leave quiet between them. The loops resume at the surface. Only consent and gain preferences persist in local storage. Source cues may be skipped. Device output volume remains under the visitor’s control.
 
 ### Buddy signals
 
 Wink faces the guest for a check-in. Choosing **I’m OK** brings the guest’s black glove into view. At the rocks Wink holds an open palm. The camera stays put until **Look closer**. The next shot gives the shadow whiskers. The rest of the story uses the same stops and bookmarks.
 
-The foreground and dialogue portraits share the lossless 1536 × 1120 sheet in `assets/divers.webp`. The rectangles in `src/pixels.js` use source pixels. Scale each frame uniformly. Leave open water between Wink’s fins and the guest’s fingertips on short screens.
+The foreground and dialogue portraits share the lossless 1024 × 944 sheet in `assets/divers.webp`. The rectangles in `src/pixels.js` use source pixels. Scale each frame uniformly. Leave open water between Wink’s fins and the guest’s fingertips on short screens.
 
 | Pose | First pixel (x, y) | Frame size | Layout |
 | --- | --- | --- | --- |
 | Greeting | 0, 0 | 128 × 172 | Four frames each for Bubbles and Wink, one row each |
-| Descent at the surface | 512, 0 | 256 × 256 | Bubbles, Wink |
-| Wink in profile | 0, 352 | 384 × 256 | OK, Stop |
-| Guest’s right glove | 768, 352 | 256 × 256 | OK, pointing, torch |
-| Following the buddies | 0, 608 | 192 × 256 | Eight frames each for Bubbles and Wink, one row each |
+| Descent at the surface | 512, 0 | 136 × 172 | Bubbles signals down. Wink uses the first greeting frame. |
+| Wink in profile | 512, 172 | 256 × 152 | OK, Stop |
+| Guest’s right glove | 0, 344 | 256 × 256 | OK, pointing, torch |
+| Following the buddies | 0, 600 | 128 × 172 | Eight frames each for Bubbles and Wink, one row each |
 
-Keep the tanks and hoses fixed through the kick. The first greeting row also supplies `assets/bubbles.webp` for the welcome and Explore screens. The map uses its own swimming illustration. Text descriptions carry the action if the image is unavailable. The hidden-guide option keeps the guest’s light and pointing hand.
+Keep the tanks and hoses fixed through the kick. Lift each knee and tilt the attached blade independently. Mirroring a finished leg reverses the markings on Wink’s fins. The first greeting row also supplies `assets/bubbles.webp` for the welcome and Explore screens. The map uses its own swimming illustration. Text descriptions carry the action if the image is unavailable. The hidden-guide option keeps the guest’s light and pointing hand.

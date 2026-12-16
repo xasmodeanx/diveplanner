@@ -677,6 +677,6 @@ test('JB-G9 diver sheet is one lossless image without metadata', () => {
   assert.equal(art.readUInt32LE(4) + 8, art.length);
   assert.equal(art[20], 47);
   const bits = art.readUInt32LE(21);
-  assert.equal((bits & 16383) + 1, 1536);
-  assert.equal(((bits >>> 14) & 16383) + 1, 1120);
+  assert.equal((bits & 16383) + 1, 1024);
+  assert.equal(((bits >>> 14) & 16383) + 1, 944);
 });

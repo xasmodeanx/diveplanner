@@ -103,3 +103,9 @@ For Beta 3, advance quickly through the shore scenes. Inspect both captured catf
 Run the JB-G9 cases with the portable file available. Compare the phone and short landscape captures. At the surface, check the entire thumb clears the waterline. Underwater, confirm the fins alternate while the cylinders stay fixed. Read Wink’s palm against the lake and check the guest’s glove never covers his hand. Step backward from the whiskers and verify the same palm. Repeat with reduced motion and with the image held back, then blocked. Hide the guides and confirm the rock scene names neither buddy. Check the remaining lamp and pointing hand at the wreck.
 
 Compare V39’s welcome and Explore poses with Bubbles in the opening scene. Check the neon gloves, silver regulator and hood. At 320 × 568 and 568 × 320, look for open water between the guest’s fingers and Wink’s fins. The thumb and index finger form a clear ring. The sleeve reaches the dialogue panel. Check that the computer stays on the same wrist when the guest holds a light and points to the tire.
+
+Follow both divers for a full kick. Check that the markings on both red blades rise to the right throughout, the tanks stay still and both heel pockets stay attached. Inspect the down signal above the water, then compare the OK and Stop hands on the smallest landscape screen.
+
+With sound enabled, wait through two former breathing cycles (nine seconds) at the wall. Expect quiet there, short cues at entry, OK and the light, then music and waves at the surface. Check Back, mute, re-enable and Exit. A muted browser alone cannot confirm this change.
+
+Check the light in portrait and landscape. At the first glint, follow the beam from the glove to the wheel. In free swim, switch the light on and off without moving. The dark view should return. The phone test samples the shaft between the glove and wreck independently of the illustrated hand.
