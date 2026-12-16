@@ -102,6 +102,8 @@ For Beta 3, advance quickly through the shore scenes. Inspect both captured catf
 
 ### JB-G9 character checks
 
+At 320 × 568 and 568 × 320, follow Adventure with reduced motion. Compare the unchanged greeting, Bubbles’ OK and down, Wink’s two check-ins and Stop, the guest’s OK and pointing hand, then both raised thumbs. Check the dialogue portraits, cuff outline, open OK rings and thumb direction. Compare the separate Explore greeting to the first four frames of the adventure sheet. Repeat from the offline download. Check V17, V44 and V52 alongside JB-G9.
+
 Run the JB-G9 cases with the portable file available. Compare the phone and short landscape captures. At the surface, check the entire thumb clears the waterline. Underwater, confirm the fins alternate while the cylinders stay fixed. Read Wink’s palm against the lake and check the guest’s glove never covers his hand. Step backward from the whiskers and verify the same palm. Repeat with reduced motion and with the image held back, then blocked. Hide the guides and confirm the rock scene names neither buddy. Check the remaining lamp and pointing hand at the wreck.
 
 Compare V39’s welcome and Explore poses with Bubbles in the opening scene. Check the neon gloves, silver regulator and hood. At 320 × 568 and 568 × 320, look for open water between the guest’s fingers and Wink’s fins. The thumb and index finger form a clear ring. The sleeve reaches the dialogue panel. Check that the computer stays on the same wrist when the guest holds a light and points to the tire.

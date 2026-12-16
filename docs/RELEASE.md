@@ -41,3 +41,9 @@ Use the standalone public test repository at the /diveplanner-beta/ project path
 For a beta rollback, prepare a new commit using the last verified beta tree, preserving the beta history. Compare the entire package and its offline document to that tree. Check the live beta tip before publishing, then verify the hosted files. Recheck the original site independently. Leave the production repository and Pages settings alone.
 
 Check the complete URL from a message on a fresh browser. Check the same outing in guest and Pro views, the cove map and the standalone guide. The package must include the atlas module and exclude handoff notes and test material.
+
+### Returning browsers
+
+For each changed file, update the request URL and any referring resource back to the entry page. Beta 5.2 uses a version query for the stylesheet, greeting, diver sheet, UI script and offline download. The portable builder consumes the suffix when embedding local files. A future change to a different resource needs its own cache check.
+
+Visit the previous beta before publishing. Keep the tab and its cache. After publishing, reload normally and confirm the new label, changed response hashes, usable map and downloaded edition. Compare the download with the staged file and open it offline. Repeat from a fresh tab. If the old entry page persists, record that result before trying a hard reload. Verify the original production page separately.

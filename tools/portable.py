@@ -27,19 +27,22 @@ def script(name):
 page = read("index.html")
 styles = read("style.css")
 for portrait in ("assets/buddies.webp", "assets/divers.webp"):
-    assert page.count(portrait) == 1
-    page = page.replace(portrait, "data:image/webp;base64," +
-                    b64encode((root / portrait).read_bytes()).decode("ascii"))
+    # Cache versions belong to the hosted URL only, never to the embedded bytes.
+    encoded = b64encode((root / portrait).read_bytes()).decode("ascii")
+    pattern = re.escape(portrait) + r'(?:\?v=[0-9.]+)?(?=")'
+    page, count = re.subn(pattern, "data:image/webp;base64," + encoded, page)
+    assert count == 1
 for name, kind in (("assets/field.svg", "svg+xml"), ("assets/bubbles.webp", "webp")):
-    assert styles.count(name) == 1
     encoded = b64encode((root / name).read_bytes()).decode("ascii")
-    styles = styles.replace(name, f"data:image/{kind};base64,{encoded}")
+    pattern = re.escape(name) + r"(?:\?v=[0-9.]+)?(?=['\"])"
+    styles, count = re.subn(pattern, f"data:image/{kind};base64,{encoded}", styles)
+    assert count == 1
 for name in ("assets/lake.svg", "assets/flag.svg"):
     page = page.replace(name, "data:image/svg+xml;base64," +
                         b64encode((root / name).read_bytes()).decode("ascii"))
-page = re.sub(r'<link rel="stylesheet" href="style.css"\s*/?>',
+page = re.sub(r'<link rel="stylesheet" href="style\.css(?:\?v=[0-9.]+)?"\s*/?>',
               lambda _: "<style>" + styles + "</style>", page)
-page = re.sub(r'<script src="((?:vendor|src)/[a-z.]+)"></script>',
+page = re.sub(r'<script src="((?:vendor|src)/[a-z.]+)(?:\?v=[0-9.]+)?"></script>',
               lambda m: script(m[1]), page)
 notes = "".join(escape(read("vendor/" + key + "-LICENSE.txt"))
                 for key in ("lucide", "three", "qrcode"))
@@ -53,7 +56,7 @@ marker = "<script>\n" + read("src/app.js")
 assert marker in page
 page = page.replace(marker, extra + marker, 1).replace(
     "</body>", "<template>" + notes + "</template>\n</body>")
-assert '<script src=' not in page and 'href="style.css"' not in page
+assert '<script src=' not in page and 'href="style.css' not in page
 with dest.open("x", encoding="utf-8") as handle:
     handle.write(page)
 print(dest)

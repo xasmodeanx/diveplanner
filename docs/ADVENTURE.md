@@ -63,3 +63,9 @@ The map's north arrow alone cannot show where a landmark lies in a tilted view. 
 The flag marks the V, the peaked outline marks the cliff and the steps mark the East wall. Boulders mark the rock garden. The pickup appears only from its reveal or during Free Swim. These are bearings to five cove landmarks. Water and terrain can hide a landmark. Each anchor must project inside the offset camera frame, clear the dialogue and fit on the heading scale. At a steep pitch the scale can exclude a point almost directly below. Where symbols would overlap, the pickup takes priority, then the V, rocks, wall and cliff.
 
 The surface camera starts inside the V. Follow the line from the current head of the inlet toward the bend in quarter-foot steps until the bed is five feet below the selected waterline. The eye is above the surface, so depth reads zero. The first underwater shot continues in that direction. The return looks back into the V. At the reference level the outward view is southeast and the return northwest. These are camera angles in the illustration.
+
+### Glove artwork · Beta 5.2
+
+Draw at high resolution to check finger proportions and wrist angle. Review again on the native pixel grid. Reduction alone thinned the outline, especially on Bubbles’ gloves. Match the sleeve edge while keeping the OK opening clear. Bubbles uses the stronger edge on all three signals. Wink uses it on OK and Stop. His raised thumb and the guest’s two gestures keep their finer edges. Preserve both OK greeting frames in the separate 512 × 172 strip. The torch, pockets, faces, equipment and animation timing stay fixed.
+
+The JB-G9 and V44 file digests protect reviewed artwork. Before changing either digest, compare the decoded pixels outside the intended edits and review the actual scenes at phone size. A matching digest by itself says nothing about signal recognition.

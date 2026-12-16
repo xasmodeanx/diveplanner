@@ -207,3 +207,7 @@ Work through the entire workflow before releasing operational guidance. Restore 
 - [ ] Send one test link to a second phone. Can a guest find the meeting, distinguish the example and tell where to look for changes? Check both pockets in motion during the descent and Free Swim.
 - [ ] Ask a guest to surface, find the V, turn back and use the map to describe their view. Compare the two shorelines and ask which level is showing.
 - [ ] Rehearse different personal and group objectives. Verify that a guide can tell an example from an agreed route. Retain the field and operational reviews before release.
+
+## Beta 5.2 · Phone signal check
+
+During the next guest trial, ask what Wink is doing at the rocks and what both divers are asking on ascent. Compare portrait and short landscape before considering closer framing. Keep the eight hand poses and equipment consistent across foreground, dialogue, Explore and offline views. See [JB-G9](docs/ADVENTURE.md#buddy-signals).

@@ -2504,9 +2504,9 @@ test('V52 isolated Pages project path, holding page and return', async (t) => {
   assert.match(await reopen.innerText('#arrival'), /Bay A/);
   await dismiss(reopen);
   await menu(reopen, '#help');
-  assert.equal(await reopen.getAttribute('#offline-guide', 'download'), 'Juniper-Breaks-Beta-5.1.html');
+  assert.equal(await reopen.getAttribute('#offline-guide', 'download'), 'Juniper-Breaks-Beta-5.2.html');
   const offline = await reopen.locator('#offline-guide').evaluate((a) => a.href);
-  assert.equal(offline, prefix + 'offline.html');
+  assert.equal(offline, prefix + 'offline.html?v=5.2');
   await reopen.close();
   await p.click('#close');
   const existing = p;

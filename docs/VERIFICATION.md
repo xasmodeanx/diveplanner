@@ -203,3 +203,9 @@ Exercise JB-G13–15 in the [browser runbook](../tests/qa-browser/README.md). Ke
 Use the [acceptance plan](../tests/qa-browser/one-link/QA_PLAN.md) with synthetic contacts. V54–58 cover JB-054–058. Keep one-tap access, compatibility of sent links, deliberate disclosure, source separation, recovery from interrupted writes and equipment continuity permanent. Treat exact labels, checksum format and pixel coordinates as implementation choices. The issue clock, invite comparison prompt and cancellation composer are historical at 21bbb15. Continue testing read-only notices with original fixtures.
 
 The old kick sheet left both pockets out of every intermediate pose. The upper-body and fin tests missed that band. Render the assembled frame before measuring each thigh. The regression must fail for frames 2, 4, 6 and 8 with the previous renderer. Physical phone motion, real clipboard permissions, MySSI recognition and operational review remain separate checks.
+
+## Beta 5.2 · Hand signals
+
+JB-G9 and V44 cover the adventure sheet and greeting. Earlier tests could detect a missing pose or glove color but missed changes to anatomy and line weight. Keep both approval checks and the [visual replay](../tests/qa-browser/README.md#jb-g9-character-checks). Evaluate the distant Stop and ascent on real phones. A successful render leaves human recognition open.
+
+V17 and V52 cover local assets, packaging and offline access. The move to 5.1 showed that a fresh page could request cached scripts from a prior build and lose interactive controls. Check returning browsers as well as clean installs during [release rehearsal](RELEASE.md). Old open tabs and saved copies can keep their earlier edition.

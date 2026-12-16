@@ -162,7 +162,7 @@ test('V17 static assets and scripts are local and parse independently', () => {
   const html = read('index.html');
   for (const [, file] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (file.startsWith('#')) assert.ok(html.includes(' id="' + file.slice(1) + '"'));
-    else if (!file.startsWith('https:')) assert.ok(read(file));
+    else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=\d+\.\d+$/, '')));
   }
   for (const file of [
     'src/app.js',
@@ -487,7 +487,7 @@ test('V44 the buddy illustration and approved greeting stay identical and both f
       .update(fs.readFileSync(path.join(__dirname, '../assets/' + name + '.webp')))
       .digest('hex');
   assert.equal(hash('buddies'), 'dd7d38cb4770c6167b513cab435e0963ecb0b1d6865feb0bbf47183dace0cb3c');
-  assert.equal(hash('bubbles'), '9530cf05d93449651367504419b0f335bded90008da61f354128a65a1012bee5');
+  assert.equal(hash('bubbles'), '14b2ba5d3eb00cd52c6b1f522beef4cbed802682cc9f6bf2ae9281117bd329db');
   const T = require('../vendor/three.min.js');
   require('../src/crew.js');
   const crew = createSwimPair(T);
@@ -687,6 +687,9 @@ test('JB-G7 public fragments reject extra fields, bounds and legacy edits', () =
 
 test('JB-G9 diver sheet is one lossless image without metadata', () => {
   const art = fs.readFileSync(path.join(__dirname, '../assets/divers.webp'));
+  // Recheck every pose and the separate greeting before accepting new sheet bytes.
+  const digest = require('node:crypto').createHash('sha256').update(art).digest('hex');
+  assert.equal(digest, '89226c12ac02f50031d85dcf35c81b0dc04f78f4f653220a3f9fcc0086fade5d');
   assert.equal(art.toString('ascii', 0, 4), 'RIFF');
   assert.equal(art.toString('ascii', 8, 16), 'WEBPVP8L');
   const size = art.readUInt32LE(16);
@@ -854,4 +857,14 @@ test('JB-054 JB-055 accept old links, reject damaged copies, omit workflow and p
     assert.throws(() => O.decode(invalid));
   assert.throws(() => O.encode({ ...e, date: '' }));
   assert.throws(() => O.encode({ ...e, message: e.message + 'x' }));
+});
+test('V17 changed beta resources carry the displayed edition through the offline download', () => {
+  const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+  const html = read('index.html');
+  const edition = html.match(/id="edition-label">Beta (\d+\.\d+)</)[1];
+  for (const file of ['style.css', 'assets/divers.webp', 'src/app.js'])
+    assert.ok(html.includes('"' + file + '?v=' + edition + '"'), file);
+  assert.ok(read('style.css').includes("'assets/bubbles.webp?v=" + edition + "'"));
+  assert.ok(read('src/app.js').includes("'offline.html?v=" + edition + "'"));
+  assert.ok(html.includes('download="Juniper-Breaks-Beta-' + edition + '.html"'));
 });

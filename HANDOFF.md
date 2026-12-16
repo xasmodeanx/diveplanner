@@ -1,11 +1,9 @@
-# Juniper Breaks · Beta 5.1
+# Juniper Breaks · Beta 5.2
 
 Working branch `feature/juniper-breaks-review` in `xasmodeanx/diveplanner`.
 
-Guests open a single message link. Guides use Settings → Pro to preview and copy it. A link keeps the details it was sent with, so guides communicate changes and cancellations in their own messages. Anyone with the link can read, change or forward its contents. Keep contact sharing optional and personal worksheets separate.
+The adventure and dialogue share eight revised hand gestures. The separate Bubbles greeting matches the first four frames. Preserve the signals, equipment, framing and timing. See [art direction](docs/ADVENTURE.md#glove-artwork--beta-52) and [character checks](tests/qa-browser/README.md#jb-g9-character-checks). The offline builder embeds the same artwork. Version changed resource URLs for returning browsers.
 
-An ordinary visit shows the original public example. A damaged link opens that example with a notice. Older invitations and cancellation notices remain readable. Bubbles now keeps both thigh pockets through every frame of the swim cycle.
+The local candidate passed the domain suite and targeted Chromium checks. Nine portrait captures matched the offline guide. Check [release and rollback](docs/RELEASE.md) before publishing the separate test site. Keep production separate.
 
-Use the [browser runbook](tests/qa-browser/README.md) and [focused checks](tests/qa-browser/one-link/QA_PLAN.md). The local candidate passed 35 domain checks and 113 Chromium checks, including two groups rerun separately after timeouts. Firefox exercised the text fallback. Its 3D path remains open. See [verification](docs/VERIFICATION.md) for the permanent protections.
-
-Next, try the [shore exercise](docs/shore.html) with two phones and synthetic details. Check clipboard permissions, opening both messages from a real conversation, MySSI scanning and the kick in motion. Human acceptance, field confirmation and operational dive review remain open. Keep production separate. Remove this note before merging.
+Next, ask guests what they see at the rocks and on ascent on their own phones. Check the [shore exercise](docs/shore.html) with synthetic details, clipboard permissions and MySSI scanning. Guest links remain snapshots. Guides send updates directly. Physical devices, field confirmation, Firefox 3D and operational dive review remain open. Remove this handoff before merge.
