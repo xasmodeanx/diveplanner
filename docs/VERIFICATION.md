@@ -177,4 +177,10 @@ Treat a new renderer, grid, pose, camera path, units or briefing algorithm as a 
 
 **V52 · Permanent.** Refuse reuse of the output folder, added files, symlinks and changed bytes. Verify inventory and a complete static round trip under /diveplanner-beta/ without network access. Keep an existing tab during fallback. Check a fresh launch during interruption and return with old parameters and cancellation. Hosted publishing rules, caches, installed clients and actual rollback remain release checks.
 
-**V53 · Permanent for test editions.** Check fresh arrival, cancellation and forwarded readable text for the test label. Verify that saved feedback contains only its header and the tester’s input. Check a local offline guide and the isolated beta project path in V52. The synthetic exercise does not establish operational approval.
+**V53 · Permanent for test editions.** Check fresh arrival, cancellation and forwarded readable text for the test label. The Beta 2 tester form and its export test are retired. Preserve note isolation, offline use and the separate Pages project path. Repeat V52 for each package.
+
+## Beta 3 checks
+
+The [guest acceptance exercises](ADVENTURE.md) replace Beta 2’s guided transport and feedback expectations. Keep V09 on the sample swim. Test exact still-frame return separately in JB-G3. The first view should offer both paths without the free map toolbox. Check the word and image together at the V, the gesture, the whiskers and the wheels. Validate actual movement as well as reduced motion. Try a cold visit without optional art, 3D or sound. Exit at the wreck, inspect another landmark, resume and finish. Test the public link parser and its interaction with a pending invitation copy. Rehearsal and external verification remain separate.
+
+Have a guest use a physical phone in daylight. Ask them to recognize the point and to describe what they saw first. Record their time without prompting. Check audio comfort on a speaker and headphones. No emulated screen, synthetic clipboard or rendered frame establishes physical usability, site accuracy, a safe route or real MySSI acceptance.

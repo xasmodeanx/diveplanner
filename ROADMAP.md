@@ -186,3 +186,9 @@ Work through the entire workflow before releasing operational guidance. Restore 
 
 - [x] Prepare an allowlisted application, manifest and standalone interruption notice. Rehearse the Pages subpath, old parameters, an interrupted visit and recovery with local files.
 - [ ] Reconcile the actual publishing source with the package, retain a verified rollback target and complete all [release gates](docs/VERIFICATION.md). Obtain approval for the exact revision and delivery path before any live change.
+
+## Beta 3 review and next milestone
+
+- Guest review covers both entry paths, underwater visibility, orientation on exit, the story’s three-to-five-minute pacing target and comfortable sound on physical devices. Check the cliff, east side of the inlet, slope and estimated wreck with local divers.
+- Refine shore outfits, wildlife, in-water fin movement and small-object clearance after phone review. Consider additional reservoir species and a free-swim companion. Keep the speculative wreck history optional.
+- Beta 4 focuses on the professional’s invitation, worksheet, briefing, identity and QR handoff. Validate operational claims independently before any operational release. Keep the original site available during beta testing.

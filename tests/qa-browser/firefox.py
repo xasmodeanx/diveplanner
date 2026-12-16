@@ -57,6 +57,10 @@ try:
     print("Firefox", result["capabilities"]["browserVersion"], flush=True)
     call("/url", {"url": (root / "index.html").as_uri() + "#depth=65&first=Sample"})
     assert js("return !location.hash && !document.querySelector('#link-error').hidden")
+    for attempt in range(120):
+        if js("return !document.getElementById('enter').disabled"):
+            break
+        time.sleep(.1)
     click("#enter")
     click("nav [data-tab=plan]")
     assert js("return !document.getElementById('depth').value")
@@ -73,6 +77,7 @@ try:
     click("#end-cards")
     click("#return-private")
     click("nav [data-tab=explore]")
+    click("#own")
     click("#extras > summary")
     click("#dive-log")
     click("#punchline summary")

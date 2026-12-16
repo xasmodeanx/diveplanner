@@ -82,7 +82,7 @@ Stable IDs. A change to a requirement reopens its linked checks and any dependen
 
 ## Architecture decisions
 
-The [guest adventure](ADVENTURE.md) governs Beta 2. Site.adventure lists each camera target, speaker, line, action and optional swim interval. The Explore controller owns one bookmark and pauses it for inspection, another tab, a new link or settings. A detour can have its own movable cursor. Returning restores the bookmarked chapter and progress. The optional wreck hunt remains a separate activity with its own sound. Map labels prioritize parking, inlet and wreck when space is scarce. The cliff and East wall have separate land and underwater anchors.
+The [guest adventure](ADVENTURE.md) governs Beta 3. A separate scene script supports close-ups, direct entry and self-paced discovery. The sample trajectory still owns its chart and alternate views. Tying story actions to that timeline exposed replay controls and forced dialogue to follow an unrelated clock. Both cameras borrow the same renderer, survey and objects. The optional wreck hunt keeps its own controls.
 
 Ordinary invitations retain jb1. Only explicit buddy sharing produces jb2, with an immutable first name, last name, member ID and email. Changing date, meeting or status clears consent. Cancellation strips the fields. The preview shows contact data before copying. The separate QR renderer uses only the chosen edition. No contact is inferred from names, personal notes or the browser. The site code comes from the original guide. Neither code proves identity or a completed dive.
 
@@ -172,6 +172,6 @@ A maintainer can reproduce an exact application inventory, detect stale files, a
 
 ### JB-053 · Recognize a test visit (S1, S6)
 
-A guest can distinguish practice from an actual outing even on cancellation or in a saved copy. A guest can write feedback, leave and reopen the panel in the same page and save a text file containing only the build label and their own words. Sending it is a separate decision. See V53.
+A guest can distinguish a rehearsal from an actual outing even on cancellation or in a saved copy. The original local tester feedback export was retired in Beta 3. The organizer collects feedback separately. Guide coaching prompts remain. See V53.
 
 See [the guided visit](ADVENTURE.md) for the next guest experience and acceptance criteria.

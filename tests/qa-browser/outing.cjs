@@ -150,6 +150,7 @@ async function seekAt(p, n) {
   await p.click('#profile-toggle summary');
 }
 async function openSection(p, box) {
+  if (['extras', 'places', 'field'].includes(box) && (await p.isVisible('#own'))) await p.click('#own');
   const sel = '#' + box;
   if (!(await p.locator(sel).evaluate((e) => e.open))) await p.click(sel + ' > summary');
 }
@@ -271,10 +272,11 @@ test('V02–04 V15 V16 V19 changed and canceled edition keeps an independent dra
 test('V06 V08–11 V17 V20 pause, inspect, change views, resume and lose context', async (t) => {
   const p = await open(t);
   await p.waitForSelector('body.ready');
-  await contrast(p, '#limits p');
+  await contrast(p, '#limits');
   await p.snap('welcome');
   await p.keyboard.press('Enter');
   await p.waitForSelector('#welcome', { state: 'hidden' });
+  await p.click('#own');
   await p.snap('overview');
   await p.setViewportSize({ width: 1280, height: 720 });
   await p.click('#overview');
@@ -328,6 +330,7 @@ test('V06 V08 V20 phone walkthrough and briefing at narrow widths', async (t) =>
   const p = await open(t, { phone: true });
   await p.waitForSelector('body.ready');
   await p.tap('#enter');
+  await p.tap('#own');
   await p.waitForTimeout(400);
   assert.ok(await p.isVisible('#pins button:nth-child(5)'), 'wreck pin in portrait');
   await orderedLandmarks(p);
@@ -346,10 +349,9 @@ test('V06 V08 V20 phone walkthrough and briefing at narrow widths', async (t) =>
   await p.snap('phone-diver');
   await p.tap('#overview');
   await p.tap('#walk');
-  for (let i = 0; i < 14; i++) await p.tap('#next');
-  assert.ok(await p.isVisible('#finish'));
+  await p.tap('#exit-beat');
   assert.equal(await p.locator('#logbook').count(), 0);
-  await p.tap('#finish');
+  await switchTo(p, 'brief');
   assert.ok(await p.isVisible('#before'));
   for (const width of [320, 390, 768]) {
     await p.setViewportSize({ width, height: 740 });
@@ -378,6 +380,7 @@ for (const missing of [
     const p = await open(t, { missing, url: '#depth=65&first=TestMarker' });
     assert.ok(await p.isVisible('#link-error'));
     assert.equal(p.url(), base);
+    await p.waitForSelector('#enter:enabled');
     await p.keyboard.press('Escape');
     await p.waitForSelector('#welcome', { state: 'hidden' });
     await p.waitForFunction(() =>
@@ -598,6 +601,7 @@ test('V20 short landscape controls remain reachable', async (t) => {
   const p = await open(t);
   await dismiss(p);
   await p.waitForSelector('body.ready');
+  await p.click('#own');
   for (const [width, height] of [
     [844, 390],
     [915, 412],
@@ -1259,9 +1263,10 @@ test('V36 missing field script leaves tour and rehearsal available', async (t) =
   const p = await open(t, { missing: 'src/field.js', hold: true });
   await dismiss(p);
   await p.click('#walk');
-  assert.match(await p.innerText('#speaker'), /Wink/);
-  await p.click('#next');
-  assert.match(await p.innerText('#step'), /Picnic Road/i);
+  assert.match(await p.innerText('#talker'), /Wink/);
+  await p.click('#advance');
+  assert.match(await p.innerText('#speech'), /still diving/);
+  await p.click('#exit-beat');
   assert.ok(!(await p.isVisible('#spot')));
   await switchTo(p, 'brief');
   await p.click('#present');
@@ -1355,9 +1360,10 @@ test('V36 missing artwork leaves the camera story and clues readable', async (t)
   assert.match(await p.innerText('#bonus p'), /shelf/);
   await p.click('#shelf');
   await p.click('#walk');
-  assert.match(await p.innerText('#speaker'), /Wink/);
-  await p.click('#next');
-  assert.match(await p.innerText('#step'), /Picnic Road/i);
+  assert.match(await p.innerText('#talker'), /Wink/);
+  await p.click('#advance');
+  assert.match(await p.innerText('#speech'), /still diving/);
+  await p.click('#exit-beat');
 });
 
 async function onScreen(p, selector) {
@@ -1398,21 +1404,12 @@ test('V39 Bubbles offline on a phone, first-person account, artwork and neutral 
   await p.tap('#dive-log');
   await p.tap('#walk');
   for (let i = 0; i < 6; i++) {
-    assert.ok(await p.isVisible('#bubble-line'));
-    await onScreen(p, '#next');
-    assert.equal(await p.isVisible('#storytext'), false);
-    if (i === 4) {
-      await onScreen(p, '#water');
-      await p.snap('bubbles-wreck');
-      await menu(p, '#settings .storyteller-switch');
-      assert.ok(await p.isVisible('#storytext'));
-      assert.ok(!(await p.isVisible('#bubble-line')));
-      assert.match(await p.innerText('#storytext'), /submerged/);
-      await menu(p, '#settings .storyteller-switch');
-    }
-    if (i < 5) await p.tap('#next');
+    await onScreen(p, '#advance');
+    assert.ok(await p.isVisible('#talker'));
+    await p.tap('#advance');
   }
-  await p.tap('#perspective');
+  await p.tap('#exit-beat');
+  await p.tap('#overview');
   await openSection(p, 'extras');
   await p.tap('#spot');
   await p.tap('#bonus summary');
@@ -1427,7 +1424,9 @@ test('V39 Bubbles offline on a phone, first-person account, artwork and neutral 
   await menu(p, '#settings .storyteller-switch');
   assert.equal(await p.innerText('#tour-label'), 'Resume adventure');
   await p.tap('#walk');
-  assert.ok(await p.isVisible('#storytext'));
+  assert.equal(await p.innerText('#talker'), '');
+  assert.match(await p.innerText('#speech'), /V/);
+  await p.tap('#exit-beat');
   for (const tab of ['plan', 'brief']) {
     await switchTo(p, tab);
     assert.doesNotMatch(await p.innerText('#' + tab), /Bubbles|buddy found/);
@@ -1444,7 +1443,7 @@ test('V39 keyboard, both palettes, missing art and small screen text', async (t)
   await p.locator('#buoy-story summary').press('Enter');
   assert.match(await p.innerText('#memory'), /floating/);
   for (let i = 0; i < 2; i++) {
-    await contrast(p, '.hero .teller strong');
+    await contrast(p, '#memory h2');
     await menu(p, '#theme');
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   }
@@ -1455,7 +1454,7 @@ test('V39 keyboard, both palettes, missing art and small screen text', async (t)
   await p.locator('#settings .storyteller-switch').press('Enter');
   assert.ok(!(await p.isVisible('#memory')));
   await p.click('#walk');
-  assert.match(await p.innerText('#story'), /Wink/);
+  assert.match(await p.innerText('#lines'), /Wink/);
 });
 
 test('V39 wave changes visible pixels only when motion is allowed', async (t) => {
@@ -1505,7 +1504,7 @@ test('V40 cancellation wins on initial load, during a story and on return', asyn
   assert.ok(!(await p.isVisible('#memory')));
   await p.click('#walk');
   await replace(cancel);
-  assert.ok(await p.isVisible('.hero .plain-guide'));
+  assert.ok(await p.isHidden('#cinema'));
   await switchTo(p, 'brief');
   assert.match(await p.innerText('#spoken'), /canceled/);
   await switchTo(p, 'explore');
@@ -1516,7 +1515,7 @@ test('V40 cancellation wins on initial load, during a story and on return', asyn
   await replace(hash);
   await openSection(p, 'settings');
   assert.equal(await p.innerText('#settings .storyteller-switch'), 'Show Bubbles');
-  assert.ok(await p.isVisible('.hero .plain-guide'));
+  assert.ok(await p.isHidden('#cinema'));
 });
 
 test('V40 waiting for the core cannot introduce Bubbles ahead of the host', async (t) => {
@@ -1539,11 +1538,10 @@ test('V40 missing styles cannot expose the storyteller on cancellation', async (
     hold: true,
   });
   await dismiss(p);
-  assert.ok(await p.isVisible('.hero .plain-guide'));
+  assert.ok(await p.isHidden('#cinema'));
   assert.ok(!(await p.isVisible('.hero .teller')));
   assert.doesNotMatch(await p.innerText('#explore'), /Bubbles/);
-  await p.click('#walk');
-  assert.ok(await p.isVisible('#storytext'));
+  assert.ok(await p.isHidden('#walk'));
   assert.ok(!(await p.isVisible('#bubble-line')));
 });
 
@@ -1616,6 +1614,7 @@ test('V42 an early invitation leaves the meeting open and shows the proposal onc
   assert.doesNotMatch(text, /Bubbles|Wink|wetsuit/);
   await dismiss(p);
   await p.click('#walk');
+  await p.click('#exit-beat');
   await menu(p, '#settings .storyteller-switch');
   assert.doesNotMatch(await p.innerText('#storytext'), /invitation has the meeting/);
 });
@@ -2095,6 +2094,7 @@ test('V46 inspect Wink at a fixed lens and return to a zoomed map after a short 
   await dismiss(p);
   await p.waitForSelector('body.ready');
   await p.setViewportSize({ width: 320, height: 568 });
+  await p.tap('#own');
   await p.locator('#map canvas').scrollIntoViewIfNeeded();
   const initial = await sampleFrame(p);
   await p.locator('#map canvas').dispatchEvent('wheel', { deltaY: -140, cancelable: true });
@@ -2661,7 +2661,7 @@ test('V52 isolated Pages project path, holding page and return', async (t) => {
   assert.deepEqual(errors, []);
 });
 
-test('V53 beta identity, synthetic feedback and offline cancellation stay separate', async (t) => {
+test('V53 beta identity, retired feedback and offline cancellation stay separate', async (t) => {
   for (const canceled of [false, true]) {
     const p = await open(t, {
       phone: true,
@@ -2669,8 +2669,8 @@ test('V53 beta identity, synthetic feedback and offline cancellation stay separa
       offline: canceled && !!process.env.PORTABLE,
       url: canceled ? O.encode({ ...received, status: 'Canceled' }) : '',
     });
-    assert.match(await p.innerText('#welcome'), /BETA 2/);
-    assert.match(await p.innerText('#trial-note'), /fictional details/);
+    assert.match(await p.innerText('#welcome'), /BETA 3/);
+    assert.doesNotMatch(await p.innerText('#welcome'), /fictional details|truck|feedback/i);
     await p.snap(canceled ? 'beta-canceled' : 'beta-arrival');
     if (canceled)
       assert.match(await p.innerText('#arrival'), /practice outing is canceled.*no effect on real trips/);
@@ -2678,85 +2678,116 @@ test('V53 beta identity, synthetic feedback and offline cancellation stay separa
     await switchTo(p, 'brief');
     await p.fill('#before', 'PRIVATE');
     await menu(p, '#help');
-    assert.match(await p.innerText('#title'), /Beta 2/);
+    assert.match(await p.innerText('#title'), /Beta 3/);
     assert.ok(await p.isHidden('#offline-guide'));
-    await p.click('#feedback summary');
-    await p.fill('#thoughts', '   ');
-    assert.ok(await p.isDisabled('#save-feedback'));
-    await p.fill('#thoughts', 'The catfish surprised me.');
-    await p.click('#close');
-    await menu(p, '#help');
-    await p.click('#feedback summary');
-    assert.equal(
-      await textDownload(p, '#save-feedback'),
-      'Juniper Breaks · Beta 2\n\nThe catfish surprised me.',
-    );
-    assert.match(await p.innerText('#saved-feedback'), /Nothing was sent/);
-    await p.snap(canceled ? 'offline-feedback' : 'feedback');
+    assert.equal(await p.locator('#feedback').count(), 0);
     await p.click('#close');
     assert.equal(await p.inputValue('#before'), 'PRIVATE');
     if (canceled) {
       await p.click('#received');
       const txt = await textDownload(p, '#saveEdition');
-      assert.match(txt, /Beta 2 · Fictional outing/);
+      assert.match(txt, /Beta 3 · Fictional outing/);
       assert.doesNotMatch(txt, /catfish|PRIVATE/);
     }
   }
 });
 
-test('JB-G1 G2 G3 the guide is visible and a detour restores the paused swim', async (t) => {
+test('JB-G1 G2 G3 adventure, reveal and exact reduced-motion detour on a phone', async (t) => {
   const p = await open(t, { phone: true });
   await p.setViewportSize({ width: 360, height: 700 });
-  await p.waitForSelector('body.ready');
-  await p.waitForFunction(() => document.querySelector('#loading').style.width === '100%');
   await dismiss(p);
-  assert.ok(await p.isHidden('#player'));
-  assert.ok(await p.isHidden('#share'));
   await onScreen(p, '#walk');
+  await onScreen(p, '#own');
+  for (const x of ['#player', '#extras', '#field', '#places', '#share']) assert.ok(await p.isHidden(x), x);
   await p.tap('#walk');
-  assert.equal(await p.innerText('#speaker'), 'Wink');
-  await p.tap('#next');
+  assert.equal(await p.innerText('#talker'), 'Wink');
+  assert.equal(await p.innerText('#audio-toggle'), 'Sound off');
+  for (let i = 0; i < 32; i++) {
+    await onScreen(p, '#advance');
+    const line = await p.innerText('#lines');
+    if (i < 20) assert.doesNotMatch(line, /truck|trailer|tire|wreck/i);
+    if (i === 0) assert.ok(await p.isDisabled('#prev-beat'));
+    if (i === 16) {
+      assert.match(line, /whiskers/);
+      const view = p.locator('#vista canvas');
+      await p.waitForTimeout(360);
+      await p.snap('before-return');
+      const image = await view.screenshot();
+      await p.tap('#exit-beat');
+      assert.equal(await p.innerText('#step'), 'ROCK GARDEN');
+      await p.tap('#next');
+      assert.equal(await p.innerText('#lines'), line);
+      await p.waitForTimeout(360);
+      await p.snap('after-return');
+      assert.equal(await changedPixels(p, image, await view.screenshot()), 0);
+    }
+    if (i === 20) assert.match(line, /tire/);
+    if (i === 22) assert.match(line, /parking/);
+    if (i === 30) assert.match(line, /wetsuit/);
+    await p.tap('#advance');
+  }
+  assert.ok(await p.isHidden('#cinema'));
+  assert.match(await p.innerText('#tour-label'), /Replay/);
+  await openSection(p, 'places');
+  await p.tap('#stops button:first-child');
   assert.match(await p.getAttribute('#directions', 'href'), /destination=38\.2714019,-104\.7580870$/);
-  await p.tap('#next');
-  await p.tap('#next');
-  await p.emulateMedia({ reducedMotion: 'no-preference' });
-  await p.tap('#next');
-  await p.waitForFunction(() => +document.querySelector('#progress').value > 15);
-  await p.tap('#play');
-  const at = await p.inputValue('#progress');
-  assert.ok(+at > 0 && +at < 165);
-  assert.equal(await p.getAttribute('#play', 'aria-label'), 'Play swim');
-  const first = await sampleFrame(p);
-  await p.tap('#inspect');
-  assert.equal(await p.innerText('#step'), 'EAST WALL');
-  await p.tap('#next');
-  assert.equal(await p.inputValue('#progress'), at);
-  assert.equal(await changedPixels(p, first, await sampleFrame(p)), 0);
-  await p.tap('#play');
-  await p.waitForFunction(() => +document.querySelector('#progress').value >= 165);
-  assert.ok((await changedPixels(p, first, await sampleFrame(p))) > 1000);
-  await p.tap('#next');
-  await p.tap('#next');
-  assert.equal(await p.innerText('#chapter'), 'Catfish');
-  await p.snap('catfish');
-  await p.emulateMedia({ reducedMotion: 'reduce' });
-  await p.tap('#next');
-  await p.snap('outbound-wall');
-  await p.tap('#next');
-  await p.tap('#next');
-  assert.match(await p.innerText('#bubble-line'), /trailer folded/);
-  const reveal = await sampleFrame(p);
-  await p.snap('reveal');
-  await p.tap('#next');
-  assert.ok((await changedPixels(p, reveal, await sampleFrame(p))) > 1000);
-  await p.tap('#next');
-  await p.snap('return-wall');
-  await p.tap('#next');
-  await p.tap('#next');
-  await p.tap('#next');
-  assert.ok(await p.isVisible('#finish'));
-  assert.ok(await p.isHidden('#player'));
-  await p.snap('finish');
+});
+test('JB-G7 public entry links, cancellation and free movement', async (t) => {
+  const p = await open(t, { phone: true, url: '#adventure' });
+  await dismiss(p);
+  await p.waitForSelector('#cinema[open]');
+  await p.click('#advance');
+  await p.click('#prev-beat');
+  assert.match(await p.innerText('#speech'), /Who/);
+  await p.keyboard.press('Escape');
+  await p.tap('#overview');
+  await p.tap('#swim');
+  const view = p.locator('#vista canvas');
+  const first = await view.screenshot();
+  await p.keyboard.down('w');
+  await p.waitForTimeout(650);
+  await p.keyboard.up('w');
+  assert.ok((await changedPixels(p, first, await view.screenshot())) > 1000);
+  await p.click('#wet');
+  await p.click('#lamp');
+  await p.click('#leave-swim');
+  await menu(p, '#send-view');
+  const input = p.locator('#content input');
+  assert.equal(await input.inputValue(), base + '#adventure');
+  await p.selectOption('#content select', { label: 'Current map view' });
+  const link = await input.inputValue();
+  assert.match(link, /#view=/);
+  await p.click('#close');
+  await p.goto(link);
+  await p.waitForSelector('body.unlocked');
+  await p.click('#walk');
+  await p.click('#audio-toggle');
+  p.once('dialog', (d) => d.accept());
+  await p.evaluate((h) => (location.hash = h), O.encode({ ...received, status: 'Canceled' }));
+  await p.waitForSelector('#modal[open]');
+  assert.ok(await p.isHidden('#cinema'));
+  await p.click('#close');
+  assert.ok(await p.isHidden('#walk'));
+});
+test('JB-G7 a new guest gets the wreck close-up without the overview swim path', async (t) => {
+  const p = await open(t, { phone: true });
+  await dismiss(p);
+  await p.tap('#own');
+  await p.tap('#pins button:nth-child(5)');
+  const before = await sampleFrame(p);
+  await menu(p, '#send-view');
+  await p.selectOption('#content select', { label: 'Current map view' });
+  const hash = new URL(await p.inputValue('#content input')).hash;
+  assert.match(hash, /@4$/);
+  const q = await open(t, { phone: true, url: hash });
+  await dismiss(q);
+  await q.waitForSelector('#story');
+  assert.equal(await q.innerText('#step'), 'THE WRECK');
+  const after = await sampleFrame(q);
+  await q.snap('received-wreck');
+  // Camera coordinates round to 0.01 ft. A segment of the route would mask the bed.
+  const fraction = await changedPixels(q, before, after);
+  assert.ok(fraction < 9000, 'Changed pixels at the wreck: ' + fraction);
 });
 test('JB-G4 pro shares one URL with optional codes, rechecks consent on change', async (t) => {
   const p = await open(t, { phone: true, missing: 'vendor/three.min.js' });
@@ -2792,4 +2823,176 @@ test('JB-G4 pro shares one URL with optional codes, rechecks consent on change',
   await p.click('#copyLink');
   assert.doesNotMatch(await p.innerText('#qr-preview'), /Lake/);
   assert.equal(O.decode(new URL(await p.inputValue('#url')).hash).leader, undefined);
+});
+
+test('JB-G8 public links are unavailable until a private copy settles', async (t) => {
+  const p = await open(t, { missing: 'webgl', url: hash });
+  await dismiss(p);
+  const clip = await delayedClipboard(p);
+  for (const [idx, ok] of [
+    [0, true],
+    [1, false],
+  ]) {
+    await p.click('#received');
+    await p.click('#copyLink');
+    await p.click('#close');
+    await p.click('#settings > summary');
+    assert.ok(await p.isDisabled('#send-view'));
+    await clip.finish(idx, ok);
+    await p.click('#send-view');
+    assert.equal(await p.inputValue('#content input'), base + '#adventure');
+    await p.click('#close');
+  }
+});
+test('JB-G8 missing adventure leaves invitation, worksheet and map usable', async (t) => {
+  const p = await open(t, { missing: 'src/adventure.js', url: hash });
+  await dismiss(p);
+  assert.ok(await p.isVisible('#received'));
+  assert.ok(await p.isHidden('#walk'));
+  await p.click('#own');
+  await openSection(p, 'places');
+  await switchTo(p, 'plan');
+  await p.fill('#depth', '32');
+});
+test('JB-G8 interrupted lens leaves reading, preferences and briefing usable', async (t) => {
+  const p = await open(t, { missing: 'src/journey.js' });
+  await dismiss(p);
+  await p.click('#own');
+  await p.click('#night');
+  await p.click('#water');
+  await p.click('#walk');
+  await p.waitForSelector('#vista canvas');
+  await p.evaluate(() => {
+    const canvas = document.querySelector('#vista canvas');
+    (canvas.getContext('webgl2') || canvas.getContext('webgl'))
+      .getExtension('WEBGL_lose_context')
+      .loseContext();
+  });
+  await p.waitForSelector('#cinema.reading');
+  await p.click('#advance');
+  await p.click('#exit-beat');
+  await switchTo(p, 'brief');
+  assert.ok(await p.isVisible('#before'));
+});
+
+test('JB-G9 quiet start, playback and exit in landscape', async (t) => {
+  const p = await open(t, { phone: true, url: '#adventure', offline: !!process.env.PORTABLE });
+  await p.emulateMedia({ reducedMotion: 'no-preference' });
+  await p.evaluate(() => {
+    window.gains = [];
+    window.started = 0;
+    const gain = AudioContext.prototype.createGain,
+      start = AudioBufferSourceNode.prototype.start;
+    AudioContext.prototype.createGain = function () {
+      const g = gain.call(this);
+      gains.push(g);
+      return g;
+    };
+    AudioBufferSourceNode.prototype.start = function (...args) {
+      started++;
+      return start.apply(this, args);
+    };
+  });
+  await dismiss(p);
+  await p.waitForSelector('#cinema[open]');
+  assert.equal(await p.evaluate(() => started), 0);
+  await p.tap('#audio-toggle');
+  await p.waitForFunction(() => started > 0);
+  assert.ok(await p.evaluate(() => gains[0].gain.value <= 0.16));
+  await p.setViewportSize({ width: 740, height: 340 });
+  await onScreen(p, '#advance');
+  await p.tap('#exit-beat');
+  await p.waitForTimeout(500);
+  assert.ok(await p.evaluate(() => gains[0].gain.value < 0.001));
+});
+
+test('JB-G9 rendered catfish movement and wreck orbit without foreground effects', async (t) => {
+  const p = await open(t, { phone: true, url: '#adventure', offline: !!process.env.PORTABLE });
+  await p.emulateMedia({ reducedMotion: 'no-preference' });
+  await dismiss(p);
+  await p.waitForSelector('#vista canvas');
+  const jump = async (count) =>
+    p.evaluate((n) => {
+      for (let i = 0; i < n; i++) document.querySelector('#advance').click();
+    }, count);
+  // Read the completed WebGL frames before the buffer is cleared. The separate
+  // particle layer and controls cannot contribute to the image difference.
+  async function frames(fish) {
+    const images = await p.evaluate(async (fish) => {
+      const proto = THREE.Scene.prototype;
+      const original = proto.onAfterRender;
+      const frames = [];
+      let start, fixedCamera;
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          proto.onAfterRender = original;
+          reject(new Error('No two distinct rendered poses'));
+        }, 30000);
+        proto.onAfterRender = function (renderer, scene, camera) {
+          original.call(this, renderer, scene, camera);
+          const canvas = renderer.domElement;
+          if (!canvas.closest('#vista')) return;
+          const subject = scene.getObjectByName('Catfish');
+          if (fish) {
+            if (!subject?.visible) return;
+            const point = subject.getWorldPosition(new THREE.Vector3());
+            const distance = camera.position.distanceTo(point);
+            point.project(camera);
+            if (
+              distance > 3 ||
+              Math.abs(point.x) > 0.6 ||
+              Math.abs(point.y) > 0.6 ||
+              Math.abs(point.z) > 1 ||
+              (fixedCamera && !fixedCamera.equals(camera.matrixWorld))
+            ) {
+              clearTimeout(timer);
+              proto.onAfterRender = original;
+              reject(new Error('The fish must be in frame at a settled close-up after rapid taps'));
+              return;
+            }
+            fixedCamera = camera.matrixWorld.clone();
+          }
+          const pose = fish ? subject.rotation.y : camera.position.clone();
+          if (frames.length && (fish ? Math.abs(pose - start) < 0.02 : pose.distanceTo(start) < 4)) return;
+          frames.push(canvas.toDataURL().split(',')[1]);
+          start = pose;
+          if (frames.length === 2) {
+            clearTimeout(timer);
+            proto.onAfterRender = original;
+            resolve(frames);
+          }
+        };
+      });
+    }, fish);
+    const [first, last] = images.map((data) => Buffer.from(data, 'base64'));
+    if (process.env.CAPTURES) {
+      const path = join(process.env.CAPTURES, fish ? 'catfish' : 'orbit');
+      require('node:fs').writeFileSync(path + '-first.png', first);
+      require('node:fs').writeFileSync(path + '-last.png', last);
+    }
+    return changedPixels(p, first, last, [100, 100, 1320, 650]);
+  }
+  await jump(16);
+  await p.waitForTimeout(1100);
+  assert.ok((await frames(true)) > 250);
+  await jump(8);
+  assert.ok((await frames(false)) > 1200);
+});
+
+test('JB-G9 text adventure keeps the reveal in order and the exit in reach', async (t) => {
+  const p = await open(t, { phone: true, url: '#adventure', missing: 'webgl' });
+  await p.setViewportSize({ width: 320, height: 568 });
+  await dismiss(p);
+  await p.waitForSelector('#cinema.reading');
+  for (let i = 0; i < 32; i++) {
+    const words = await p.innerText('#lines');
+    if (i < 16) assert.doesNotMatch(words, /catfish|whiskers/i);
+    if (i === 16) assert.match(words, /whiskers.*catfish/i);
+    if (i < 20) assert.doesNotMatch(words, /truck|trailer|wreck|tire/i);
+    if (i === 24) assert.match(words, /pickup/);
+    if ([10, 16, 23, 24, 30].includes(i)) await p.snap('reading-' + i);
+    await onScreen(p, '#exit-beat');
+    await p.locator('#advance').press('Enter');
+  }
+  assert.ok(await p.isHidden('#cinema'));
 });

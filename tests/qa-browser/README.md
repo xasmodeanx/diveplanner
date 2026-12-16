@@ -93,3 +93,7 @@ The [containment replay](containment/QA_PLAN.md) explicitly reads the HTML from 
 For V48–51 include a saved guide via PORTABLE. Keep invitation text, invitation file, private backup and log downloads in temporary storage. Chrome can print [the shore exercise](../../docs/shore.html) to two letter pages. Give a guest only page one. Use fictional copies throughout.
 
 V52 needs Python 3 on PATH and a temporary directory. The intercepted project origin serves only the verified inventory. Clipboard access is disabled. Nothing is uploaded. See [local release rehearsal](../../docs/RELEASE.md).
+
+For Beta 3 run the JB-G checks with PORTABLE supplied. Verify desktop and phone views of both routes. Observe actual animation with motion enabled and exact return in reduced motion. With a guest phone, check the opening, orientation on leaving the adventure, real audio levels and progress without instructions. The feedback download was removed. Keep cancellation and forwarded practice copy checks in V53.
+
+For Beta 3, advance quickly through the shore scenes. Inspect both captured catfish frames for a moving fish in the same close-up and both orbit frames for a changed wreck angle. Check the first glimpse before the whiskers, the hand signals and the quiet view around the truck. Read the text alternative at 320 × 568. Send the current wreck view to a fresh browser and confirm the route does not cover it. A matching camera URL alone cannot establish that.

@@ -290,17 +290,25 @@ test('V32 fish size, motion and clearance use world feet', () => {
   const pool = Site.level.min - Site.level.origin;
   update(0, pool);
   const size = new T.Box3().setFromObject(fish).getSize(new T.Vector3());
-  assert.ok(size.x > 2 && size.x < 4, 'illustrative catfish includes whiskers and forked tail');
+  assert.ok(size.x > 1.56 && size.x < 2.01, 'illustrative catfish includes whiskers and forked tail');
   const start = fish.position.clone();
   for (let i = 0; i < 160; i++) {
     update(i / 4, pool);
     animals.updateMatrixWorld(true);
     for (const animal of animals.children) {
       const { x, y, z } = animal.getWorldPosition(new T.Vector3());
-      assert.ok(y + 2 < pool && y - 2 > terrain.surface(x, z));
+      assert.ok(y + 2 < pool && y - (animal === fish ? 0.14 : 2) > terrain.surface(x, z));
     }
   }
+  assert.ok(fish.position.distanceTo(start) < 0.1);
+  const barbel = fish.children.find((o) => o.geometry.type === 'TubeGeometry');
+  const prior = barbel.rotation.z;
+  update(1, pool, 'fish', 1);
+  assert.notEqual(barbel.rotation.z, prior);
+  update(2, pool, 'away', 2);
   assert.ok(fish.position.distanceTo(start) > 1);
+  update(3, pool, 'return', 3);
+  assert.equal(fish.visible, false);
   update(0, pool);
   assert.deepEqual(fish.position, start);
 });
@@ -635,4 +643,27 @@ test('JB-G4 old links stay canonical, QR fields are deliberate and drop on cance
   assert.throws(() => O.decode(O.encode(e).replace('#jb2=', '#jb1=')));
   for (const invalid of [{ first: 'Fake;email:' }, { email: 'no' }, { id: 'a b' }, { last: 'x\ny' }])
     assert.throws(() => O.edition({ ...sample, leader: { ...leader, ...invalid } }));
+});
+
+test('JB-G7 public fragments reject extra fields, bounds and legacy edits', () => {
+  const parse = vm.runInNewContext(
+    fs.readFileSync(path.join(__dirname, '../src/adventure.js'), 'utf8') + ';CoveLink.parse',
+    { Site },
+  );
+  for (const value of [
+    '#adventure#jb1=x',
+    '#place-6',
+    '#view=-44.1,4,50,-90,17,34,4857.83,0,0@6',
+    '#view=-44.1,4,50,-90,17,34,4857.83,0,0@4@2',
+    '#place-0?host=A',
+    '#view=1,2,3,1,2,3,4856,0,0',
+    '#view=0,0,4,0,0,0,0,0,0',
+    '#view=0,0,4,0,0,0,4856,0,0,1',
+    O.encode(sample),
+  ])
+    assert.equal(parse(value), null);
+  assert.equal(parse('#place-4').place, 4);
+  assert.equal(parse('#view=-44.1,4,50,-90,17,34,4857.83,0,0@4').place, 4);
+  assert.equal(parse('#adventure').adventure, true);
+  assert.equal(parse('#view=-44.1,4,50,-90,17,34,4857.83,0,0').values.length, 9);
 });

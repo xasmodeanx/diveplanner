@@ -2,16 +2,16 @@
 
 An illustrated site guide for people joining a guided dive at Juniper Breaks in Colorado. Explore the cove, prepare a personal draft or rehearse a team briefing. This development build does not evaluate a dive, establish navigation or verify conditions.
 
-**Beta 2 · Human testing only.** Use fictional invitations and notes. Open Settings → Site info & feedback for a private feedback download. Share it yourself with the person who invited you to test. The delayed-copy checks use a simulated clipboard in one tab. A dated copy cannot revoke an earlier one. See the [open issues](docs/VERIFICATION.md) before testing.
+**Beta 3 · Guest preview.** Use fictional invitations and notes in this test build. An organizer can forward an updated copy but cannot recall the old one. See [verification](docs/VERIFICATION.md) for limits.
 
 ## Try it
 
 Open `index.html` locally with its assets alongside. Everything used in the 3D scene is in this checkout. For local invitation links, serve this directory on loopback with `python3 -m http.server 8000 --bind 127.0.0.1` and visit [the local site](http://127.0.0.1:8000/). A localhost link works only on that computer while the server is running.
 
-Choose **Explore with Bubbles** to meet Wink, see the pullout and the V, then swim to the rock garden and the pickup. Advance when you’re ready. On devices with reduced motion, advance through still views or deliberately play a moving scene. Pause a swim, choose **Look around** and resume where you left off. Tap a map pin directly to skip the introduction.
+Choose **Explore with Bubbles** or open [the adventure](https://xasmodeanx.github.io/diveplanner-beta/#adventure) to meet Wink. Advance at your own pace. Back revisits the previous scene. Exit opens the clear map near the current scene. Resume returns to the story on this page. Sound starts off and you can adjust music and effects in Settings. Reduced motion uses still views.
 
-- **Explore** keeps the depth profile folded until you open it underwater. Choose **Clear water** to cycle through Lake water and Cutaway. The moon changes the light. View options change the illustrated lake elevation and visible layers. The compass turns the map north up. Find the parking link by selecting Picnic Road.
-- **More to discover** includes the spotter’s guide, cove stories, a three-view wreck hunt, alternative swim cameras and the buddies’ wetsuit story. Choose **Settings** for the theme and storyteller preferences.
+- **Explore on my own** opens the independent map. Tap Picnic Road for directions. Overview returns to the whole cove. Free swim starts in clear water. Drag to look and hold Swim, Up or Down to move. On a keyboard use the arrows to look, W/S to swim and Q/E to descend or rise. Choose Map to leave the water. The profile belongs to the separate sample swim.
+- **More to discover** holds field stories, the optional wreck hunt, the original sample swim and the buddies’ recollections. **Settings → Share a view** gives you a selectable link for the adventure, a landmark or the current orbit. Copy it with your device. A view carries no invitation or notes.
 - **Plan** keeps a private draft. Compare pressures in either unit. The differences are arithmetic only. The swim supplies no planning figures. A private draft download includes unfinished entries, the checklist, rehearsal and notes. Keep it private.
 - **Briefing** uses the selected invitation unless you choose a personal rehearsal. Show guide cards to rehearse without putting notes, welcome text or proposals on screen. Stop screen sharing before returning to the private view. Only the latest incoming link waits for review.
 - **Settings → Pro** lets an organizer preview and copy one dated invitation link. Optional contact details, proposals and buddy codes start off. Anyone with the link can read, modify or forward it. A replacement cannot recall previous links. Confirm changes directly with your group. A guest can revisit their received copy at the top of the page.

@@ -11,6 +11,24 @@ A dive professional shares one link. A guest opening it on a phone should recogn
 | JB-G5 Keep boundaries | Separate the simulation, private draft and team rehearsal. Leave logging to external apps. Preserve private drafts, changes, cancellations and failed-copy recovery. |
 | JB-G6 Try it safely | Serve an isolated beta and offline copy. Keep the original site and old links working. Verify the published bytes against the reviewed build. |
 
-The tour owns its chapter and paused swim position. The scene owns the camera and paints the same position as the optional profile. Free map inspection temporarily borrows the camera. The invitation owns only deliberately shared fields. The worksheet owns private entries. An external map receives only a parking destination.
+The adventure owns a scene bookmark in memory. Map inspection changes no script position. The free swim and rehearsal cameras have independent positions. An invitation owns only deliberately shared fields. The worksheet owns private entries. External directions receive only a parking destination.
 
 For a first-visit test, give a guest the link without a walkthrough. Ask them to show a buddy what caught their eye underwater and how they would find the parking lot. Observe the first tap, hesitations, whether they notice Wink, how they return to the map and what they think the swim means. Test a change and a cancellation separately with fictional information. Never infer comprehension from a passing timer assertion.
+
+## Beta 3 guest visit
+
+An instructor can share the site, the adventure or one public view. A guest chooses between the buddies and the map on their first visit. They can read without sound, leave at any moment, go swimming or go directly to a landmark. They can discuss a proposed outing separately. A changed or canceled invitation interrupts the story.
+
+| Need | Acceptance evidence |
+|---|---|
+| JB-G7 A returning guest can bypass the story and inspect a location. | Open a public link, move the viewpoint, return to the cove and check both entry choices at phone widths. |
+| JB-G8 Public view sharing cannot include private or outing details. | Reject extra fields and mixed fragments. Hold an invitation copy pending during public sharing, then finish it with success and failure separately. Keep the invitation and private notes intact after a missing script or graphics loss. |
+| JB-G9 Guests decide when to advance and whether to listen. | Confirm a silent first visit. Listen to the two themes, submersion and return. Interrupt sound with mute, a cancellation, backgrounding and exit. Confirm a visible gesture, moving fins and a circuit of the pickup. Repeat with reduced motion and no graphics. |
+
+### Ownership and limits
+
+- The page routes exact public fragments before invitation decoding. #adventure and #place-0 through #place-5 contain no user data. #view contains six camera and target coordinates in feet, lake elevation, water mode and lighting. An optional @0 through @5 preserves landmark focus so the overview route stays out of close-ups. An orbit can look different on another screen. A manual selection avoids a competing app clipboard write.
+- The story selects named shots and optional audio cues. The lens receives local coordinates, the pool elevation and motion preference. It returns a bookmark and a map focus. An elevation change recomputes the shot. The renderer is lent to one dialog at a time. Exit restores clear inspection. The field book, rehearsal cursor and drafts never receive a story depth.
+- Travel between shots is cinematic. Close-ups, visibility, wildlife, equipment and positions are illustrative. The opening overlooks the point, with visitors waving from shore. [Colorado park rules](https://cpw.state.co.us/sites/default/files/dam/vi2pyt8gw3/ch_p1_as-approved-sept-2026.pdf#page=6) prohibit cliff jumping at Lake Pueblo.
+- The free camera stays inside a bounded underwater part of the model and above sampled terrain. It avoids a conservative box around the wreck. Small props and individual rocks have no collision model. Check clearance visually. Free movement is independent of the illustrative route and of the visitor’s real position.
+- Audio is synthesized locally. Only consent and gain preferences persist in local storage. Source cues may be skipped. Device output volume remains under the visitor’s control.
