@@ -414,12 +414,14 @@
     #matrix details {
       padding: 0.25rem 0.75rem;
     }
+    #smooth,
     #timing {
       margin-top: 0.8rem;
       padding: 0.15rem 0.7rem;
       background: #061a29;
       border-color: #356075;
     }
+    #smooth summary,
     #timing summary {
       color: var(--a);
       padding: 0.65rem 0;
@@ -451,12 +453,68 @@
     #age {
       font-weight: 700;
     }
+    #smooth p,
     #timing p {
       font-size: 0.89rem;
     }
+    #smooth .jumps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.7rem), 1fr));
+      gap: 0.35rem;
+      margin: 0.25rem 0 0.7rem;
+    }
+    #smooth button {
+      padding: 0.32rem 0.15rem;
+      font-size: 0.86rem;
+    }
+    #smooth button small {
+      display: block;
+      color: inherit;
+    }
+    #smooth h3 {
+      font-size: 1rem;
+      margin: 0.5rem 0;
+    }
+    #smooth-list {
+      margin: 0.45rem 0;
+      display: grid;
+      gap: 0.3rem;
+    }
+    #smooth-list div {
+      background: #103349;
+      border-radius: 0.55rem;
+      padding: 0.5rem 0.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem 0.6rem;
+      align-items: baseline;
+    }
+    #smooth-list div:first-child {
+      background: #134650;
+    }
+    #smooth-list dt {
+      font-size: 0.88rem;
+      flex: 1 1 7rem;
+      font-weight: 650;
+    }
+    #smooth-list dd {
+      margin: 0;
+      white-space: nowrap;
+      font-size: 0.9rem;
+    }
+    #smooth-list dd:last-child {
+      font-weight: 750;
+      color: var(--b);
+    }
+    #smooth-list div:first-child dd:last-child {
+      color: var(--a);
+    }
+    #smooth-list:empty {
+      display: none;
+    }
   </style>
   <main>
-    <header><span>JUNIPER BREAKS &nbsp; / &nbsp; PRO</span><span class="gold">Beta 9.7</span></header>
+    <header><span>JUNIPER BREAKS &nbsp; / &nbsp; PRO</span><span class="gold">Beta 9.8</span></header>
     <h1>Where do the readings split?</h1>
     <p id="intro"></p>
     <div class="controls">
@@ -502,6 +560,28 @@
           <button id="back">−1 sec</button><span id="clock"></span><button id="next">+1 sec</button>
         </div>
         <div class="flex"><span id="depth"></span><span id="pressure"></span></div>
+        <details id="smooth" hidden>
+          <summary>What if we average the depth?</summary>
+          <small>Jump to a point on the synthetic dive</small>
+          <div class="jumps">
+            <button data-second="90">Descent<small>1:30</small></button>
+            <button data-second="130">Level<small>2:10</small></button>
+            <button data-second="610">Ascent<small>10:10</small></button>
+          </div>
+          <div role="status" aria-atomic="true">
+            <h3 id="smooth-time"></h3>
+            <dl id="smooth-list"></dl>
+            <p id="smooth-effect"></p>
+          </div>
+          <p>
+            We use six depths taken two seconds apart. The simple average counts each equally. The weighted
+            average gives the newest depth six times the weight of the oldest.
+          </p>
+          <p>
+            Only the depth used to predict the hold and ascent changes. The dive so far and the model’s tissue
+            pressures stay the same.
+          </p>
+        </details>
         <details id="timing" hidden>
           <summary>Try a slower NDL display</summary>
           <label>Refresh the display every<select id="refresh"></select></label>
@@ -993,7 +1073,72 @@
                 ' than the current model.',
         );
       }
+      // JB-095–097. Compare projection depths at one sampled instant.
+      // Independent of the display clock and the deep example.
+      const smooth = get('smooth');
+      for (const jump of smooth.querySelectorAll('button')) {
+        jump.onclick = () => draw(Number(jump.dataset.second));
+      }
+      function showDepths(t) {
+        const list = get('smooth-list');
+        list.replaceChildren();
+        smooth.hidden = recorded || metric !== 'ndl' || !run.depthTrials;
+        if (smooth.hidden) return;
+        for (const jump of smooth.querySelectorAll('button')) {
+          jump.setAttribute('aria-pressed', Number(jump.dataset.second) === t);
+        }
+        const frame = run.frames[t];
+        put('smooth-time', clock(t) + ' · No-stop time');
+        const trial = t % 2 === 0 ? run.depthTrials[t / 2] : null;
+        if (!trial) {
+          put(
+            'smooth-effect',
+            !frame.depth
+              ? 'At the surface.'
+              : t < 10
+                ? 'The first full comparison is at 0:10.'
+                : t % 2
+                  ? 'Between depth samples. Step one second either way.'
+                  : 'No complete window here.',
+          );
+          return;
+        }
+        for (const [label, q] of [
+          ['Depth now', { depth: frame.depth, value: frame.ndl }],
+          ['Simple average', trial.mean],
+          ['Weighted average', trial.recent],
+        ]) {
+          const row = document.createElement('div');
+          for (const [tag, txt] of [
+            ['dt', label],
+            ['dd', m(q.depth)],
+            ['dd', fmt(q.value, 'ndl')],
+          ]) {
+            const cell = document.createElement(tag);
+            cell.textContent = txt;
+            row.append(cell);
+          }
+          list.append(row);
+        }
+        const diff =
+          typeof frame.ndl === 'number' && typeof trial.mean.value === 'number'
+            ? trial.mean.value - frame.ndl
+            : null;
+        put(
+          'smooth-effect',
+          diff === null
+            ? 'No exact difference for the simple average.'
+            : diff === 0
+              ? 'The simple average gives the same whole minutes as the current depth.'
+              : 'The simple average gives ' +
+                Math.abs(diff) +
+                ' min ' +
+                (diff > 0 ? 'more' : 'less') +
+                ' than the current depth.',
+        );
+      }
       function draw(t) {
+        showDepths(t);
         showTiming(t);
         seek.value = t;
         showShot(t);

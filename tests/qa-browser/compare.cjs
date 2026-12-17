@@ -55,7 +55,7 @@ async function test() {
       if (process.env.CAPTURES)
         await page.screenshot({ path: join(process.env.CAPTURES, name + '.png'), fullPage: true });
     };
-    assert.deepEqual(requests, [[base + 'compare.html?v=9.7', undefined]]);
+    assert.deepEqual(requests, [[base + 'compare.html?v=9.8', undefined]]);
     assert.equal(
       await page.evaluate(() => window.opener === null && document.referrer === '' && location.hash === ''),
       true,
@@ -66,6 +66,66 @@ async function test() {
     assert.equal(await text('right'), '63 min');
     assert.match(await text('context'), /1:28/);
     await shot('mobile');
+    // JB-095/096/097. Same instant, same history, different projection.
+    const smooth = page.locator('#smooth');
+    const readings = () => smooth.locator('dd').allTextContents();
+    const captureDepth = async (name) => {
+      if (process.env.CAPTURES) await smooth.screenshot({ path: join(process.env.CAPTURES, name + '.png') });
+    };
+    await smooth.locator('summary').tap();
+    assert.deepEqual(await readings(), ['49.2 ft', '63 min', '46.5 ft', '70 min', '47.4 ft', '68 min']);
+    await captureDepth('descent');
+    await page.selectOption('#units', 'm');
+    const gotoDepth = async (t) => page.locator('[data-second="' + t + '"]').press('Enter');
+    await gotoDepth(130);
+    assert.deepEqual(await readings(), ['20.0 m', '31 min', '20.0 m', '31 min', '20.0 m', '31 min']);
+    await gotoDepth(610);
+    assert.equal(await text('clock'), '10:10');
+    assert.deepEqual(await readings(), ['18.8 m', '27 min', '19.4 m', '25 min', '19.2 m', '26 min']);
+    assert.match(await text('smooth-effect'), /2 min less/);
+    await captureDepth('ascent');
+    await page.selectOption('#variant', '0');
+    assert.equal((await readings())[3], '31 min');
+    await page.selectOption('#variant', '3');
+    assert.equal((await readings())[3], '17 min');
+    await page.click('#gf');
+    assert.equal(await smooth.isVisible(), false);
+    await page.click('#ndl');
+    assert.equal((await readings())[3], '17 min');
+    await page.selectOption('#variant', '2');
+    await page.locator('#seek').press('Home');
+    assert.match(await text('smooth-effect'), /surface/);
+    const toSecond = async (t) =>
+      page.locator('#seek').evaluate((el, t) => {
+        el.value = t;
+        el.dispatchEvent(new Event('input'));
+      }, t);
+    await toSecond(8);
+    assert.match(await text('smooth-effect'), /0:10/);
+    await toSecond(74);
+    assert.equal((await readings())[1], '98 min');
+    assert.equal((await readings())[3], '99+ min');
+    assert.match(await text('smooth-effect'), /No exact/);
+    await toSecond(241);
+    assert.deepEqual(await readings(), []);
+    assert.match(await text('smooth-effect'), /Between/);
+    await page.locator('#seek').press('ArrowLeft');
+    assert.equal((await readings()).length, 6);
+    await page.locator('#seek').press('End');
+    assert.deepEqual(await readings(), []);
+    assert.match(await text('smooth-effect'), /surface/);
+    await page.selectOption('#variant', '1');
+    await page.selectOption('#units', 'ft');
+    await gotoDepth(90);
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.evaluate(() => (document.documentElement.style.fontSize = '150%'));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await captureDepth('narrow');
+    await page.evaluate(() => (document.documentElement.style.fontSize = ''));
+    await page.setViewportSize({ width: 390, height: 844 });
+    await smooth.locator('summary').press('Enter');
+    assert.equal(await text('left'), '62 min');
+    assert.equal(await text('right'), '63 min');
     // JB-093/094. A scheduled value always comes from its own instant.
     await page.tap('#timing summary');
     const timingShot = async (id) => {
@@ -334,6 +394,7 @@ async function test() {
     assert.equal(await local.isVisible('#open-matrix'), false);
     assert.equal(await local.isVisible('#matrix'), false);
     assert.equal(await local.isVisible('#timing'), false);
+    assert.equal(await local.isVisible('#smooth'), false);
     await local.close();
     await page.close();
     if (!(await link.isVisible())) {
@@ -344,7 +405,7 @@ async function test() {
     const fail = await popup();
     assert.equal(await fail.innerText('body'), 'missing');
     await fail.close();
-    assert.equal(await main.textContent('#edition-label'), 'Beta 9.7');
+    assert.equal(await main.textContent('#edition-label'), 'Beta 9.8');
     assert.deepEqual(errors, []);
     console.log(
       'PASS Pro link, isolation, touch/keyboard, GF, pressure, units, caps, missing page, reflow, reload.',

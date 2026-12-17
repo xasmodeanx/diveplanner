@@ -150,7 +150,11 @@ function demo() {
     synthetic(reference, trace.oxygen),
   );
   const { matrix } = require('./matrix.cjs');
-  for (const run of example.runs) run.predictions = matrix(run, trace.oxygen);
+  const { depthTrials } = require('./smoothing.cjs');
+  for (const run of example.runs) {
+    run.predictions = matrix(run, trace.oxygen);
+    run.depthTrials = depthTrials(run, trace.oxygen);
+  }
   // JB-093. No timing fixtures in the recorded comparison path.
   example.schedules = require('./timing.cjs').schedules(rows.at(-1)[0]);
   return example;

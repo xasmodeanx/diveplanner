@@ -1,5 +1,7 @@
 # Juniper Breaks · Lake Pueblo
 
+**[Beta 9.8 · What if we average the depth?](https://xasmodeanx.github.io/diveplanner-beta/beta9/compare.html?v=9.8)** · Below the slider, compare the three estimates on descent. Try Level and Ascent to see when they agree and when the gap reverses. [Run the synthetic trial](tests/qa-browser/beta98/QA_PLAN.md).
+
 **[Beta 9.7 · Try a slower NDL display](https://xasmodeanx.github.io/diveplanner-beta/beta9/compare.html?v=9.7)** · Open the timing panel below the time slider. Start at 1:30 and step forward twice to watch the display catch up. [Try the synthetic example](tests/qa-browser/beta97/QA_PLAN.md).
 
 **[Beta 9.6 · Compare NDL predictions](https://xasmodeanx.github.io/diveplanner-beta/beta9/compare.html?v=9.6)** · Select Match reference, then Compare NDL predictions → Deep example. Try rounding the display and watch where the model first crosses its limit. [Run the synthetic trial](tests/qa-browser/beta96/QA_PLAN.md). The comparison stays separate from dive plans.

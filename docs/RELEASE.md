@@ -1,5 +1,9 @@
 # Local release rehearsal
 
+## Beta 9.8 · Comparing depth inputs
+
+Run the [depth trial](../tests/qa-browser/beta98/QA_PLAN.md) on the checked synthetic package. Verify smoothing.cjs as a generator input only. Compare manifests with a clean rebuild from committed source. Ship only the reviewed static delta under beta9/ on the separate test site. Verify the entire root against 5517c0b, a warm 9.7 reload, the comparison and all versioned assets. For an authorized rollback reconcile subsequent changes, restore only beta9/ from 5517c0b and repeat both edition checks.
+
 ## Beta 9.7 · Synthetic display timing
 
 Follow the [timing trial](../tests/qa-browser/beta97/QA_PLAN.md). Check the clock helper as a generator input only. Rebuild and compare manifests from the verified commit, publish only reviewed changes under beta9/ on the separate test site, and compare every root file against 2001777. Check a warm 9.6 reload, the new Pro display and the original root version. For an authorized rollback reconcile intervening changes, restore only beta9/ from 2001777 and recheck both editions.

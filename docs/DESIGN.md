@@ -1,5 +1,21 @@
 # Juniper Breaks · Outing experience
 
+## Beta 9.8 · Depth averaging
+
+A guide investigating a surprising no-stop reading wants to see whether depth changes could explain a difference even when the display updates immediately. The synthetic comparison is separate from the outing and from operational calculations.
+
+- **JB-095** · A guide shall be able to compare the latest depth with equal and recent-weighted averages of the same six samples spanning ten seconds during descent, level swimming and ascent.
+- **JB-096** · The guide shall be able to isolate the change in predicted no-stop time caused by changing the projection depth while preserving the instant, tissue loading, pressure setting, gas and gradient factors.
+- **JB-097** · The guide shall be able to distinguish a numeric comparison from a missing sample, incomplete history, surface or limited result.
+
+[Depth trials](../tools/smoothing.cjs) · [Demo builder](../tools/compare.cjs) · [Pro comparison](../compare.html) · [Phone trial](../tests/qa-browser/beta98/QA_PLAN.md)
+
+At each two-second sample from second ten onward, take the latest depth and the preceding five. Use unrounded pressure-equivalent freshwater metres. Equal weights divide the sum by six. Linear weights run from 1 to 6 in chronological order and divide by 21. On a constant slope the effective lags are five and ten thirds of a second. Using interpolated seconds as extra observations would conceal the actual sample spacing. No trial runs between samples. A true surface endpoint suppresses both averaged predictions even when the average is positive.
+
+Keep the existing four-minute T1 nitrogen state at the selected second. Project the hold and direct ascent from each hypothetical depth at the active station pressure, oxygen percentage, ascent rate and GF high. Replaying the entire exposure with filtered depths would also change the tissue history, confounding this comparison. The clock experiment instead holds a previous result. Both experiments remain independent and the original reference never moves relative to the trace. The three shortcuts deliberately move the shared cursor.
+
+Only demo() adds depthTrials to each synthetic run. The index is the sample number. A null trial has no comparison. Each estimate contains a depth in metres and either whole no-stop minutes or a model status. Preserve zero and never subtract status strings. Recorded mode has no control. No storage, imports or new runtime dependencies.
+
 ## Beta 9.7 · When a reading changes
 
 During a descent, a guide wants to know how much a previous no-stop reading could differ from a fresh calculation, even on the same model. A repeated number alone cannot establish whether a display refreshed.

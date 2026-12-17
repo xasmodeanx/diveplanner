@@ -1,5 +1,13 @@
 # Evidence and release boundaries
 
+## Beta 9.8 · Hold depth versus exposure history
+
+[Calculation tests](../tests/beta98.test.cjs) · [Staged experience](../tests/qa-browser/beta98/QA_PLAN.md)
+
+- JB-095 verify six true samples, order, spacing, weights and missing values. A reversed weighting must fail the asymmetric impulse test.
+- JB-096 compare with independent closed-form leg calculations at 0.85 bar on air and GF high 85, 10 m/min. At 120 seconds the three estimates are 31/34/33 minutes. At 610 seconds they are 27/25/26. Verify the original state and prior demo output remain unchanged.
+- JB-097 test incomplete and interpolated seconds, true surfacing, cap and outside states, future data perturbation, changes in units and settings, a recorded-mode page and both trial paths. A match does not identify a device filter.
+
 ## Beta 9.7 · Timing evidence
 
 [Clock tests](../tests/beta97.test.cjs) · [Browser trial](../tests/qa-browser/beta97/QA_PLAN.md)

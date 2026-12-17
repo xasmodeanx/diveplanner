@@ -1,5 +1,9 @@
 # Juniper Breaks roadmap
 
+## Beta 9.8 · Depth inputs
+
+[Compare three projection depths](tests/qa-browser/beta98/QA_PLAN.md) against the same exposure history. Next seek a synchronized record of the same instrument’s screen, pressure and log. Preserve the distinction between depth filtering, calculation cadence and display refresh. Keep operational model selection behind independent qualification.
+
 ## Beta 9.7 · Display timing
 
 [Compare a held reading with the current estimate](tests/qa-browser/beta97/QA_PLAN.md). Next compare a synchronized display recording and log against an independent pressure and time reference. Separate depth filtering, sampling and update effects before considering a model change. Keep operational use behind qualified review.
