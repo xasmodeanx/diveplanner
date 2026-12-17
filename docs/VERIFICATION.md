@@ -1,5 +1,9 @@
 # Evidence and release boundaries
 
+## Beta 9.12 · Team gas scenarios
+
+**JB-107** [Browser trial](../tests/qa-browser/beta912/QA_PLAN.md). Enter a reserve, change rates and add a delay. Compare a donor with two independent cylinders. Check equality, depletion, missing rates and a late change of units. Clear the marker and verify stale results disappear.
+
 ## Beta 9.11 · Independent arithmetic check
 
 **JB-104** Use the [DecoTengu 0.14.1 source archive](https://pypi.org/project/decotengu/0.14.1/) with SHA256 1c59b41c0f753e1d769542d2f8228907c779171f1f668dc5c4001db873ac6f0b. With the verified extracted source root as PYTHONPATH in a clean offline environment, run python3 -B -S tools/check_engine.py and compare stdout byte for byte with tools/engine.ndjson using LF endings. This is an optional reproduction step. Do not include the package in the site. The adapter uses private methods pinned to this release.

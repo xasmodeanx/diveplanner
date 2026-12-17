@@ -164,6 +164,10 @@ function showDiveReplay(host, el, system, team, draftMinutes) {
     const s = Math.floor(min * 60 + 1e-8);
     return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
   }
+  const whatIf =
+    typeof gasScenario === 'function' && typeof GasBudget !== 'undefined' && DiveProfile.capacity
+      ? gasScenario(box, el, members, si, time, psi, volume)
+      : null;
   function reset(restart) {
     pause();
     if (restart) now = 0;
@@ -211,6 +215,7 @@ function showDiveReplay(host, el, system, team, draftMinutes) {
         name: names[i],
         kind: i === names.length - 3 ? 'hold' : undefined,
       }));
+    whatIf?.(profile, stages);
     select.replaceChildren();
     stages.forEach((s, i) => select.add(new Option((cove ? time(s.min) + ' · ' : '') + s.name, i)));
     seek.max = profile.end;

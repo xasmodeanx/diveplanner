@@ -1383,7 +1383,7 @@ body:not(.interactive) aside {
   height: 86px;
   flex: none;
   margin-left: -0.55rem;
-  background: url('assets/bubbles.webp?v=9.11') no-repeat calc(200% / 3) 0 / 400% 100%;
+  background: url('assets/bubbles.webp?v=9.12') no-repeat calc(200% / 3) 0 / 400% 100%;
   image-rendering: pixelated;
 }
 .guide-tools {
@@ -4321,4 +4321,52 @@ body[data-mode='plan'] aside {
 }
 #replay-play {
   margin-bottom: 0.65rem;
+}
+
+/* Private replay experiments */
+.trial {
+  min-width: 0;
+  margin-block: 0.85rem;
+  padding: 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+.trial summary {
+  font-weight: 750;
+  color: var(--sea);
+  cursor: pointer;
+  padding-block: 0.45rem;
+}
+.trial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.65rem;
+  margin: 0.75rem 0;
+}
+.trial-grid :is(input, select, label) {
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
+.trial-result {
+  margin-block: 0.75rem;
+  background: var(--foam);
+  padding: 0.85rem;
+  border-radius: 0.85rem;
+}
+.trial-result > strong {
+  font:
+    700 1.4rem Georgia,
+    serif;
+}
+.trial-row {
+  padding-block: 0.55rem;
+  border-top: 1px solid var(--line);
+  margin-top: 0.55rem;
+}
+.trial-alert {
+  font-weight: 750;
+  color: var(--ember);
 }

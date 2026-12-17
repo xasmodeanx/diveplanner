@@ -1,5 +1,7 @@
 # Juniper Breaks · Lake Pueblo
 
+**Beta 9.12 · Team gas scenarios.** Settings → Pro → Replay a dive. [Walkthrough](tests/qa-browser/beta912/QA_PLAN.md). A guide can compare each cylinder against a chosen reserve during a delay, faster breathing or a shared supply.
+
 **Beta 9.11** · Open Settings → Pro → Compare readings → Compare two engines. Try Mountain lake, then Sea level. The nine synthetic examples are separate from the replay. [How to reproduce them](docs/VERIFICATION.md).
 
 **[Beta 9.10 · Where does NDL differ most?](https://xasmodeanx.github.io/diveplanner-beta/beta9/compare.html?v=9.10)** · Open the question under the two readings. Choose a dive phase or model tissue and tap its largest gap to see both times. [Replay the comparison](tests/qa-browser/beta910/QA_PLAN.md).

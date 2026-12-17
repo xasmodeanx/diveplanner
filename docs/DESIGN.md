@@ -1,5 +1,11 @@
 # Juniper Breaks · Outing experience
 
+## Beta 9.12 · Team gas scenarios
+
+**JB-107** A guide can compare each cylinder against a chosen reserve during a delay, faster breathing or a shared supply.
+
+GasBudget.review consumes the same compiled swim and divers as the gauges. Each starting pressure is gauge pressure. Integrate demand in litres at one atmosphere using absolute ambient pressure. Assign both rates to the donor only after the event and exclude inaccessible gas. Locate marker crossings in elapsed time by monotone search. Show unmet demand separately. The change lives only in the dialog so it cannot change the baseline, briefing or link. A single team total could hide an individual shortfall.
+
 ## Beta 9.11 · Separate implementations
 
 A guide investigating different no-stop times needs to separate arithmetic from assumptions and instrument behavior. Keep this research in Pro. The guest plan and operational limits stay unchanged.

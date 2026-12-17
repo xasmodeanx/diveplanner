@@ -1,5 +1,9 @@
 # Juniper Breaks roadmap
 
+## Beta 9.12 · Team gas scenarios
+
+JB-107 · A guide can compare each cylinder against a chosen reserve during a delay, faster breathing or a shared supply. Next allow edits to the timed route. Retire exact device parity as a target. Keep the comparison for research and require qualified review of planning policy.
+
 ## Beta 9.11 · Comparing two implementations
 
 [Matched synthetic examples](docs/DESIGN.md) test the model arithmetic. Next isolate the remaining device gap using an existing time-aligned profile and recorded settings. Avoid fitting a correction to a single instrument. Keep operational use behind separate qualified review.

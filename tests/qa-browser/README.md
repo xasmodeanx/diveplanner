@@ -1,5 +1,7 @@
 # Browser regression plans
 
+[9.12 · Team gas scenarios](beta912/QA_PLAN.md) · JB-107
+
 Use the [9.11 engine trial](beta911/QA_PLAN.md) for the nine fixed comparisons, boundary labels and replay isolation.
 
 Use the [9.10 comparison trial](beta910/QA_PLAN.md) for phase and tissue counts, exclusions and keyboard focus after jumping to a pair.

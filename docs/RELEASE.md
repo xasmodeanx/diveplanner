@@ -1,5 +1,9 @@
 # Local release rehearsal
 
+## Beta 9.12 · Team gas scenarios
+
+Stage only the reviewed allowlist. Run the [trial](../tests/qa-browser/beta912/QA_PLAN.md) and check the fresh build against the tested manifest. Preserve 8.2 at the root. For a rollback of this series, review and restore only beta9/ from preview c8ea01f after checking for intervening changes and confirming approval.
+
 ## Beta 9.11 · Matched examples
 
 Run the [comparison trial](../tests/qa-browser/beta911/QA_PLAN.md), rebuild from the source commit and compare manifests. Publish only the reviewed static changes under beta9/ on the separate test site. Check a warm 9.10 reload, a fresh Pro launch, synthetic invitation and the unchanged 8.2 root and production site. No engine tools, archives or logs belong in the package. If verification fails, pause and review. Roll back only beta9/ from the separate preview revision 47228ac17e60774ba336bbfa8ef67e7b1b8fe1ba after checking for intervening changes and confirming authorization.

@@ -80,7 +80,7 @@ const DiveGuide = (() => {
       const night = dark(site, e);
       const cover = el('div', '', root, 'plan-cover');
       Object.assign(el('img', '', cover), {
-        src: 'assets/lake.svg?v=9.11' + (night ? '#moon' : ''),
+        src: 'assets/lake.svg?v=9.12' + (night ? '#moon' : ''),
         alt: '',
       });
       el(
