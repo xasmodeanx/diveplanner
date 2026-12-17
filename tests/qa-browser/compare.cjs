@@ -4,7 +4,7 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const { join } = require('node:path');
 const { readFileSync } = require('node:fs');
-const { render, demo } = require('../../tools/compare.cjs');
+const { render, demo, compare } = require('../../tools/compare.cjs');
 const base = 'https://example.invalid/diveplanner-beta/beta9/';
 const stage = process.env.STAGE;
 async function test() {
@@ -55,7 +55,7 @@ async function test() {
       if (process.env.CAPTURES)
         await page.screenshot({ path: join(process.env.CAPTURES, name + '.png'), fullPage: true });
     };
-    assert.deepEqual(requests, [[base + 'compare.html?v=9.5', undefined]]);
+    assert.deepEqual(requests, [[base + 'compare.html?v=9.6', undefined]]);
     assert.equal(
       await page.evaluate(() => window.opener === null && document.referrer === '' && location.hash === ''),
       true,
@@ -66,6 +66,53 @@ async function test() {
     assert.equal(await text('right'), '63 min');
     assert.match(await text('context'), /1:28/);
     await shot('mobile');
+    // JB-092. Both examples use the active assumptions. A second profile
+    // cannot move the trace, invent an observation or alter a snapshot.
+    await page.tap('#open-matrix');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'matrix-title');
+    const card = (i) => page.locator('#cases article').nth(i).locator('dd').allTextContents();
+    assert.deepEqual(await card(0), ['63 min', '64 min · T5']);
+    assert.deepEqual(await card(3), ['60 min', '61 min · T5']);
+    await page.selectOption('#example', 'deep');
+    await page.selectOption('#variant', '2');
+    assert.match(await text('scenario'), /98.4 ft in 2:00.*0.85 bar/);
+    assert.deepEqual(await card(0), ['11 min', '12 min · T2']);
+    assert.deepEqual(await card(3), ['9 min', '10 min · T1']);
+    if (process.env.CAPTURES)
+      await page.locator('#matrix').screenshot({ path: join(process.env.CAPTURES, 'matrix.png') });
+    await page.locator('#matrix summary').press('Enter');
+    assert.match(await text('matrix'), /T1’s half-time and pressure limits/);
+    await page.locator('#matrix summary').press('Enter');
+    await page.selectOption('#round', 'nearest');
+    assert.deepEqual(await card(3), ['10 min', '10 min · T1']);
+    await page.selectOption('#units', 'm');
+    assert.match(await text('scenario'), /30.0 m/);
+    for (const width of [1100, 320]) {
+      await page.setViewportSize({ width, height: 650 });
+      await page.evaluate(() => (document.documentElement.style.fontSize = '150%'));
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      if (process.env.CAPTURES)
+        await page
+          .locator('#matrix')
+          .screenshot({ path: join(process.env.CAPTURES, 'matrix' + width + '.png') });
+    }
+    await page.evaluate(() => (document.documentElement.style.fontSize = ''));
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.selectOption('#example', 'trace');
+    await page.selectOption('#round', 'whole');
+    await page.locator('#seek').press('Home');
+    assert.deepEqual(await card(0), ['Surface', 'At surface']);
+    await page.locator('#seek').press('ArrowRight');
+    assert.deepEqual(await card(0), ['99+ min', 'None through 99 min']);
+    assert.match(await text('scenario'), /interpolated/);
+    await page.selectOption('#variant', '3');
+    assert.match(await text('scenario'), /GF high 75/);
+    await page.locator('#matrix-back').press('Enter');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'open-matrix');
+    await page.reload();
+    await page.selectOption('#units', 'ft');
+    assert.equal(await text('clock'), '1:30');
+    await page.tap('#open-matrix');
     // JB-089. The tissue and NDL pairs have independent availability.
     await page.tap('#open-shots');
     assert.equal(await text('clock'), '4:01');
@@ -75,6 +122,14 @@ async function test() {
     assert.equal(await text('five'), await text('saved'));
     assert.match(await text('local-reference'), /No paired NDL/);
     assert.equal(await text('initial-hold'), '29 min');
+    assert.match(await text('scenario'), /4:01.*interpolated/);
+    await page.click('#next');
+    assert.match(await text('scenario'), /4:02/);
+    assert.equal(await page.isVisible('#sample'), false);
+    await page.click('#back');
+    assert.match(await text('scenario'), /4:01.*interpolated/);
+    assert.match(await text('local-reference'), /No paired NDL/);
+    await page.click('#matrix-back');
     await page.locator('#all-tissues summary').press('Enter');
     assert.equal(await page.locator('#values tr').count(), 16);
     for (const [i, v] of d.runs[1].snapshots[1].n2.entries()) {
@@ -186,6 +241,27 @@ async function test() {
     await page.reload();
     assert.equal(await text('clock'), '1:30');
     assert.equal(await page.evaluate(() => sessionStorage.length + localStorage.length), 0);
+    // A separately rendered synthetic recorded-mode page has no demo controls.
+    const local = await ctx.newPage();
+    const fixture = compare(
+      {
+        unit: 'm',
+        stationBar: 0.85,
+        low: 50,
+        high: 85,
+        oxygen: 21,
+        rows: [
+          [0, 0, null, null],
+          [2, 1, null, null],
+        ],
+      },
+      [[0.85, 10]],
+    );
+    await local.setContent(render(fixture, true));
+    assert.match(await local.innerText('#badge'), /Private log/);
+    assert.equal(await local.isVisible('#open-matrix'), false);
+    assert.equal(await local.isVisible('#matrix'), false);
+    await local.close();
     await page.close();
     if (!(await link.isVisible())) {
       await main.click('#settings > summary');
@@ -195,7 +271,7 @@ async function test() {
     const fail = await popup();
     assert.equal(await fail.innerText('body'), 'missing');
     await fail.close();
-    assert.equal(await main.textContent('#edition-label'), 'Beta 9.5');
+    assert.equal(await main.textContent('#edition-label'), 'Beta 9.6');
     assert.deepEqual(errors, []);
     console.log(
       'PASS Pro link, isolation, touch/keyboard, GF, pressure, units, caps, missing page, reflow, reload.',

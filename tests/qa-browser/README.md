@@ -1,5 +1,7 @@
 # Browser regression plans
 
+Use the [9.6 prediction trial](beta96/QA_PLAN.md) to compare the effects of T1, ascent and display rounding.
+
 Use the [9.5 tissue trial](beta95/QA_PLAN.md) for the snapshot comparison.
 
 Start with the [Beta 9.4 comparison trial](beta94/QA_PLAN.md) for the synthetic Pro workbench.

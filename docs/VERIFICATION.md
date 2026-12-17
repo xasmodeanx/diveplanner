@@ -1,5 +1,13 @@
 # Evidence and release boundaries
 
+## Beta 9.6 · Projection rules
+
+[Unit tests](../tests/beta96.test.cjs) · [Phone and integration checks](../tests/qa-browser/beta96/QA_PLAN.md)
+
+- JB-090 checks paired first compartments against independent midpoint integration for a 120-second descent to 30 m from 0.85 bar in air. At 10 m/min and GF high 85, the 12-minute failure margin is about −0.00021616 bar. Check the sign before rounding and T2–16 invariance.
+- JB-091 distinguishes a half-minute change from a crossing. Solve the T1 threshold from both sides of 0.5 minute. Include immediate failure, zero whole minutes, surface, cap and invalid parameters. Reject a mismatched T1 coefficient.
+- JB-092 compares every default prediction with its original trace value and checks a different failing compartment from the current leading tissue. Exercise the generated page via Pro, change settings, return, and recheck the missing-data cases. No test here validates a dive computer.
+
 ## Beta 9.5 · Tissue evidence
 
 [Unit cases](../tests/beta95.test.cjs) · [Browser path](../tests/qa-browser/compare.cjs) · [Trial](../tests/qa-browser/beta95/QA_PLAN.md).

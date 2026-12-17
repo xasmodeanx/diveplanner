@@ -12,6 +12,15 @@ const b = [
   0.505, 0.6514, 0.7222, 0.7825, 0.8126, 0.8434, 0.8693, 0.891, 0.9092, 0.9222, 0.9319, 0.9403, 0.9477,
   0.9544, 0.9602, 0.9653,
 ];
+// JB-090. Pair the nitrogen half-time (min) with its a (bar) and b.
+// Engan table 5.6, rows 1 and 1b. T2–T16 are identical in both trials.
+const original = { halves, a, b };
+const alternate = { halves: [5, ...halves.slice(1)], a: [1.1696, ...a.slice(1)], b: [0.5578, ...b.slice(1)] };
+function table(t1) {
+  if (t1 === 4) return original;
+  if (t1 === 5) return alternate;
+  throw RangeError('Unknown T1 trial');
+}
 const vapour = 0.0627;
 function within(v, lo, hi) {
   if (!Number.isFinite(v) || v < lo || v > hi) throw RangeError('Outside research fixture');
@@ -63,15 +72,22 @@ function margin(options, hold) {
 // JB-082. Signed minimum allowed-minus-actual N2 (bar) over a constant
 // depth hold and a linear ascent. Station and ambient are absolute bar.
 // Callers check the starting point separately before projecting a hold.
-function ascent(state, stationBar, ambientBar, n, up, gf, hold) {
+function ascent(state, stationBar, ambientBar, n, up, gf, hold, { halves, a, b } = original) {
   const bottom = (ambientBar - vapour) * n;
-  const ascentRate = (stationBar - ambientBar) / up;
+  // With no transit time compare the post-hold tension directly at
+  // station pressure. No tissue exchange during the pressure change.
+  const ascentRate = up ? (stationBar - ambientBar) / up : 0;
   const rate = ascentRate * n;
   let worst = { bar: Infinity };
   halves.forEach((half, i) => {
     const k = Math.LN2 / half;
     const tissue = load(state[i], bottom, 0, hold, k);
     const slope = 1 - gf + gf / b[i];
+    if (!up) {
+      const bar = slope * stationBar + gf * a[i] - tissue;
+      if (bar < worst.bar) worst = { bar, compartment: i + 1, ascentMin: 0 };
+      return;
+    }
     const root = (slope * ascentRate - rate) / (k * (bottom - tissue) - rate);
     const times = [0, up];
     if (root > 0 && root < 1) times.push(-Math.log(root) / k);
@@ -127,7 +143,7 @@ module.exports.tissueHistory = tissueHistory;
 
 // JB-081. Shared linear exposure for full legs and partial replay. Inputs
 // already validated by tissueHistory or the bounded segment adapter.
-function advance(state, from, to, minutes, stationBar, n) {
+function advance(state, from, to, minutes, stationBar, n, { halves } = original) {
   if (!minutes) return state.slice();
   const inspired = (m) => (pressure(m, stationBar, 1 - n).ambientBar - vapour) * n;
   const initial = inspired(from),
@@ -141,7 +157,7 @@ function vector(state) {
 }
 // Copy one validated exposure forward. Depth in freshwater metres, time
 // in minutes, oxygen in percent. Explicit input state, no inferred history.
-function segment(state, from, to, minutes, stationBar, oxygen) {
+function segment(state, from, to, minutes, stationBar, oxygen, t1 = 4) {
   if (minutes === 0 && from !== to) throw RangeError('Depth changed without elapsed time');
   return advance(
     vector(state),
@@ -150,11 +166,13 @@ function segment(state, from, to, minutes, stationBar, oxygen) {
     within(minutes, 0, 240),
     within(stationBar, 0.65, 1.1),
     1 - within(oxygen, 21, 40) / 100,
+    table(t1),
   );
 }
 // Fixed-GF ceiling sensitivity and signed supersaturation fractions.
 // One-based compartment numbers. A negative fraction is not a display code.
-function gradients(tensions, stationBar, metres, gfPercent) {
+function gradients(tensions, stationBar, metres, gfPercent, t1 = 4) {
+  const { a, b } = table(t1);
   const state = vector(tensions);
   const gf = within(gfPercent, 1, 100) / 100;
   const ambient = pressure(within(metres, 0, 40), within(stationBar, 0.65, 1.1), 0.21).ambientBar;
@@ -178,20 +196,47 @@ function gradients(tensions, stationBar, metres, gfPercent) {
 // Search in order since residual tissues need not all be on-gassing.
 function projection(tensions, stationBar, metres, oxygen, high, ascentMMin = 9) {
   if (![9, 10].includes(ascentMMin)) throw RangeError('Unknown ascent fixture');
+  const { nearest, ...result } = predict(tensions, stationBar, metres, oxygen, high, ascentMMin, 4);
+  return result;
+}
+// JB-090/091. Explicit scenario in bar, freshwater m, O2 %, constant GF
+// high %, rate in m/min or 'instant', T1 in minutes. The half-minute
+// check estimates nearest display rounding, with equality counted as
+// passing. The main boundary and margin always use unrounded pressures.
+function predict(tensions, stationBar, metres, oxygen, high, rule, t1) {
+  if (![9, 10, 'instant'].includes(rule)) throw RangeError('Unknown projection rule');
+  const model = table(t1);
   const state = vector(tensions);
   const n = 1 - within(oxygen, 21, 40) / 100,
     gf = within(high, 1, 100) / 100;
   const ambient = pressure(within(metres, 0, 40), within(stationBar, 0.65, 1.1), 1 - n).ambientBar;
   if (!metres) return { status: 'surface', minutes: null };
   if (ambient === stationBar) throw RangeError('Submerged pressure indistinguishable from surface');
+  const test = (hold) => {
+    const margin = ascent(
+      state,
+      stationBar,
+      ambient,
+      n,
+      rule === 'instant' ? 0 : metres / rule,
+      gf,
+      hold,
+      model,
+    );
+    // Keep legacy ascent comparisons strict. Bound surface check noise in both
+    // minute tests. This bound in bar is far below input precision.
+    if (rule === 'instant' && Math.abs(margin.bar) <= 1e-14) margin.bar = 0;
+    return margin;
+  };
   let prior = null;
   for (let hold = 0; hold <= 99; hold++) {
-    const result = ascent(state, stationBar, ambient, n, metres / ascentMMin, gf, hold);
+    const result = test(hold);
     if (result.bar < 0)
       return {
         status: hold ? 'boundary' : 'outside',
         minutes: hold ? hold - 1 : null,
         firstViolation: hold,
+        nearest: hold ? hold - Number(test(hold - 0.5).bar < 0) : null,
         prior,
         failure: result,
       };
@@ -199,6 +244,7 @@ function projection(tensions, stationBar, metres, oxygen, high, ascentMMin = 9) 
   }
   return { status: 'capped', minutes: null, through: 99, prior };
 }
+module.exports.predict = predict;
 module.exports.segment = segment;
 module.exports.gradients = gradients;
 module.exports.projection = projection;

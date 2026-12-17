@@ -139,7 +139,7 @@ function demo() {
     row[2] = f.ndl === 'capped' ? 99 : typeof f.ndl === 'number' ? f.ndl : null;
     row[3] = Math.round(f.gf);
   }
-  return compare(
+  const example = compare(
     trace,
     [
       [1.01325, 10],
@@ -149,6 +149,9 @@ function demo() {
     ],
     synthetic(reference, trace.oxygen),
   );
+  const { matrix } = require('./matrix.cjs');
+  for (const run of example.runs) run.predictions = matrix(run, trace.oxygen);
+  return example;
 }
 // JB-086. Local reference rendering is separate from the fixed public CLI.
 function render(data, recorded = false) {

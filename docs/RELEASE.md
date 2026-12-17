@@ -1,5 +1,9 @@
 # Local release rehearsal
 
+## Beta 9.6 · Prediction comparison
+
+Use the [9.6 trial](../tests/qa-browser/beta96/QA_PLAN.md). Build twice from identical inputs, including the matrix helper, and compare the complete manifests. Check the synthetic page through Pro on a fresh load and a warm 9.5 reload. Keep tools, recorded pages and all private inputs out. Deploy only changed static files under beta9/ on the separate trial site. Verify root 8.2 against c13aa2f and the nested edition against the release inventory. To roll back with authorization, reconcile subsequent changes, restore only beta9/ from c13aa2f and repeat both edition checks.
+
 ## Beta 9.5 · Tissue snapshots
 
 Use the [9.5 trial](../tests/qa-browser/beta95/QA_PLAN.md) and the 9.4 build procedure below. Verify the generator and its snapshot helper, reproducible compare.html, and absence of the local PNF adapter, log inputs and private HTML from the package. Publish the static delta only under beta9/. Compare all root file hashes against 42fb922 and the nested package against the clean rebuild. Check Pro snapshots on a fresh page and after updating. For an authorized rollback, reconcile later changes and restore only beta9/ from 42fb922, then rerun both edition checks.

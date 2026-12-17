@@ -1,5 +1,9 @@
 # Juniper Breaks roadmap
 
+## Beta 9.6 · Projection and display
+
+[Compare prediction rules](tests/qa-browser/beta96/QA_PLAN.md) at the same depth and time. Next verify update cadence and a known threshold crossing using an independently timed device trace. Keep the original prediction until qualified review. A closer fit to rounded observations alone cannot select a firmware model.
+
 ## Beta 9.5 · Tissue snapshots
 
 [Compare the stored state and two replays](tests/qa-browser/beta95/QA_PLAN.md). Next verify clock placement and compartment conventions against a controlled device trace with uncapped paired NDL. Retain the current projection until independently reviewed. Keep personal records out of the public package.

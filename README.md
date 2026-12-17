@@ -1,5 +1,7 @@
 # Juniper Breaks · Lake Pueblo
 
+**[Beta 9.6 · Compare NDL predictions](https://xasmodeanx.github.io/diveplanner-beta/beta9/compare.html?v=9.6)** · Select Match reference, then Compare NDL predictions → Deep example. Try rounding the display and watch where the model first crosses its limit. [Run the synthetic trial](tests/qa-browser/beta96/QA_PLAN.md). The comparison stays separate from dive plans.
+
 **[Beta 9.5 · Compare readings](https://xasmodeanx.github.io/diveplanner-beta/beta9/compare.html?v=9.5)** · Settings → Pro → Compare readings → Tissue snapshots. Compare a stored example with the replay at 4:01. Hold the depth profile steady and change pressure, ascent speed or GF high. Both traces are synthetic. [Try the comparison](tests/qa-browser/beta95/QA_PLAN.md). The staged page needs Node at build time. No calculations enter an outing.
 
 **Beta 9.3 · Local nitrogen lab.** [Compare two dives](tests/qa-browser/beta93/QA_PLAN.md) with the same clock and different surface intervals. Use the linked instructions to generate and open the preview locally. These synthetic calculations have no operational approval. This earlier lab stays local.

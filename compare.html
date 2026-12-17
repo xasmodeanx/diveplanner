@@ -252,6 +252,7 @@
       }
     }
 
+    #open-matrix,
     #open-shots {
       width: 100%;
       margin: 0.25rem 0 0.5rem;
@@ -359,9 +360,63 @@
         color: var(--muted);
       }
     }
+    #matrix {
+      margin-bottom: 1rem;
+    }
+    #matrix h2 {
+      font:
+        700 1.55rem Georgia,
+        serif;
+      margin: 0.4rem 0;
+    }
+    #matrix .cases {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      gap: 0.7rem;
+      margin: 0.8rem 0;
+    }
+    #matrix article {
+      padding: 0.8rem;
+      background: #103349;
+      border-radius: 0.8rem;
+    }
+    #matrix h3 {
+      font-size: 1rem;
+      margin: 0 0 0.4rem;
+    }
+    #matrix dl {
+      margin: 0;
+    }
+    #matrix dl div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.2rem;
+      flex-wrap: wrap;
+      border-top: 1px solid #285065;
+      padding: 0.35rem 0;
+    }
+    #matrix dt {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    #matrix dd {
+      margin: 0;
+      font-weight: 700;
+    }
+    #matrix .flex > * {
+      min-width: 0;
+      flex: 1 1 13rem;
+    }
+    #matrix summary {
+      padding: 0.55rem 0;
+    }
+    #matrix details {
+      padding: 0.25rem 0.75rem;
+    }
   </style>
   <main>
-    <header><span>JUNIPER BREAKS &nbsp; / &nbsp; PRO</span><span class="gold">Beta 9.5</span></header>
+    <header><span>JUNIPER BREAKS &nbsp; / &nbsp; PRO</span><span class="gold">Beta 9.6</span></header>
     <h1>Where do the readings split?</h1>
     <p id="intro"></p>
     <div class="controls">
@@ -389,6 +444,7 @@
           <div id="delta"></div>
           <p id="detail"></p>
         </div>
+        <button id="open-matrix" hidden>Compare NDL predictions ↓</button>
         <button id="open-shots" hidden>Tissue snapshots ↓</button>
         <svg viewBox="0 0 340 115" aria-hidden="true">
           <path id="water" fill="#176876" opacity=".47" />
@@ -432,6 +488,44 @@
       </section>
     </div>
 
+    <section id="matrix" aria-labelledby="matrix-title" hidden>
+      <header><span>Synthetic dive</span><span class="gold">Research only</span></header>
+      <h2 id="matrix-title" tabindex="-1">What changes the no-stop time?</h2>
+      <div class="flex">
+        <label
+          >Example<select id="example">
+            <option value="trace">Trace cursor</option>
+            <option value="deep">Deep example</option>
+          </select></label
+        >
+        <label
+          >Show time as<select id="round">
+            <option value="whole">Whole minutes</option>
+            <option value="nearest">Nearest minute</option>
+          </select></label
+        >
+      </div>
+      <p id="scenario" role="status" aria-atomic="true"></p>
+      <p id="interpret"></p>
+      <p>
+        Times count extra minutes here. They exclude the descent. “First over” shows the first extra whole
+        minute beyond the limit and the tissue furthest over it.
+      </p>
+      <div class="cases" id="cases"></div>
+      <details>
+        <summary>What changes between tests?</summary>
+        <p>
+          All four start in air equilibrium. T1 is the fastest nitrogen compartment. T2 is the next fastest.
+          T1’s half-time and pressure limits change together for the entire dive. The other 15 stay the same.
+        </p>
+        <p>
+          Direct ascent tracks nitrogen all the way up. The surface check compares the tissues with surface
+          pressure immediately, without modeling the trip up. Both use a constant GF high.
+        </p>
+        <p>These are model comparisons. They can’t identify a computer’s algorithm or set a dive limit.</p>
+      </details>
+      <button class="rule" id="matrix-back">Back to trace ↑</button>
+    </section>
     <section id="audit" aria-labelledby="shot-title" hidden>
       <header><span id="origin"></span><span class="gold">Research only</span></header>
       <h2 id="shot-title" tabindex="-1">Inside the tissues</h2>
@@ -488,9 +582,9 @@
       <p id="source"></p>
       <p id="limits"></p>
       <p>
-        NDL is additional whole minutes at this depth before the model’s direct ascent limit. A zero still
-        permits an immediate ascent in the model. “Outside” means even that test failed. A 99-minute limit is
-        a cut-off. The true crossing is unknown.
+        On the main trace, NDL is additional whole minutes at this depth before the model’s direct ascent
+        limit. A zero still permits an immediate ascent in the model. “Outside” means even that test failed. A
+        99-minute limit is a cut-off. The true crossing is unknown.
       </p>
       <p>
         Current GF compares nitrogen tension above ambient pressure with the compartment’s full Bühlmann
@@ -594,6 +688,86 @@
         return row;
       });
 
+      // JB-092. Keep the independent deeper example out of the trace clock.
+      const example = get('example'),
+        rounding = get('round');
+      function showMatrix(t) {
+        if (!run.predictions || get('matrix').hidden) return;
+        const deep = example.value === 'deep',
+          nearest = rounding.value === 'nearest';
+        const rowsHere = deep ? run.predictions.deep : run.predictions.trace[t];
+        const where = deep
+          ? 'Separate descent from the surface to ' + m(30) + ' in 2:00'
+          : clock(t) + ' into the trace · ' + m(run.frames[t].depth) + (t % 2 ? ' (interpolated)' : '');
+        put(
+          'scenario',
+          where +
+            ' · Air · ' +
+            run.station +
+            ' bar · GF high ' +
+            run.limit +
+            '% · ' +
+            rounding.selectedOptions[0].textContent,
+        );
+        put(
+          'interpret',
+          nearest
+            ? 'Rounding can show the first minute over the limit. Only the display changes.'
+            : 'Whole minutes count the last full minute within the model limit.',
+        );
+        get('cases').replaceChildren(
+          ...rowsHere.map((q) => {
+            const card = document.createElement('article'),
+              title = document.createElement('h3'),
+              list = document.createElement('dl');
+            title.textContent =
+              (q.rule === 'instant' ? 'Surface check' : 'Direct ascent · ' + q.rule + ' m/min') +
+              ' · T1 ' +
+              q.t1 +
+              ' min';
+            card.append(title, list);
+            const item = (key, value) => {
+              const div = document.createElement('div'),
+                dt = document.createElement('dt'),
+                dd = document.createElement('dd');
+              dt.textContent = key;
+              dd.textContent = value;
+              div.append(dt, dd);
+              list.append(div);
+            };
+            const failed = q.fail === 0 ? 'Now' : q.fail + ' min';
+            item(
+              nearest ? 'Rounded NDL' : 'Whole minutes',
+              fmt(nearest ? (q.nearest ?? q.value) : q.value, 'ndl'),
+            );
+            item(
+              'First over',
+              q.fail !== null
+                ? failed + ' · T' + q.tissue
+                : q.value === 'surface'
+                  ? 'At surface'
+                  : 'None through 99 min',
+            );
+            list.querySelector('dd').style.color = 'var(--a)';
+            return card;
+          }),
+        );
+      }
+      if (!recorded && runs.every((r) => r.predictions)) {
+        get('open-matrix').hidden = false;
+        get('open-matrix').onclick = () => {
+          example.value = 'trace';
+          get('matrix').hidden = false;
+          showMatrix(+seek.value);
+          get('matrix-title').focus({ preventScroll: true });
+          get('matrix').scrollIntoView({ block: 'start' });
+        };
+        example.onchange = rounding.onchange = () => showMatrix(+seek.value);
+        get('matrix-back').onclick = () => {
+          get('matrix').hidden = true;
+          get('open-matrix').focus();
+        };
+      }
       const choices = get('shot');
       const snapshots = runs[0].snapshots;
       if (snapshots?.length) {
@@ -701,6 +875,7 @@
       function draw(t) {
         seek.value = t;
         showShot(t);
+        showMatrix(t);
         const f = run.frames[t],
           raw = t % 2 ? null : rows[t / 2][metric === 'ndl' ? 2 : 3];
         const a = metric === 'ndl' && raw === 99 ? 'capped' : raw;

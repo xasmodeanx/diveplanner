@@ -1,5 +1,21 @@
 # Juniper Breaks · Outing experience
 
+## Beta 9.6 · Why no-stop times can differ
+
+A guide comparing readings wants to identify which modeling choices can change the answer. Keep the guest plan, existing trace, and separate tissue snapshot experiment unchanged.
+
+- **JB-090** · A guide shall be able to isolate the effects of the fastest nitrogen compartment and of modeling gas exchange on ascent while holding the dive and other assumptions fixed.
+- **JB-091** · A guide shall be able to distinguish a displayed time from the first additional whole minute over the limit and identify the compartment furthest beyond that limit when one exists.
+- **JB-092** · A guide shall be able to distinguish the selected instant on the synthetic trace from a separate example without losing their place or creating an observation.
+
+[Pressure model](../tools/pressure.cjs) · [Scenario comparison](../tools/matrix.cjs) · [Demo builder](../tools/compare.cjs) · [Pro display](../compare.html) · [Acceptance](../tests/qa-browser/beta96/QA_PLAN.md)
+
+Keep the default four-minute model. Changing only T1 at the cursor would mix models. Instead use one nitrogen parameter set throughout descent, history, hold and projection. Replace only T1, using the [paired constants in table 5.6](https://www.engan.se/files/torrt_om_kvave.pdf#page=45). The four-minute set uses a = 1.2599 bar and b = 0.5050. The five-minute set uses 1.1696 bar and 0.5578. Both retain T2–T16, gas and water physics. This experiment is separate from the historical-only snapshot trial.
+
+For each validated state, predict tests additional holds from 0 through 99 minutes at the current depth. Use absolute station pressure in bar, freshwater metres, O₂ percent and one constant GF high. Direct ascent checks the entire linear transit at 9 or 10 m/min. The alternative compares post-hold tensions immediately with the station threshold without any transit. For each failed hold report the most negative allowed-minus-actual nitrogen margin in bar. First index wins an exact tie. Only the instantaneous experiment treats margins within 1e−14 bar of zero as equality. Keep the original direct-ascent comparison strict, since even a tiny negative initial margin can change the entire search. Subtracting nearly equal pressures could otherwise turn a zero-minute boundary into an immediate failure. A zero-minute failure is outside, a one-minute failure leaves zero whole minutes. Surface and through-99 are separate outcomes. For a finite boundary test the preceding half minute to estimate nearest-minute display, with equality rounding up. No rounding changes the failure test. GF low remains a separate ceiling experiment.
+
+Only the fixed demo adds these predictions to each run. Each second uses the main four-minute history and a parallel five-minute history from air equilibrium. A separate linear descent to 30 m in two minutes exercises an earlier T1 crossing than the existing profile. It never writes to the trace. The browser displays precomputed results, with no new storage, input files or planning API. The synthetic match cannot establish a device's display policy, tissue parameters or readiness for operational use.
+
 ## Beta 9.5 · Compare tissue loading at a known instant
 
 A guide wants to distinguish an initial loading assumption, a change in modeled loading during the dive and differences in a whole-minute projection.
