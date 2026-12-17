@@ -1,5 +1,9 @@
 # Juniper Breaks roadmap
 
+## Beta 9.1 · One swim, individual gauges
+
+[Compare the team](tests/qa-browser/beta91/QA_PLAN.md) on fixed swims. Keep the guest experience stable for both testers. Next, agree whether the proposal duration includes descent, stops and ascent. Specify a time and depth profile independently of maximum depth and total time. Validate model-specific cylinder data, breathing-rate references, reserve and sharing assumptions with qualified reviewers before any operational recommendation.
+
 ## Beta 9.0 · Timed profile engine
 
 [Try the replay](tests/qa-browser/beta9/QA_PLAN.md) independently of the ongoing 8.2 review. The new engine covers linear depth legs, reference-aware rates and cylinders. Multi-dive nitrogen loading stays in research. Next, reconcile the two human reviews and define what proposed duration includes before connecting profiles to drafts. Verify cylinder specifications, gas sharing, local pressure, repetitive exposures and qualified operational limits. Extend the seasonal evidence only where supported. Further thermoclines, second-site acceptance, real logs and custom operational schedules remain open.

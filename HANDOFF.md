@@ -1,5 +1,9 @@
 # Working branch handoff
 
+**Beta 9.1 · Private team replay.** [Try it](tests/qa-browser/beta91/QA_PLAN.md) · [Design](docs/DESIGN.md) · [Checks](docs/VERIFICATION.md) · [Recovery](docs/RELEASE.md). The team preview lives under beta9/ alongside the 8.2 human trial. Keep team data private and use fixed example swims until duration, profile and reserve semantics receive separate review. Collect both testers’ feedback before changing their experience. Operational qualification remains open.
+
+## Previous engine preview
+
 **Beta 9.0 · Parallel preview.** [Replay](tests/qa-browser/beta9/QA_PLAN.md) · [Scope](docs/DESIGN.md) · [Recovery](docs/RELEASE.md). The original preview root stays on 8.2 for human feedback. Share beta9/ only for the new trial. Exercise Pro replay with the wall and both comparison profiles. Preserve guest and proposal boundaries. The nitrogen work stays in source. Await the two testers before reconciling the experience. Field review and operational qualification remain open.
 
 ## Prior review

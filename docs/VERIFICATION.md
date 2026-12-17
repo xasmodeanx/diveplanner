@@ -1,5 +1,15 @@
 # Evidence and release boundaries
 
+## Beta 9.1 · Private equipment
+
+[Phone trial](../tests/qa-browser/beta91/QA_PLAN.md) · [Numerical checks](../tests/beta91.test.cjs) · [Browser cases](../tests/qa-browser/outing.cjs).
+
+- JB-075 checks pressure and volume rates, rating assumptions and invalid row provenance. The wall integrates 712.5 ft·min over 23 minutes. For the 15 psi/min example, divide integrated absolute pressure by the rate’s reference pressure before multiplying by the rate. At the same 0.85 bar station, 1 atm and 0.85 bar references give 2,395 and 2,279 psi left from 3,000.
+- JB-076 checks duplicate names, mixed units, changing one fill, all twelve rows, overflow, exact depletion and deficits. Subtracting near-equal volumes can leave machine noise at empty. Snap the signed difference within 16 machine epsilons of initial volume. Test on both sides. Check displayed consumption even when a gauge is empty.
+- JB-077 checks Escape, immediate close, an incoming invitation, outgoing link decoding, storage and missing team support. The browser queues a dialog close event. Retire private results synchronously on the close button and before replacing content. Keep the native event fallback for keyboard dismissal.
+
+Keep the unit, provenance, privacy and balance tests permanent. Fixed swims, preset values and the current twelve-person limit describe this beta. Revisit them explicitly if requirements change. Qualified operational validation, physical phones, assistive technology and both human trials remain separate.
+
 ## Beta 9.0 · Profiles and repetitive research
 
 [Trial](../tests/qa-browser/beta9/QA_PLAN.md) · [Numerical fixtures](../tests/beta9.test.cjs). JB-071 uses a synthetic 23 min freshwater wall dive. The depth integral is 712.5 ft·min. With 0.85 bar absolute station pressure and constant ambient ventilation of 18 L/min, the result is 725.633192687 L at one atmosphere. The 12 L cylinder starting at 200 bar ends at 138.729347293 bar. At minute 12 dry air PO₂ is 0.454938884 ATA. Verify the 19–22 min stop, repeated depths and every elapsed second in equivalent units. Tolerances are 1e-9 in the reported units, 1e-6 for rounded input conversions. Test the source cylinder and station reference independently. Compare all eight earlier examples.

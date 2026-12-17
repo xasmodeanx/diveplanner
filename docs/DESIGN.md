@@ -1,5 +1,21 @@
 # Juniper Breaks · Outing experience
 
+## Beta 9.1 · A guide compares the team
+
+A guide wants to see why two gauges can tell different stories during the same swim. The guide may have a pressure rate from one cylinder and a volume rate for another diver. These working notes have no audience outside private prep.
+
+| ID | Outcome | Observable check |
+| --- | --- | --- |
+| JB-075 | Keep the original meaning of each rate, cylinder and starting pressure. | Compare equivalent units. Change cylinder, custom volume or SAC reference. Unknown or mismatched inputs need correction. |
+| JB-076 | See every participant at the same elapsed time, including a diver who runs out. | Compare independent starts, duplicate names, no omissions, exact depletion and a deficit. Keep actual gas drawn separate from unmet demand. |
+| JB-077 | Keep the comparison private through interruptions and sharing. | Dispose of active gauges, decode a new proposal and try a missing module. The standalone examples and original trial remain available. |
+
+JB-075 extends JB-062. ProPlanner owns the rows. TeamPrep.read takes one row and returns an actionable field error or a separate engine input with presentation labels. Named examples carry numerical capacity and rated pressure. Other requires a name and internal litres. A pressure rate stays bound to cylinder identity, units and absolute reference at entry. The example station pressure can change independently. Each private start uses its own units. A preset caps entry at its example rating. Custom cylinders use the engine range only.
+
+An explicit replay sends one to twelve complete rows to DiveProfile.onRoute. The standalone JB-072 replay keeps its own pair. Both use the same fixed paths and compile function. Each bar represents a fraction of that diver’s own start. The legacy usedL field measures demand, so delivered litres equal usedL minus shortfallL. The cursor continues after depletion. No gas transfers, reserve, suitability ranking or schedule inference. Modal disposal removes private results. Neither the proposal, presenter nor storage receives these rows.
+
+The model scales free gas linearly. Examples use [Catalina S80](https://www.catalinacylinders.com/product/s80/) at 77.4 ft³ and 3,000 psi, [Faber X7-100](https://www.n2diving.net/calculating-scuba-cylinder-capacities.html) at about 101.3 ft³ and 3,442 psi and [Faber LP85](https://www.divegearexpress.com/faber-lp85-steel-cylinder-gray) at about 81.1 ft³ and 2,640 psi. These are specific examples. Trade names alone cannot determine capacity. Real pressure, gas composition and temperature can change usable volume.
+
 ## Beta 9.0 · A guide walks through an example dive
 
 Two humans are evaluating the existing site. Meanwhile a guide needs to see how pressure, breathing gas, time and the illustrated water change together. A given depth can occur more than once. The time spent getting there matters.
@@ -60,7 +76,7 @@ A guide opens the example or an invitation, works through a different proposal, 
 
 The app owns the editable profile and uses Outing for source quantities, comparisons, conversion and link fields. The optional planner module reads the profile and unit system to draw two scaled bounds. Only the compact converted label rounds for space. There is no assumed path between bounds. The text inputs, comparison and rehearsal remain usable if the module fails to load. The site supplies elevation. A historical copy with different elevation stays identifiable until explicitly reset.
 
-Equipment rows live only in the current document. Each captures its own unit and cylinder label. A different cylinder triggers a review message for pressure rates. No capacity, working pressure or gas budget follows from a label. These rows never enter Outing or the presenter. The session owns the active outing and rehearsal source. Explicit rehearsal actions select a source before opening the script. Preview selects a new group copy. A later change to the proposal or meeting clears inclusion. Editing private notes leaves that choice alone.
+Equipment rows live only in the current document. Each captures its own unit and cylinder label. A different cylinder triggers a review message for pressure rates. Free text supplies no capacity, working pressure or gas budget. JB-075 adds explicit model examples for private replay. These rows never enter Outing or the presenter. The session owns the active outing and rehearsal source. Explicit rehearsal actions select a source before opening the script. Preview selects a new group copy. A later change to the proposal or meeting clears inclusion. Editing private notes leaves that choice alone.
 
 The existing place tour returns a repaint function. Retaining it across terrain arrival keeps the selected stop and focus. Changes to objective rebuild the tour. See the [Pro checks](../tests/qa-browser/beta8/QA_PLAN.md).
 

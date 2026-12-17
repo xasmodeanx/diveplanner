@@ -1,5 +1,9 @@
 # Local release rehearsal
 
+## Beta 9.1 team preview
+
+Update only beta9/ in diveplanner-beta. Compare the staged inventory and every root file with the prior preview at 4dfc128cfbc7a2a4d584d4e02fa807cde8b9253c. Keep a root client open through publication. Verify both editions, working invitation paths and production isolation. On authorized rollback restore only the prior beta9/ tree, including removal of the new team module, in a forward commit after checking for newer work. Repeat both inventories and the [team trial](../tests/qa-browser/beta91/QA_PLAN.md).
+
 ## Beta 9.0 parallel preview
 
 Publish the verified static site only under beta9/ in diveplanner-beta. Preserve every original path and hash at the preview root, previously 63a0b9c091bcf4c2c4a662b147573bc2b8ef6c49. Compare the two complete inventories. No production change. Keep personal and research files outside both sites. See the [two-tab check](../tests/qa-browser/beta9/QA_PLAN.md).

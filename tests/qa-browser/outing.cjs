@@ -2450,7 +2450,7 @@ test('V53 beta identity, retired feedback and cancellation stay separate', async
       missing: 'webgl',
       url: canceled ? oldLinks.canceled : '',
     });
-    assert.match(await p.innerText('#welcome'), /Beta 9[.]0/i);
+    assert.match(await p.innerText('#welcome'), /Beta 9[.]1/i);
     assert.doesNotMatch(await p.innerText('#welcome'), /fictional details|truck|feedback/i);
     await p.snap(canceled ? 'beta-canceled' : 'beta-arrival');
     if (canceled) assert.match(await p.innerText('#arrival'), /practice outing is canceled/);
@@ -2458,7 +2458,7 @@ test('V53 beta identity, retired feedback and cancellation stay separate', async
     await switchTo(p, 'brief');
     await p.fill('#before', 'PRIVATE');
     await menu(p, '#help');
-    assert.match(await p.innerText('#title'), /Beta 9[.]0/);
+    assert.match(await p.innerText('#title'), /Beta 9[.]1/);
     assert.equal(await p.locator('#feedback').count(), 0);
     await p.click('#close');
     assert.equal(await p.inputValue('#before'), 'PRIVATE');
@@ -4629,7 +4629,7 @@ test('JB-062 pressure rate retains its source, unfinished notes survive and rese
   await p.click('#tank-notes summary');
   const row = p.locator('.tank-row').first();
   const cylinder = row.locator('select').first(),
-    basis = row.locator('select').last(),
+    basis = row.locator('[data-gear=basis]'),
     rate = row.locator('input').last();
   await cylinder.selectOption('AL80');
   await basis.selectOption('SAC · psi/min');
@@ -5243,4 +5243,185 @@ test('JB-072 an interrupted replay pauses and does not advance in the background
   );
   assert.equal(await p.inputValue('#replay-time'), paused);
   assert.match(await p.innerText('#replay-play'), /Play ·/);
+});
+
+async function privateTeam(t, missing = 'vendor/three.min.js') {
+  const p = await open(t, { phone: true, missing });
+  await dismiss(p);
+  await switchTo(p, 'plan');
+  await p.click('#tank-notes summary');
+  return p;
+}
+function gear(p, i = 0) {
+  const row = p.locator('.tank-row').nth(i);
+  return (k) => row.locator('[data-gear="' + k + '"]');
+}
+async function equip(p, i = 0) {
+  const g = gear(p, i);
+  await p.locator('.tank-row').nth(i).locator('input').first().fill('River 918');
+  await g('kind').selectOption('AL80');
+  await g('unit').selectOption('psi');
+  await g('start').fill('3000');
+  await g('basis').selectOption('SAC · psi/min');
+  await g('amount').fill('15');
+}
+test('JB-075 JB-076 two namesakes, own units, edited start, reversible replay and privacy', async (t) => {
+  const p = await privateTeam(t);
+  await p.click('#create-link');
+  await p.check('#include');
+  await p.click('#close');
+  const state = () =>
+    p.evaluate(() =>
+      JSON.stringify([
+        location.href,
+        localStorage,
+        sessionStorage,
+        document.querySelector('#include').checked,
+      ]),
+    );
+  const before = await state();
+  const a = gear(p),
+    b = gear(p, 1);
+  await equip(p);
+  await p.click('#team-replay');
+  assert.equal(await a('reference').getAttribute('aria-invalid'), 'true');
+  await a('reference').selectOption('1.01325');
+  await p.click('#add-diver');
+  await p.click('#team-replay');
+  assert.equal(await b('kind').getAttribute('aria-invalid'), 'true');
+  await p.locator('.tank-row').nth(1).locator('input').first().fill('River 918');
+  await b('kind').selectOption('Other');
+  await b('label').fill('Steel');
+  await b('water').fill('12');
+  await b('unit').selectOption('bar');
+  await b('start').fill('40');
+  await b('amount').fill('18');
+  await p.click('#team-replay');
+  const pressures = () => p.locator('.gas-pair strong').allTextContents();
+  assert.deepEqual(await pressures(), ['3000 psi', '580 psi']);
+  await p.selectOption('#replay-stage', '9');
+  assert.deepEqual(await pressures(), ['2395 psi', 'Empty']);
+  assert.match(await p.innerText('.shortfall'), /16.7 ft³ used · 8.9 ft³ short/);
+  assert.deepEqual(await p.locator('.team-title').allTextContents(), [
+    'Diver 1 · River 918',
+    'Diver 2 · River 918',
+  ]);
+  await p.snap('team');
+  await p.selectOption('#replay-units', 'SI');
+  await p.selectOption('#replay-stage', '7');
+  await p.snap('metric');
+  await p.setViewportSize({ width: 320, height: 568 });
+  await p.selectOption('#replay-stage', '9');
+  assert.equal(
+    await p.evaluate(() => {
+      const m = document.querySelector('dialog[open]');
+      return m.scrollWidth <= m.clientWidth + 1;
+    }),
+    true,
+  );
+  await p.snap('small');
+  await p.click('#close');
+  assert.equal(await p.locator('.replay').count(), 0);
+  assert.equal(await state(), before);
+  await b('start').fill('200');
+  await p.click('#team-replay');
+  await p.selectOption('#replay-stage', '9');
+  assert.deepEqual(await pressures(), ['2395 psi', '2012 psi']);
+  await p.click('#replay-play');
+  await p.evaluate((h) => {
+    location.hash = h;
+  }, hash);
+  await p.waitForSelector('#edition-text');
+  assert.equal(await p.locator('.replay').count(), 0);
+  assert.doesNotMatch(await p.innerText('body'), /River 918/);
+  assert.match(await p.innerText('#edition-text'), /Bay A/);
+});
+test('JB-075 guard changes of cylinder, volume and rate source. Keep the original label', async (t) => {
+  const p = await privateTeam(t);
+  const a = gear(p);
+  await equip(p);
+  await a('reference').selectOption('0.85');
+  for (const key of ['unit', 'reference', 'basis']) assert.ok(await a(key).isDisabled());
+  await a('kind').selectOption('HP100');
+  await p.click('#team-replay');
+  assert.equal(await a('amount').getAttribute('aria-invalid'), 'true');
+  await a('kind').selectOption('AL80');
+  await p.click('#team-replay');
+  await p.selectOption('#replay-stage', '9');
+  assert.equal(await p.innerText('.gas-pair strong'), '2279 psi');
+  await p.click('#close');
+  await a('amount').fill('');
+  await a('kind').selectOption('Other');
+  await a('label').fill('AL80');
+  await a('water').fill('12');
+  await a('amount').fill('15');
+  await a('water').fill('10');
+  await p.click('#team-replay');
+  assert.equal(await a('amount').getAttribute('aria-invalid'), 'true');
+  await a('amount').fill('');
+  await a('basis').selectOption('RMV · L/min');
+  await a('amount').fill('18');
+  await p.click('#add-diver');
+  await equip(p, 1);
+  await gear(p, 1)('reference').selectOption('1.01325');
+  p.on('dialog', (d) => d.accept());
+  await p.locator('.tank-row button').first().click();
+  await p.click('#team-replay');
+  assert.match(await p.innerText('.team-title'), /Diver 2/);
+});
+test('JB-077 optional team module missing keeps existing private notes and example replay', async (t) => {
+  const p = await privateTeam(t, 'src/team.js');
+  assert.ok(await p.isHidden('#team-actions'));
+  await gear(p)('amount').fill('22');
+  await menu(p, '#dive-replay');
+  assert.equal(await p.locator('.gas-pair strong').count(), 2);
+  await p.click('#close');
+  assert.equal(await gear(p)('amount').inputValue(), '22');
+});
+test('JB-077 private replay stays out of outgoing proposals and clears on Escape', async (t) => {
+  const p = await privateTeam(t);
+  await equip(p);
+  const a = gear(p);
+  await a('reference').selectOption('1.01325');
+  await a('start').fill('2137');
+  await p.click('#team-replay');
+  await p.selectOption('#replay-route', '60');
+  await p.selectOption('#replay-stage', '5');
+  await p.keyboard.press('Escape');
+  await p.waitForSelector('.replay', { state: 'detached' });
+  await p.click('#create-link');
+  await p.fill('#date', '2027-10-15');
+  await p.fill('#meet', 'Lake');
+  await p.check('#include');
+  await p.click('#preview');
+  await p.click('#copyLink');
+  const guest = O.decode(new URL(await p.inputValue('#url')).hash);
+  assert.equal(guest.meet, 'Lake');
+  assert.ok(guest.profile);
+  assert.doesNotMatch(JSON.stringify(guest), /River 918|2137|1\.01325|AL80|psi\/min/);
+  await p.click('#close');
+  assert.equal(await a('start').inputValue(), '2137');
+});
+test('JB-076 all twelve rows or none with landscape and keyboard access', async (t) => {
+  const p = await privateTeam(t);
+  await p.setViewportSize({ width: 720, height: 360 });
+  for (let i = 0; i < 13; i++) {
+    if (i) await p.click('#add-diver');
+    await equip(p, i);
+    await gear(p, i)('reference').selectOption('1.01325');
+  }
+  await p.click('#team-replay');
+  assert.match(await p.innerText('#team-issue'), /12 divers/);
+  assert.equal(await p.locator('.replay').count(), 0);
+  p.on('dialog', (d) => d.accept());
+  await p.locator('.tank-row button').last().click();
+  await p.click('#team-replay');
+  assert.equal(await p.locator('.team-title').count(), 12);
+  const scroller = p.locator('.team-scroll');
+  await scroller.focus();
+  await scroller.press('End');
+  await p.waitForFunction(() => document.querySelector('.team-scroll').scrollTop > 0);
+  await p.selectOption('#replay-route', '45');
+  await p.selectOption('#replay-stage', '5');
+  assert.equal(await p.locator('.gas-pair strong').count(), 12);
 });
