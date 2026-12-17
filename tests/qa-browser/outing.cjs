@@ -37,7 +37,6 @@ async function open(
     phone = false,
     missing = '',
     noJS = false,
-    offline = false,
     hold = false,
     rawFile = false,
     localDate,
@@ -50,7 +49,6 @@ async function open(
     isMobile: phone,
     hasTouch: phone,
     reducedMotion: 'reduce',
-    offline,
   });
   const p = await context.newPage();
   if (localDate) await p.clock.setFixedTime(new Date(localDate));
@@ -70,7 +68,7 @@ async function open(
   await context.route('**/*', async (route) => {
     const req = route.request(),
       u = req.url().split('#')[0];
-    if ((offline || rawFile) && u.startsWith('file:')) return route.continue();
+    if (rawFile && u.startsWith('file:')) return route.continue();
     if (!u.startsWith(base) || req.method() !== 'GET') {
       errors.push('External request');
       return route.abort();
@@ -115,16 +113,9 @@ async function open(
     await p.addInitScript(() =>
       Object.defineProperty(navigator, 'clipboard', { value: null, configurable: true }),
     );
-  await p.goto(
-    (rawFile
-      ? pathToFileURL(join(root, 'index.html')).href
-      : offline
-        ? pathToFileURL(resolve(process.env.PORTABLE)).href
-        : base) + url,
-    {
-      waitUntil: hold === 'src/app.js' ? 'commit' : 'domcontentloaded',
-    },
-  );
+  await p.goto((rawFile ? pathToFileURL(join(root, 'index.html')).href : base) + url, {
+    waitUntil: hold === 'src/app.js' ? 'commit' : 'domcontentloaded',
+  });
   p.release = release;
   p.snap = async (name) => {
     if (process.env.CAPTURES) await p.screenshot({ path: join(process.env.CAPTURES, name + '.png') });
@@ -259,10 +250,6 @@ test('V02–04 V15 V16 V19 changed and canceled edition keeps an independent dra
   assert.doesNotMatch(await p.innerText('#spoken'), /Welcome to|Before entering|13.9/);
   await contrast(p, '#spoken article p');
   await p.snap('canceled');
-  const [privateFile] = await Promise.all([p.waitForEvent('download'), p.click('#saveNotes')]);
-  const notes = readFileSync(await privateFile.path(), 'utf8');
-  assert.match(notes, /My note/);
-  assert.doesNotMatch(notes, /Preparing|13.9/);
   await p.click('#brief-context button');
   assert.match(await p.innerText('#spoken'), /13.9/);
   await switchTo(p, 'plan');
@@ -453,17 +440,6 @@ test('V17 V20 scripts off, native notice and notes', async (t) => {
   await p.fill('#after', 'Question');
   assert.equal(await p.inputValue('#after'), 'Question');
 });
-if (process.env.PORTABLE)
-  test('V18 standalone edition and scene load offline', async (t) => {
-    const p = await open(t, { offline: true, url: hash });
-    await p.waitForSelector('body.ready');
-    assert.match(await p.innerText('#arrival'), /Bay A/);
-    await dismiss(p);
-    await p.click('#received');
-    assert.ok(await p.isHidden('#copyLink'));
-    assert.equal(await p.locator('#saveEdition').count(), 0);
-  });
-
 async function contrast(p, selector) {
   const ratio = await p
     .locator(selector)
@@ -658,14 +634,6 @@ test('V20 short landscape controls remain reachable', async (t) => {
     await p.keyboard.press('Escape');
   }
 });
-if (process.env.PORTABLE)
-  test('V09 V18 portable renders a visible return trip while offline', async (t) => {
-    const p = await open(t, { offline: true });
-    await dismiss(p);
-    await p.waitForSelector('body.ready');
-    await views(p);
-  });
-
 async function orderedLandmarks(p) {
   await p.evaluate(
     () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))),
@@ -799,10 +767,6 @@ async function delayedClipboard(p) {
       return O.decode(new URL(await p.evaluate((index) => deliveries[index].link, i)).hash);
     },
   };
-}
-async function textDownload(p, selector) {
-  const [download] = await Promise.all([p.waitForEvent('download'), p.click(selector)]);
-  return readFileSync(await download.path(), 'utf8');
 }
 for (const how of ['late success', 'late failure', 'close and new', 'incoming link']) {
   test('V27 V29 delayed copy · ' + how, async (t) => {
@@ -945,34 +909,36 @@ test('V29 changed meeting, edition proposal and personal rehearsal remain distin
   assert.ok((await p.innerText('#spoken')).includes(reissued));
   await p.locator('#brief-context').scrollIntoViewIfNeeded();
   await p.snap('changed-brief');
-  const saved = await textDownload(p, '#saveNotes');
-  assert.ok(saved.includes(reissued));
-  assert.equal(saved.split(reissued).length, 2);
-  assert.doesNotMatch(saved, /65 ft/);
   await p.click('#brief-context button');
   assert.match(await p.innerText('#spoken'), /65 ft/);
   await p.click('#brief-context button');
   assert.match(await p.innerText('#spoken'), /41 ft/);
 });
-test('V28 core delay keeps the native dismissal, notes and exit warning', async (t) => {
-  const p = await open(t, { hold: 'src/app.js', missing: 'vendor/three.min.js' });
-  await p.locator('#enter').click({ noWaitAfter: true });
-  await p.fill('#before', 'Early note');
-  const warned = () => p.evaluate(() => !dispatchEvent(new Event('beforeunload', { cancelable: true })));
-  assert.ok(await warned());
-  p.release();
-  await p.waitForSelector('body.interactive');
-  assert.ok(await p.isHidden('#welcome'));
-  assert.ok(await p.isVisible('#before'));
-  assert.equal(await p.inputValue('#before'), 'Early note');
-  assert.ok(await warned());
-  const text = await textDownload(p, '#saveNotes');
-  assert.match(text, /Early note/);
-});
-test('V28 reopen private unfinished worksheet and re-enter conversions without leakage', async (t) => {
+for (const url of ['', '#adventure']) {
+  test('V28 core delay keeps dismissal, selection and exit warning ' + url, async (t) => {
+    const p = await open(t, { url, hold: 'src/app.js', missing: 'vendor/three.min.js' });
+    await p.locator('#enter').click({ noWaitAfter: true });
+    await p.fill('#before', 'Early note');
+    await p.fill('#during', 'Keep typing');
+    await p.locator('#during').evaluate((field) => field.setSelectionRange(5, 11));
+    const warned = () => p.evaluate(() => !dispatchEvent(new Event('beforeunload', { cancelable: true })));
+    assert.ok(await warned());
+    p.release();
+    await p.waitForSelector('body.interactive');
+    assert.ok(await p.isHidden('#welcome'));
+    assert.ok(await p.isVisible('#before'));
+    await p.keyboard.type('going');
+    assert.equal(await p.inputValue('#during'), 'Keep going');
+    assert.equal(await p.inputValue('#before'), 'Early note');
+    assert.ok(await warned());
+  });
+}
+test('V28 keep unfinished work across views and re-enter conversions without leakage', async (t) => {
   const p = await open(t, { phone: true, missing: 'vendor/three.min.js' });
   await dismiss(p);
   await switchTo(p, 'plan');
+  p.once('dialog', (d) => d.accept());
+  await p.click('#reset');
   await p.selectOption('#units', 'SI');
   await p.fill('#depth', '14.2');
   await p.fill('#start', '200');
@@ -989,7 +955,7 @@ test('V28 reopen private unfinished worksheet and re-enter conversions without l
   await p.click('#preview');
   await p.click('#copyLink');
   const encoded = O.decode(new URL(await p.inputValue('#url')).hash);
-  assert.deepEqual(encoded.profile, { depth: ['14.2', 'm'], start: ['200', 'bar'] });
+  assert.deepEqual(encoded.profile, { altitude: ['4858', 'ft'], depth: ['14.2', 'm'], start: ['200', 'bar'] });
   await p.click('#close');
   await p.selectOption('#units', 'SI');
   assert.equal(await p.inputValue('#depth'), '14.2');
@@ -1002,40 +968,10 @@ test('V28 reopen private unfinished worksheet and re-enter conversions without l
   await p.click('#brief-context button');
   await p.selectOption('#sweep', 'No sweep');
   await p.fill('#before', 'PRIVATE');
-  const privateText = await textDownload(p, '#saveNotes');
-  for (const marker of ['No sweep', '4. min', '210 bar', '200 bar', 'PRIVATE', 'Unfinished draft', '[x]'])
-    assert.ok(privateText.includes(marker), marker);
   await switchTo(p, 'plan');
-  await p.click('#backups summary');
-  const backup = await textDownload(p, '#backup');
-  assert.doesNotMatch(backup, /#jb1|issued/);
-  p.once('dialog', (d) => d.accept());
-  await p.reload();
-  await dismiss(p);
-  await switchTo(p, 'plan');
-  await p.fill('#depth', '55');
-  await p.click('#backups summary');
-  const restore = async (data) =>
-    p.setInputFiles('#restore', {
-      name: 'draft.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(data),
-    });
-  await restore('{"unexpected":true}');
-  await p.waitForFunction(() => document.querySelector('#restore-status').textContent.includes('Nothing'));
-  assert.equal(await p.inputValue('#depth'), '55');
-  p.once('dialog', (d) => d.dismiss());
-  await restore(backup);
-  await p.waitForFunction(() => document.querySelector('#restore-status').textContent.includes('Kept'));
-  assert.equal(await p.inputValue('#depth'), '55');
-  p.once('dialog', (d) => d.accept());
-  await restore(backup);
-  await p.waitForFunction(() => document.querySelector('#restore-status').textContent.includes('restored'));
   assert.equal(await p.inputValue('#duration'), '4.');
   assert.equal(await p.inputValue('#turn'), '210');
   assert.ok(await p.isChecked('#kit1'));
-  await p.locator('#restore-status').scrollIntoViewIfNeeded();
-  await p.snap('reopened');
   await switchTo(p, 'brief');
   assert.equal(await p.inputValue('#before'), 'PRIVATE');
   assert.equal(await p.inputValue('#sweep'), 'No sweep');
@@ -1100,7 +1036,7 @@ test('V28 late invitation leaves an early note intact on acceptance', async (t) 
   await p.click('#close');
   assert.ok(await p.isVisible('#during'));
   assert.equal(await p.inputValue('#during'), 'Early question');
-  assert.match(await p.innerText('#brief-context'), /2027-06-15/);
+  assert.match(await p.innerText('#brief-context'), /Jun 15, 2027/);
 });
 
 async function visiblePlate(p) {
@@ -1146,8 +1082,8 @@ async function changedPixels(p, left, right, region = null) {
     [[left.toString('base64'), right.toString('base64')], region],
   );
 }
-test('V36 offline spotter on a phone changes the rendered view and preserves the rehearsal', async (t) => {
-  const p = await open(t, { phone: true, offline: !!process.env.PORTABLE });
+test('V36 spotter on a phone changes the rendered view and preserves the rehearsal', async (t) => {
+  const p = await open(t, { phone: true });
   await dismiss(p);
   await p.waitForSelector('body.ready');
   await switchTo(p, 'plan');
@@ -1381,8 +1317,8 @@ async function onScreen(p, selector) {
     { timeout: 3000 },
   );
 }
-test('V39 Bubbles offline on a phone, first-person account, artwork and neutral return', async (t) => {
-  const p = await open(t, { phone: true, offline: !!process.env.PORTABLE });
+test('V39 Bubbles on a phone, first-person account, artwork and neutral return', async (t) => {
+  const p = await open(t, { phone: true });
   await p.waitForSelector('body.ready');
   assert.match(await p.innerText('#hello'), /I’m Bubbles/);
   const art = await p.evaluate(async () => {
@@ -1564,7 +1500,7 @@ test('V40 missing styles cannot expose the storyteller on cancellation', async (
 });
 
 test('V41 phone log keeps the joke optional and the crew out of the briefing', async (t) => {
-  const p = await open(t, { phone: true, offline: !!process.env.PORTABLE, missing: 'webgl' });
+  const p = await open(t, { phone: true, missing: 'webgl' });
   assert.doesNotMatch(await p.innerText('#welcome'), /survey|2023/);
   assert.match(await p.innerText('#limits'), /approximate/);
   await dismiss(p);
@@ -1587,7 +1523,6 @@ test('V41 phone log keeps the joke optional and the crew out of the briefing', a
   await p.tap('#dive-log');
   assert.doesNotMatch(await p.innerText('#memory'), /always wears/);
   await switchTo(p, 'brief');
-  assert.doesNotMatch(await textDownload(p, '#saveNotes'), /Bubbles|Wink|wetsuit|Pip/);
   await menu(p, '#help');
   assert.match(await p.innerText('#content'), /2023 Pueblo Reservoir survey/);
 });
@@ -1637,8 +1572,8 @@ test('V42 an early invitation leaves the meeting open and shows the proposal onc
 });
 
 // Seek the browser's own animations. An accent or air bubble alone cannot pass either face check.
-test('V43 wink, response and still pose in the portable phone guide', async (t) => {
-  const p = await open(t, { phone: true, offline: !!process.env.PORTABLE, missing: 'webgl' });
+test('V43 wink, response and still pose in the phone guide', async (t) => {
+  const p = await open(t, { phone: true, missing: 'webgl' });
   await p.emulateMedia({ reducedMotion: 'no-preference' });
   await dismiss(p);
   await openSection(p, 'extras');
@@ -1783,7 +1718,7 @@ async function brightness(p, frame) {
   }, frame.toString('base64'));
 }
 test('V44 phone buddy view shares playback, pauses and yields to cancellation', async (t) => {
-  const p = await open(t, { phone: true, offline: !!process.env.PORTABLE, url: hash });
+  const p = await open(t, { phone: true, url: hash });
   await dismiss(p);
   await p.waitForSelector('body.ready');
   await openSection(p, 'extras');
@@ -1890,7 +1825,6 @@ test('V45 separate illustration works when 3D is unavailable', async (t) => {
   await switchTo(p, 'plan');
   assert.equal(await p.inputValue('#depth'), '');
   await switchTo(p, 'brief');
-  assert.doesNotMatch(await textDownload(p, '#saveNotes'), /night dive|pitch black|60 feet/);
 });
 test('V44 original tour survives an unavailable pair module', async (t) => {
   const p = await open(t, { phone: true, missing: 'src/crew.js' });
@@ -1954,8 +1888,8 @@ test('V44 keyboard and layers restore the previous view without a jump in time',
   assert.ok(!(await p.isChecked('#layer-buddies')));
 });
 
-test('V46 phone trip finds whiskers, misses then finds wheels, preserves swim offline', async (t) => {
-  const p = await open(t, { phone: true, offline: !!process.env.PORTABLE });
+test('V46 phone trip finds whiskers, misses then finds wheels, preserves swim', async (t) => {
+  const p = await open(t, { phone: true });
   await dismiss(p);
   await p.waitForSelector('body.ready');
   await openSection(p, 'extras');
@@ -2192,10 +2126,12 @@ test('V46 missing diver sheet keeps the plain pair and story', async (t) => {
   await starter(p);
   assert.ok(await p.isVisible('#map canvas'));
 });
-test('V47 personal differences respond to mixed units, reset and private restore', async (t) => {
+test('V47 personal differences respond to mixed units and reset', async (t) => {
   const p = await open(t, { phone: true, missing: 'vendor/three.min.js' });
   await dismiss(p);
   await switchTo(p, 'plan');
+  p.once('dialog', (d) => d.accept());
+  await p.click('#reset');
   await p.click('#differences summary');
   const text = () => p.innerText('#comparison');
   assert.match(await text(), /Enter start/);
@@ -2211,9 +2147,6 @@ test('V47 personal differences respond to mixed units, reset and private restore
   assert.match(await text(), /78\.63 bar/);
   await p.locator('#differences').scrollIntoViewIfNeeded();
   await p.snap('plan-pressure');
-  await p.click('#backups summary');
-  const draft = await textDownload(p, '#backup');
-  assert.doesNotMatch(draft, /86\.84|78\.63|difference/);
   await p.fill('#turn', '210');
   assert.match(await text(), /Correct/);
   assert.equal(await p.isVisible('#gap-note'), false);
@@ -2227,13 +2160,12 @@ test('V47 personal differences respond to mixed units, reset and private restore
   p.once('dialog', (d) => d.accept());
   await p.click('#reset');
   assert.match(await text(), /Enter start/);
-  p.once('dialog', (d) => d.accept());
-  await p.setInputFiles('#restore', {
-    name: 'plan.json',
-    mimeType: 'application/json',
-    buffer: Buffer.from(draft),
-  });
-  await p.waitForFunction(() => document.querySelector('#comparison').textContent.includes('86.84 bar'));
+  await p.selectOption('#units', 'US');
+  await p.fill('#start', '3000');
+  await p.fill('#reserve', '600');
+  await p.selectOption('#units', 'SI');
+  await p.fill('#turn', '120');
+  assert.match(await text(), /86\.84 bar/);
   await menu(p, '#share');
   await p.fill('#date', '2027-06-15');
   await p.check('#include');
@@ -2241,6 +2173,7 @@ test('V47 personal differences respond to mixed units, reset and private restore
   await p.click('#copyLink');
   const proposal = O.decode(new URL(await p.inputValue('#url')).hash);
   assert.deepEqual(proposal.profile, {
+    altitude: ['4858', 'ft'],
     start: ['3000', 'psi'],
     turn: ['120', 'bar'],
     reserve: ['600', 'psi'],
@@ -2248,10 +2181,9 @@ test('V47 personal differences respond to mixed units, reset and private restore
   await p.click('#close');
   await switchTo(p, 'brief');
   assert.doesNotMatch(await p.innerText('#spoken'), /86\.84|78\.63|Start −/);
-  assert.doesNotMatch(await textDownload(p, '#saveNotes'), /86\.84|78\.63|Start −/);
 });
-test('V47 offline worksheet refreshes when the received proposal is copied', async (t) => {
-  const p = await open(t, { offline: !!process.env.PORTABLE, url: hash });
+test('V47 worksheet refreshes when the received proposal is copied', async (t) => {
+  const p = await open(t, { url: hash });
   await dismiss(p);
   await switchTo(p, 'plan');
   await p.click('#differences summary');
@@ -2299,62 +2231,10 @@ test('V48 personal edits, group changes and cancellation refresh both columns', 
   assert.equal(await table.locator('tbody').textContent(), '');
   assert.equal(await p.isVisible('#copyGroup'), false);
 });
-for (const task of ['guide cards', 'reset'])
-  test('V49 a late private draft cannot interrupt ' + task, async (t) => {
-    const p = await open(t, { missing: 'webgl', phone: true });
-    await dismiss(p);
-    await switchTo(p, 'plan');
-    await p.click('#backups summary');
-    await p.fill('#depth', '11');
-    const draft = await textDownload(p, '#backup');
-    await p.evaluate(() => {
-      const pending = new Promise((resolve) => (window.finishRead = resolve));
-      const native = File.prototype.text;
-      File.prototype.text = async function () {
-        await pending;
-        return native.call(this);
-      };
-    });
-    await p.setInputFiles('#restore', {
-      name: 'example.json',
-      mimeType: 'application/json',
-      buffer: Buffer.from(draft),
-    });
-    if (task === 'reset') {
-      p.once('dialog', (d) => d.accept());
-      await p.click('#reset');
-    } else {
-      await switchTo(p, 'brief');
-      await p.fill('#before', 'PRIVATE');
-      await p.click('#present');
-    }
-    const prompts = [];
-    p.on('dialog', async (d) => {
-      prompts.push(d.message());
-      await d.accept();
-    });
-    await p.evaluate(() => window.finishRead());
-    await p.waitForFunction(() => !document.querySelector('#restore').disabled);
-    if (task === 'reset') {
-      assert.deepEqual(prompts, []);
-      assert.equal(await p.inputValue('#depth'), '');
-      return;
-    }
-    assert.deepEqual(
-      { prompts, cards: await p.isVisible('#cards'), note: await p.inputValue('#before') },
-      { prompts: [], cards: true, note: 'PRIVATE' },
-    );
-    await p.click('#end-cards');
-    await p.click('#return-private');
-    await switchTo(p, 'plan');
-    assert.match(await p.innerText('#restore-status'), /choose the file again/i);
-  });
-
-test('V49 outside logging, changed plan and early return work offline', async (t) => {
+test('V49 outside logging, changed plan and early return work in the same tab', async (t) => {
   const p = await open(t, {
     phone: true,
     url: oldLinks.changed,
-    offline: !!process.env.PORTABLE,
   });
   await dismiss(p);
   await switchTo(p, 'brief');
@@ -2363,7 +2243,7 @@ test('V49 outside logging, changed plan and early return work offline', async (t
   await p.click('#present');
   await p.click('#cue-next');
   await p.click('#cue-next');
-  assert.match(await p.innerText('#cards'), /At the water/);
+  assert.match(await p.innerText('#cards'), /Conditions today/);
   assert.match(await p.innerText('#cue-source'), /Your rehearsal · Preparing · With a sweep/);
   await p.snap('changed');
   await p.click('#end-cards');
@@ -2376,11 +2256,9 @@ test('V49 outside logging, changed plan and early return work offline', async (t
   await p.evaluate((h) => (location.hash = h), oldLinks.canceled);
   await p.waitForSelector('#modal[open]');
   assert.doesNotMatch(await p.innerText('#edition-text'), /Catfish|SCRATCH/);
+  assert.equal(await p.inputValue('#after'), 'SCRATCH');
   await p.click('#close');
 
-  const sheet = await textDownload(p, '#saveNotes');
-  assert.match(sheet, /across outings[^]*SCRATCH/);
-  assert.doesNotMatch(sheet, /test@example.invalid/);
 });
 
 test('V51 read larger guide cards in both palettes without losing the current question', async (t) => {
@@ -2500,9 +2378,8 @@ test('V52 isolated Pages project path, holding page and return', async (t) => {
   p.setDefaultTimeout(25000);
   p.on('pageerror', (e) => errors.push(e.message));
   assert.ok(Object.hasOwn(manifest, 'site/.nojekyll'));
-  assert.ok(Object.hasOwn(manifest, 'site/offline.html'));
-  if (process.env.PORTABLE)
-    assert.deepEqual(readFileSync(join(bundle, 'site/offline.html')), readFileSync(process.env.PORTABLE));
+  assert.ok(!Object.hasOwn(manifest, 'site/offline.html'));
+  assert.ok(!Object.hasOwn(manifest, 'site/src/worksheet.js'));
   await p.goto(prefix + hash);
   await p.waitForSelector('body.ready');
   assert.match(await p.innerText('#arrival'), /Bay A/);
@@ -2522,9 +2399,7 @@ test('V52 isolated Pages project path, holding page and return', async (t) => {
   assert.match(await reopen.innerText('#arrival'), /Bay A/);
   await dismiss(reopen);
   await menu(reopen, '#help');
-  assert.equal(await reopen.getAttribute('#offline-guide', 'download'), 'Juniper-Breaks-Beta-7.0.html');
-  const offline = await reopen.locator('#offline-guide').evaluate((a) => a.href);
-  assert.equal(offline, prefix + 'offline.html?v=7.0');
+  assert.equal(await reopen.locator('input[type=file], [download], #offline-guide').count(), 0);
   await reopen.close();
   await p.click('#close');
   const existing = p;
@@ -2547,15 +2422,14 @@ test('V52 isolated Pages project path, holding page and return', async (t) => {
   assert.deepEqual(errors, []);
 });
 
-test('V53 beta identity, retired feedback and offline cancellation stay separate', async (t) => {
+test('V53 beta identity, retired feedback and cancellation stay separate', async (t) => {
   for (const canceled of [false, true]) {
     const p = await open(t, {
       phone: true,
       missing: 'webgl',
-      offline: canceled && !!process.env.PORTABLE,
       url: canceled ? oldLinks.canceled : '',
     });
-    assert.match(await p.innerText('#welcome'), /BETA 5/);
+    assert.match(await p.innerText('#welcome'), /Beta 7[.]1/i);
     assert.doesNotMatch(await p.innerText('#welcome'), /fictional details|truck|feedback/i);
     await p.snap(canceled ? 'beta-canceled' : 'beta-arrival');
     if (canceled) assert.match(await p.innerText('#arrival'), /practice outing is canceled/);
@@ -2563,8 +2437,7 @@ test('V53 beta identity, retired feedback and offline cancellation stay separate
     await switchTo(p, 'brief');
     await p.fill('#before', 'PRIVATE');
     await menu(p, '#help');
-    assert.match(await p.innerText('#title'), /Beta 5/);
-    assert.ok(await p.isHidden('#offline-guide'));
+    assert.match(await p.innerText('#title'), /Beta 7[.]1/);
     assert.equal(await p.locator('#feedback').count(), 0);
     await p.click('#close');
     assert.equal(await p.inputValue('#before'), 'PRIVATE');
@@ -2822,7 +2695,7 @@ test('JB-G8 interrupted lens leaves reading, preferences and briefing usable', a
 });
 
 test('JB-G9 quiet start, playback and exit in landscape', async (t) => {
-  const p = await open(t, { phone: true, url: '#adventure', offline: !!process.env.PORTABLE });
+  const p = await open(t, { phone: true, url: '#adventure' });
   await p.emulateMedia({ reducedMotion: 'no-preference' });
   await p.evaluate(() => {
     window.gains = [];
@@ -2853,7 +2726,7 @@ test('JB-G9 quiet start, playback and exit in landscape', async (t) => {
 });
 
 test('JB-G9 shore loops stop underwater while individual cues and the return still play', async (t) => {
-  const p = await open(t, { phone: true, url: '#adventure', offline: !!process.env.PORTABLE });
+  const p = await open(t, { phone: true, url: '#adventure' });
   await dismiss(p);
   await p.waitForSelector('#cinema[open]');
   // Observe actual Web Audio nodes, including the scheduled end of the shore fade.
@@ -2970,7 +2843,7 @@ test('JB-G9 cylinders stay fixed and both white stripes keep their direction thr
 });
 
 test('JB-G9 rendered catfish movement and wreck orbit without foreground effects', async (t) => {
-  const p = await open(t, { phone: true, url: '#adventure', offline: !!process.env.PORTABLE });
+  const p = await open(t, { phone: true, url: '#adventure' });
   await p.emulateMedia({ reducedMotion: 'no-preference' });
   await dismiss(p);
   await p.waitForSelector('#vista canvas');
@@ -3282,7 +3155,7 @@ for (const delayed of [true, false])
   });
 
 test('JB-G9 hiding the guides keeps the guest’s light and removes buddy cues', async (t) => {
-  const p = await open(t, { phone: true, offline: !!process.env.PORTABLE });
+  const p = await open(t, { phone: true });
   await dismiss(p);
   await menu(p, '#settings .storyteller-switch');
   await p.tap('#walk');
@@ -3354,7 +3227,7 @@ test('JB-G9 hiding the guides keeps the guest’s light and removes buddy cues',
 });
 
 test('JB-G10 the opening holds and the guest carries the light for the entire dive', async (t) => {
-  const p = await open(t, { phone: true, url: '#adventure', offline: !!process.env.PORTABLE });
+  const p = await open(t, { phone: true, url: '#adventure' });
   await p.setViewportSize({ width: 320, height: 568 });
   await dismiss(p);
   await p.waitForSelector('#vista canvas');
@@ -3409,11 +3282,10 @@ test('JB-G10 the opening holds and the guest carries the light for the entire di
   assert.equal(frames.filter((s) => s.light).length, 25);
 });
 
-test('JB-G11 compass stays with the camera offline, through Back, Free Swim, rotation and exit', async (t) => {
+test('JB-G11 compass stays with the camera, through Back, Free Swim, rotation and exit', async (t) => {
   const p = await open(t, {
     phone: true,
     url: '#adventure',
-    offline: !!process.env.PORTABLE,
     localDate: '2027-06-01T07:00:00Z',
   });
   await p.setViewportSize({ width: 320, height: 568 });
@@ -3682,8 +3554,8 @@ test('JB-G13 personal walkthrough and group cards follow their own objectives, e
   await p.keyboard.press('Escape');
   await p.waitForSelector('#return-private');
 });
-test('JB-G13 lake level comparison is reversible offline and changes real shore pixels', async (t) => {
-  const p = await open(t, { phone: true, offline: !!process.env.PORTABLE });
+test('JB-G13 lake level comparison is reversible and changes real shore pixels', async (t) => {
+  const p = await open(t, { phone: true });
   await dismiss(p);
   await p.tap('#own');
   await openSection(p, 'extras');
@@ -3976,11 +3848,7 @@ test('JB-B6-3 historical conflicts, cancellation and private handoff', async (t)
   assert.doesNotMatch(await p.innerText('#itinerary'), /70.580689/);
   await switchTo(p, 'brief');
   await p.fill('#before', 'private rehearsal');
-  const file = p.waitForEvent('download');
-  await p.click('#saveNotes');
-  const text = readFileSync(await (await file).path(), 'utf8');
-  assert.match(text, /Jun 15, 2027/);
-  assert.doesNotMatch(text, /70.580689|1023.686346/);
+  assert.doesNotMatch(await p.innerText('#spoken'), /70\.580689|1023\.686346/);
   await p.click('#present');
   await p.snap('b6-cue');
   await p.click('#cue-next');
@@ -4008,8 +3876,8 @@ test('JB-B6-3 historical conflicts, cancellation and private handoff', async (t)
   assert.ok(await p.isHidden('#meet-pin'));
   assert.ok(await p.isDisabled('#adventure-tab'));
 });
-test('JB-B6-4 portable scene, units, two bed taps, Follow and Pro-free QR', async (t) => {
-  const p = await open(t, { phone: true, offline: true });
+test('JB-B6-4 hosted scene, units, two bed taps, Follow and Pro-free QR', async (t) => {
+  const p = await open(t, { phone: true });
   await dismiss(p);
   await p.click('#own');
   await p.waitForSelector('#gauge');
@@ -4087,7 +3955,7 @@ test('JB-L1 seasonal water changes in place, keeps the invitation and resets on 
 });
 
 test('JB-L2 JB-L3 the guest points beside Bubbles, then turns to join two lit buddies', async (t) => {
-  const p = await open(t, { phone: true, url: '#adventure', offline: !!process.env.PORTABLE });
+  const p = await open(t, { phone: true, url: '#adventure' });
   await p.setViewportSize({ width: 320, height: 568 });
   await dismiss(p);
   await p.waitForSelector('#vista canvas');
@@ -4194,7 +4062,7 @@ test('JB-L4 night stays dark from the invitation through late art, ascent and su
 });
 
 test('JB-L2 the moving light crosses a fixed beam and draws two visible circles', async (t) => {
-  const p = await open(t, { phone: true, url: '#adventure', offline: !!process.env.PORTABLE });
+  const p = await open(t, { phone: true, url: '#adventure' });
   p.setDefaultTimeout(60000);
   await dismiss(p);
   await p.waitForSelector('#vista canvas');
@@ -4260,7 +4128,7 @@ test('JB-L2 the moving light crosses a fixed beam and draws two visible circles'
 });
 
 test('JB-L3 current log and actual map textures use the approved cels through Follow', async (t) => {
-  const p = await open(t, { phone: true, offline: !!process.env.PORTABLE });
+  const p = await open(t, { phone: true });
   await dismiss(p);
   await p.click('#own');
   await p.waitForSelector('#follow');
@@ -4341,4 +4209,42 @@ test('JB-L1 local month and metric layer values survive changes of preview', asy
   assert.match(await p.innerText('#layer-band'), /winter/);
   await p.selectOption('#season', '');
   assert.match(await p.textContent('#swim-band'), /8–11 m · 23°C to 21°C/);
+});
+
+test('JB-L5 one open tab keeps work when reception drops or Home is tapped', async (t) => {
+  for (const url of ['', hash]) {
+    const p = await open(t, { url, phone: true, missing: 'webgl' });
+    await p.setViewportSize({ width: 320, height: 568 });
+    const events = [];
+    p.on('download', () => events.push('download'));
+    p.on('filechooser', () => events.push('chooser'));
+    await dismiss(p);
+    assert.equal(await p.locator('[download],input[type=file],#saveNotes,#backups,#offline-guide').count(), 0);
+    await menu(p, '#help');
+    assert.doesNotMatch(await p.innerText('#modal'), /download|offline|upload/i);
+    await p.snap('site-info');
+    await p.click('#close');
+    await p.context().unrouteAll({ behavior: 'wait' });
+    await p.context().setOffline(true);
+    assert.ok(await p.evaluate(() => fetch('blocked', { cache: 'no-store' }).then(() => false, () => true)));
+    await switchTo(p, 'plan');
+    await p.fill('#duration', '23');
+    await p.locator('#reset').scrollIntoViewIfNeeded();
+    await p.snap('pro-plan');
+    await switchTo(p, 'brief');
+    await p.fill('#before', 'Only here');
+    await p.locator('#notes').scrollIntoViewIfNeeded();
+    await p.snap('private-notes');
+    await p.focus('#home');
+    await p.keyboard.press('Enter');
+    assert.match(await p.innerText('#status'), url ? /original message link/ : /another tab/);
+    assert.equal(await p.inputValue('#before'), 'Only here');
+    assert.equal(await p.inputValue('#duration'), '23');
+    if (url) {
+      await p.click('#received');
+      assert.match(await p.innerText('#edition-text'), /Bay A/);
+      assert.doesNotMatch(await p.innerText('#edition-text'), /Only here/);
+    }
+    assert.deepEqual(events, []);
+  }
 });

@@ -4,9 +4,6 @@ from pathlib import Path
 import argparse
 import json
 import os
-import subprocess
-import sys
-import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 # Review additions here. No recursive copy, source maps, local files or test data.
@@ -15,7 +12,7 @@ FILES = (
     *(f"src/{name}.js" for name in (
         "adventure", "app", "conditions", "juniper", "guide", "world", "atlas", "compass", "lens", "pixels", "sound", "crew", "field", "geography", "grid", "habitat", "journey", "lake",
         "outing", "scene", "scenery", "session", "shore", "site", "terrain",
-        "worksheet", "wreck",
+        "wreck",
     )),
     "assets/divers.webp", "assets/buddies.webp", "assets/bubbles.webp", "assets/field.svg",
     "assets/flag.svg", "assets/lake.svg",
@@ -45,12 +42,6 @@ def stage(folder, check):
     elif not folder.is_dir():
         raise ValueError("Missing stage")
     files = {name: path.read_bytes() for name, path in paths.items()}
-    # Build the standalone copy from the same revision even in check mode.
-    with tempfile.TemporaryDirectory() as temporary:
-        page = Path(temporary) / "offline.html"
-        subprocess.run([sys.executable, str(ROOT / "tools/portable.py"), str(page)],
-                       check=True, stdout=subprocess.DEVNULL)
-        files["site/offline.html"] = page.read_bytes()
     files["site/.nojekyll"] = b""
     manifest = {name: sha256(data).hexdigest() for name, data in files.items()}
     files["manifest.json"] = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()

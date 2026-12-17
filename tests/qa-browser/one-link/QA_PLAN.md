@@ -1,9 +1,9 @@
 # One invitation and a complete kick
 
-Use the [browser setup](../README.md). Run the domain suite and the current Chromium and Firefox suites. For the focused pass use the existing portable build and run the following from the repository root.
+Use the [browser setup](../README.md). Run the domain suite and the current Chromium and Firefox suites. For the focused pass run the following from the repository root.
 
 ```sh
-PORTABLE="$work/Juniper.html" node --test-name-pattern='^JB-05|^JB-G1[24]|^V(01|02|27|29|38|42|48)|^JB-G[48] (pro|public)' tests/qa-browser/outing.cjs
+node --test-name-pattern='^JB-05|^JB-G1[24]|^V(01|02|27|29|38|42|48)|^JB-G[48] (pro|public)' tests/qa-browser/outing.cjs
 ```
 
 1. **V54 · JB-054**. Create a synthetic meeting under Settings → Pro. Preview, copy, paste into a message and tap the full URL at 320 × 568. Repeat with mixed units and an optional buddy. Reopen the first URL after changing the form. Check the original details, normal Back behavior and screen reader order.

@@ -1,6 +1,6 @@
 # Beta 7 · The living lake
 
-Use the [guest and Pro checks](../beta6/QA_PLAN.md) for links, personal data, measurement, QR and recovery. Prepare a fresh portable file and an empty external screenshot folder as described there.
+Use the [guest and Pro checks](../beta6/QA_PLAN.md) for links, personal data, measurement, QR and recovery. Prepare an empty external screenshot folder as described there.
 
     node --test --test-isolation=none tests/domain.test.cjs tests/beta6.test.cjs
     node --test-name-pattern='^JB-L|^V43 wink|^V43 no floating|^V46 missing diver|^JB-G15 |^JB-G10 |^JB-058 |^JB-G9 cylinders' tests/qa-browser/outing.cjs

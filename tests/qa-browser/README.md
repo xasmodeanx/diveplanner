@@ -8,6 +8,8 @@ Run from the repository root. Current checks and historical containment answer d
 
 ## Active suite
 
+Start with the [Beta 7.1 release checks](beta71/QA_PLAN.md). Older plans describe their own releases. File transfer checks retired in 7.1.
+
 See [Beta 5.1 invitation and animation acceptance](one-link/QA_PLAN.md) for JB-054–058.
 
 Node 24 runs the domain tests without packages. For the browser replay use locally available Playwright and Chromium or Chrome. Set `NODE_PATH` if Playwright lives outside the usual lookup path. Set `CHROME_PATH` for a specific executable. Firefox smoke checks use Python 3 and geckodriver. Set `GECKODRIVER` and `FIREFOX` if needed. Set `CAPTURES` to an existing external directory for screenshots.
@@ -15,12 +17,11 @@ Node 24 runs the domain tests without packages. For the browser replay use local
 ```sh
 node tests/domain.test.cjs
 work=$(mktemp -d)
-python3 tools/portable.py "$work/Juniper.html"
-PORTABLE="$work/Juniper.html" node tests/qa-browser/outing.cjs
+node tests/qa-browser/outing.cjs
 python3 tests/qa-browser/firefox.py
 ```
 
-Chrome loads local files intercepted at an invented origin. The optional portable test uses an offline context. Firefox opens a local file and reports whether it exercised 3D or the text fallback. For a graphics run require the visible diver, overview, return, night and lake verification message. A zero exit alone can mean the browser used the text fallback.
+Chrome loads local files intercepted at an invented origin. Firefox opens a local file and reports whether it exercised 3D or the text fallback. For a graphics run require the visible diver, overview, return, night and lake verification message. A zero exit alone can mean the browser used the text fallback.
 
 The active scene tests disable ambient motion, measure central image changes, test reset and verify the sample cursor and personal quantities. The Chromium suite checks selected dark-mode text contrast and control positions. Manually inspect the saved captures in both palettes. Real zoom, assistive technology and physical phones need separate review. The default Chromium context forces manual copy fallback. V27 injects delayed synthetic writes and compares the resolved destination, feedback and manual selection. No system clipboard is used. See the [evidence and V27 replay criteria](../../docs/VERIFICATION.md).
 
@@ -40,8 +41,8 @@ node --test-name-pattern="V0[12]|V27|V28|V29|V11–14|interrupted core|scripts o
 ```
 
 - V27 holds a delayed automatic copy while switching previews and roles. Verify exclusion, selected URL, retry and destination after success or failure. Keep old manual selection out of guest views.
-- V28 exercises invalid input, narrow layouts, deliberate backup, reload, rejected and accepted replacement, unit re-entry and late script arrival. Confirm the private file restores its notes, checklist and team without ever supplying a group code. The no-script fallback offers temporary notes only.
-- V29 switches between a changed proposal and the owner's private alternative. Check that re-enabling a stale welcome cannot bypass review. Compare the actual dated copy, the opening words and the downloaded briefing. Confirm a canceled rehearsal stays canceled until the person chooses an independent rehearsal or a different edition.
+- V28 exercises invalid input, unit re-entry, delayed startup, notes, checklist and team state in an open tab. Check that the link excludes private work.
+- V29 switches between a changed proposal and the owner's private alternative. Check that re-enabling a stale welcome cannot bypass review. Compare the actual dated copy, the opening words and the spoken briefing. Confirm a canceled rehearsal stays canceled until the person chooses an independent rehearsal or a different edition.
 
 Before real distribution, try two physical devices with invented details in an isolated channel. Test permission denial, backgrounding, app switching, older messages and independent tabs. The one-document guard cannot retract an external action. Check what the recipient actually sees.
 
@@ -51,7 +52,7 @@ Compare the angled overview and compass reset against the [terrain sources](../.
 
 ## Environmental checks
 
-Inspect the pullout, inlet, east wall and rock garden in the local file and portable preview. Look for discolored or missing vegetation, blocked paths, vegetation in the water and interference between the rock strata and continuous contours. Check the catfish and whiskers with wildlife both visible and hidden. Compare the same paused camera in clear, lake, cutaway and night views. At both ends of the lake slider, orbit above the surface and look for stray particles. The V33 automated test checks the effect gates separately.
+Inspect the pullout, inlet, east wall and rock garden in the local folder and hosted preview. Look for discolored or missing vegetation, blocked paths, vegetation in the water and interference between the rock strata and continuous contours. Check the catfish and whiskers with wildlife both visible and hidden. Compare the same paused camera in clear, lake, cutaway and night views. At both ends of the lake slider, orbit above the surface and look for stray particles. The V33 automated test checks the effect gates separately.
 
 On a phone with reduced motion, compare still frames, explicitly opt into motion, then switch it off again. Require visible changes in the scene and an exact return to the previous still. Verify the wheels, folded rails, profile and progress are readable with the controls visible. Keep device performance and field acceptance open until checked by people on physical phones.
 
@@ -64,23 +65,23 @@ On a phone with reduced motion, compare still frames, explicitly opt into motion
 
 ## Guest storyteller
 
-- V39 opens the portable guide offline. Compare the pixels in the greeting poses, disable motion, walk through the opening chapters and switch voices in place. Check both palettes, keyboard access, missing art and a narrow phone. Inspect the Next control, water controls and expanded answer relative to the actual viewport. On phones, close an expanded clue to see the sketch again.
+- V39 opens the hosted guide. Compare the pixels in the greeting poses, disable motion, walk through the opening chapters and switch voices in place. Check both palettes, keyboard access, missing art and a narrow phone. Inspect the Next control, water controls and expanded answer relative to the actual viewport. On phones, close an expanded clue to see the sketch again.
 - V40 delays the core script before a host invitation and checks that the guest first sees the host. Open a cancellation directly and accept one while reading the log and during the tour. Verify the banner, plain voice, closed log, professional script and retained display choice after changing editions. Drop the stylesheet separately.
-- V41 opens the log in the portable file. Check the title and both faces against the sticky header, open the reveal, hide and reopen the log, and check the private export. Repeat on a keyboard with the illustration missing.
+- V41 opens the log on the hosted page. Check the title and both faces against the sticky header, open the reveal, hide and reopen the log, and check the private notes. Repeat on a keyboard with the illustration missing.
 - V42 checks the expanded welcome and a cancellation in outing details. Open an early invitation and check for a single proposal, an unconfirmed meeting and one reminder. Follow the [copy review](../../docs/VOICE.md) for the human reading.
 - V43 compares rendered eye regions before, during and after the two expressions. Look for one eye closing on Wink and then a separate response from Bubbles. Check the unchanged eye and background. Test reduced motion mid-reaction, a collapsed ending, keyboard replay, cancellation, missing art or styles and a short phone with enlarged story text. Frame sampling establishes visible changes. A first-time guest must assess pacing.
-- V44 follows the pair offline, interrupts playback and returns from the paired camera. Check the keyboard, zoomed map, layer restoration, missing module and cancellation. Compare both divers at the inlet and wreck. Examine a paused frame to distinguish camera movement from fin movement.
-- V45 compares the separate illustration at the surface, 45 and 60 feet with 3D unavailable. Check the export and cursor. The combined swim tests also compare actual screen brightness in Lake water across water levels, lamp use and the return to clear. Use a browser screenshot because the canvas filter is applied after WebGL drawing.
+- V44 follows the pair, interrupts playback and returns from the paired camera. Check the keyboard, zoomed map, layer restoration, missing module and cancellation. Compare both divers at the inlet and wreck. Examine a paused frame to distinguish camera movement from fin movement.
+- V45 compares the separate illustration at the surface, 45 and 60 feet with 3D unavailable. Check the link and cursor. The combined swim tests also compare actual screen brightness in Lake water across water levels, lamp use and the return to clear. Use a browser screenshot because the canvas filter is applied after WebGL drawing.
 - Real guest check. Ask who is leading the dive and whether a marker will be there today. Check touch, readable text at enlarged sizes, motion settings, and the distinction between the story and personal notes.
 
 ### Smaller browser runs
 
-On a memory-constrained host, the Chrome scenarios can run in fresh sessions. Use the same portable file and compare the reported test names with the full inventory after adding or renaming tests. A name filter can silently omit new cases.
+On a memory-constrained host, the Chrome scenarios can run in fresh sessions. Use the same source revision and compare the reported test names with the full inventory after adding or renaming tests. A name filter can silently omit new cases.
 
 ```sh
 for group in '^V(01|02|06|11|13|17|18)' '^V(09|20|30)' '^V(27|28|29|37|38)' '^V(32|36|39|40)' '^V(41|42|43)' '^V(44|45|46)' '^V(47|48|49|50|51|52|53)' '^JB'
 do
-  PORTABLE="$work/Juniper.html" node --test-name-pattern="$group" tests/qa-browser/outing.cjs || exit 1
+  node --test-name-pattern="$group" tests/qa-browser/outing.cjs || exit 1
 done
 ```
 
@@ -94,23 +95,23 @@ The [containment replay](containment/QA_PLAN.md) explicitly reads the HTML from 
 
 - V46 opens **From the cars to the cove** on a phone. Recognize the bend and inlet, compare the surface to the paired view and look for a catfish. Exercise each wheel view, a miss, a return without revealing, a direct reveal and a successful find. Confirm the exact paused frame on return. Test reduced motion and an actual intermediate glide frame. Interrupt sound startup with a cancellation. Exercise Escape, context loss, a missing journey, large text and landscape access. Check the portrait and large-screen images and listen on physical devices before release.
 
-- V47 compares private pressure differences on a phone without WebGL and in an offline proposal. Use different original units, an unfinished entry, a reversed pair and a tiny positive difference. Check recalculation on restore and on proposal replacement, then inspect the actual saved files, proposed fields and briefing for derived values.
+- V47 compares private pressure differences on a phone without WebGL and in a received proposal. Use different original units, an unfinished entry, a reversed pair and a tiny positive difference. Check recalculation on reset and on proposal replacement, then inspect the actual proposed fields and briefing for derived values.
 
-For V48–51 include a saved guide via PORTABLE. Keep private backup and log downloads in temporary storage. Chrome can print [the shore exercise](../../docs/shore.html) to two letter pages. Give a guest only page one. Use fictional copies throughout.
+For V48–51 use an open tab. Chrome can print [the shore exercise](../../docs/shore.html) to two letter pages. Give a guest only page one. Use fictional copies throughout.
 
 V52 needs Python 3 on PATH and a temporary directory. The intercepted project origin serves only the verified inventory. Clipboard access is disabled. Nothing is uploaded. See [local release rehearsal](../../docs/RELEASE.md).
 
-For Beta 3 run the JB-G checks with PORTABLE supplied. Verify desktop and phone views of both routes. Observe actual animation with motion enabled and exact return in reduced motion. With a guest phone, check the opening, orientation on leaving the adventure, real audio levels and progress without instructions. The feedback download was removed. Keep cancellation and forwarded practice copy checks in V53.
+For Beta 3 run the JB-G checks. Verify desktop and phone views of both routes. Observe actual animation with motion enabled and exact return in reduced motion. With a guest phone, check the opening, orientation on leaving the adventure, real audio levels and progress without instructions. The feedback download was removed. Keep cancellation and forwarded practice copy checks in V53.
 
 For Beta 3, advance quickly through the shore scenes. Inspect both captured catfish frames for a moving fish in the same close-up and both orbit frames for a changed wreck angle. Check the first glimpse before the whiskers, the hand signals and the quiet view around the truck. Read the text alternative at 320 × 568. Send the current wreck view to a fresh browser and confirm the route does not cover it. A matching camera URL alone cannot establish that.
 
 ### JB-G9 character checks
 
-At 320 × 568 and 568 × 320, follow Adventure with reduced motion. Compare the unchanged greeting, Bubbles’ OK, the simultaneous down and OK at entry, each buddy leading one check-in, Wink’s Stop, the guest’s OK and pointing hand, then both raised thumbs. Check the dialogue portraits, cuff outline, open OK rings and thumb direction. Compare the separate Explore greeting to the first four frames of the adventure sheet. Repeat from the offline download. Check V17, V44 and V52 alongside JB-G9.
+At 320 × 568 and 568 × 320, follow Adventure with reduced motion. Compare the unchanged greeting, Bubbles’ OK, the simultaneous down and OK at entry, each buddy leading one check-in, Wink’s Stop, the guest’s OK and pointing hand, then both raised thumbs. Check the dialogue portraits, cuff outline, open OK rings and thumb direction. Compare the separate Explore greeting to the first four frames of the adventure sheet. Check V17, V44 and V52 alongside JB-G9.
 
 At “All good?” check for Wink’s red OK glove and Bubbles waiting on the left. At “All good back there?” look for Bubbles’ green OK and Wink waiting on the right. Confirm the portrait and description follow the speaker. Advance, then step back to repeat the exchange. Keep both divers in view, with no guest hand until the reply. Repeat without WebGL and with guides hidden.
 
-Run the JB-G9 cases with the portable file available. Compare the phone and short landscape captures. At the surface, check the entire thumb clears the waterline. Underwater, confirm the fins alternate while the cylinders stay fixed. Read Wink’s palm against the lake and check the guest’s glove never covers his hand. Step backward from the whiskers and verify the same palm. Repeat with reduced motion and with the image held back, then blocked. Hide the guides and confirm the rock scene names neither buddy. Check the remaining lamp and pointing hand at the wreck.
+Run the JB-G9 cases. Compare the phone and short landscape captures. At the surface, check the entire thumb clears the waterline. Underwater, confirm the fins alternate while the cylinders stay fixed. Read Wink’s palm against the lake and check the guest’s glove never covers his hand. Step backward from the whiskers and verify the same palm. Repeat with reduced motion and with the image held back, then blocked. Hide the guides and confirm the rock scene names neither buddy. Check the remaining lamp and pointing hand at the wreck.
 
 Compare V39’s welcome and Explore poses with Bubbles in the opening scene. Check the neon gloves, silver regulator and hood. At 320 × 568 and 568 × 320, look for open water between the guest’s fingers and Wink’s fins. The thumb and index finger form a clear ring. The sleeve reaches the dialogue panel. Check that the computer stays on the same wrist when the guest holds a light and points to the tire.
 
@@ -128,7 +129,7 @@ Check the phase beside each speaker in both phone orientations, text mode and th
 
 ### JB-G11 · In-water orientation
 
-Open the adventure with sound off. On a 320 × 568 phone check that the gold pointer lines up with the center of the view, that the labels clear Sound and that the simulated temperature has a unit. The strip starts at the V at about 0 ft. Compare the red-fins shot, the wall, twilight and ascent. Rotate to 568 × 320 and inspect fins, signals, flashlight and dialogue. Back from the first full view of the pickup must hide its symbol. During the last joke, watch the strip until the camera leaves the buddies. Repeat with reduced motion, guides hidden, graphics unavailable and the offline download.
+Open the adventure with sound off. On a 320 × 568 phone check that the gold pointer lines up with the center of the view, that the labels clear Sound and that the simulated temperature has a unit. The strip starts at the V at about 0 ft. Compare the red-fins shot, the wall, twilight and ascent. Rotate to 568 × 320 and inspect fins, signals, flashlight and dialogue. Back from the first full view of the pickup must hide its symbol. During the last joke, watch the strip until the camera leaves the buddies. Repeat with reduced motion, guides hidden, graphics unavailable and an open tab.
 
 In Free Swim drag across the scale and turn through north. Look toward and away from the rock garden and the pickup. A marker crosses the index as its bearing passes ahead. Look far above and below it. Check the displayed depth with Up and Down, then change light and clarity without moving. Exit to the map and resume the story. Inspect the accessible name on demand without continuous announcements. Repeat after graphics context loss. No simulated reading should persist in the map or change a draft.
 

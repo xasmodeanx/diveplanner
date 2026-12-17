@@ -23,7 +23,7 @@ The [guided adventure](docs/ADVENTURE.md) takes priority over earlier restoratio
 ## Sequence and exit criteria
 
 1. **Design and evidence.** Maintain the guest and guide scenarios, requirements, [architecture](docs/DESIGN.md), restoration inventory and [verification gates](docs/VERIFICATION.md). A working feature can still have an open requirement.
-2. **The cove.** Integrate the [2023 survey](docs/TERRAIN.md), moving shoreline, reversible wreck reconstruction, tour, clear water, lake haze, night lighting, two page palettes and offline delivery. Demonstrate visible changes, return to the same point and preservation of personal work. Field accuracy and mobile usability remain separate checks.
+2. **The cove.** Integrate the [2023 survey](docs/TERRAIN.md), moving shoreline, reversible wreck reconstruction, tour, clear water, lake haze, night lighting, two page palettes and in-tab continuity. Demonstrate visible changes, return to the same point and preservation of personal work. Field accuracy and mobile usability remain separate checks.
 3. **Outing integrity.** Address delayed delivery first. Bind copies, saved editions and spoken actions to an explicit outing. Prove cancellation and replacement under competing operations. Preserve incomplete private drafts, handle late startup and resolve unit re-entry before real sharing.
 4. **Discovery and guiding.** Restore the stories, interactive discoveries and full professional workflow below. Review pacing, accessibility, optional hands-free presentation and the wording of every briefing branch with guides and guests.
 5. **The virtual swim.** Bring Bubbles and Wink into the cove. Show the difference between clear inspection and a diver’s recollection of limited visibility. Keep the swim independent of planning.
@@ -31,7 +31,7 @@ The [guided adventure](docs/ADVENTURE.md) takes priority over earlier restoratio
 7. **Professional workflow.** Check the script against the verified plan and actual group decisions with a qualified guide.
 8. **Personalization and portability.** Revisit invitations, disconnected use and reuse across sites.
 9. **Field and guest trials.** Validate device performance, accessibility and interpretation with guides and guests.
-10. **Release.** Rehearse the Pages subpath, offline files, old links, upgrades and rollback. Seek explicit approval for an exact reviewed revision before publication. Recheck any part changed after review.
+10. **Release.** Rehearse the Pages subpath, open tabs, old links, upgrades and rollback. Seek explicit approval for an exact reviewed revision before publication. Recheck any part changed after review.
 
 ### Phase 2B · Environmental realism
 
@@ -41,12 +41,12 @@ Continue the cove work with dry banks, vegetation, underwater light, wildlife an
 
 - [x] Separate the active dated group copy from invitation edits and a personal rehearsal. Preserve the existing link format. Carry the same outing code through revisions and clear the invitation form for a new one.
 - [x] Prevent two automatic copies from starting together in one document. Preserve fallback, retry and the warning for an earlier result. Test the actual simulated destination.
-- [x] Preserve an unfinished private plan in a deliberate backup. Check re-entry, delayed startup, cancellation, changed meeting and recovery on synthetic data.
+- [x] Preserve unfinished work in this tab through delayed startup and changes of view. Beta 7.1 retires private files, standalone delivery and text exports by design (JB-L5).
 - [ ] Rehearse with a guide and guest on two physical devices. Check clipboard permissions, interrupted apps, independent tabs, older messages and interpretation of superseded messages. See the [verification record](docs/VERIFICATION.md). Keep real sharing on hold.
 
 ### Phase 4 · Discovery and guiding
 
-- [x] Add an offline spotter’s guide with seven original sketches, five optional clues and six short readings. Keep the existing six-stop tour and the paused swim. Offer timed reading by choice.
+- [x] Add a spotter’s guide with seven original sketches, five optional clues and six short readings. Keep the existing six-stop tour and the paused swim. Offer timed reading by choice.
 - [x] Present opening words and guide prompts for each scenario, including a missed wreck, no sweep and an early return. Cover the private briefing on interruption or finish.
 - [ ] Walk through the preview with a first-time guest and a local guide on physical phones. Test recognition, pacing, screen sharing and the return to notes. Rehearse a new edition while presenting.
 - [ ] Keep the original object interactions, specific historical claims, full presentation sequence, professional roles, coaching and evaluation inventory open. Field observations and questions cannot validate procedures or scores. See the detailed restoration decisions below.
@@ -59,8 +59,8 @@ Continue the cove work with dry banks, vegetation, underwater light, wildlife an
 
 ### Phase 4B · Dive buddies and writing
 
-- [x] Tell the October story in two voices. Give the guest control of the reveal. Keep the previous buoy story available separately, including offline and without artwork.
-- [x] Review guest copy, invitations, fallbacks, rehearsal and saved files. Put the survey history in the sources. Give cancellation its own language.
+- [x] Tell the October story in two voices. Give the guest control of the reveal. Keep the previous buoy story available separately, including without artwork.
+- [x] Review guest copy, invitations, fallbacks, rehearsal and links. Put the survey history in the sources. Give cancellation its own language.
 - [ ] Try the [copy review](docs/VOICE.md) with a first-time guest and a working guide. Ask what the buddy offered, who is leading their trip and what remains undecided. Review permission for recognizable stories and artwork before public use.
 - [ ] Consider recurring buddies in future guides after testing this one. Evaluate whether a second illustrated exchange helps a guest notice something new. Keep a plain tour available.
 
@@ -86,7 +86,7 @@ Use the [scenarios and requirements](docs/DESIGN.md) to judge alternatives. The 
 - [x] Put a first-time guest and the professional who invited them at the center of the visit. Support early invitations, replacements, cancellations and separate personal drafts.
 - [x] Connect the arrival, exploration, illustrative swim and debrief. Keep crystal-clear water available and let the viewer return to the same paused point.
 - [x] Keep general limitations in one opening window. Preserve notes if graphics fail. Explain an unsupported link where the person encounters it.
-- [x] Restore a personal profile worksheet, pressure-order checks, units, a preparation checklist, a conditional rehearsal and deliberate text downloads. Operational validation remains open.
+- [x] Restore a personal profile worksheet, pressure-order checks, units, a preparation checklist, a conditional rehearsal and private notes. Operational validation remains open.
 - [ ] Review the experience with local guests and dive professionals. Check physical phones, larger text, sunlight, limited coverage and changed plans. Record the evidence in [verification](docs/VERIFICATION.md).
 
 ## Restoration decisions
@@ -165,7 +165,7 @@ Work through the entire workflow before releasing operational guidance. Restore 
 
 ## Later · Operational release
 
-- [ ] Separate the site model, calculations, units, link handling, briefing and presentation so a graphics failure cannot change a plan. Keep a usable fallback and test dated offline copies.
+- [ ] Separate the site model, calculations, units, link handling, briefing and presentation so a graphics failure cannot change a plan. Keep a usable fallback and test open tabs during poor reception.
 - [ ] Compare each supported scenario against independent references. Cover changed conditions, missing equipment, different diver outcomes and a missed wreck. Recheck every dependent screen, shared plan and script tab after an input changes.
 - [ ] Obtain separate qualified diving, local site and SSI review for the complete operational build. Resolve findings and repeat browser and field tests on the release candidate.
 - [ ] Prepare a tested fallback page and rollback procedure. Obtain release approval before merging to the Pages publishing branch. Verify the deployed files, old links and first visit after publication.
@@ -210,7 +210,7 @@ Work through the entire workflow before releasing operational guidance. Restore 
 - **Phase 6** Review your personal proposal and compare pressure entries before rounding. The worksheet supplies no operational recommendation.
 - **Phase 7** Rehearse the group’s open questions, buddy checks and emergency roles. Keep notes and personal gear off the cards.
 - **Phase 8** Check the shared details and optional buddy privately. Test damaged links, late clipboard results and separation from private work.
-- **Phase 9** Use the [shore exercise](docs/shore.html) with a guide and guest on different phones. Ask each person whose proposal is on screen. Check offline access and scan both codes with a consenting test account.
+- **Phase 9** Use the [shore exercise](docs/shore.html) with a guide and guest on different phones. Ask each person whose proposal is on screen. Check open tabs and scan both codes with a consenting test account.
 - **Phase 10** Rehearse delivery and rollback on the separate test site. Production stays on the original application pending field checks, independent operational review and approval.
 
 
@@ -222,7 +222,7 @@ Work through the entire workflow before releasing operational guidance. Restore 
 
 ## Beta 5.2 · Phone signal check
 
-During the next guest trial, ask what Wink is doing at the rocks and what both divers are asking on ascent. Compare portrait and short landscape before considering closer framing. Keep the eight hand poses and equipment consistent across foreground, dialogue, Explore and offline views. See [JB-G9](docs/ADVENTURE.md#buddy-signals).
+During the next guest trial, ask what Wink is doing at the rocks and what both divers are asking on ascent. Compare portrait and short landscape before considering closer framing. Keep the eight hand poses and equipment consistent across foreground, dialogue, Explore and Follow views. See [JB-G9](docs/ADVENTURE.md#buddy-signals).
 
 ## Beta 5.3 · Three divers
 

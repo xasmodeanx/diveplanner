@@ -355,7 +355,6 @@ test('V33 suspended particles require submerged lake viewing and respect the cur
 });
 
 const createSession = require('../src/session.js');
-const Worksheet = require('../src/worksheet.js');
 test('V27 V29 a pending write belongs to one immutable edition', async () => {
   const session = createSession(O);
   const draft = structuredClone(sample);
@@ -408,33 +407,6 @@ test('V12 V28 displayed decimals can be entered again without changing a stored 
   assert.equal(O.display(['1', 'bar'], 'psi'), '14.503774');
   assert.ok(O.issue({ depth: O.quantity('depth', '1.', 'US') }));
 });
-test('V28 local backups accept incomplete text and reject ambiguous or foreign data', () => {
-  const draft = {
-    goal: O.goals[1],
-    profile: { depth: ['1.', 'm'], turn: ['oops', 'bar'] },
-    system: 'SI',
-    team: 'With a sweep',
-    outcome: 'Preparing',
-    kit: [true, false],
-    notes: { before: 'Ask me', during: 'two\nlines', after: '' },
-  };
-  const text = Worksheet.encode(draft, O);
-  const data = Worksheet.decode(text, O, 2);
-  assert.deepEqual(data.profile, draft.profile);
-  assert.throws(() => O.encode({ ...sample, profile: data.profile }));
-  for (const patch of [
-    { profile: { depth: ['oops', 'ft'] } },
-    { notes: {} },
-    { kit: [1, 2] },
-    { format: 'jb1' },
-    { host: 'Extra' },
-    { profile: { start: ['1', 'm'] } },
-    { team: 'Other' },
-  ])
-    assert.throws(() => Worksheet.decode(JSON.stringify({ ...data, ...patch }), O, 2));
-  assert.throws(() => Worksheet.decode('x'.repeat(Worksheet.limit + 1), O, 2));
-});
-
 test('V36 guide names the expected cameras, seven plates and five optional discoveries', () => {
   const { spots, stories } = require('../src/field.js');
   const stops = (pages) => pages.map((entry) => Site.stops[entry.stop][3]);
@@ -868,7 +840,7 @@ test('JB-054 JB-055 accept old links, reject damaged copies, omit workflow and p
   assert.throws(() => O.encode({ ...e, date: '' }));
   assert.throws(() => O.encode({ ...e, message: e.message + 'x' }));
 });
-test('V17 changed beta resources carry the displayed edition through the offline download', () => {
+test('V17 changed beta resources carry the displayed edition through scene imports', () => {
   const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   const html = read('index.html');
   const edition = html.match(/id="edition-label">Beta (\d+\.\d+)</)[1];
@@ -881,9 +853,8 @@ test('V17 changed beta resources carry the displayed edition through the offline
     'src/app.js',
   ])
     assert.ok(html.includes('"' + file + '?v=' + edition + '"'), file);
+  assert.ok(read('src/app.js').includes("'.js?v=" + edition + "'"));
   assert.ok(read('style.css').includes("'assets/bubbles.webp?v=" + edition + "'"));
-  assert.ok(read('src/app.js').includes("'offline.html?v=" + edition + "'"));
-  assert.ok(html.includes('download="Juniper-Breaks-Beta-' + edition + '.html"'));
 });
 
 test('JB-L1 late fall is mixed and summer changes gradually across the layer', () => {
@@ -944,4 +915,14 @@ test('JB-L1 separated layers hold steady between temperature breaks', () => {
     [25, 35].map((z) => CoveWater.temperature(z, 6, true)),
     [23, 21],
   );
+});
+
+test('JB-L5 guests and guides never need file transfers', () => {
+  const read = (name) => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
+  assert.doesNotMatch(read('index.html').match(/<[^>]+>/g).filter((tag) =>
+    /\bdownload\b|\btype\s*=\s*["']?file\b|offline\.html|worksheet\.js/i.test(tag)).join('\n'), /./);
+  for (const file of fs.readdirSync(path.join(__dirname, '../src')).filter((name) => name.endsWith('.js'))) {
+    const transfer = read('src/' + file).match(/\b(?:FileReader|showOpenFilePicker|showSaveFilePicker|createObjectURL|FormData)\b|\.download\s*=|offline\.html|\.files\s*\[/i);
+    assert.equal(transfer?.[0], undefined, file + ' contains ' + transfer?.[0]);
+  }
 });

@@ -1,5 +1,9 @@
 # Evidence and release boundaries
 
+## Beta 7.1 · One link
+
+[JB-L5](../tests/qa-browser/beta71/QA_PLAN.md) replaces file transfer and standalone requirements in JB-018 and JB-028. Earlier results below document their own versions. Keep late startup, interruption, in-tab separation, pressure and rehearsal coverage. A successful open tab test says nothing about loading a new page without reception.
+
 ## Beta 7 evidence boundaries
 
 Use the [Beta 7 replay](../tests/qa-browser/beta7/QA_PLAN.md) alongside the guest and Pro protections. Check the exact release package, record browser versions and distinguish rendered results from source checks. A still cannot show two complete circles. Profile fit on the observations used for a seasonal curve cannot establish predictive accuracy. Compare independent days before drawing field conclusions. No device calibration, GPS fix or operational approval follows from a release check.
@@ -137,7 +141,7 @@ The first graphics pass caught a missing shader line break. The corrected progra
 | S3 · V08–11 | [One rehearsal timeline](../src/site.js), [renderer](../src/scene.js), player in [app](../src/app.js) | Pause, inspect, jump, return and resume in Chrome. Firefox smoke replay. 1,001 cursor samples against the model floor and a horizontal wreck exclusion radius. This does not check real clearances, actual contact, a complete swept volume, buddy placement or navigation. |
 | S4 · V12–14 | [Profile and units](../src/outing.js), personal editor in [app](../src/app.js) | Metric round trip, zero, adjacent pressures, conflicting pressures, malformed and unsupported links. Unit conversion and input consistency only. |
 | S5 · V15–16 | Briefing, outcomes and private text in [app](../src/app.js) | Synthetic no-sweep, early return, cancellation and explicit independent rehearsal. Spoken review with a guide, current instructor evaluation and real guest comprehension remain open. |
-| S6 · V17–18, V24 | [Native worksheet](../index.html), scene fallback, [portable builder](../tools/portable.py) | Lost context, missing scripts, delayed loading, disabled JavaScript, cancellation of a reset, offline single file and text downloads. Native exit prompts vary by device. No promise of cold offline access through a URL. |
+| S6 · V17, V24, V28, JB-L5 | [Native notes](../index.html), personal draft and scene fallback | Late scripts, connectivity loss in an open tab, guarded Home and interrupted handoff |
 | S7 · V21–23 | No operational engine or navigation service connected | Blocked pending independent site evidence and qualified diving and training review. See remaining work below. |
 
 ## Permanent protections and temporary containment
@@ -148,7 +152,7 @@ The original app could present an unrelated sample if the scene failed before li
 | --- | --- | --- |
 | No unrelated values after startup, malformed input or scene failure | Refuse every link | V01–05, V13, V17, V19. Read supported formats, including older invitations. Identify the example on damage. Preserve the independent draft. |
 | Private data is shared only by deliberate choice | Ban all clipboard code, storage and personal fields | V05 inspect allowlisted preview, recipient and file content. The public example never supplies identity to an invitation. No automatic persistence. |
-| A general notice appears once and specific errors still surface | Match exact dialog text and form structure | V19, V24 exercise dismissal, import failure, loss warning and cancel. |
+| A general notice appears once and specific errors still surface | Match exact dialog text and form structure | V19, V24 exercise dismissal, delayed startup, loss warning and cancel. |
 | Draft survives mode and graphics changes | Exactly three blank controls and no other planner | V04, V16–17 cover all three notes, personal inputs, no-script fallback and failed requests. |
 | Visual settings cannot alter planning or observations | Suppress all planning fields, route and instruments | V09–12 compare source quantities across views. Real instrument and water-level coverage remains blocked by V21–22. |
 | A briefing reflects the actual scope and evidence | Suppress every briefing, spoken claim and calculation label | V15 and V23. Rehearsal stays conditional. Unsupported decisions, scored performance and operational outputs remain withheld. |
@@ -177,7 +181,7 @@ Treat a new renderer, grid, pose, camera path, units or briefing algorithm as a 
 
 **V48 · Permanent.** Compare mixed units including two entries which look identical after conversion. Exercise missing, zero and invalid values, change objectives and units, then replace and cancel the group on a narrow screen with graphics unavailable. Verify source values and the absence of stale results.
 
-**V49 · Permanent.** An awaited file read could outlive the editor. Accepting its confirmation during guide cards replaced newer notes and closed the presentation. Hold the read, start presenting, complete the read and require no prompt, cover loss or note change. Retry from Plan. Exercise changed roles, an early return and an independent dated log offline. Replace the invitation and confirm byte-identical log text. Compare the worksheet and group copy for disclosure.
+**V49 · File race retired in Beta 7.1.** No file read can replace a newer draft. Keep tests for early return, privacy across invitations and safe return from presentation.
 
 **V50 · Retired in Beta 5.** The file handoff and readable invitation export were removed. JB-G14 retains the URL round trip and checks that a first visit needs only a tap. V13, V27 and JB-G12 retain malformed link, delayed clipboard and changed contact checks.
 
@@ -201,7 +205,7 @@ Have a guest use a physical phone in daylight. Ask them to recognize the point a
 
 **Permanent protections** include source separation, explicit consent, faithful display of each sent link, recovery of private worksheets, exact pressure ordering before rounding, consistent camera bearings and protection of notes. Recheck both sides of a disagreement with the historical pressure comparison. Keep a conflicting proposal readable without letting it overwrite a draft.
 
-**Temporary checks** cover this beta’s download name, rehearsal copy, card sequence and blocked operational outputs. Update them only with the corresponding design decision and replacement coverage. Keep the separate release review for gas, altitude, decompression, local conditions, emergency arrangements and the full briefing. A QR payload match leaves recognition in MySSI open.
+**Temporary checks** cover the rehearsal copy, card sequence and blocked operational outputs. Update them only with the corresponding design decision and replacement coverage. Keep the separate release review for gas, altitude, decompression, local conditions, emergency arrangements and the full briefing. A QR payload match leaves recognition in MySSI open.
 
 
 ## Beta 5 · Message, shoreline and swim
@@ -218,8 +222,8 @@ The old kick sheet left both pockets out of every intermediate pose. The upper-b
 
 JB-G9 and V44 cover the adventure sheet and greeting. Earlier tests could detect a missing pose or glove color but missed changes to anatomy and line weight. Keep both approval checks and the [visual replay](../tests/qa-browser/README.md#jb-g9-character-checks). Evaluate the distant Stop and ascent on real phones. A successful render leaves human recognition open.
 
-V17 and V52 cover local assets, packaging and offline access. The move to 5.1 showed that a fresh page could request cached scripts from a prior build and lose interactive controls. Check returning browsers as well as clean installs during [release rehearsal](RELEASE.md). Old open tabs and saved copies can keep their earlier edition.
+V17 and V52 cover local assets, packaging and warm upgrades. The move to 5.1 showed that a fresh page could request cached scripts from a prior build and lose interactive controls. Check returning browsers as well as clean installs during [release rehearsal](RELEASE.md). Old open tabs and saved copies can keep their earlier edition.
 
 ## Beta 5.3 · Buddy check-ins
 
-JB-G9 checks the three memories, entry signals, both named speakers, the guest’s response and the two glove colors on the scene canvas. Check the actual poses visually as color counts alone cannot distinguish OK from a wave. Repeat on Back, in text mode and with the standalone guide. See the [character replay](../tests/qa-browser/README.md#jb-g9-character-checks).
+JB-G9 checks the three memories, entry signals, both named speakers, the guest’s response and the two glove colors on the scene canvas. Check the actual poses visually as color counts alone cannot distinguish OK from a wave. Repeat on Back, in text mode and in the staged site. See the [character replay](../tests/qa-browser/README.md#jb-g9-character-checks).

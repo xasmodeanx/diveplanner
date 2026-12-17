@@ -1,4 +1,4 @@
-// JB-B6-5. Numerical research only. Excluded from the website and portable guide.
+// JB-B6-5. Numerical research only. Excluded from the website.
 // ZH-L16C nitrogen (4 min first tissue) table cross-check:
 // https://wrobell.dcmod.org/decotengu/_modules/decotengu/model.html#ZH_L16C_GF
 'use strict';
