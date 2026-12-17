@@ -2450,7 +2450,7 @@ test('V53 beta identity, retired feedback and cancellation stay separate', async
       missing: 'webgl',
       url: canceled ? oldLinks.canceled : '',
     });
-    assert.match(await p.innerText('#welcome'), /Beta 9[.]1/i);
+    assert.match(await p.innerText('#welcome'), /Beta 9[.]2/i);
     assert.doesNotMatch(await p.innerText('#welcome'), /fictional details|truck|feedback/i);
     await p.snap(canceled ? 'beta-canceled' : 'beta-arrival');
     if (canceled) assert.match(await p.innerText('#arrival'), /practice outing is canceled/);
@@ -2458,7 +2458,7 @@ test('V53 beta identity, retired feedback and cancellation stay separate', async
     await switchTo(p, 'brief');
     await p.fill('#before', 'PRIVATE');
     await menu(p, '#help');
-    assert.match(await p.innerText('#title'), /Beta 9[.]1/);
+    assert.match(await p.innerText('#title'), /Beta 9[.]2/);
     assert.equal(await p.locator('#feedback').count(), 0);
     await p.click('#close');
     assert.equal(await p.inputValue('#before'), 'PRIVATE');
@@ -3612,7 +3612,17 @@ test('JB-G13 lake level comparison is reversible and changes real shore pixels',
   await openSection(p, 'extras');
   await p.click('#levels');
   const c = p.locator('#content canvas');
-  const photo = () => c.screenshot();
+  // Wrapped captions recenter the dialog at fractional pixels. A locator
+  // crop can gain a row despite identical layout dimensions. Compare the
+  // full rendered bitmap, checking its on-screen size separately.
+  let display;
+  const photo = async () => {
+    assert.ok(await c.isVisible());
+    const { width, height } = await c.boundingBox();
+    display ??= [width, height];
+    assert.deepEqual([width, height], display);
+    return Buffer.from(await c.evaluate((n) => n.toDataURL('image/png').split(',')[1]), 'base64');
+  };
   const base = await photo();
   await p.snap('level-base');
   await p.getByRole('button', { name: 'Low', exact: true }).click();
@@ -5080,6 +5090,7 @@ test('JB-071 JB-072 seek, play and preserve private work with graphics missing',
     );
   const before = await snapshot();
   await menu(p, '#dive-replay');
+  await p.selectOption('#replay-route', 'wall');
   assert.match(await p.textContent('.replay details'), /18 L\/min .about 0.636 ft³\/min/);
   const board = p.locator('.replay-board'),
     slider = p.locator('#replay-time');
@@ -5188,6 +5199,7 @@ test('JB-071 replay crosses the entire hold despite sparse frames and stays at t
   const p = await open(t, { phone: true, missing: 'vendor/three.min.js' });
   await dismiss(p);
   await menu(p, '#dive-replay');
+  await p.selectOption('#replay-route', 'wall');
   // Advance the replay through discrete frames without advancing the dive in real time.
   await p.evaluate(() => {
     const callbacks = new Map();
@@ -5297,6 +5309,7 @@ test('JB-075 JB-076 two namesakes, own units, edited start, reversible replay an
   await b('start').fill('40');
   await b('amount').fill('18');
   await p.click('#team-replay');
+  await p.selectOption('#replay-route', 'wall');
   const pressures = () => p.locator('.gas-pair strong').allTextContents();
   assert.deepEqual(await pressures(), ['3000 psi', '580 psi']);
   await p.selectOption('#replay-stage', '9');
@@ -5325,6 +5338,7 @@ test('JB-075 JB-076 two namesakes, own units, edited start, reversible replay an
   assert.equal(await state(), before);
   await b('start').fill('200');
   await p.click('#team-replay');
+  await p.selectOption('#replay-route', 'wall');
   await p.selectOption('#replay-stage', '9');
   assert.deepEqual(await pressures(), ['2395 psi', '2012 psi']);
   await p.click('#replay-play');
@@ -5347,6 +5361,7 @@ test('JB-075 guard changes of cylinder, volume and rate source. Keep the origina
   assert.equal(await a('amount').getAttribute('aria-invalid'), 'true');
   await a('kind').selectOption('AL80');
   await p.click('#team-replay');
+  await p.selectOption('#replay-route', 'wall');
   await p.selectOption('#replay-stage', '9');
   assert.equal(await p.innerText('.gas-pair strong'), '2279 psi');
   await p.click('#close');
@@ -5424,4 +5439,158 @@ test('JB-076 all twelve rows or none with landscape and keyboard access', async 
   await p.selectOption('#replay-route', '45');
   await p.selectOption('#replay-stage', '5');
   assert.equal(await p.locator('.gas-pair strong').count(), 12);
+});
+
+test('JB-078 JB-079 cove position and both gauges run from one surface-to-surface clock', async (t) => {
+  const p = await open(t, { phone: true });
+  await dismiss(p);
+  await menu(p, '#dive-replay');
+  assert.equal(await p.inputValue('#replay-route'), 'cove');
+  const board = p.locator('.replay-board');
+  const at = async (i) => p.selectOption('#replay-stage', String(i));
+  const xy = () => p.locator('#replay-marker').evaluate((n) => ['cx', 'cy'].map((k) => +n.getAttribute(k)));
+  const seek = (min) =>
+    p.locator('#replay-time').evaluate((n, v) => {
+      n.value = v;
+      n.dispatchEvent(new Event('input'));
+    }, min);
+  const gauges = () => p.locator('.gas-pair strong').allTextContents();
+  assert.match(await board.innerText(), /0:00 \/ 30:00/);
+  await p.waitForSelector('.replay-map canvas[data-ready=true]', { state: 'attached', timeout: 4000 });
+  await at(2);
+  assert.deepEqual(await xy(), [-110, 29]);
+  await p.snap('outbound');
+  const outbound = await gauges();
+  await at(4);
+  assert.deepEqual(await xy(), [-2.5, 57]);
+  await seek(12.5);
+  const mid = await xy();
+  assert.ok(Math.abs(mid[0] + 2.5) < 0.01 && Math.abs(mid[1] - 18) < 0.01);
+  assert.match(await board.innerText(), /25 ft/);
+  await p.snap('circuit');
+  await at(7);
+  assert.deepEqual(await xy(), [-110, 29]);
+  assert.notDeepEqual(await gauges(), outbound);
+  await at(8);
+  const hold = await xy(),
+    prior = await gauges();
+  assert.match(await board.innerText(), /25:00 \/ 30:00/);
+  assert.match(await board.innerText(), /15 ft/);
+  await p.snap('stop');
+  await seek(26.5);
+  assert.deepEqual(await xy(), hold);
+  assert.notDeepEqual(await gauges(), prior);
+  assert.match(await board.innerText(), /1:30 left/);
+  await p.selectOption('#replay-units', 'SI');
+  assert.match(await board.innerText(), /4.57 m/);
+  await at(9);
+  assert.deepEqual(await xy(), hold);
+  assert.ok(await p.isHidden('.replay-stop'));
+  await at(11);
+  assert.deepEqual(await gauges(), ['130.6 bar', '116.7 bar']);
+  assert.match(await board.innerText(), /30:00 \/ 30:00/);
+  await p.selectOption('#replay-runtime', '20');
+  assert.equal(await p.inputValue('#replay-time'), '0');
+  await at(11);
+  assert.match(await board.innerText(), /20:00 \/ 20:00/);
+  await p.selectOption('#replay-runtime', '45');
+  await at(11);
+  assert.match(await board.innerText(), /45:00 \/ 45:00/);
+  await at(2);
+  assert.match(await p.getAttribute('#replay-time', 'aria-valuetext'), /Toward the wall/);
+  await p.setViewportSize({ width: 320, height: 568 });
+  await p.evaluate(() => (document.documentElement.style.fontSize = '20px'));
+  await p.locator('#replay-time').press('End');
+  await board.evaluate((n) => n.scrollIntoView({ block: 'start' }));
+  assert.match(await p.innerText('.replay-summary'), /Surface.*45:00/);
+  await p.snap('narrow-cove');
+  assert.ok(await p.locator('#modal').evaluate((n) => n.scrollWidth <= n.clientWidth + 1));
+});
+test('JB-080 only team replay can take draft time and only by request', async (t) => {
+  const p = await privateTeam(t);
+  await equip(p);
+  await gear(p)('reference').selectOption('1.01325');
+  await p.fill('#depth', '17');
+  for (const value of ['', '19.99', '45.01', '30.001', '23.5']) {
+    await p.fill('#duration', value);
+    await p.click('#team-replay');
+    assert.equal(await p.inputValue('#replay-runtime'), '30');
+    if (value === '23.5') {
+      assert.match(await p.innerText('#replay-timing'), /23.5 min/);
+      await p.snap('choice');
+      await p.selectOption('#replay-runtime', 'draft');
+      await p.selectOption('#replay-stage', '4');
+      await p.snap('draft-time');
+      assert.match(await p.innerText('.replay-board'), /23:30/);
+      assert.match(await p.innerText('.replay-board'), /44 ft/);
+      await p.selectOption('#replay-stage', '11');
+      assert.match(await p.innerText('.replay-board'), /23:30 \/ 23:30/);
+      await p.selectOption('#replay-route', 'wall');
+      assert.ok(await p.isHidden('#replay-runtime'));
+      await p.selectOption('#replay-route', 'cove');
+      assert.equal(await p.inputValue('#replay-runtime'), 'draft');
+      await p.selectOption('#replay-runtime', '40');
+    } else {
+      assert.match(await p.innerText('#replay-timing'), /20–45/);
+      assert.equal(await p.locator('#replay-runtime option[value=draft]').count(), 0);
+    }
+    await p.click('#close');
+    assert.equal(await p.inputValue('#duration'), value);
+    assert.equal(await p.inputValue('#depth'), '17');
+  }
+  await menu(p, '#dive-replay');
+  assert.equal(await p.locator('#replay-runtime option[value=draft]').count(), 0);
+});
+test('JB-079 missing cove adapter keeps all original examples', async (t) => {
+  const p = await open(t, { phone: true, missing: 'src/cove.js' });
+  await dismiss(p);
+  await menu(p, '#dive-replay');
+  assert.equal(await p.inputValue('#replay-route'), 'wall');
+  assert.ok(await p.isHidden('.replay-map'));
+  await p.selectOption('#replay-stage', '9');
+  assert.match(await p.innerText('.replay-board'), /23:00 \/ 23:00/);
+});
+test('JB-079 late relief preserves running position and cove playback moves the visible marker', async (t) => {
+  const p = await open(t, { phone: true, hold: 'src/grid.js' });
+  await dismiss(p);
+  await menu(p, '#dive-replay');
+  await p.selectOption('#replay-stage', '4');
+  const marker = p.locator('#replay-marker');
+  assert.equal(await p.locator('.replay-map [data-ready]').count(), 0);
+  const start = await marker.getAttribute('cx');
+  await p.snap('route-only');
+  p.release();
+  await p.waitForSelector('.replay-map [data-ready=true]');
+  assert.equal(await marker.getAttribute('cx'), start);
+  assert.equal(await p.inputValue('#replay-time'), '10');
+  await p.click('#replay-play');
+  await p.waitForFunction(() => +document.getElementById('replay-time').value > 10.2);
+  await p.click('#replay-play');
+  assert.notEqual(await marker.getAttribute('cx'), start);
+  await p.selectOption('#replay-stage', '8');
+  const xy = () => marker.evaluate((n) => [n.getAttribute('cx'), n.getAttribute('cy')]);
+  const before = await xy();
+  const gauge = () => p.locator('.gas-pair strong').allTextContents();
+  const pressure = await gauge();
+  await p.click('#replay-play');
+  await p.waitForFunction(() => +document.getElementById('replay-time').value > 25.3);
+  await p.click('#replay-play');
+  assert.deepEqual(await xy(), before);
+  assert.notDeepEqual(await gauge(), pressure);
+  await p.snap('during');
+});
+test('JB-079 update interrupted before profile or route helpers refresh', async (t) => {
+  for (const stale of ['site', 'profile']) {
+    const p = await open(t, { phone: true, missing: 'vendor/three.min.js' });
+    await dismiss(p);
+    await p.evaluate((which) => {
+      if (which === 'site') delete Site.circuitExtrema;
+      else delete DiveProfile.examplePair;
+    }, stale);
+    await menu(p, '#dive-replay');
+    assert.equal(await p.inputValue('#replay-route'), 'wall');
+    await p.selectOption('#replay-stage', '9');
+    assert.deepEqual(await p.locator('.gas-pair strong').allTextContents(), ['2012 psi', '1834 psi']);
+    await p.click('#close');
+  }
 });

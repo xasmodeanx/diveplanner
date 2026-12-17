@@ -854,6 +854,7 @@ test('V17 changed beta resources carry the displayed edition through scene impor
     'src/planner.js',
     'src/gas.js',
     'src/profile.js',
+    'src/cove.js',
     'src/team.js',
     'src/replay.js',
     'src/conditions.js',

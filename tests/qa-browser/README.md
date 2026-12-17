@@ -1,5 +1,7 @@
 # Browser regression plans
 
+Start with the [Beta 9.2 cove trial](beta92/QA_PLAN.md). Select Wall explicitly when revisiting the earlier timed replay and team pressure fixtures.
+
 Use the [Beta 9.1 team trial](beta91/QA_PLAN.md) to check individual fills and rates, privacy and interruption.
 
 Use the [Beta 9.0 two-version trial](beta9/QA_PLAN.md) for elapsed profiles, interruption and coexistence with 8.2.

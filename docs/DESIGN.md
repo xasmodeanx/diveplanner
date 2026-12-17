@@ -1,5 +1,23 @@
 # Juniper Breaks · Outing experience
 
+## Beta 9.2 · One clock from descent to surface
+
+A guide comparing a team wants to explain where the divers are and how much time they have spent underwater at any point in the cove. A thirty-minute dive ends at thirty minutes. The stop is part of that time. A diver opening a previously sent invitation still sees the original values.
+
+| ID | Outcome | Observable check |
+| --- | --- | --- |
+| JB-078 | A stated total covers the whole swim from initial descent through surfacing. | For each supported runtime, start and finish at zero depth. Include the circuit, one three-minute stop and the final ascent once. |
+| JB-079 | At any elapsed time the route, depth, stage and individual gauges describe the same moment. | Seek both ways through the circuit, repeated positions and stop. Compare pressure changes to independent integration. Repeat with delayed terrain. |
+| JB-080 | A guide can explicitly try a proposed duration without applying or changing other proposed values. | Compare the preview to a draft with different depth and gas. Offer only supported times. Check unchanged proposals, sharing and standalone examples. |
+
+JB-078 resolves the duration question in JB-061 and extends JB-071. JB-079 extends JB-076. JB-080 retains JB-072 and JB-077 isolation. The new choice borrows only a valid total. Duration remains minutes on the wire. Existing invitations retain their original wording and quantities. Depth and time alone cannot specify a dive.
+
+**Contracts.** CoveProfile.compile(totalMinutes, oxygenPercent, stationBar, divers) produces a DiveProfile with immutable track samples in local feet, named stages in elapsed minutes, and at(min) returning x and z alongside depth in metres, gas and pressure. The sampled segments drive the overlay, chart and calculations. Named jumps are independent of the number of samples. No browser or invitation data enters the engine. The caller owns duration syntax and team snapshots. Changing time or profile restarts playback. Unit changes leave elapsed time alone.
+
+**Geometry and timing.** Use Site.position at the reference pool. The camera curve begins and ends 4.83 ft under water. Add one vertical minute at each end. Allow one further minute between leaving the stop and reaching the V. Preserve five minutes around the truck, including both depth extremes of the tilted circuit. Split the remaining travel along the wall in the proportions of the reference swim, rounding intermediate boundaries to whole seconds. The 30-minute milestones are 0, 1, 4, 7, 10, 15, 18, 22, 25, 28, 29 and 30 minutes. The last three-minute stop uses the existing return crossing. The five-minute circuit is only time around the truck. It does not define decompression bottom time.
+
+Uniformly stretching the animation would also stretch the stop. Interpolating only the ends of the circuit would lose its shallow side. The current approach samples the route, adds the extrema and integrates a single linear approximation with the existing gas engine. The atlas paints a separate cached relief crop and can arrive later. The line works without it. Adventure remains guest-paced and Follow retains its animation clock. This is the illustration path, without an assertion of field clearance or an operational schedule.
+
 ## Beta 9.1 · A guide compares the team
 
 A guide wants to see why two gauges can tell different stories during the same swim. The guide may have a pressure rate from one cylinder and a volume rate for another diver. These working notes have no audience outside private prep.

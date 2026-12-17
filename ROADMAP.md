@@ -1,5 +1,9 @@
 # Juniper Breaks roadmap
 
+## Beta 9.2 · Time on the route
+
+[Review the cove](tests/qa-browser/beta92/QA_PLAN.md). Total runtime includes descent, stops and ascent. The example can use a guide’s draft time and private cylinders. The timing and gas assumptions need field review. Keep the original human trial stable while gathering feedback. Next, verify the research model for nitrogen loading, altitude, successive exposures and gradient factors independently. Reserve and contingency models, editable profiles, a common operational briefing and eventual second-site testing remain open.
+
 ## Beta 9.1 · One swim, individual gauges
 
 [Compare the team](tests/qa-browser/beta91/QA_PLAN.md) on fixed swims. Keep the guest experience stable for both testers. Next, agree whether the proposal duration includes descent, stops and ascent. Specify a time and depth profile independently of maximum depth and total time. Validate model-specific cylinder data, breathing-rate references, reserve and sharing assumptions with qualified reviewers before any operational recommendation.

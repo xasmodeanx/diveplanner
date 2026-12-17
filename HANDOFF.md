@@ -1,5 +1,9 @@
 # Working branch handoff
 
+**Beta 9.2 · Timed cove.** [Phone trial](tests/qa-browser/beta92/QA_PLAN.md) · [Design](docs/DESIGN.md) · [Checks](docs/VERIFICATION.md) · [Recovery](docs/RELEASE.md). Total underwater runtime starts with descent and ends at the surface, including the three-minute stop. The Pro example and private team replay share a timed path. Guides can explicitly try a draft duration. Preserve historical invitations, the 8.2 trial and the guest-paced story. Review the timing and route with guides before extending profile use. Operational approval is still open.
+
+## Previous team comparison
+
 **Beta 9.1 · Private team replay.** [Try it](tests/qa-browser/beta91/QA_PLAN.md) · [Design](docs/DESIGN.md) · [Checks](docs/VERIFICATION.md) · [Recovery](docs/RELEASE.md). The team preview lives under beta9/ alongside the 8.2 human trial. Keep team data private and use fixed example swims until duration, profile and reserve semantics receive separate review. Collect both testers’ feedback before changing their experience. Operational qualification remains open.
 
 ## Previous engine preview

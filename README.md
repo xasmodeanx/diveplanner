@@ -1,6 +1,8 @@
 # Juniper Breaks · Lake Pueblo
 
-**[Beta 9.1 team preview](https://xasmodeanx.github.io/diveplanner-beta/beta9/)** · Settings → Pro → Edit dive plan → My prep → Cylinders & surface rates. Enter a cylinder, starting pressure and surface rate for each diver. Choose Replay to watch their gauges together. For a ready-made pair, choose Settings → Pro → Replay a dive. Scrub through the return and the three-minute stop. The wall and two level profiles are fixed examples. The [phone trial](tests/qa-browser/beta91/QA_PLAN.md) can run alongside 8.2.
+**[Beta 9.2 · Replay the cove](https://xasmodeanx.github.io/diveplanner-beta/beta9/)** · Settings → Pro → Replay a dive. Follow the amber dot around the truck, then watch both gauges during the stop. Total time runs from descent to surfacing. Choose Wall for the earlier 23-minute swim. See the [phone trial](tests/qa-browser/beta92/QA_PLAN.md).
+
+To compare your team, open Settings → Pro → Edit dive plan → My prep → Cylinders & surface rates. Replay complete rows together. Choose Draft under Total time to try just the duration from your proposal. The profile, lake level and mix are examples. The cove supports 20–45 minutes with whole-second resolution. Other draft durations remain editable.
 
 An illustrated site guide for people joining a guided dive at Juniper Breaks in Colorado. Explore the cove, prepare a personal draft or rehearse a team briefing. This development build does not evaluate a dive, establish navigation or verify conditions.
 

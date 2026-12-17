@@ -1,5 +1,15 @@
 # Evidence and release boundaries
 
+## Beta 9.2 · Timed cove
+
+[Phone trial](../tests/qa-browser/beta92/QA_PLAN.md) · [Numerical tests](../tests/beta92.test.cjs) · [Browser checks](../tests/qa-browser/outing.cjs).
+
+- JB-078 checks both surface transitions, the tilted loop, elapsed boundaries and the 15 ft hold. At 0.85 bar and 18 L/min the hold consumes about 69.19 L per diver. Compare unrounded gas to a separate midpoint integration of the original curve. The displayed values follow the sampled model. Near a rounding boundary the two displays may differ by a litre.
+- JB-079 checks repeated map positions with different gas states, pressure during the stationary stop, late map relief, live marker motion, keyboard seek and missing or mismatched helpers. Check visible movement as well as timestamps. Previous 23-minute fixtures explicitly select Wall.
+- JB-080 checks blank and unsupported draft times, decimal minutes, opt-in, nonmutation and standalone isolation. Earlier guest links use the original schema. Repeat the two-version check after any change to static paths.
+
+Preserve total time, one clock, private inputs and historical proposals across future changes. The 20–45 minute range, reference route, fixed circuit and example mixes are beta choices. Field accuracy, reserves, operational gas and decompression validation, assistive technology and physical-device acceptance remain separate.
+
 ## Beta 9.1 · Private equipment
 
 [Phone trial](../tests/qa-browser/beta91/QA_PLAN.md) · [Numerical checks](../tests/beta91.test.cjs) · [Browser cases](../tests/qa-browser/outing.cjs).

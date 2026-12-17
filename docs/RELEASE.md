@@ -1,5 +1,9 @@
 # Local release rehearsal
 
+## Beta 9.2 timed cove
+
+Stage only the reviewed static package under beta9/ in diveplanner-beta. Check the complete inventory including the new cove module. Compare every other path with ba79159bf34390f55448cb5b1232faa1f49e4182. Keep a root tab open across publication. Verify invitation and reload paths in both editions and the [timed swim](../tests/qa-browser/beta92/QA_PLAN.md). On authorized rollback first reconcile newer changes, then restore only the prior beta9/ tree with a forward commit. Remove the added cove module as part of that restore. Verify both editions and production again.
+
 ## Beta 9.1 team preview
 
 Update only beta9/ in diveplanner-beta. Compare the staged inventory and every root file with the prior preview at 4dfc128cfbc7a2a4d584d4e02fa807cde8b9253c. Keep a root client open through publication. Verify both editions, working invitation paths and production isolation. On authorized rollback restore only the prior beta9/ tree, including removal of the new team module, in a forward commit after checking for newer work. Repeat both inventories and the [team trial](../tests/qa-browser/beta91/QA_PLAN.md).
