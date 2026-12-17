@@ -414,9 +414,49 @@
     #matrix details {
       padding: 0.25rem 0.75rem;
     }
+    #timing {
+      margin-top: 0.8rem;
+      padding: 0.15rem 0.7rem;
+      background: #061a29;
+      border-color: #356075;
+    }
+    #timing summary {
+      color: var(--a);
+      padding: 0.65rem 0;
+      min-height: 44px;
+    }
+    #timing .pair {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.8rem), 1fr));
+    }
+    #timing small {
+      display: block;
+    }
+    #ticks {
+      display: flex;
+      gap: 0.2rem;
+      margin: 0.7rem 0 0.4rem;
+    }
+    #ticks span {
+      flex: 1;
+      background: #345267;
+      height: 0.42rem;
+      border-radius: 0.12rem;
+    }
+    #ticks .elapsed {
+      background: var(--b);
+    }
+    #ticks .now {
+      background: var(--a);
+    }
+    #age {
+      font-weight: 700;
+    }
+    #timing p {
+      font-size: 0.89rem;
+    }
   </style>
   <main>
-    <header><span>JUNIPER BREAKS &nbsp; / &nbsp; PRO</span><span class="gold">Beta 9.6</span></header>
+    <header><span>JUNIPER BREAKS &nbsp; / &nbsp; PRO</span><span class="gold">Beta 9.7</span></header>
     <h1>Where do the readings split?</h1>
     <p id="intro"></p>
     <div class="controls">
@@ -462,6 +502,29 @@
           <button id="back">−1 sec</button><span id="clock"></span><button id="next">+1 sec</button>
         </div>
         <div class="flex"><span id="depth"></span><span id="pressure"></span></div>
+        <details id="timing" hidden>
+          <summary>Try a slower NDL display</summary>
+          <label>Refresh the display every<select id="refresh"></select></label>
+          <div id="timing-values" role="status" aria-atomic="true">
+            <div class="pair">
+              <div>
+                <small id="then-time"></small><strong id="then-ndl"></strong><small id="then-tissue"></small>
+              </div>
+              <div><small id="now-time"></small><b id="now-ndl"></b><small id="now-tissue"></small></div>
+            </div>
+            <div id="ticks" aria-hidden="true"></div>
+            <div id="age"></div>
+            <p id="timing-gap"></p>
+          </div>
+          <p>
+            Same synthetic dive, same model. The display holds the last result between updates. Step one
+            second at a time above to see when it catches up.
+          </p>
+          <p>
+            T marks the compartment furthest over the limit at the first failed minute. The reference above
+            keeps its own clock.
+          </p>
+        </details>
         <div class="rule">
           <div class="pair">
             <button id="jump">First numeric gap</button><button id="largest">Largest numeric gap</button>
@@ -872,7 +935,66 @@
             : name + ' NDL · ' + (n === 99 ? '99 min cut-off' : n + ' min'),
         );
       }
+      // JB-093/094. Only the staged demo has a display clock. Keep it
+      // separate from reference observations and the deeper matrix example.
+      const timing = get('timing'),
+        refresh = get('refresh');
+      if (!recorded && data.schedules) {
+        for (const { period } of data.schedules)
+          refresh.add(new Option(period + (period === 1 ? ' second' : ' seconds'), period));
+        refresh.value = '4';
+        refresh.onchange = () => showTiming(+seek.value);
+      }
+      function showTiming(t) {
+        timing.hidden = recorded || metric !== 'ndl' || !data.schedules;
+        if (timing.hidden) return;
+        const schedule = data.schedules.find((s) => s.period === +refresh.value);
+        const source = schedule?.at[t];
+        const past = run.predictions.trace[source]?.[0],
+          now = run.predictions.trace[t]?.[0];
+        const ticks = get('ticks');
+        ticks.replaceChildren();
+        if (!past || !now || source > t) {
+          for (const prefix of ['then', 'now'])
+            for (const key of ['time', 'ndl', 'tissue']) put(prefix + '-' + key, '');
+          put('age', 'No timing comparison');
+          put('timing-gap', 'Choose a refresh interval.');
+          return;
+        }
+        const age = t - source;
+        for (const [key, label, second, q] of [
+          ['then', 'Display', source, past],
+          ['now', 'Model', t, now],
+        ]) {
+          put(key + '-time', label + ' · ' + clock(second));
+          put(key + '-ndl', fmt(q.value, 'ndl'));
+          put(key + '-tissue', q.tissue === null ? '' : 'T' + q.tissue + ' furthest over');
+        }
+        for (let i = 0; i < schedule.period; i++) {
+          const tick = document.createElement('span');
+          tick.className = i === age ? 'now' : i < age ? 'elapsed' : '';
+          ticks.append(tick);
+        }
+        put('age', age ? 'Display is ' + age + ' s old' : 'Display just refreshed');
+        const gap =
+          typeof past.value === 'number' && typeof now.value === 'number' ? past.value - now.value : null;
+        put(
+          'timing-gap',
+          gap === null
+            ? 'No exact gap at this point.'
+            : gap === 0
+              ? age
+                ? 'Same whole minutes at two different times.'
+                : 'Both show the current result.'
+              : 'Display reads ' +
+                Math.abs(gap) +
+                ' min ' +
+                (gap > 0 ? 'higher' : 'lower') +
+                ' than the current model.',
+        );
+      }
       function draw(t) {
+        showTiming(t);
         seek.value = t;
         showShot(t);
         showMatrix(t);

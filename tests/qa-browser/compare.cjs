@@ -55,7 +55,7 @@ async function test() {
       if (process.env.CAPTURES)
         await page.screenshot({ path: join(process.env.CAPTURES, name + '.png'), fullPage: true });
     };
-    assert.deepEqual(requests, [[base + 'compare.html?v=9.6', undefined]]);
+    assert.deepEqual(requests, [[base + 'compare.html?v=9.7', undefined]]);
     assert.equal(
       await page.evaluate(() => window.opener === null && document.referrer === '' && location.hash === ''),
       true,
@@ -66,6 +66,78 @@ async function test() {
     assert.equal(await text('right'), '63 min');
     assert.match(await text('context'), /1:28/);
     await shot('mobile');
+    // JB-093/094. A scheduled value always comes from its own instant.
+    await page.tap('#timing summary');
+    const timingShot = async (id) => {
+      if (process.env.CAPTURES)
+        await page.locator('#timing').screenshot({ path: join(process.env.CAPTURES, id + '.png') });
+    };
+    const pair = async () =>
+      Promise.all(['then-time', 'then-ndl', 'then-tissue', 'now-time', 'now-ndl', 'now-tissue'].map(text));
+    assert.deepEqual(await pair(), [
+      'Display · 1:28',
+      '66 min',
+      'T6 furthest over',
+      'Model · 1:30',
+      '63 min',
+      'T5 furthest over',
+    ]);
+    await timingShot('timing');
+    await page.click('#next');
+    assert.equal(await text('left'), '—');
+    assert.equal(await text('now-ndl'), '61 min');
+    assert.match(await text('timing-gap'), /5 min higher/);
+    await page.click('#next');
+    assert.equal(await text('then-ndl'), '59 min');
+    assert.match(await text('age'), /just refreshed/);
+    await page.click('#back');
+    await page.selectOption('#refresh', '12');
+    assert.equal(await text('then-time'), 'Display · 1:24');
+    assert.equal(await text('then-ndl'), '72 min');
+    await page.selectOption('#variant', '3');
+    assert.equal(await text('then-ndl'), '59 min');
+    assert.equal(await text('now-ndl'), '49 min');
+    await page.click('#gf');
+    assert.equal(await page.isVisible('#timing'), false);
+    await page.click('#ndl');
+    await page.selectOption('#variant', '1');
+    await page.selectOption('#refresh', '5');
+    assert.equal(await text('then-time'), 'Display · 1:30');
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.evaluate(() => (document.documentElement.style.fontSize = '150%'));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await timingShot('timing-large');
+    await page.evaluate(() => (document.documentElement.style.fontSize = ''));
+    await page.setViewportSize({ width: 390, height: 844 });
+    const seekTime = async (t) =>
+      page.locator('#seek').evaluate((el, t) => {
+        el.value = t;
+        el.dispatchEvent(new Event('input'));
+      }, t);
+    await seekTime(121);
+    assert.match(await text('timing-gap'), /different times/);
+    await seekTime(74);
+    assert.equal(await text('then-ndl'), '99+ min');
+    assert.match(await text('timing-gap'), /No exact/);
+    await page.selectOption('#variant', '2');
+    assert.equal(await text('now-ndl'), '98 min');
+    assert.match(await text('timing-gap'), /No exact/);
+    await page.locator('#seek').press('End');
+    assert.equal(await text('now-ndl'), 'Surface');
+    await page.locator('#seek').press('Home');
+    assert.equal(await text('then-ndl'), 'Surface');
+    await page.locator('#refresh').evaluate((el) => {
+      el.selectedIndex = -1;
+      el.dispatchEvent(new Event('change'));
+    });
+    assert.equal(await text('then-ndl'), '');
+    assert.equal(await text('now-time'), '');
+    await page.selectOption('#refresh', '1');
+    await page.selectOption('#variant', '1');
+    await seekTime(90);
+    assert.equal(await text('then-ndl'), '63 min');
+    await page.locator('#timing summary').press('Enter');
+    assert.equal(await page.isVisible('#refresh'), false);
     // JB-092. Both examples use the active assumptions. A second profile
     // cannot move the trace, invent an observation or alter a snapshot.
     await page.tap('#open-matrix');
@@ -261,6 +333,7 @@ async function test() {
     assert.match(await local.innerText('#badge'), /Private log/);
     assert.equal(await local.isVisible('#open-matrix'), false);
     assert.equal(await local.isVisible('#matrix'), false);
+    assert.equal(await local.isVisible('#timing'), false);
     await local.close();
     await page.close();
     if (!(await link.isVisible())) {
@@ -271,7 +344,7 @@ async function test() {
     const fail = await popup();
     assert.equal(await fail.innerText('body'), 'missing');
     await fail.close();
-    assert.equal(await main.textContent('#edition-label'), 'Beta 9.6');
+    assert.equal(await main.textContent('#edition-label'), 'Beta 9.7');
     assert.deepEqual(errors, []);
     console.log(
       'PASS Pro link, isolation, touch/keyboard, GF, pressure, units, caps, missing page, reflow, reload.',

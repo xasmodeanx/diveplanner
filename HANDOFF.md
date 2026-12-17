@@ -1,5 +1,7 @@
 # Working branch handoff
 
+**Beta 9.7 · [Timing trial](tests/qa-browser/beta97/QA_PLAN.md).** [Build and rollback](docs/RELEASE.md). Keep beta9/ isolated from root 8.2. The Pro example varies the age of a synthetic reading. The device refresh policy remains unknown. Keep personal records private. Next check a controlled display and log sequence. No operational approval.
+
 **Beta 9.6 · [Compare predictions](tests/qa-browser/beta96/QA_PLAN.md).** Use the [separate release procedure](docs/RELEASE.md). Only synthetic cases ship in beta9/. Preserve root 8.2 and keep real records private. The five-minute prediction changes the entire T1 model, while the earlier snapshot experiment changes only history. Next check display cadence and rounding against a controlled device reference. No planning approval.
 
 **Beta 9.5 · [Tissue snapshots](tests/qa-browser/beta95/QA_PLAN.md).** Build the synthetic comparison with the existing [staging procedure](docs/RELEASE.md). Preserve 8.2 and keep the local decoder separate from the public page. The five-minute experiment varies historical T1 loading only. Verify device clocks and pressure units independently before attributing any difference to firmware. No change to operational approval.

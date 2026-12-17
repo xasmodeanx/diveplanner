@@ -1,5 +1,9 @@
 # Local release rehearsal
 
+## Beta 9.7 · Synthetic display timing
+
+Follow the [timing trial](../tests/qa-browser/beta97/QA_PLAN.md). Check the clock helper as a generator input only. Rebuild and compare manifests from the verified commit, publish only reviewed changes under beta9/ on the separate test site, and compare every root file against 2001777. Check a warm 9.6 reload, the new Pro display and the original root version. For an authorized rollback reconcile intervening changes, restore only beta9/ from 2001777 and recheck both editions.
+
 ## Beta 9.6 · Prediction comparison
 
 Use the [9.6 trial](../tests/qa-browser/beta96/QA_PLAN.md). Build twice from identical inputs, including the matrix helper, and compare the complete manifests. Check the synthetic page through Pro on a fresh load and a warm 9.5 reload. Keep tools, recorded pages and all private inputs out. Deploy only changed static files under beta9/ on the separate trial site. Verify root 8.2 against c13aa2f and the nested edition against the release inventory. To roll back with authorization, reconcile subsequent changes, restore only beta9/ from c13aa2f and repeat both edition checks.

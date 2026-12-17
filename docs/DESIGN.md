@@ -1,5 +1,18 @@
 # Juniper Breaks · Outing experience
 
+## Beta 9.7 · When a reading changes
+
+During a descent, a guide wants to know how much a previous no-stop reading could differ from a fresh calculation, even on the same model. A repeated number alone cannot establish whether a display refreshed.
+
+- **JB-093** · A guide shall be able to identify the age, no-stop time and limiting compartment of the last displayed estimate alongside the current estimate at a chosen point in a synthetic dive.
+- **JB-094** · Changing the assumed refresh interval shall preserve the selected dive instant, model settings and reference evidence, including absent and capped readings.
+
+[Clock](../tools/timing.cjs) · [Synthetic demo](../tools/compare.cjs) · [Comparison](../compare.html) · [Acceptance](../tests/qa-browser/beta97/QA_PLAN.md)
+
+A timer tied to page activity would give different answers after a seek or a background pause. Instead the demo builder computes the most recent scheduled second on an absolute elapsed clock. For an integer second t, period p from 1 to 12 s, and integer phase k from 0 to p−1, the last update is k + p × floor((t−k)/p). Before k there is no value. The public schedules start at zero. They store only indices into the existing one-second runs. Invalid parameters throw. The page clears a missing selection.
+
+Use the direct-ascent, four-minute T1, whole-minute prediction at each index. Each estimate carries its own failing compartment. The timing difference is displayed minus current model, unlike model minus reference above it. Never subtract a status or infer a missing observation. The separate deep example, tissue snapshots and reference clock stay independent. Only the synthetic NDL view offers this control. No device behavior, live updates or changes to planning are implied.
+
 ## Beta 9.6 · Why no-stop times can differ
 
 A guide comparing readings wants to identify which modeling choices can change the answer. Keep the guest plan, existing trace, and separate tissue snapshot experiment unchanged.

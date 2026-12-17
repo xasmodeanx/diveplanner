@@ -1,5 +1,9 @@
 # Juniper Breaks roadmap
 
+## Beta 9.7 · Display timing
+
+[Compare a held reading with the current estimate](tests/qa-browser/beta97/QA_PLAN.md). Next compare a synchronized display recording and log against an independent pressure and time reference. Separate depth filtering, sampling and update effects before considering a model change. Keep operational use behind qualified review.
+
 ## Beta 9.6 · Projection and display
 
 [Compare prediction rules](tests/qa-browser/beta96/QA_PLAN.md) at the same depth and time. Next verify update cadence and a known threshold crossing using an independently timed device trace. Keep the original prediction until qualified review. A closer fit to rounded observations alone cannot select a firmware model.

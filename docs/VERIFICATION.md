@@ -1,5 +1,12 @@
 # Evidence and release boundaries
 
+## Beta 9.7 · Timing evidence
+
+[Clock tests](../tests/beta97.test.cjs) · [Browser trial](../tests/qa-browser/beta97/QA_PLAN.md)
+
+- JB-093 independently advance a counter through each second and phase. Check boundaries, no prediction before the first update, equal values after a refresh, and different compartments across a held interval. A one-tick look-ahead must fail.
+- JB-094 check seeks in both directions, changed assumptions, the two-second reference clock, invalid selection and recovery, unavailable and capped readings, and recorded-page exclusion. Reject a redirected helper during staging. Check the prior synthetic payload unchanged apart from the added schedules. Keep actual display timing open until independently measured.
+
 ## Beta 9.6 · Projection rules
 
 [Unit tests](../tests/beta96.test.cjs) · [Phone and integration checks](../tests/qa-browser/beta96/QA_PLAN.md)

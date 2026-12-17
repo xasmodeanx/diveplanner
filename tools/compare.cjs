@@ -151,6 +151,8 @@ function demo() {
   );
   const { matrix } = require('./matrix.cjs');
   for (const run of example.runs) run.predictions = matrix(run, trace.oxygen);
+  // JB-093. No timing fixtures in the recorded comparison path.
+  example.schedules = require('./timing.cjs').schedules(rows.at(-1)[0]);
   return example;
 }
 // JB-086. Local reference rendering is separate from the fixed public CLI.
