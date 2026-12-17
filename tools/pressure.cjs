@@ -53,24 +53,35 @@ function margin(options, hold) {
   const n = 1 - oxygenFraction;
   const start = (stationBar - vapour) * n;
   const bottom = (ambientBar - vapour) * n;
+  const state = halves.map((half) =>
+    load(0.79 * (stationBar - vapour), start, (bottom - start) / down, down, Math.LN2 / half),
+  );
+  const { bar, compartment } = ascent(state, stationBar, ambientBar, n, up, gf, hold);
+  return { bar, compartment };
+}
+
+// JB-082. Signed minimum allowed-minus-actual N2 (bar) over a constant
+// depth hold and a linear ascent. Station and ambient are absolute bar.
+// Callers check the starting point separately before projecting a hold.
+function ascent(state, stationBar, ambientBar, n, up, gf, hold) {
+  const bottom = (ambientBar - vapour) * n;
   const ascentRate = (stationBar - ambientBar) / up;
+  const rate = ascentRate * n;
   let worst = { bar: Infinity };
   halves.forEach((half, i) => {
     const k = Math.LN2 / half;
-    const atDepth = load((stationBar - vapour) * 0.79, start, (bottom - start) / down, down, k);
-    const tissue = load(atDepth, bottom, 0, hold, k);
+    const tissue = load(state[i], bottom, 0, hold, k);
     const slope = 1 - gf + gf / b[i];
-    const rate = ascentRate * n;
     const root = (slope * ascentRate - rate) / (k * (bottom - tissue) - rate);
     const times = [0, up];
     if (root > 0 && root < 1) times.push(-Math.log(root) / k);
     for (const t of times) {
       if (t > up) continue;
-      const allowed = slope * (ambientBar + t * ascentRate) + gf * a[i];
-      const bar = allowed - load(tissue, bottom, rate, t, k);
-      if (bar < worst.bar) worst = { bar, compartment: i + 1 };
+      const bar = slope * (ambientBar + t * ascentRate) + gf * a[i] - load(tissue, bottom, rate, t, k);
+      if (bar < worst.bar) worst = { bar, compartment: i + 1, ascentMin: t };
     }
   });
+  if (!Number.isFinite(worst.bar)) throw RangeError('Unrepresentable ascent margin');
   return worst;
 }
 
@@ -104,16 +115,91 @@ function tissueHistory(stationBar, dives) {
     const gap = within(d.intervalMin, i ? 1 : 0, i ? 1440 : 0);
     tension = tension.map((p, j) => load(p, 0.79 * (stationBar - vapour), 0, gap, Math.LN2 / halves[j]));
     const start = tension;
-    const inspired = (m) => (pressure(m, stationBar, 1 - n).ambientBar - vapour) * n;
     const legs = points.slice(1).map((p, k) => {
-      const prior = points[k],
-        minutes = p.min - prior.min,
-        initial = inspired(prior.m);
-      const slope = (inspired(p.m) - initial) / minutes;
-      tension = tension.map((t, j) => load(t, initial, slope, minutes, Math.LN2 / halves[j]));
+      const prior = points[k];
+      tension = advance(tension, prior.m, p.m, p.min - prior.min, stationBar, n);
       return { minutes: p.min, nitrogenBar: tension };
     });
     return { startBar: start, legs };
   });
 }
 module.exports.tissueHistory = tissueHistory;
+
+// JB-081. Shared linear exposure for full legs and partial replay. Inputs
+// already validated by tissueHistory or the bounded segment adapter.
+function advance(state, from, to, minutes, stationBar, n) {
+  if (!minutes) return state.slice();
+  const inspired = (m) => (pressure(m, stationBar, 1 - n).ambientBar - vapour) * n;
+  const initial = inspired(from),
+    slope = (inspired(to) - initial) / minutes;
+  if (!Number.isFinite(slope)) throw RangeError('Unrepresentable pressure change');
+  return state.map((t, j) => within(load(t, initial, slope, minutes, Math.LN2 / halves[j]), 0, 6));
+}
+function vector(state) {
+  if (!Array.isArray(state) || state.length !== 16) throw TypeError('Expected sixteen nitrogen tensions');
+  return Array.from(state, (x) => within(x, 0, 6));
+}
+// Copy one validated exposure forward. Depth in freshwater metres, time
+// in minutes, oxygen in percent. Explicit input state, no inferred history.
+function segment(state, from, to, minutes, stationBar, oxygen) {
+  if (minutes === 0 && from !== to) throw RangeError('Depth changed without elapsed time');
+  return advance(
+    vector(state),
+    within(from, 0, 40),
+    within(to, 0, 40),
+    within(minutes, 0, 240),
+    within(stationBar, 0.65, 1.1),
+    1 - within(oxygen, 21, 40) / 100,
+  );
+}
+// Fixed-GF ceiling sensitivity and signed supersaturation fractions.
+// One-based compartment numbers. A negative fraction is not a display code.
+function gradients(tensions, stationBar, metres, gfPercent) {
+  const state = vector(tensions);
+  const gf = within(gfPercent, 1, 100) / 100;
+  const ambient = pressure(within(metres, 0, 40), within(stationBar, 0.65, 1.1), 0.21).ambientBar;
+  const fraction = (p, i) => (state[i] - p) / (a[i] + p / b[i] - p);
+  function maximum(fn) {
+    const values = state.map((_, i) => fn(i));
+    const value = Math.max(...values);
+    return { value, compartment: values.indexOf(value) + 1 };
+  }
+  const requiredBar = maximum((i) => (state[i] - gf * a[i]) / (1 - gf + gf / b[i]));
+  return {
+    ambientBar: ambient,
+    current: maximum((i) => fraction(ambient, i)),
+    surface: maximum((i) => fraction(stationBar, i)),
+    requiredBar,
+    ceilingM: Math.max(0, (requiredBar.value - stationBar) / pressure(1, 0, 0.21).ambientBar),
+  };
+}
+// JB-082. Direct-ascent research query at the cursor. One constant GF high.
+// First failed WHOLE additional hold, no stops or future profile samples.
+// Search in order since residual tissues need not all be on-gassing.
+function projection(tensions, stationBar, metres, oxygen, high, ascentMMin = 9) {
+  if (![9, 10].includes(ascentMMin)) throw RangeError('Unknown ascent fixture');
+  const state = vector(tensions);
+  const n = 1 - within(oxygen, 21, 40) / 100,
+    gf = within(high, 1, 100) / 100;
+  const ambient = pressure(within(metres, 0, 40), within(stationBar, 0.65, 1.1), 1 - n).ambientBar;
+  if (!metres) return { status: 'surface', minutes: null };
+  if (ambient === stationBar) throw RangeError('Submerged pressure indistinguishable from surface');
+  let prior = null;
+  for (let hold = 0; hold <= 99; hold++) {
+    const result = ascent(state, stationBar, ambient, n, metres / ascentMMin, gf, hold);
+    if (result.bar < 0)
+      return {
+        status: hold ? 'boundary' : 'outside',
+        minutes: hold ? hold - 1 : null,
+        firstViolation: hold,
+        prior,
+        failure: result,
+      };
+    prior = result;
+  }
+  return { status: 'capped', minutes: null, through: 99, prior };
+}
+module.exports.segment = segment;
+module.exports.gradients = gradients;
+module.exports.projection = projection;
+module.exports.halfMinutes = Object.freeze(halves);

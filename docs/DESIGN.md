@@ -1,5 +1,27 @@
 # Juniper Breaks · Outing experience
 
+## Beta 9.3 · A second dive at the same station
+
+A guide wants to freeze a swim and see the effect of an earlier dive without changing the point being compared.
+
+- **JB-081** · The same elapsed exposure, station and initial history shall give the same 16 nitrogen tensions regardless of seek order, depth units or later route. Residual loading shall survive an explicit air interval.
+- **JB-082** · A comparison shall identify the gradient, its controlling tissue, ceiling assumptions and first whole additional hold beyond the direct ascent limit. Distinguish surface, immediate violation, zero remaining whole minutes and a bounded search with no violation. Invalid inputs shall fail without a time estimate.
+- **JB-083** · A guide shall be able to compare synthetic histories locally, see what time and assumptions each result describes and repeat the comparison without changing either hosted guide or retaining personal information.
+
+### Calculation contract
+
+[computer](../tools/computer.cjs) accepts {stationBar, low, high, dives}. One absolute station pressure of 0.65–1.1 bar spans 1–20 dives. Each dive supplies unit (m or ft), knots ([elapsed minutes, depth] pairs following [profile](../src/profile.js), surface to surface, up to 40 m and 240 min), oxygen (21–40 percent, balance nitrogen) and intervalMin (zero before dive one, 1–1440 on air thereafter). Low and high are ordered whole percentages from 1 to 100. Air equilibrium precedes the first descent. No pressure changes between dives, gas switches or helium.
+
+Call at(zero-based dive index, elapsed minutes) for detached nitrogenBar, metres, ambientBar, current and instant surface fractions with one-based compartment IDs, ceilingM at high, lowCeilingM and ndl. The [pressure module](../tools/pressure.cjs) advances the last completed state over a partial linear segment. Use 1000 kg/m³, 9.80665 m/s², 0.0627 bar water vapour and [ZH-L16C nitrogen coefficients](https://wrobell.dcmod.org/decotengu/_modules/decotengu/model.html#ZH_L16C_GF) starting at four minutes. Its segment adapter takes sixteen tensions in bar, starting and ending metres, duration in minutes, station bar and oxygen percent. Depth cannot change in zero time.
+
+At absolute pressure P the signed gradient is (tension − P) / (a + P/b − P). Instant surface substitutes station pressure without changing tissues. Each ceiling inverts the adjusted limit P + GF × (a + P/b − P) using a constant fraction and clips depths below zero. Low is a separate comparison only. No gradient ramp, decompression schedule, gas budget or oxygen limit is implied.
+
+Projection starts at the cursor and tries zero through 99 additional whole minutes at current depth followed by a linear ascent at 9 m/min on the current mix. The lower-level API also accepts 10 for sensitivity. Hold loading is monotonic per tissue. Check the starting state at zero hold and the full ascent at each trial, including endpoints and any interior stationary point. Stop at the first negative margin. Return boundary with the previous passing minute, outside if zero failed, capped if all passed or surface for zero depth. Only boundary has numeric minutes. Preserve the earlier independent square-dive API and its separate 240-minute horizon.
+
+### Display boundary
+
+[The generator](../tools/lab.cjs) compiles synthetic profiles into a self-contained local [template](../tools/lab.html). Use --json for unrounded fixtures. The page displays samples every 30 seconds, optionally at 30× speed. Compare to a first dive at the same instant, pressure, gas and depth profile. The preceding dive, when present, always uses the 30-minute cove on air. The deep test stresses the boundary. Neither profile is a recommendation. No app caller, link data, local draft, account, network, personal trace or generated file enters the staged site.
+
 ## Beta 9.2 · One clock from descent to surface
 
 A guide comparing a team wants to explain where the divers are and how much time they have spent underwater at any point in the cove. A thirty-minute dive ends at thirty minutes. The stop is part of that time. A diver opening a previously sent invitation still sees the original values.

@@ -1,5 +1,9 @@
 # Local release rehearsal
 
+## Beta 9.3 · Source and local preview only
+
+Build the lab with [these commands](../tests/qa-browser/beta93/QA_PLAN.md). Compare the entire static manifest against 7647a03 (9.2) and verify the previous root alongside it. Neither hosted edition changes. Keep generated files outside the repository. To return to the 9.2 comparison, close the lab and use the existing guide. If a source reversal is needed, review a revert of the research change on the feature branch. No Pages rollback is needed.
+
 ## Beta 9.2 timed cove
 
 Stage only the reviewed static package under beta9/ in diveplanner-beta. Check the complete inventory including the new cove module. Compare every other path with ba79159bf34390f55448cb5b1232faa1f49e4182. Keep a root tab open across publication. Verify invitation and reload paths in both editions and the [timed swim](../tests/qa-browser/beta92/QA_PLAN.md). On authorized rollback first reconcile newer changes, then restore only the prior beta9/ tree with a forward commit. Remove the added cove module as part of that restore. Verify both editions and production again.

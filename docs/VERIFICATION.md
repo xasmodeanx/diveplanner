@@ -1,5 +1,15 @@
 # Evidence and release boundaries
 
+## Beta 9.3 · Local synthetic research
+
+[Bench tests](../tests/beta93.test.cjs) · [Browser checks](../tests/qa-browser/research.cjs) · [Reader trial](../tests/qa-browser/beta93/QA_PLAN.md).
+
+- JB-081 checks all 16 tensions against one-second or finer fourth-order Runge–Kutta integration through a dive, air interval and partial EAN32 replay. A disposable reset between dives must break the repeated-history checks. Exercise backward seeking, future changes and equivalent units.
+- JB-082 checks the last passing and first failing margins on a second dive to 1e−9 bar, compartment six, fixed-factor comparison, underflow, zero, immediate violation, cap and station changes. Preserve earlier square fixtures. Numerical agreement under shared assumptions cannot establish computer equivalence.
+- JB-083 checks 96 timelines, 16 tensions per frame, playback interruption, units, keyboard, narrow layouts, missing case and local isolation. Compare staged hashes against 9.2 and preserve the root trial. Screen-reader, phone, reference-device agreement and operational validation remain open.
+
+Preserve reproducible time, history, units, honest bounds and guest isolation. Case count, search horizon, particular fixtures and exclusion of the lab from the build describe this experiment. Revisit them explicitly when its scope changes.
+
 ## Beta 9.2 · Timed cove
 
 [Phone trial](../tests/qa-browser/beta92/QA_PLAN.md) · [Numerical tests](../tests/beta92.test.cjs) · [Browser checks](../tests/qa-browser/outing.cjs).

@@ -1,5 +1,9 @@
 # Juniper Breaks roadmap
 
+## Beta 9.3 · How much carries over?
+
+[Compare synthetic exposures](tests/qa-browser/beta93/QA_PLAN.md). Next, reproduce differences on a documented reference trace with known initial loading, pressure, gas, ascent assumptions, rounding and display caps. Separate numerical verification from field evidence. Require independent operational review before using any result for planning. Open work includes full stop scheduling, changing altitude, multigas histories and human review of the research display.
+
 ## Beta 9.2 · Time on the route
 
 [Review the cove](tests/qa-browser/beta92/QA_PLAN.md). Total runtime includes descent, stops and ascent. The example can use a guide’s draft time and private cylinders. The timing and gas assumptions need field review. Keep the original human trial stable while gathering feedback. Next, verify the research model for nitrogen loading, altitude, successive exposures and gradient factors independently. Reserve and contingency models, editable profiles, a common operational briefing and eventual second-site testing remain open.
