@@ -209,3 +209,7 @@ The old kick sheet left both pockets out of every intermediate pose. The upper-b
 JB-G9 and V44 cover the adventure sheet and greeting. Earlier tests could detect a missing pose or glove color but missed changes to anatomy and line weight. Keep both approval checks and the [visual replay](../tests/qa-browser/README.md#jb-g9-character-checks). Evaluate the distant Stop and ascent on real phones. A successful render leaves human recognition open.
 
 V17 and V52 cover local assets, packaging and offline access. The move to 5.1 showed that a fresh page could request cached scripts from a prior build and lose interactive controls. Check returning browsers as well as clean installs during [release rehearsal](RELEASE.md). Old open tabs and saved copies can keep their earlier edition.
+
+## Beta 5.3 · Buddy check-ins
+
+JB-G9 checks the three memories, entry signals, both named speakers, the guest’s response and the two glove colors on the scene canvas. Check the actual poses visually as color counts alone cannot distinguish OK from a wave. Repeat on Back, in text mode and with the standalone guide. See the [character replay](../tests/qa-browser/README.md#jb-g9-character-checks).

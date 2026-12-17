@@ -1248,7 +1248,7 @@ test('V36 missing field script leaves tour and rehearsal available', async (t) =
   await p.click('#walk');
   assert.match(await p.innerText('#talker'), /Wink/);
   await p.click('#advance');
-  assert.match(await p.innerText('#speech'), /still diving/);
+  assert.match(await p.innerText('#speech'), /love diving Pueblo/);
   await p.click('#exit-beat');
   assert.ok(!(await p.isVisible('#spot')));
   await switchTo(p, 'brief');
@@ -1347,7 +1347,7 @@ test('V36 missing artwork leaves the camera story and clues readable', async (t)
   await p.click('#walk');
   assert.match(await p.innerText('#talker'), /Wink/);
   await p.click('#advance');
-  assert.match(await p.innerText('#speech'), /still diving/);
+  assert.match(await p.innerText('#speech'), /love diving Pueblo/);
   await p.click('#exit-beat');
 });
 
@@ -2504,9 +2504,9 @@ test('V52 isolated Pages project path, holding page and return', async (t) => {
   assert.match(await reopen.innerText('#arrival'), /Bay A/);
   await dismiss(reopen);
   await menu(reopen, '#help');
-  assert.equal(await reopen.getAttribute('#offline-guide', 'download'), 'Juniper-Breaks-Beta-5.2.html');
+  assert.equal(await reopen.getAttribute('#offline-guide', 'download'), 'Juniper-Breaks-Beta-5.3.html');
   const offline = await reopen.locator('#offline-guide').evaluate((a) => a.href);
-  assert.equal(offline, prefix + 'offline.html?v=5.2');
+  assert.equal(offline, prefix + 'offline.html?v=5.3');
   await reopen.close();
   await p.click('#close');
   const existing = p;
@@ -3035,6 +3035,12 @@ test('JB-G9 text adventure keeps the reveal in order and the exit in reach', asy
     if (i === 16) assert.match(words, /whiskers.*catfish/i);
     if (i < 20) assert.doesNotMatch(words, /truck|trailer|wreck|tire/i);
     if (i === 24) assert.match(words, /pickup/);
+    if (i === 1) assert.match(words, /reason I love diving Pueblo/);
+    if (i === 2) assert.match(words, /one cold October/);
+    if (i === 8) assert.match(words, /Bubbles signals down.*Wink gives the OK sign/);
+    if (i === 10) assert.match(words, /Wink gives you the OK sign.*Bubbles waits/);
+    if (i === 12) assert.match(words, /We had to go slow and stay close/);
+    if (i === 27) assert.match(words, /Bubbles gives you the OK sign.*Wink waits/);
     if (i === 9) assert.match(words, /flashlight in your black glove/);
     if (i === 28) assert.match(words, /You signal OK.*Bubbles and Wink both give a thumbs-up/);
     if ([10, 16, 23, 24, 28, 30].includes(i)) await p.snap('reading-' + i);
@@ -3042,6 +3048,52 @@ test('JB-G9 text adventure keeps the reveal in order and the exit in reach', asy
     await p.locator('#advance').press('Enter');
   }
   assert.ok(await p.isHidden('#cinema'));
+});
+
+test('JB-G9 both buddies wait for the guest at each check-in', async (t) => {
+  const p = await open(t, { phone: true, url: '#adventure' });
+  await p.setViewportSize({ width: 320, height: 568 });
+  await dismiss(p);
+  await p.waitForSelector('#vista canvas');
+  await p.waitForFunction(() => CoveCels.ready);
+  const jump = (n) => p.evaluate((steps) => {
+    for (let i = 0; i < steps; i++) document.querySelector('#advance').click();
+  }, n);
+
+  async function checkPair(name, question, speaker, waiting) {
+    assert.equal(await p.innerText('#talker'), speaker);
+    assert.equal(await p.innerText('#speech'), question);
+    assert.match(await p.textContent('#visual-cue'), new RegExp(speaker + ' gives.*' + waiting + ' waits'));
+    assert.match(await p.innerText('#advance'), /I’m OK/);
+    // Count only opaque costume pixels on the scene canvas, excluding the dialogue portrait.
+    await p.waitForFunction(() => {
+      const c = document.querySelector('#foreground');
+      const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+      let green = 0, red = 0;
+      for (let i = 0; i < d.length; i += 4) {
+        if (d[i + 3] !== 255) continue;
+        const left = (i / 4) % c.width < c.width / 2;
+        if (left && d[i] < 115 && d[i + 1] > 190 && d[i + 2] < 96) green++;
+        if (!left && d[i] > 190 && d[i + 1] < 90 && d[i + 2] < 96) red++;
+      }
+      return green > 12 && red > 12;
+    });
+    await p.snap(name);
+  }
+
+  await jump(8);
+  assert.match(await p.textContent('#visual-cue'), /Wink gives the OK sign/);
+  await jump(2);
+  await checkPair('buddy-check', 'All good?', 'Wink', 'Bubbles');
+  await p.tap('#advance');
+  assert.match(await p.innerText('#speech'), /All three of us/);
+  await jump(16);
+  await checkPair('buddy-return', 'All good back there?', 'Bubbles', 'Wink');
+  await p.tap('#advance');
+  assert.match(await p.textContent('#visual-cue'), /You signal OK/);
+  await p.setViewportSize({ width: 568, height: 320 });
+  await p.tap('#prev-beat');
+  await checkPair('buddy-back', 'All good back there?', 'Bubbles', 'Wink');
 });
 
 test('JB-G9 the guest follows moving fins, returns OK and sees a held Stop', async (t) => {

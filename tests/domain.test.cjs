@@ -862,7 +862,7 @@ test('V17 changed beta resources carry the displayed edition through the offline
   const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   const html = read('index.html');
   const edition = html.match(/id="edition-label">Beta (\d+\.\d+)</)[1];
-  for (const file of ['style.css', 'assets/divers.webp', 'src/app.js'])
+  for (const file of ['style.css', 'assets/divers.webp', 'src/pixels.js', 'src/adventure.js', 'src/app.js'])
     assert.ok(html.includes('"' + file + '?v=' + edition + '"'), file);
   assert.ok(read('style.css').includes("'assets/bubbles.webp?v=" + edition + "'"));
   assert.ok(read('src/app.js').includes("'offline.html?v=" + edition + "'"));

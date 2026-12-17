@@ -211,3 +211,7 @@ Work through the entire workflow before releasing operational guidance. Restore 
 ## Beta 5.2 · Phone signal check
 
 During the next guest trial, ask what Wink is doing at the rocks and what both divers are asking on ascent. Compare portrait and short landscape before considering closer framing. Keep the eight hand poses and equipment consistent across foreground, dialogue, Explore and offline views. See [JB-G9](docs/ADVENTURE.md#buddy-signals).
+
+## Beta 5.3 · Three divers
+
+In the next [Adventure](docs/ADVENTURE.md#buddy-signals) phone trial, ask who each guide is checking on and what the guest expects after tapping I’m OK. Revisit placement if the two guides seem to be talking only to each other. Keep the distant Stop and ascent checks from 5.2.

@@ -39,14 +39,16 @@ An instructor can share the site, the adventure or one public view. A guest choo
 
 ### Buddy signals
 
-Wink faces the guest for a check-in. Choosing **I’m OK** brings the guest’s black glove into view. At the rocks Wink holds an open palm. The camera stays put until **Look closer**. The next shot gives the shadow whiskers. On the ascent, both buddies signal up above the guest’s OK reply. The rest of the story uses the same stops and bookmarks.
+Bubbles tells the guest how Wink got him hooked on Pueblo. At the surface Bubbles signals down and Wink answers OK. Wink asks the guest on descent and Bubbles asks on the way back. Both remain in the shot. The speaker comes forward and gives the OK sign while the other buddy waits with hands low. Choosing **I’m OK** brings the guest’s black glove into view. At the rocks Wink holds an open palm. The camera stays put until **Look closer**. The next shot gives the shadow whiskers. On the ascent, both buddies signal up above the guest’s OK reply. The rest of the story uses the same stops and bookmarks.
+
+The check-ins use cached poses assembled from the original greeting, signal and ascent frames at native scale. The return portrait uses the same Bubbles OK pose as the scene. Test any change to the sheet against the wrist and mask boundaries before changing the crops.
 
 The foreground and dialogue portraits share the lossless 1024 × 944 sheet in `assets/divers.webp`. The rectangles in `src/pixels.js` use source pixels. Scale each frame uniformly. Leave open water between Wink’s fins and the guest’s fingertips on short screens.
 
 | Pose | First pixel (x, y) | Frame size | Layout |
 | --- | --- | --- | --- |
 | Greeting | 0, 0 | 128 × 172 | Four frames each for Bubbles and Wink, one row each |
-| Descent at the surface | 512, 0 | 136 × 172 | Bubbles signals down. Wink uses the first greeting frame. |
+| Descent at the surface | 512, 0 | 136 × 172 | Bubbles signals down. Wink’s raised arm uses his OK glove in place of the wave. |
 | Ascent | 648, 0 and 768, 344 | 256 × 152 | Bubbles on the left and Wink on the right, both signaling up |
 | Wink in profile | 512, 172 | 256 × 152 | OK, Stop |
 | Guest’s right glove | 0, 344 | 256 × 256 | OK, pointing, torch |

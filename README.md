@@ -2,7 +2,7 @@
 
 An illustrated site guide for people joining a guided dive at Juniper Breaks in Colorado. Explore the cove, prepare a personal draft or rehearse a team briefing. This development build does not evaluate a dive, establish navigation or verify conditions.
 
-**Beta 5.2 · Guest and guide preview.** A guest taps one link in a message. The guide handles any changes or cancellations directly. Each link continues to show what was sent. See [verification](docs/VERIFICATION.md) for limits.
+**Beta 5.3 · Guest and guide preview.** A guest taps one link in a message. The guide handles any changes or cancellations directly. Each link continues to show what was sent. See [verification](docs/VERIFICATION.md) for limits.
 
 ## Try it
 
