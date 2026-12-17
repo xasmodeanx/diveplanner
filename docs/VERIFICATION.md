@@ -1,5 +1,9 @@
 # Evidence and release boundaries
 
+## Beta 7.2 · Around Picnic Road
+
+[JB-L6 and JB-L7](../tests/qa-browser/beta72/QA_PLAN.md) cover automatic map framing, terrain continuity, visible road texture, the west bend and the return to parking. The browser fallback check now compares a rejected legacy depth against the default example and opens the private notes via Pro. Earlier versions expected an empty depth and a top-level briefing tab. Continue testing the single-link workflow below.
+
 ## Beta 7.1 · One link
 
 [JB-L5](../tests/qa-browser/beta71/QA_PLAN.md) replaces file transfer and standalone requirements in JB-018 and JB-028. Earlier results below document their own versions. Keep late startup, interruption, in-tab separation, pressure and rehearsal coverage. A successful open tab test says nothing about loading a new page without reception.

@@ -105,7 +105,7 @@ Stable IDs. A change to a requirement reopens its linked checks and any dependen
 | JB-036 | S2, S3 | A guest can recognize and discuss subjects even when a picture or the scene fails. | Guide | V36 Check seven subjects, five discoveries, legible alternatives, framing at two paused positions and return to the unchanged swim. |
 | JB-037 | S2, S3 | Guests control the pace of site stories and can interrupt them to inspect the cove. | Guide | V37 Check manual reading, opt-in pacing, interruption, restart, end and keyboard return. |
 | JB-038 | S1, S5 | A guide can present the selected rehearsal without disclosing private work on completion or interruption. | Brief | V38 Compare both sources, five scenarios, end, cancellation and incoming changes. Keep incoming details private until deliberate return. |
-| JB-039 | S2, S3 | Guests can enjoy a personal recollection or choose a plain tour without losing their place. | Guide | V39 Check the six stops, optional story, art loss, keyboard controls, motion and legibility. |
+| JB-039 | S2, S3 | Guests can enjoy a personal recollection or choose a plain tour without losing their place. | Guide | V39 Check all seven stops, optional story, art loss, keyboard controls, motion and legibility. |
 | JB-040 | S1, S5 | Guests can distinguish a storyteller from their host, the outing status and the professional briefing. | Guide | V40 Open a dated invitation and interrupt an active story with a cancellation. Repeat without styling and during startup. |
 | JB-041 | S2, S6 | A guest can discover how a buddy made a new diver feel welcome, even without pictures or a connection in a saved guide. | Guide | V41 Read both voices, reveal the ending, reopen the log and find the buoy story. Check the phone viewport, keyboard and missing art. |
 | JB-042 | S1, S5, S6 | Guests can tell what is happening and what remains undecided from each copy they receive. | Outing | V42 Expand an early invitation. Compare a cancellation on arrival with its outing details. Check for contradictions, missing facts and repeated instructions. |
@@ -150,7 +150,7 @@ The deployment target remains a static GitHub Pages subpath with local assets an
 | [Site](../src/site.js) | Normalized progress, visual level or illustrated depth in feet | Stop content, camera trajectory, chapters and display brightness | Text guide, profile and scene |
 | [Scenic visit](../src/journey.js) | User gestures, current waterline, terrain and landmark coordinates in local feet | Runs a temporary sequence and optional filtered sound, returns control on exit or interruption | Explore, scene and V46 |
 | [Swimmers](../src/crew.js) | Three.js, sample progress, position and forward vector, observer mode and local water height in feet | Uses shared profile and kick frames, registers lamps and returns a submerged lens position | Scene and geometry checks |
-| [Grid](../src/grid.js) and [terrain](../src/terrain.js) | Survey payload and proposed wreck center | Checked elevation samples, optional modeled bed and triangle heights | Lake, scenery, vehicle seating and tests |
+| [Grid](../src/grid.js), [basin](../src/basin.js) and [terrain](../src/terrain.js) | Survey payload and proposed wreck center | Checked elevation samples, optional modeled bed and triangle heights | Lake, scenery, vehicle seating and tests |
 | [Geography](../src/geography.js) and [shore](../src/shore.js) | Aerial traces, survey, visual level and named stop keys | Fixed reference points, shoreline crossing, geographic north, curved road and footpaths | Tour cameras, compass, scenery and tests |
 | [Lake](../src/lake.js), [wreck](../src/wreck.js), [scenery](../src/scenery.js) and [habitat](../src/habitat.js) | Geometry, visual level, eye height, common lighting and motion time | Meshes, illustration and visibility of underwater effects | [Scene](../src/scene.js) and regression tests |
 | Scene | Camera, cursor, level, layer flags, pause and loss callbacks | Rendering, framing and projected labels | UI requests a view and receives no planning quantities |
@@ -188,6 +188,10 @@ Before adopting a group proposal, a guest can compare objectives and all seven e
 A guide can ask the group to explain a changed plan and rehearse an early return with or without a sweep. Cards and script share prompts. Personal notes stay labeled across outings. Use an external logbook for individual records. The guest adventure ends back at the V. Only the guide rehearsal includes optional return and post-dive questions.
 
 **JB-L5 · One link.** Guests and guides complete the whole visit without transferring files. The only shareable outing is the existing invitation link. MySSI codes stay on screen. Beta 7.1 retires standalone HTML, draft import and export, and text downloads. It introduces no replacement storage or server. See [acceptance](../tests/qa-browser/beta71/QA_PLAN.md).
+
+**JB-L6 · Continuous scenery.** A guest opening the map or returning to an overview sees continuous land and water across the frame and can distinguish the road from the shore. Keep the cove, landmarks and dive measurements registered. The surrounding terrain uses the same survey at lower resolution. See [geometry and imagery](TERRAIN.md).
+
+**JB-L7 · Find the restroom.** A guest can locate the restroom relative to parking and return to the meeting point even when both places cannot fit on screen. Keep the land stops separate from swim destinations. The west bend is the seventh named place (#place-6). The existing bounds for sharing a custom camera still apply. Only the named place can be shared that far west.
 
 ### JB-050 · Open the guide’s message (S1, S6)
 

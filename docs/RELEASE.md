@@ -1,5 +1,9 @@
 # Local release rehearsal
 
+## Beta 7.2 package
+
+Include the basin alongside the detailed grid. Check the versioned stop list and scene modules after a warm reload from 7.1. Verify #place-6 and the return to parking using the [map checks](../tests/qa-browser/beta72/QA_PLAN.md). Confirm the two retired files stay absent. Roll back the separate preview as a unit to its verified 7.1 inventory if required. That version lacks the west bend and its named link. Keep production separate.
+
 ## Beta 7.1 package
 
 Stage only the current site. Remove offline.html and src/worksheet.js from the previous preview tree. Confirm both are absent at the host after deployment, including a fresh cache key. Test the original message link, in-tab notes, Home, a warm upgrade from 7.0 and a clean browser using the [release checks](../tests/qa-browser/beta71/QA_PLAN.md). A rollback to 7.0 restores its file features. Existing downloads and open tabs can keep earlier behavior.

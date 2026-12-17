@@ -76,6 +76,8 @@ async function open(
     const name = u.slice(base.length).split('?')[0] || 'index.html';
     if (name === missing) return route.abort();
     if (hold && name === (hold === true ? 'vendor/three.min.js' : hold)) await wait;
+    if (missing === 'corrupt basin' && name === 'src/basin.js')
+      return route.fulfill({ contentType: 'text/javascript', body: "globalThis.JuniperBasin = 'bad';" });
     if (missing === 'corrupt' && name === 'src/grid.js')
       return route.fulfill({
         contentType: 'text/javascript',
@@ -353,6 +355,7 @@ for (const missing of [
   'vendor/OrbitControls.js',
   'src/scene.js',
   'src/grid.js',
+  'src/basin.js',
   'src/terrain.js',
   'src/geography.js',
   'src/shore.js',
@@ -361,6 +364,7 @@ for (const missing of [
   'src/wreck.js',
   'src/lake.js',
   'corrupt',
+  'corrupt basin',
   '32-bit indices',
   'webgl',
 ]) {
@@ -382,8 +386,9 @@ for (const missing of [
       assert.ok(await p.isVisible('#stops'));
     }
     await switchTo(p, 'plan');
-    assert.equal(await p.inputValue('#depth'), '');
-    await p.keyboard.press('ArrowRight');
+    // The public example survives a failed scene. The legacy 65 ft input must not.
+    assert.equal(await p.inputValue('#depth'), '45');
+    await switchTo(p, 'brief');
     assert.ok(await p.isVisible('#before'));
     assert.equal(await p.inputValue('#before'), '');
   });
@@ -2429,7 +2434,7 @@ test('V53 beta identity, retired feedback and cancellation stay separate', async
       missing: 'webgl',
       url: canceled ? oldLinks.canceled : '',
     });
-    assert.match(await p.innerText('#welcome'), /Beta 7[.]1/i);
+    assert.match(await p.innerText('#welcome'), /Beta 7[.]2/i);
     assert.doesNotMatch(await p.innerText('#welcome'), /fictional details|truck|feedback/i);
     await p.snap(canceled ? 'beta-canceled' : 'beta-arrival');
     if (canceled) assert.match(await p.innerText('#arrival'), /practice outing is canceled/);
@@ -2437,7 +2442,7 @@ test('V53 beta identity, retired feedback and cancellation stay separate', async
     await switchTo(p, 'brief');
     await p.fill('#before', 'PRIVATE');
     await menu(p, '#help');
-    assert.match(await p.innerText('#title'), /Beta 7[.]1/);
+    assert.match(await p.innerText('#title'), /Beta 7[.]2/);
     assert.equal(await p.locator('#feedback').count(), 0);
     await p.click('#close');
     assert.equal(await p.inputValue('#before'), 'PRIVATE');
@@ -4247,4 +4252,127 @@ test('JB-L5 one open tab keeps work when reception drops or Home is tapped', asy
     }
     assert.deepEqual(events, []);
   }
+});
+
+test('JB-L6 automatic views cover the frame and pavement texture contributes visible pixels', async (t) => {
+  const p = await open(t, { phone: true });
+  await p.setViewportSize({ width: 390, height: 732 });
+  await dismiss(p);
+  await p.waitForSelector('#map canvas');
+  await p.evaluate(() => {
+    THREE.Scene.prototype.onAfterRender = function (renderer, scene, camera) {
+      if (renderer.domElement.closest('#map')) window.frame = { renderer, scene, camera };
+    };
+  });
+  await p.setViewportSize({ width: 391, height: 732 });
+  await p.waitForFunction(() => !!window.frame?.renderer);
+  await p.setViewportSize({ width: 390, height: 732 });
+  async function pixels(road = false) {
+    return p.evaluate(async (road) => {
+      for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame);
+      const { renderer, scene, camera } = window.frame;
+      const gl = renderer.getContext();
+      const w = gl.drawingBufferWidth,
+        h = gl.drawingBufferHeight;
+      function render() {
+        renderer.render(scene, camera);
+        const bytes = new Uint8Array(w * h * 4);
+        gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, bytes);
+        return bytes;
+      }
+      const bg = scene.background;
+      const material = road && scene.getObjectByName('North Picnic Road').material;
+      const original = material?.map;
+      try {
+        scene.background = new THREE.Color(0xff00ff);
+        const a = render();
+        if (road) {
+          material.map = null;
+          material.needsUpdate = true;
+        }
+        const b = road && render();
+        let exposed = 0,
+          changed = 0;
+        for (let i = 0; i < a.length; i += 4) {
+          if (a[i] > 160 && a[i + 1] < 80 && a[i + 2] > 160) exposed++;
+          if (road && Math.abs(b[i] - a[i]) > 4) changed++;
+        }
+        return { exposed, changed, w, h };
+      } finally {
+        if (road) {
+          material.map = original;
+          material.needsUpdate = true;
+        }
+        scene.background = bg;
+        renderer.render(scene, camera);
+      }
+    }, road);
+  }
+  async function check(label) {
+    const result = await pixels();
+    console.log(label, result);
+    assert.equal(result.exposed, 0, label);
+  }
+  assert.ok(await p.isVisible('#own'));
+  await check('arrival');
+  await p.click('#own');
+  await check('explore');
+  await p.locator('#pins button').first().click();
+  const road = await pixels(true);
+  console.log('pavement', road);
+  assert.ok(road.changed > 500);
+  await p.click('#overview');
+  for (const [width, height] of [
+    [320, 568],
+    [844, 390],
+    [1440, 420],
+    [1920, 450],
+  ]) {
+    await p.setViewportSize({ width, height });
+    await p.click('#overview');
+    await check('overview ' + width);
+    await p.click('#north');
+    await check('north ' + width);
+  }
+  await p.click('#night');
+  for (const limit of ['min', 'max']) {
+    await p.evaluate((limit) => {
+      const input = document.querySelector('#pool');
+      input.value = input[limit];
+      input.dispatchEvent(new Event('input'));
+    }, limit);
+    await check('night ' + limit);
+  }
+});
+
+test('JB-L7 parking and restroom stay above the guide and return to each other', async (t) => {
+  const p = await open(t, { phone: true, url: '#place-6' });
+  await p.setViewportSize({ width: 390, height: 732 });
+  await dismiss(p);
+  await p.waitForSelector('#map canvas');
+  for (const label of ['Restroom', 'Picnic Road', 'Restroom']) {
+    await p.waitForFunction((label) => document.querySelector('#step').textContent === label, label);
+    const pin = p.locator('#pins button').filter({ hasText: label });
+    await pin.waitFor();
+    const pos = await pin.boundingBox();
+    assert.ok(pos.y + pos.height + 15 < (await p.locator('aside').boundingBox()).y);
+    assert.equal(await p.isVisible('#directions'), label === 'Picnic Road');
+    assert.ok(!(await p.isVisible('#jump')));
+    await p.snap(label === 'Restroom' ? 'west-bend' : 'parking');
+    await p.click('#across-loop');
+  }
+  await p.click('#overview');
+  await p.waitForSelector('#pins button:first-child');
+});
+
+test('JB-L7 find the west bend in Guide on a short phone', async (t) => {
+  const p = await open(t, { phone: true });
+  await p.setViewportSize({ width: 568, height: 320 });
+  await dismiss(p);
+  await openSection(p, 'places');
+  await p.locator('#stops button').filter({ hasText: 'Restroom' }).click();
+  await p.waitForSelector('#across-loop');
+  await p.snap('short');
+  await p.click('#across-loop');
+  assert.ok(await p.isVisible('#directions'));
 });

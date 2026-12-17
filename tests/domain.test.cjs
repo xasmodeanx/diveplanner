@@ -81,9 +81,11 @@ test('V13 unsupported, truncated, contradictory and incomplete inputs fail as a 
   assert.throws(() => O.decode(raw));
 });
 require('../src/grid.js');
+require('../src/basin.js');
 require('../src/terrain.js');
 require('../src/wreck.js');
 const terrain = readJuniperTerrain(JuniperGrid, Site.wreck);
+const basin = readJuniperBasin(JuniperBasin, terrain);
 test('V21 V25 survey edition, origin, interpolation and invalid inputs', () => {
   const { x0, z0, x1, z1, survey, surface } = terrain;
   assert.equal(x0, -760.5776082612574);
@@ -187,7 +189,7 @@ const geography = JuniperGeography;
 test('V30 road, apron and distinct wet and dry landmarks agree in world feet', () => {
   const T = (global.THREE = require('../vendor/three.min.js'));
   const scene = new T.Scene();
-  const drive = createShore(scene, terrain, geography);
+  const drive = createShore(scene, terrain, geography, basin);
   drive(0);
   scene.updateMatrixWorld(true);
   for (const kind of ['Wagon', 'Pickup']) {
@@ -269,13 +271,13 @@ require('../src/lake.js');
 test('V32 vegetation has complete colors and stays off roads, parking and trails', () => {
   const T = (global.THREE = require('../vendor/three.min.js'));
   const scene = new T.Scene();
-  createShore(scene, terrain, geography);
-  const { treesLayerGroup } = createScenery(scene, terrain, geography);
+  createShore(scene, terrain, geography, basin);
+  const { treesLayerGroup } = createScenery(scene, terrain, geography, basin);
   scene.updateMatrixWorld(true);
   // Sample the actual draped meshes, independent of the placement filter.
   const pavement = [];
   scene.traverse((obj) => {
-    if (!['Parking bays', 'Shoulders', 'Visible trail'].includes(obj.name)) return;
+    if (!['Parking bays', 'Shoulders', 'Access shoulders', 'Visible trail'].includes(obj.name)) return;
     const points = obj.geometry.attributes.position;
     for (let i = 0; i < points.count; i++) pavement.push([points.getX(i), points.getZ(i)]);
   });
@@ -333,7 +335,7 @@ test('V32 fish size, motion and clearance use world feet', () => {
 test('V33 suspended particles require submerged lake viewing and respect the current level', () => {
   const T = require('../vendor/three.min.js');
   const scene = new T.Scene(),
-    lake = createLake(T, scene, terrain, Site);
+    lake = createLake(T, scene, terrain, Site, basin);
   const dust = scene.getObjectByName('Suspended particles');
   assert.ok(dust.geometry.attributes.position.count > 0);
   for (const mode of [0, 1, 2]) {
@@ -424,8 +426,8 @@ test('V36 guide names the expected cameras, seven plates and five optional disco
   }
 });
 
-test('V39 six tour voices have neutral alternatives and the sprite contains only pixel data', () => {
-  assert.equal(Site.stops.length, 6);
+test('V39 all tour voices have neutral alternatives and the sprite contains only pixel data', () => {
+  assert.equal(Site.stops.length, 7);
   for (const [, , neutral, , , line] of Site.stops) {
     assert.ok(neutral && line && neutral !== line);
     assert.doesNotMatch(line, /https?:|@|\d+\s*(?:ft|ffw|psi|bar)\b/i);
@@ -648,7 +650,7 @@ test('JB-G7 public fragments reject extra fields, bounds and legacy edits', () =
   );
   for (const value of [
     '#adventure#jb1=x',
-    '#place-6',
+    '#place-7',
     '#view=-44.1,4,50,-90,17,34,4857.83,0,0@6',
     '#view=-44.1,4,50,-90,17,34,4857.83,0,0@4@2',
     '#place-0?host=A',
@@ -849,6 +851,8 @@ test('V17 changed beta resources carry the displayed edition through scene impor
     'assets/buddies.webp',
     'assets/divers.webp',
     'src/pixels.js',
+    'src/world.js',
+    'src/site.js',
     'src/adventure.js',
     'src/app.js',
   ])
@@ -924,5 +928,67 @@ test('JB-L5 guests and guides never need file transfers', () => {
   for (const file of fs.readdirSync(path.join(__dirname, '../src')).filter((name) => name.endsWith('.js'))) {
     const transfer = read('src/' + file).match(/\b(?:FileReader|showOpenFilePicker|showSaveFilePicker|createObjectURL|FormData)\b|\.download\s*=|offline\.html|\.files\s*\[/i);
     assert.equal(transfer?.[0], undefined, file + ' contains ' + transfer?.[0]);
+  }
+});
+
+test('JB-L6 wider survey is checked, agrees with the cove and shares every seam segment', () => {
+  const bytes = Buffer.from(JuniperBasin, 'base64');
+  assert.equal(
+    require('node:crypto').createHash('sha256').update(bytes).digest('hex'),
+    '17796bb89592626f755cdb3a81215ee1002376b22cf66d9ac7f23f7959ba8f77',
+  );
+  for (const damaged of [JuniperBasin.slice(4), 'Z' + JuniperBasin.slice(1)])
+    assert.throws(() => readJuniperBasin(damaged, terrain));
+  for (let j = 75; j <= 121; j++)
+    for (let i = 115; i <= 170; i++)
+      assert.ok(
+        Math.abs(basin.height(i, j) - terrain.survey(basin.x0 + i * 20, basin.z0 + j * 20)) < 1e-8,
+      );
+  const T = require('../vendor/three.min.js');
+  const scene = new T.Scene();
+  createLake(T, scene, terrain, Site, basin);
+  const sheet = scene.getObjectByName('Reservoir surface').geometry.parameters;
+  assert.deepEqual([sheet.width, sheet.height], [5700, 4420]);
+  const bed = scene.getObjectByName('Reservoir bed').geometry;
+  const seam = new Map();
+  const key = (a, b) => Math.min(a, b) * bed.attributes.position.count + Math.max(a, b);
+  for (let row of [0, 368])
+    for (let a = row * 441; a < row * 441 + 440; a++) seam.set(key(a, a + 1), 0);
+  for (let col of [0, 440])
+    for (let a = col; a < 368 * 441; a += 441) seam.set(key(a, a + 441), 0);
+  const triangles = bed.index.array;
+  for (let i = 0; i < triangles.length; i += 3)
+    for (let j = 0; j < 3; j++) {
+      const id = key(triangles[i + j], triangles[i + ((j + 1) % 3)]);
+      if (seam.has(id)) seam.set(id, seam.get(id) + 1);
+    }
+  assert.equal(seam.size, 1616);
+  assert.ok([...seam.values()].every((n) => n === 2));
+});
+
+test('JB-L7 the west bend is a dry, named destination outside the inner map', () => {
+  const T = require('../vendor/three.min.js');
+  const scene = new T.Scene();
+  createShore(scene, terrain, geography, basin);
+  const { restroom, parking } = geography.landmarks(terrain, Site, Site.level.max);
+  const roof = scene.getObjectByName('Restroom').position;
+  assert.ok(Math.hypot(roof.x + 1388.88, roof.z + 601.10) < 1);
+  assert.equal(roof.y, basin.surface(restroom.x, restroom.z));
+  assert.ok(roof.y > Site.level.max - Site.level.origin && roof.x < terrain.x0 && roof.x < parking.x);
+  assert.equal(Site.stops[6][3], 'restroom');
+  const parse = vm.runInNewContext(
+    fs.readFileSync(path.join(__dirname, '../src/adventure.js'), 'utf8') + ';CoveLink.parse',
+    { Site },
+  );
+  assert.equal(parse('#place-6').place, 6);
+  assert.equal(parse('#place-6?host=test'), null);
+  for (const name of ['North Picnic Road', 'Access road', 'Access shoulders']) {
+    const mesh = scene.getObjectByName(name);
+    const { position, uv } = mesh.geometry.attributes;
+    assert.ok(mesh.material.map.isDataTexture);
+    for (let i = 0; i < position.count; i++) {
+      assert.ok(position.getZ(i) >= basin.z0 && Number.isFinite(position.getY(i)));
+      assert.ok(Math.abs(128 * uv.getX(i) - position.getX(i)) < 0.001);
+    }
   }
 });
