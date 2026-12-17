@@ -1,5 +1,9 @@
 # Local release rehearsal
 
+## Beta 6 package
+
+The separate beta uses only the verified site/ contents. Compare with a second build from the exact source commit. Exclude the pressure experiment, tests, development notes and personal data files. Check the published root, versioned scripts, styles, art, dynamic scene imports and standalone HTML. Check an existing tab and a fresh visit. A rollback to 5.3 will not read timed v2 links. Retain the original message and use direct guide contact if rollback is necessary. Production stays separate.
+
 The Pages source can publish a merge to main. Keep that source unchanged during development. This recipe prepares local artifacts only. A package is neither a deployment nor an operational approval.
 
 ## Prepare two independent copies

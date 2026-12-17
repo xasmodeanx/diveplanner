@@ -1,5 +1,7 @@
 # Browser regression plans
 
+Use the [Beta 6 guest, Pro and Explore replay](beta6/QA_PLAN.md) for the current interface. Preserve the historical fixture suite when updating selectors.
+
 Run from the repository root. Current checks and historical containment answer different questions. Use only synthetic data. Store captures and temporary browser profiles outside the project.
 
 ## Active suite

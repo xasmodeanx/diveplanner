@@ -132,6 +132,11 @@ async function open(
   return p;
 }
 async function menu(p, button) {
+  if (button === '#codes') await p.click('nav [data-tab=dossier]');
+  if (['#send-view', '#help'].includes(button) && !(await p.isVisible(button))) {
+    await p.click('#open-world');
+    if (await p.isVisible('#book')) await p.click('#book');
+  }
   if (!(await p.isVisible(button))) {
     if (!(await p.locator('#settings').evaluate((e) => e.open))) await p.click('#settings > summary');
     if (['#share', '#guide-desk'].includes(button) && !(await p.isVisible(button)))
@@ -153,10 +158,21 @@ async function seekAt(p, n) {
 }
 async function openSection(p, box) {
   if (['extras', 'places', 'field'].includes(box) && (await p.isVisible('#own'))) await p.click('#own');
+  if (
+    ['extras', 'places', 'field'].includes(box) &&
+    (await p.isVisible('#book')) &&
+    !(await p.isVisible('#fold'))
+  )
+    await p.click('#book');
   const sel = '#' + box;
   if (!(await p.locator(sel).evaluate((e) => e.open))) await p.click(sel + ' > summary');
 }
 async function switchTo(p, name) {
+  if (['plan', 'brief'].includes(name)) {
+    if (!(await p.locator('#settings').evaluate((n) => n.open))) await p.click('#settings > summary');
+    if (!(await p.locator('#pro').evaluate((n) => n.open))) await p.click('#pro > summary');
+    return p.click('#pro [data-tab="' + name + '"]');
+  }
   await p.click('nav [data-tab="' + name + '"]');
 }
 async function dismiss(p) {
@@ -2504,9 +2520,9 @@ test('V52 isolated Pages project path, holding page and return', async (t) => {
   assert.match(await reopen.innerText('#arrival'), /Bay A/);
   await dismiss(reopen);
   await menu(reopen, '#help');
-  assert.equal(await reopen.getAttribute('#offline-guide', 'download'), 'Juniper-Breaks-Beta-5.3.html');
+  assert.equal(await reopen.getAttribute('#offline-guide', 'download'), 'Juniper-Breaks-Beta-6.0.html');
   const offline = await reopen.locator('#offline-guide').evaluate((a) => a.href);
-  assert.equal(offline, prefix + 'offline.html?v=5.3');
+  assert.equal(offline, prefix + 'offline.html?v=6.0');
   await reopen.close();
   await p.click('#close');
   const existing = p;
@@ -2516,7 +2532,7 @@ test('V52 isolated Pages project path, holding page and return', async (t) => {
   assert.match(await fresh.innerText('body'), /guide is unavailable/);
   assert.doesNotMatch(await fresh.innerText('body'), /ABC123|Bay A/);
   if (process.env.CAPTURES) await fresh.screenshot({ path: join(process.env.CAPTURES, 'holding.png') });
-  assert.match(await existing.innerText('#received'), /2027-06-15/);
+  assert.match(await existing.innerText('#received'), /Jun 15, 2027/);
   source = 'site';
   await fresh.goto(prefix + '?depth=60&first=Sample');
   await fresh.waitForSelector('#link-error');
@@ -2617,7 +2633,7 @@ test('JB-G1 G2 G3 adventure, reveal and exact reduced-motion detour on a phone',
       const image = await view.screenshot();
       await p.tap('#exit-beat');
       assert.equal(await p.innerText('#step'), 'ROCK GARDEN');
-      await p.tap('#next');
+      await p.tap('#adventure-tab');
       assert.equal(await p.innerText('#lines'), line);
       await p.waitForTimeout(360);
       await p.snap('after-return');
@@ -2655,7 +2671,7 @@ test('JB-G7 public entry links, cancellation and free movement', async (t) => {
   assert.match(await p.innerText('#speech'), /Who/);
   await p.keyboard.press('Escape');
   await p.tap('#overview');
-  await p.tap('#swim');
+  await p.tap('#dive');
   assert.ok(await p.isHidden('#dive-phase'));
   const view = p.locator('#vista canvas');
   const first = await view.screenshot();
@@ -2683,7 +2699,7 @@ test('JB-G7 public entry links, cancellation and free movement', async (t) => {
   await p.click('#close');
   await p.goto(link);
   await p.waitForSelector('body.unlocked');
-  await p.click('#walk');
+  await p.click('#adventure-tab');
   await p.click('#audio-toggle');
   p.once('dialog', (d) => d.accept());
   await p.evaluate((h) => (location.hash = h), oldLinks.canceled);
@@ -2762,8 +2778,9 @@ test('JB-G8 public links are unavailable until a private copy settles', async (t
     await p.click('#copyLink');
     await clip.write(idx);
     await p.click('#close');
-    await p.click('#settings > summary');
+    await p.click('#open-world');
     assert.ok(await p.isDisabled('#send-view'));
+    assert.equal(await p.textContent('#send-view'), 'Share a view');
     await clip.finish(idx, ok);
     await p.click('#send-view');
     assert.equal(await p.inputValue('#content input'), base + '#adventure');
@@ -3056,9 +3073,10 @@ test('JB-G9 both buddies wait for the guest at each check-in', async (t) => {
   await dismiss(p);
   await p.waitForSelector('#vista canvas');
   await p.waitForFunction(() => CoveCels.ready);
-  const jump = (n) => p.evaluate((steps) => {
-    for (let i = 0; i < steps; i++) document.querySelector('#advance').click();
-  }, n);
+  const jump = (n) =>
+    p.evaluate((steps) => {
+      for (let i = 0; i < steps; i++) document.querySelector('#advance').click();
+    }, n);
 
   async function checkPair(name, question, speaker, waiting) {
     assert.equal(await p.innerText('#talker'), speaker);
@@ -3069,7 +3087,8 @@ test('JB-G9 both buddies wait for the guest at each check-in', async (t) => {
     await p.waitForFunction(() => {
       const c = document.querySelector('#foreground');
       const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
-      let green = 0, red = 0;
+      let green = 0,
+        red = 0;
       for (let i = 0; i < d.length; i += 4) {
         if (d[i + 3] !== 255) continue;
         const left = (i / 4) % c.width < c.width / 2;
@@ -3435,7 +3454,7 @@ test('JB-G11 compass stays with the camera offline, through Back, Free Swim, rot
   await p.click('#exit-beat');
   assert.equal(await read(), null);
   await p.tap('#overview');
-  await p.tap('#swim');
+  await p.tap('#dive');
   await p.waitForSelector('#instruments');
   assert.match(await read(), /View SE, about 5 ft deep, water 73°F/);
   const picture = () => p.locator('#bearings').screenshot();
@@ -3743,7 +3762,7 @@ test('JB-G15 pause to find the V, surface, swim with friends and jump to differe
   await p.setViewportSize({ width: 320, height: 568 });
   await dismiss(p);
   await p.tap('#own');
-  await p.tap('#swim');
+  await p.tap('#dive');
   const reading = () => p.getAttribute('#instruments', 'aria-label');
   await p.waitForSelector('#instruments');
   const initial = await reading();
@@ -3858,7 +3877,7 @@ test('JB-G15 a swimmer can recover without the atlas or visible buddies', async 
   await dismiss(p);
   await p.tap('#own');
   await menu(p, '#settings .storyteller-switch');
-  await p.tap('#swim');
+  await p.tap('#dive');
   await p.tap('#pocket');
   assert.ok(await p.isHidden('#pocket-chart'));
   assert.ok(await p.isHidden('#with-buddies'));
@@ -3886,4 +3905,131 @@ test('JB-056 a closed preview cannot start a late write after lock acquisition',
   assert.equal(await clip.count(), 0);
   assert.equal(await p.inputValue('#url'), '');
   assert.equal(await p.textContent('#copy-state'), '');
+});
+
+test('JB-B6-1 guest receives the Pro proposal, independent of personal edits and location', async (t) => {
+  const pro = await open(t, { phone: true, missing: 'webgl' });
+  await dismiss(pro);
+  await switchTo(pro, 'plan');
+  assert.ok(await pro.locator('#altitude').evaluate((n) => n.readOnly));
+  await pro.selectOption('#blend', '32');
+  await pro.selectOption('#units', 'SI');
+  assert.equal(await pro.inputValue('#depth'), '13.716');
+  await pro.click('#create-link');
+  await pro.fill('#date', '2027-06-15');
+  await pro.fill('#time', '22:15');
+  await pro.fill('#meet', 'Meet at the shop');
+  await pro.check('#include');
+  await pro.check('#personalize');
+  await pro.fill('#host', 'River');
+  await pro.fill('#message', 'Glad you’re coming with us!');
+  await pro.click('#preview');
+  await pro.click('#copyLink');
+  const url = await pro.inputValue('#url');
+  const hash = new URL(url).hash;
+  assert.match(hash, /^#invite=2\./);
+  assert.deepEqual(O.decode(hash).profile.oxygen, ['32', '%']);
+  const p = await open(t, { phone: true, url: hash });
+  await p.setViewportSize({ width: 320, height: 568 });
+  await p.waitForSelector('body.ready.moonlit');
+  assert.match(await p.textContent('#arrival'), /10:15 PM MT/);
+  assert.match(await p.getAttribute('#meet-pin', 'href'), /38.2714019/);
+  await p.snap('b6-arrive');
+  await dismiss(p);
+  await p.click('#home');
+  await p.waitForSelector('#welcome[open] #arrival');
+  await dismiss(p);
+  await p.click('[data-tab=dossier]');
+  assert.match(await p.innerText('#itinerary'), /Meet at the shop/);
+  assert.match(await p.innerText('#itinerary'), /13.716 m/);
+  assert.equal(await p.locator('#itinerary input').count(), 0);
+  assert.equal(await p.locator('#itinerary a[href*="google.com/maps"][target="_blank"]').count(), 2);
+  await p.snap('b6-plan');
+  await p.click('#codes');
+  assert.ok(await p.isHidden('.code-tabs button:last-child'));
+  await p.click('#close');
+  await p.click('#adventure-tab');
+  await p.waitForSelector('#vista canvas');
+  await p.snap('b6-night');
+  for (let i = 0; i < 8; i++) await p.click('#advance');
+  await p.snap('b6-moon');
+  await p.click('#exit-beat');
+  await p.click('#overview');
+  await p.snap('b6-world');
+  await switchTo(p, 'plan');
+  await p.fill('#depth', '22');
+  await p.click('[data-tab=dossier]');
+  assert.match(await p.innerText('#itinerary'), /13.716 m/);
+  await p.evaluate((h) => (location.hash = h), '#invite=2.bad.xx');
+  await p.waitForSelector('body:not(.moonlit)');
+  assert.match(await p.innerText('#itinerary'), /Example dive/i);
+  assert.doesNotMatch(await p.innerText('#itinerary'), /River|22:15|Meet at the shop/);
+});
+test('JB-B6-3 historical conflicts, cancellation and private handoff', async (t) => {
+  const p = await open(t, { phone: true, url: oldLinks.conflict, missing: 'webgl' });
+  await p.setViewportSize({ width: 320, height: 568 });
+  await dismiss(p);
+  await p.click('[data-tab=dossier]');
+  assert.match(await p.innerText('#itinerary'), /corrected link/);
+  assert.doesNotMatch(await p.innerText('#itinerary'), /70.580689/);
+  await switchTo(p, 'brief');
+  await p.fill('#before', 'private rehearsal');
+  const file = p.waitForEvent('download');
+  await p.click('#saveNotes');
+  const text = readFileSync(await (await file).path(), 'utf8');
+  assert.match(text, /Jun 15, 2027/);
+  assert.doesNotMatch(text, /70.580689|1023.686346/);
+  await p.click('#present');
+  await p.snap('b6-cue');
+  await p.click('#cue-next');
+  await p.click('#show-group');
+  await p.snap('b6-group');
+  assert.doesNotMatch(await p.innerText('#cards'), /private rehearsal|THINK|70.580689|SAY/);
+  await p.keyboard.press('Escape');
+  await p.waitForSelector('#return-private');
+  assert.ok(await p.isVisible('#cards'));
+  await p.click('#return-private');
+  assert.match(await p.innerText('#cue-heading'), /bearings/);
+  await p.click('#cue-next');
+  await p.click('#cue-next');
+  assert.match(await p.innerText('#cue-lines'), /corrected copy/);
+  assert.doesNotMatch(await p.innerText('#cue-lines'), /70.580689|1023.686346/);
+  await p.snap('b6-conflict');
+  await p.evaluate((h) => (location.hash = h), oldLinks.canceled);
+  await p.waitForSelector('#return-private');
+  assert.doesNotMatch(await p.innerText('#cards'), /private rehearsal|THINK/);
+  await p.click('#return-private');
+  await p.click('#close');
+  await p.click('[data-tab=dossier]');
+  assert.match(await p.innerText('#dossier'), /Canceled/i);
+  assert.ok(await p.isHidden('#codes'));
+  assert.ok(await p.isHidden('#meet-pin'));
+  assert.ok(await p.isDisabled('#adventure-tab'));
+});
+test('JB-B6-4 portable scene, units, two bed taps, Follow and Pro-free QR', async (t) => {
+  const p = await open(t, { phone: true, offline: true });
+  await dismiss(p);
+  await p.click('#own');
+  await p.waitForSelector('#gauge');
+  assert.match(await p.innerText('#gauge'), /ft.*°F/);
+  await p.click('#settings>summary');
+  await p.selectOption('#display-units', 'SI');
+  await p.click('#settings>summary');
+  await p.waitForFunction(() => document.querySelector('#gauge').textContent.includes('°C'));
+  await p.click('#measure');
+  await p.mouse.click(182, 320);
+  await p.mouse.click(201, 452);
+  assert.match(await p.textContent('#gauge'), /Straight line ≈ [1-9]\d* m/);
+  await p.snap('b6-range');
+  await p.click('#measure');
+  await p.click('#follow');
+  await p.waitForFunction(() => +document.querySelector('#progress').value > 2);
+  await p.click('#play');
+  await p.snap('b6-follow');
+  await p.click('#perspective');
+  await p.click('[data-tab=dossier]');
+  await p.click('#codes');
+  await p.click('.code-tabs button:last-child');
+  assert.match(await p.textContent('#content'), /member ID and email/);
+  assert.equal(await p.locator('#content canvas,#content img,#content svg').count(), 1);
 });

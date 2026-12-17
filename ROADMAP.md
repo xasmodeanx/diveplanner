@@ -1,5 +1,11 @@
 # Juniper Breaks roadmap
 
+## Beta 6 review
+
+Current guest Plan is a reference. Independent drafting, gas presets, comparisons and the DM script live under Settings → Pro. QR codes live with Plan. Test the talk-through on a phone, including return from the map and private notes. Finish migrating older browser scripts to the current layout. Retain the underlying protections.
+
+Next, compare one de-identified local dive timeline against the scene. Record date, water level, depth reference, temperature sensor lag and sample intervals. Keep raw logs outside the repository. Validate additional seasons separately. Verify station pressure, prior loading, ascent assumptions, device settings, independent profiles and qualified diving review before operational features. Mixed-gas and technical scenarios need a separate design. Prove reuse with a second site fixture before creating another public guide.
+
 Give divers a feel for Lake Pueblo before they arrive. Make it just as easy to prepare a briefing as to explore the site. The long-term goal is a divemaster script whose claims hold up before, during and after a real dive.
 
 This is a restoration list for features in [the original planner](https://github.com/xasmodeanx/diveplanner/blob/9f97ccaa758f990cc02738069677ff44100d2b2a/index.html). Items stay open until restored and tested or explicitly retired. The order below is proposed. The current branch is for review. Merging to main can publish the site.

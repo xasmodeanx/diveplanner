@@ -1,0 +1,86 @@
+// JB-B6-5. Numerical research only. Excluded from the website and portable guide.
+// ZH-L16C nitrogen (4 min first tissue) table cross-check:
+// https://wrobell.dcmod.org/decotengu/_modules/decotengu/model.html#ZH_L16C_GF
+'use strict';
+const halves = [4, 8, 12.5, 18.5, 27, 38.3, 54.3, 77, 109, 146, 187, 239, 305, 390, 498, 635];
+const a = [
+  1.2599, 1, 0.8618, 0.7562, 0.62, 0.5043, 0.441, 0.4, 0.375, 0.35, 0.3295, 0.3065, 0.2835, 0.261, 0.248,
+  0.2327,
+];
+const b = [
+  0.505, 0.6514, 0.7222, 0.7825, 0.8126, 0.8434, 0.8693, 0.891, 0.9092, 0.9222, 0.9319, 0.9403, 0.9477,
+  0.9544, 0.9602, 0.9653,
+];
+const vapour = 0.0627;
+function within(v, lo, hi) {
+  if (!Number.isFinite(v) || v < lo || v > hi) throw RangeError('Outside research fixture');
+  return v;
+}
+
+// Absolute station pressure in bar. Fixed fresh water density of 1000 kg/m³.
+// Reject unsupported histories and gases instead of treating them as air.
+function pressures(options) {
+  const { depth, unit, stationBar, oxygenFraction, history } = options;
+  const metres = unit === 'ft' ? depth * 0.3048 : depth;
+  if (
+    Object.keys(options).length !== 5 ||
+    !['m', 'ft'].includes(unit) ||
+    !Number.isFinite(depth) ||
+    history !== 'air-equilibrium'
+  )
+    throw Error('Unsupported profile');
+  const ambientBar = within(stationBar, 0.65, 1.1) + (within(metres, 0, 40) * 1000 * 9.80665) / 100000;
+  const oxygenBar = ambientBar * within(oxygenFraction, 0.21, 0.4);
+  return { metres, ambientBar, oxygenBar, oxygenAta: oxygenBar / 1.01325 };
+}
+
+// Exact solution to dP/dt = k(Pinspired - P) for a linear segment.
+// Tensions in bar, rates in bar/min, time in minutes.
+function load(initial, inspired, rate, minutes, k) {
+  return initial + rate * minutes + (inspired - initial - rate / k) * -Math.expm1(-k * minutes);
+}
+
+// Experimental square dive. Treat all non-O₂ as N₂. Fixed GF throughout.
+// Hold time starts after descent. Return the worst margin on the entire ascent.
+// For linear ascent the derivative has at most one root. Check it and both ends.
+function margin(options, hold) {
+  const { metres, ambientBar } = pressures(options);
+  if (metres < 1) throw RangeError('Depth outside research fixture');
+  within(hold, 0, 240);
+  const { stationBar, oxygenFraction } = options;
+  const down = metres / 15,
+    up = metres / 9,
+    gf = 0.85;
+  const n = 1 - oxygenFraction;
+  const start = (stationBar - vapour) * n;
+  const bottom = (ambientBar - vapour) * n;
+  const ascentRate = (stationBar - ambientBar) / up;
+  let worst = { bar: Infinity };
+  halves.forEach((half, i) => {
+    const k = Math.LN2 / half;
+    const atDepth = load((stationBar - vapour) * 0.79, start, (bottom - start) / down, down, k);
+    const tissue = load(atDepth, bottom, 0, hold, k);
+    const slope = 1 - gf + gf / b[i];
+    const rate = ascentRate * n;
+    const root = (slope * ascentRate - rate) / (k * (bottom - tissue) - rate);
+    const times = [0, up];
+    if (root > 0 && root < 1) times.push(-Math.log(root) / k);
+    for (const t of times) {
+      if (t > up) continue;
+      const allowed = slope * (ambientBar + t * ascentRate) + gf * a[i];
+      const bar = allowed - load(tissue, bottom, rate, t, k);
+      if (bar < worst.bar) worst = { bar, compartment: i + 1 };
+    }
+  });
+  return worst;
+}
+
+// Last whole hold minute before first violation. Null means no boundary
+// inside the 240-minute experiment. No stops, residual loading or gas budget.
+function ndlExperiment(options) {
+  for (let min = 0; min <= 240; min++) {
+    if (margin(options, min).bar < 0) return { holdMinutes: min === 0 ? null : min - 1, firstViolation: min };
+  }
+  return { holdMinutes: null, firstViolation: null };
+}
+module.exports = { pressures, margin, ndlExperiment };

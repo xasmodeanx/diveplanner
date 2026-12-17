@@ -1,5 +1,25 @@
 # Juniper Breaks · Outing experience
 
+## Beta 6 · current operating model
+
+The guest opens the professional’s message, checks the meeting, gets directions, meets the buddies and reads the plan before the outing. The guide edits and rehearses privately, then turns the screen around for a map. An independent visitor opens the original example. This revision supersedes earlier menu and editable guest proposals below. The prior selection, copy, privacy and recovery protections remain.
+
+| ID | Required outcome | Acceptance |
+| --- | --- | --- |
+| JB-B6-1 | Guests can review the sent information without editing it. | Open a metric proposal, edit a separate draft, reread Plan and check pickup, parking, pass and QR choices. |
+| JB-B6-2 | A timed invitation preserves one unambiguous local meeting time. | Round-trip Denver time, reject gap and fold, preserve untimed bytes and compare night with day. |
+| JB-B6-3 | A presenter can show a location without revealing private prompts. | Interrupt a map, cover the screen, return to the same cue. Withhold conflicted limits on all new projections. |
+| JB-B6-4 | Guests can examine the cove at their own pace. | Identify landmarks, follow the pair, swim freely and check a distance in both unit systems. |
+| JB-B6-5 | Research calculations stay out of the guest and professional guide. | Compare pressure and nitrogen fixtures independently and inspect both package inventories. |
+
+### Contracts and decisions
+
+One validated edition feeds guest displays. This avoids copying untrusted fields into forms. Untimed v1 stays byte-compatible. Timed v2 adds a reserved buddy slot and HH:MM to the existing checksummed array. Fragments are readable, forgeable and can remain in history. The site strips them after opening and holds a clean guest link in memory for the Home action. A browser reload opens the example. Pro is a menu, with no authentication. Anyone can open it on the same unlocked device.
+
+Juniper supplies local data and route copy. DiveGuide renders the itinerary and the spoken script. The personal worksheet owns notes. Group projection uses selected route copy and atlas only. The static example includes the public guide code. Guest links with omitted values keep those fields open. The pressure conflict check runs before presenting limits. Map controls work independently of a proposal. DiveWorld uses camera rays, local feet and the selected bed layer. The direct 3D segment ignores intervening obstacles. The camera and buddy track use separate headings and depth sources. Scene time uses approximate solar elevation and a stylized full moon, without a lunar ephemeris.
+
+A second location needs its own site identity, clock, goals, terrain, access and art. Current links are Juniper-only. Before any shared routing, reject site mismatches and prove a second fixture against both hosted and offline editions. Prefer a new wire version over reinterpreting old links. [Replay checks](../tests/qa-browser/beta6/QA_PLAN.md).
+
 Development design · 14 December 2026. Public product material only. No operational or release approval.
 
 ## Concept of operations

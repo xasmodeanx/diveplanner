@@ -1,5 +1,9 @@
 # A guest’s first dive into the cove
 
+## Beta 6 entry points
+
+Adventure in the header resumes the story. Explore opens the world and Guide opens the reading drawer. Use Follow for the buddy camera and Free swim to steer. The measurement line belongs to the modeled bed. The night scene follows the meeting time when available. Temperature uses the month supplied in the invitation, falling back to the local browser month. The moon is part of the illustration. Pro actions are under Settings. Plan shows a guest reference with the two MySSI choices when a buddy is supplied. Earlier layouts below document prior iterations.
+
 A dive professional shares one link. A guest opening it on a phone should recognize who invited them, what changed and where to meet. Someone arriving without a link should be able to meet both guides and discover the truck just as easily. This is a preview for human testing. Operational planning remains a separate review.
 
 | Need | Acceptance evidence |

@@ -1,5 +1,11 @@
 # Evidence and release boundaries
 
+## Beta 6 evidence boundaries
+
+The [targeted checks](../tests/qa-browser/beta6/QA_PLAN.md) exercise this revision. Historical results below belong to their earlier candidates. Recheck older journeys before any production rollout. Guest directions use [Diventures Colorado Springs](https://www.diventures.com/locations/colorado-springs/) and [Lake Pueblo State Park](https://cpw.state.co.us/state-parks/lake-pueblo-state-park). Consult [Colorado water rules](https://cpw.state.co.us/activities/water-activities) and [group use guidance](https://cpw.state.co.us/state-parks/lake-pueblo-state-park/lake-pueblo-state-park-activities-trails) for each outing. Neither the shop link nor the guide reserves equipment or admission.
+
+The source-only tools/pressure.cjs experiment uses the [ZH-L16C nitrogen table](https://wrobell.dcmod.org/decotengu/_modules/decotengu/model.html#ZH_L16C_GF), 4-minute first tissue and constant 85% gradient factor. Fixed synthetic descent and ascent rates are 15 and 9 m/min. Tests use 0.85 bar station pressure, air equilibrium, water vapour 0.0627 bar and freshwater density 1000 kg/m³. Exact linear loading is checked against independent numerical integration at adjacent whole hold minutes. This tests model arithmetic. Prior dives, altitude transitions, oxygen exposure, reserve sufficiency, ascent schedules, individual computer behavior and site conditions have no operational sign-off. Neither package calls the experiment.
+
 Branch review of the Juniper Breaks rewrite, 14 December 2026. See the [design and acceptance exercises](DESIGN.md), [test commands](../tests/qa-browser/README.md) and [remaining capabilities](../ROADMAP.md). This is development evidence. Operational use and public rollout remain open.
 
 ## Beta 2 checks

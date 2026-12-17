@@ -1,9 +1,5 @@
-# Juniper Breaks · Beta 5.3
+# Working branch handoff
 
-Working branch `feature/juniper-breaks-review` in `xasmodeanx/diveplanner`.
+Beta 6.0 targets the separate preview site. See [current behavior](README.md), [design](docs/DESIGN.md), [targeted replay](tests/qa-browser/beta6/QA_PLAN.md), [release and recovery](docs/RELEASE.md) and [remaining work](ROADMAP.md). The original site remains on its own main branch.
 
-Bubbles tells the guest how Wink got him hooked on Pueblo. Wink answers OK at entry, leads the first check-in and waits beside Bubbles on return. Both check-ins keep the guest in the conversation. The poses reuse the approved sheet at native scale. Preserve the cuff crops, both buddy positions and the guest’s reply. See [Adventure](docs/ADVENTURE.md#buddy-signals).
-
-The candidate passed 36 domain and 14 focused Chromium checks. All 12 small portrait captures matched the offline guide. See the [browser checks](tests/qa-browser/README.md#jb-g9-character-checks) and [beta release instructions](docs/RELEASE.md). Keep production separate.
-
-Next, ask a guest who each buddy is addressing. Check the Stop and ascent at phone size. Real devices, MySSI scanning, Firefox 3D, field and operational review remain open. Remove this note before merging.
+Use a fresh guest link, a historical conflict and a canceled fixture. Check the private script, Show group and covered return. The research calculations are excluded from both builds. Phone acceptance, real logs, qualified review and the remaining browser migrations are pending. Remove this branch note before merge.
