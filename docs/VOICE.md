@@ -1,5 +1,7 @@
 # Writing for Juniper Breaks
 
+The guest is the quiet third diver. A black glove belongs to the guest. If Bubbles reacts to what the guest points out, show him in that shot. Describe an off-screen light without giving the guest dialogue. Keep what the guide says consistent with what this guest can see, including moonlight on the way up.
+
 Picture a first-time guest opening a link from their instructor on the way home from work. They want to know what’s happening, who they’re going with and what they might see. Give them something to tell their buddy.
 
 ## Give every line a job

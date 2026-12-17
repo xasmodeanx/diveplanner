@@ -38,8 +38,8 @@ for name, kind in (("assets/field.svg", "svg+xml"), ("assets/bubbles.webp", "web
     styles, count = re.subn(pattern, f"data:image/{kind};base64,{encoded}", styles)
     assert count == 1
 for name in ("assets/lake.svg", "assets/flag.svg"):
-    page = page.replace(name, "data:image/svg+xml;base64," +
-                        b64encode((root / name).read_bytes()).decode("ascii"))
+    page = re.sub(re.escape(name) + r"(?:\?v=[0-9.]+)?", "data:image/svg+xml;base64," +
+                        b64encode((root / name).read_bytes()).decode("ascii"), page)
 page = re.sub(r'<link rel="stylesheet" href="style\.css(?:\?v=[0-9.]+)?"\s*/?>',
               lambda _: "<style>" + styles + "</style>", page)
 page = re.sub(r'<script src="((?:vendor|src)/[a-z.]+)(?:\?v=[0-9.]+)?"></script>',

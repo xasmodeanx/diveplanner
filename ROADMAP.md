@@ -1,10 +1,16 @@
 # Juniper Breaks roadmap
 
+## Beta 7 review
+
+Try a summer invitation and a night dive. Can a first-time guest tell whose hand is pointing, notice a second beam, and explain what Wink found? Check the layered water in Explore and the return to the invitation after experimenting. On a real phone, try low brightness and rotate during the ascent.
+
+The first local profiles have informed the seasonal examples and the return sequence. Next, compare independent days and separate descent, hover and ascent before estimating further thermoclines. Record the instrument response and compare visibility observations separately. Check water elevation against the actual observation date. A future surface fix tied to the wreck would constrain its location. Preserve the existing survey and keep uncertain positions distinct from surveyed features.
+
 ## Beta 6 review
 
 Current guest Plan is a reference. Independent drafting, gas presets, comparisons and the DM script live under Settings → Pro. QR codes live with Plan. Test the talk-through on a phone, including return from the map and private notes. Finish migrating older browser scripts to the current layout. Retain the underlying protections.
 
-Next, compare one de-identified local dive timeline against the scene. Record date, water level, depth reference, temperature sensor lag and sample intervals. Keep raw logs outside the repository. Validate additional seasons separately. Verify station pressure, prior loading, ascent assumptions, device settings, independent profiles and qualified diving review before operational features. Mixed-gas and technical scenarios need a separate design. Prove reuse with a second site fixture before creating another public guide.
+Continue comparing de-identified local dive timelines against the scene. Record date, water level, depth reference, temperature sensor lag and sample intervals. Keep raw logs outside the repository. Validate additional seasons separately. Verify station pressure, prior loading, ascent assumptions, device settings, independent profiles and qualified diving review before operational features. Mixed-gas and technical scenarios need a separate design. Prove reuse with a second site fixture before creating another public guide.
 
 Give divers a feel for Lake Pueblo before they arrive. Make it just as easy to prepare a briefing as to explore the site. The long-term goal is a divemaster script whose claims hold up before, during and after a real dive.
 

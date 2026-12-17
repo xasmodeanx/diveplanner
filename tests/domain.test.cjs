@@ -480,13 +480,13 @@ test('V45 remembered daylight is bounded, monotonic and separate from route dept
   assert.ok(Math.abs(deepest(reference) - 44.37) < 0.01);
   assert.ok(deepest(max) < 57);
 });
-test('V44 the buddy illustration and approved greeting stay identical and both fin pivots repeat on seek', () => {
+test('V44 the diver-free background and approved greeting stay identical and both kick sequences repeat on seek', () => {
   const { createHash } = require('node:crypto');
   const hash = (name) =>
     createHash('sha256')
       .update(fs.readFileSync(path.join(__dirname, '../assets/' + name + '.webp')))
       .digest('hex');
-  assert.equal(hash('buddies'), 'dd7d38cb4770c6167b513cab435e0963ecb0b1d6865feb0bbf47183dace0cb3c');
+  assert.equal(hash('buddies'), 'b0eda3c52018ea7dc8897b59c6802b2b0eae42e5b2f787d043dee5deed2d9683');
   assert.equal(hash('bubbles'), '14b2ba5d3eb00cd52c6b1f522beef4cbed802682cc9f6bf2ae9281117bd329db');
   const T = require('../vendor/three.min.js');
   require('../src/crew.js');
@@ -497,7 +497,10 @@ test('V44 the buddy illustration and approved greeting stay identical and both f
   }
   const start = sample(0),
     next = sample(0.008);
-  assert.ok(start[0] < next[0] && start[1] > next[1]);
+  assert.deepEqual(start, [0, 3]);
+  assert.deepEqual(next, [2, 4]);
+  for (const i of [0, 1])
+    assert.equal(new Set(Array.from({ length: 80 }, (_, j) => sample(j / 1000)[i])).size, 8);
   assert.deepEqual(sample(0), start);
 });
 test('V44 paired camera and both swimmer placements clear the sampled lakebed', () => {
@@ -515,8 +518,12 @@ test('V44 paired camera and both swimmer placements clear the sampled lakebed', 
     for (let i = 0; i <= 1000; i++) {
       const t = i / 1000,
         forward = new T.Vector3(...Site.facing(t, pool));
-      for (const solo of [false, true]) {
-        crew.place(t, point(t), forward, solo);
+      for (const [solo, rear] of [
+        [false, false],
+        [false, true],
+        [true, false],
+      ]) {
+        crew.place(t, point(t), forward, solo, rear);
         crew.root.updateMatrixWorld(true);
         if (!solo) check(crew.lens(pool - origin));
         for (const diver of solo ? [crew.wink] : [crew.bubbles, crew.wink]) {
@@ -734,7 +741,8 @@ test('JB-G10 surface wakes and shot-specific habitat stay in their own scenes', 
   }
 });
 
-test('JB-G11 camera headings use true north and seasonal readings follow the original ranges', () => {
+test('JB-G11 camera headings use true north and seasonal readings follow the selected month', () => {
+  require('../src/conditions.js');
   require('../src/compass.js');
   const { reading } = CoveCompass;
   const north = JuniperGeography.north;
@@ -751,20 +759,22 @@ test('JB-G11 camera headings use true north and seasonal readings follow the ori
   assert.equal(view(0, -1).feet, 0);
   assert.equal(view(0, 4.7).feet, 5);
   const profiles = [
-    [42, 41, 40],
-    [56, 48, 45],
-    [76, 62, 54],
-    [60, 52, 47],
+    [42, 41, 40, 40],
+    [59, 57, 55, 52],
+    [76, 74, 68, 64],
+    [66, 66, 66, 66],
+    [61, 61, 61, 61],
   ];
-  for (const [month, season] of [0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 3, 0].entries()) {
+  for (const [month, season] of [0, 0, 1, 1, 1, 2, 2, 2, 3, 3, 4, 0].entries()) {
     const at = (d) => CoveCompass.waterAt(d, month);
-    assert.deepEqual([at(0), at(25), at(45)], profiles[season]);
+    assert.deepEqual([at(0), at(25), at(45), at(65)], profiles[season]);
     assert.equal(at(-1), at(0));
-    assert.equal(at(90), at(45));
+    assert.equal(at(90), at(65));
   }
-  assert.equal(CoveCompass.waterAt(5, 6), 73);
-  assert.equal(CoveCompass.waterAt(35, 6), 58);
-  assert.equal(CoveCompass.waterAt(35, 2), 46);
+  assert.equal(CoveCompass.waterAt(30, 6), 72);
+  assert.equal(CoveCompass.waterAt(30, 6, true), 22);
+  assert.equal(CoveCompass.waterAt(35, 2), 56);
+  assert.deepEqual(CoveCompass.labels(30, true, 6), ['9 m', '22°C']);
 });
 
 test('JB-G11 marker bearings cross north and respect projection, pitch and actual dialogue bounds', () => {
@@ -862,9 +872,76 @@ test('V17 changed beta resources carry the displayed edition through the offline
   const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   const html = read('index.html');
   const edition = html.match(/id="edition-label">Beta (\d+\.\d+)</)[1];
-  for (const file of ['style.css', 'assets/divers.webp', 'src/pixels.js', 'src/adventure.js', 'src/app.js'])
+  for (const file of [
+    'style.css',
+    'assets/buddies.webp',
+    'assets/divers.webp',
+    'src/pixels.js',
+    'src/adventure.js',
+    'src/app.js',
+  ])
     assert.ok(html.includes('"' + file + '?v=' + edition + '"'), file);
   assert.ok(read('style.css').includes("'assets/bubbles.webp?v=" + edition + "'"));
   assert.ok(read('src/app.js').includes("'offline.html?v=" + edition + "'"));
   assert.ok(html.includes('download="Juniper-Breaks-Beta-' + edition + '.html"'));
+});
+
+test('JB-L1 late fall is mixed and summer changes gradually across the layer', () => {
+  require('../src/conditions.js');
+  for (let z = 0; z <= 70; z += 0.25) {
+    assert.equal(CoveWater.temperature(z, 10), 61);
+    assert.equal(CoveWater.temperature(z, 10, true), 16);
+    assert.ok(CoveWater.temperature(z + 1, 6) <= CoveWater.temperature(z, 6));
+    assert.ok(CoveWater.sample(z + 1, 6).light <= CoveWater.sample(z, 6).light);
+    assert.ok(CoveWater.sample(z, 10).haze > CoveWater.sample(z, 0).haze);
+  }
+  assert.ok(CoveWater.sample(38, 6).haze < CoveWater.sample(18, 6).haze);
+  assert.equal(CoveWater.sample(38, 10).layer, 0);
+  assert.equal(CoveWater.sample(30, 11).name, 'Winter');
+});
+
+test('JB-L2 one loose casing stays seated on the return slope as the pool changes', () => {
+  const T = (global.THREE = require('../vendor/three.min.js'));
+  const scene = new T.Scene();
+  const { update } = createScenery(scene, terrain, geography);
+  const tire = scene.getObjectByName('Loose tire');
+  const original = tire.position.clone();
+  assert.ok(Math.abs((tire.rotation.x * 180) / Math.PI + 25) < 0.01);
+  assert.ok(original.x < Site.wreck.x - 30);
+  const vertices = tire.geometry.attributes.position;
+  const p = new T.Vector3();
+  let gap = Infinity;
+  tire.updateMatrixWorld();
+  for (let i = 0; i < vertices.count; i++) {
+    p.fromBufferAttribute(vertices, i).applyMatrix4(tire.matrixWorld);
+    gap = Math.min(gap, p.y - terrain.surface(p.x, p.z));
+    assert.ok(p.y < Site.level.min - Site.level.origin);
+  }
+  assert.ok(gap < 0 && gap > -0.12, 'bottom tread sits in the silt');
+  for (const pool of [45, 70]) {
+    for (const key of ['pass', 'loose', 'buddy', '']) {
+      update(4, pool, key);
+      assert.deepEqual(original, tire.position);
+      assert.ok(tire.visible && tire.parent.visible);
+    }
+  }
+});
+
+test('JB-L1 separated layers hold steady between temperature breaks', () => {
+  require('../src/conditions.js');
+  const example = [
+    { top: 10, bottom: 20 },
+    { top: 40, bottom: 50 },
+  ];
+  assert.deepEqual(
+    [0, 15, 20, 30, 40, 45, 55].map((z) => CoveWater.transition(z, example)),
+    [0, 0.25, 0.5, 0.5, 0.5, 0.75, 1],
+  );
+  assert.deepEqual(CoveWater.thermoclines(6), [{ top: 25, bottom: 35 }]);
+  assert.deepEqual(CoveWater.thermoclines(10), []);
+  assert.equal(CoveWater.sample(60, 10).layer, 0);
+  assert.deepEqual(
+    [25, 35].map((z) => CoveWater.temperature(z, 6, true)),
+    [23, 21],
+  );
 });

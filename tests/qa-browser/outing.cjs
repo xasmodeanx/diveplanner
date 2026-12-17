@@ -1644,10 +1644,12 @@ test('V43 wink, response and still pose in the portable phone guide', async (t) 
   await openSection(p, 'extras');
   await p.tap('#dive-log');
   const art = p.locator('.buddy-portrait');
-  await p.waitForSelector('.expressions');
-  const eye = [858, 215, 40, 32],
-    other = [802, 233, 31, 35],
-    face = [493, 246, 98, 40];
+  await p.waitForSelector('#log-wink');
+  // Regions on the new 600 x 400 layer in the illustration's coordinate system.
+  const region = (...values) => values.map((v) => (v * 1536) / 600);
+  const eye = region(394, 163, 15, 13),
+    other = region(382, 163, 10, 13),
+    face = region(186, 105, 32, 14);
   async function frame(ms, name) {
     await art.evaluate((el, time) => {
       const poses = el.getAnimations({ subtree: true });
@@ -1683,14 +1685,14 @@ test('V43 wink, response and still pose in the portable phone guide', async (t) 
   assert.ok(response > 40);
   assert.equal(await changedPixels(p, pause, laugh, eye), 0);
   assert.equal(await changedPixels(p, pause, laugh, [110, 550, 1200, 340]), 0);
-  assert.equal(await changedPixels(p, pause, finish, face), 0);
+  assert.equal(await changedPixels(p, ready, finish, face), 0);
   await p.tap('#punchline summary');
   assert.equal(await art.evaluate((el) => el.getAnimations({ subtree: true }).length), 0);
   await p.tap('#punchline summary');
   await frame(900);
   await p.emulateMedia({ reducedMotion: 'reduce' });
   assert.equal(await art.evaluate((el) => el.getAnimations({ subtree: true }).length), 0);
-  assert.ok(!(await p.isVisible('.expressions')));
+  assert.equal(await p.locator('#log-wink').evaluate((el) => getComputedStyle(el).opacity), '0');
   assert.equal(await changedPixels(p, finish, await art.screenshot()), 0);
 });
 test('V43 keyboard replay stops on hide and incoming cancellation', async (t) => {
@@ -1701,7 +1703,7 @@ test('V43 keyboard replay stops on hide and incoming cancellation', async (t) =>
   await openSection(p, 'extras');
   const key = (sel) => p.locator(sel).press('Enter');
   await key('#dive-log');
-  await p.waitForSelector('.expressions');
+  await p.waitForSelector('#log-wink');
   const reveal = '#punchline summary';
   for (let i = 0; i < 2; i++) {
     await key(reveal);
@@ -1709,11 +1711,11 @@ test('V43 keyboard replay stops on hide and incoming cancellation', async (t) =>
     assert.ok(await p.locator(reveal).evaluate((el) => el === document.activeElement));
     await onScreen(p, '#punchline p:last-child');
     await onScreen(p, '#buddies');
-    assert.ok(await p.locator('.bubbles-laugh').evaluate((el) => el.getAnimations().length === 1));
+    assert.ok(await p.locator('#log-wink').evaluate((el) => el.getAnimations().length === 1));
     if (i === 0) {
       await key('#settings > summary');
       await key('#settings .storyteller-switch');
-      assert.ok(!(await p.isVisible('.expressions')));
+      assert.ok(!(await p.isVisible('#log-wink')));
       await key('#settings > summary');
       await key('#settings .storyteller-switch');
       await key('#dive-log');
@@ -1741,11 +1743,11 @@ for (const missing of ['assets/buddies.webp', 'style.css']) {
     await p.click('#dive-log');
     await p.click('#punchline summary');
     assert.match(await p.innerText('#memory'), /always wears/);
-    await p.waitForSelector(missing === 'style.css' ? '#buddies.decoded' : '#buddies[hidden]', {
+    await p.waitForSelector(missing === 'style.css' ? '#log-wink[hidden]' : '#buddies[hidden]', {
       state: 'attached',
     });
-    assert.ok(!(await p.isVisible('.expressions')));
-    if (missing !== 'style.css') assert.match(await p.innerText('.buddy-portrait'), /buddy winks/);
+    assert.ok(!(await p.isVisible('#log-wink')));
+    if (missing !== 'style.css') assert.match(await p.innerText('.buddy-portrait'), /Pip watches/);
   });
 }
 
@@ -2178,8 +2180,8 @@ test('V46 local file displays the original pair even without upload access', asy
   await menu(p, '#settings .storyteller-switch');
   assert.ok(!(await p.isVisible('#trip-open')));
 });
-test('V46 missing illustration keeps the original plain pair and story', async (t) => {
-  const p = await open(t, { missing: 'assets/buddies.webp' });
+test('V46 missing diver sheet keeps the plain pair and story', async (t) => {
+  const p = await open(t, { missing: 'assets/divers.webp' });
   await dismiss(p);
   await p.waitForSelector('body.ready');
   assert.equal(await p.isVisible('#crew-view'), false);
@@ -2520,9 +2522,9 @@ test('V52 isolated Pages project path, holding page and return', async (t) => {
   assert.match(await reopen.innerText('#arrival'), /Bay A/);
   await dismiss(reopen);
   await menu(reopen, '#help');
-  assert.equal(await reopen.getAttribute('#offline-guide', 'download'), 'Juniper-Breaks-Beta-6.0.html');
+  assert.equal(await reopen.getAttribute('#offline-guide', 'download'), 'Juniper-Breaks-Beta-7.0.html');
   const offline = await reopen.locator('#offline-guide').evaluate((a) => a.href);
-  assert.equal(offline, prefix + 'offline.html?v=6.0');
+  assert.equal(offline, prefix + 'offline.html?v=7.0');
   await reopen.close();
   await p.click('#close');
   const existing = p;
@@ -2580,12 +2582,11 @@ const storyPhases = [
   ...Array(6).fill('Gearing up'),
   ...Array(3).fill('Entry'),
   ...Array(4).fill('Descent'),
-  ...Array(9).fill('Bottom'),
+  ...Array(10).fill('Bottom'),
   'The truck',
   'The truck',
   'The turn',
-  'Return',
-  'Return',
+  ...Array(5).fill('Return'),
   'Ascent',
   'Ascent',
   'Surface',
@@ -2596,7 +2597,7 @@ async function checkPhase(p, i) {
   assert.equal(await p.textContent('#dive-phase'), storyPhases[i]);
   await onScreen(p, '#dive-phase');
   if (i === 9) assert.match(await p.innerText('#speech'), /deeper.*darker/i);
-  if (i === 28) assert.match(await p.innerText('#speech'), /bright.*back up/i);
+  if (i === 32) assert.match(await p.innerText('#speech'), /bright.*back up/i);
 }
 
 test('JB-G1 G2 G3 adventure, reveal and exact reduced-motion detour on a phone', async (t) => {
@@ -2609,21 +2610,21 @@ test('JB-G1 G2 G3 adventure, reveal and exact reduced-motion detour on a phone',
   await p.tap('#walk');
   assert.equal(await p.innerText('#talker'), 'Wink');
   assert.equal(await p.innerText('#audio-toggle'), 'Sound off');
-  for (let i = 0; i < 32; i++) {
+  for (let i = 0; i < storyPhases.length; i++) {
     await onScreen(p, '#advance');
     await checkPhase(p, i);
     const instrument = await p.getAttribute('#instruments', 'aria-label');
-    assert.equal(await p.isVisible('#instruments'), i >= 8 && i <= 30, 'display at ' + i);
-    if (i < 21) assert.doesNotMatch(instrument || '', /wreck|pickup|truck/i);
-    if (i === 21) assert.match(instrument, /wreck/);
+    assert.equal(await p.isVisible('#instruments'), i >= 8 && i <= 34, 'display at ' + i);
+    if (i < 22) assert.doesNotMatch(instrument || '', /wreck|pickup|truck/i);
+    if (i === 22) assert.match(instrument, /wreck/);
     if (i === 8) assert.match(instrument, /View SE, about 0 ft deep, water 42°F/);
     if (i === 9) assert.match(instrument, /View SE, about 5 ft deep, water 42°F/);
     if (i === 12) assert.match(instrument, /View E, about 26 ft deep, water 41°F, East wall/);
-    if (i === 18) assert.match(instrument, /40°F/);
-    if (i === 29) assert.match(instrument, /View NW, about 0 ft deep, water 42°F, The V/);
+    if (i === 19) assert.match(instrument, /41°F/);
+    if (i === 33) assert.match(instrument, /View NW, about 0 ft deep, water 42°F, The V/);
     if (i === 8) assert.doesNotMatch(await p.innerText('#instruments'), /sim/i);
     const line = await p.innerText('#lines');
-    if (i < 20) assert.doesNotMatch(line, /truck|trailer|tire|wreck/i);
+    if (i < 21) assert.doesNotMatch(line, /truck|trailer|tire|wreck/i);
     if (i === 0) assert.ok(await p.isDisabled('#prev-beat'));
     if (i === 16) {
       assert.match(line, /whiskers/);
@@ -2639,7 +2640,7 @@ test('JB-G1 G2 G3 adventure, reveal and exact reduced-motion detour on a phone',
       await p.snap('after-return');
       assert.equal(await changedPixels(p, image, await view.screenshot()), 0);
     }
-    if ([9, 12, 18].includes(i)) {
+    if ([9, 12, 18, 19, 26, 27].includes(i)) {
       const rim = await p.locator('#foreground').evaluate((c) => {
         const bottom = Math.floor(document.querySelector('#lines').getBoundingClientRect().top);
         const data = c
@@ -2651,9 +2652,9 @@ test('JB-G1 G2 G3 adventure, reveal and exact reduced-motion detour on a phone',
       });
       assert.ok(rim, 'visible flashlight rim at ' + i);
     }
-    if (i === 20) assert.match(line, /tire/);
-    if (i === 22) assert.match(line, /parking/);
-    if (i === 30) assert.match(line, /wetsuit/);
+    if (i === 21) assert.match(line, /tire/);
+    if (i === 23) assert.match(line, /parking/);
+    if (i === 34) assert.match(line, /wetsuit/);
     await p.tap('#advance');
   }
   assert.ok(await p.isHidden('#cinema'));
@@ -2684,6 +2685,8 @@ test('JB-G7 public entry links, cancellation and free movement', async (t) => {
   const frame = await view.boundingBox();
   const deck = await p.locator('#deck').boundingBox();
   const water = () => p.screenshot({ clip: { ...frame, height: deck.y - frame.y } });
+  assert.equal(await p.innerText('#lamp'), 'Light on');
+  await p.click('#lamp');
   const unlit = await water();
   await p.click('#lamp');
   assert.ok((await changedPixels(p, unlit, await water())) > 1000);
@@ -2890,7 +2893,7 @@ test('JB-G9 shore loops stop underwater while individual cues and the return sti
   );
   await advance(-2);
   await p.waitForFunction(() => sources.filter((s) => !s.loop).length >= 3);
-  await advance(19);
+  await advance(23);
   await p.waitForFunction(() => sources.filter((s) => !s.loop).length >= 4);
   assert.equal(await loops(), shore, 'no repeating sound on the dive, even after mute or replay');
   await advance(1);
@@ -3035,7 +3038,7 @@ test('JB-G9 rendered catfish movement and wreck orbit without foreground effects
   await jump(16);
   await p.waitForTimeout(1100);
   assert.ok((await frames(true)) > 250);
-  await jump(8);
+  await jump(9);
   assert.ok((await frames(false)) > 1200);
 });
 
@@ -3044,23 +3047,23 @@ test('JB-G9 text adventure keeps the reveal in order and the exit in reach', asy
   await p.setViewportSize({ width: 320, height: 568 });
   await dismiss(p);
   await p.waitForSelector('#cinema.reading');
-  for (let i = 0; i < 32; i++) {
+  for (let i = 0; i < storyPhases.length; i++) {
     await checkPhase(p, i);
     assert.ok(await p.isHidden('#instruments'));
     const words = await p.innerText('#lines');
     if (i < 16) assert.doesNotMatch(words, /catfish|whiskers/i);
     if (i === 16) assert.match(words, /whiskers.*catfish/i);
-    if (i < 20) assert.doesNotMatch(words, /truck|trailer|wreck|tire/i);
-    if (i === 24) assert.match(words, /pickup/);
+    if (i < 21) assert.doesNotMatch(words, /truck|trailer|wreck|tire/i);
+    if (i === 25) assert.match(words, /pickup/);
     if (i === 1) assert.match(words, /reason I love diving Pueblo/);
     if (i === 2) assert.match(words, /one cold October/);
     if (i === 8) assert.match(words, /Bubbles signals down.*Wink gives the OK sign/);
     if (i === 10) assert.match(words, /Wink gives you the OK sign.*Bubbles waits/);
     if (i === 12) assert.match(words, /We had to go slow and stay close/);
-    if (i === 27) assert.match(words, /Bubbles gives you the OK sign.*Wink waits/);
+    if (i === 31) assert.match(words, /Bubbles gives you the OK sign.*Wink waits/);
     if (i === 9) assert.match(words, /flashlight in your black glove/);
-    if (i === 28) assert.match(words, /You signal OK.*Bubbles and Wink both give a thumbs-up/);
-    if ([10, 16, 23, 24, 28, 30].includes(i)) await p.snap('reading-' + i);
+    if (i === 32) assert.match(words, /You signal OK.*Bubbles and Wink both give a thumbs-up/);
+    if ([10, 16, 24, 25, 26, 27, 32, 34].includes(i)) await p.snap('reading-' + i);
     await onScreen(p, '#exit-beat');
     await p.locator('#advance').press('Enter');
   }
@@ -3106,7 +3109,7 @@ test('JB-G9 both buddies wait for the guest at each check-in', async (t) => {
   await checkPair('buddy-check', 'All good?', 'Wink', 'Bubbles');
   await p.tap('#advance');
   assert.match(await p.innerText('#speech'), /All three of us/);
-  await jump(16);
+  await jump(20);
   await checkPair('buddy-return', 'All good back there?', 'Bubbles', 'Wink');
   await p.tap('#advance');
   assert.match(await p.textContent('#visual-cue'), /You signal OK/);
@@ -3198,8 +3201,8 @@ test('JB-G9 the guest follows moving fins, returns OK and sees a held Stop', asy
   };
   await checkReply(320, 568, 'return-ok');
   await checkReply(568, 320, 'reply-landscape');
-  await jump(17);
-  await checkPhase(p, 28);
+  await jump(21);
+  await checkPhase(p, 32);
   assert.match(await p.textContent('#visual-cue'), /Bubbles and Wink both give a thumbs-up/);
   for (const [width, height] of [
     [320, 568],
@@ -3224,7 +3227,7 @@ test('JB-G9 the guest follows moving fins, returns OK and sees a held Stop', asy
     });
     assert.ok(hands.green > 9 && hands.red > 9, JSON.stringify(hands));
   }
-  await jump(-17);
+  await jump(-21);
   await p.setViewportSize({ width: 320, height: 568 });
   await p.waitForFunction(() => document.querySelector('#foreground').width === 320);
   await jump(4);
@@ -3380,7 +3383,7 @@ test('JB-G10 the opening holds and the guest carries the light for the entire di
       };
       tap('advance');
       tap('prev-beat');
-      for (let i = 1; i < 32; i++) tap('advance');
+      for (let i = 1; i < 36; i++) tap('advance');
       tap('prev-beat');
       tap('prev-beat');
       tap('prev-beat');
@@ -3403,7 +3406,7 @@ test('JB-G10 the opening holds and the guest carries the light for the entire di
   assert.ok(Math.abs(entry[12] + 197) < 0.3 && Math.abs(entry[14] + 66.72) < 0.3);
   assert.ok(-entry[8] > 0 && -entry[10] > 0);
   for (const shot of frames) assert.equal(shot.light, shot.wet);
-  assert.equal(frames.filter((s) => s.light).length, 21);
+  assert.equal(frames.filter((s) => s.light).length, 25);
 });
 
 test('JB-G11 compass stays with the camera offline, through Back, Free Swim, rotation and exit', async (t) => {
@@ -3422,7 +3425,7 @@ test('JB-G11 compass stays with the camera offline, through Back, Free Swim, rot
       for (let i = 0; i < n; i++) document.getElementById('advance').click();
     }, n);
   await jump(9);
-  assert.match(await read(), /water 73°F/);
+  assert.match(await read(), /water 76°F/);
   await p.clock.setFixedTime(new Date('2027-12-24T12:00:00Z'));
   const fit = async () => {
     const info = await p.evaluate(() => {
@@ -3447,7 +3450,7 @@ test('JB-G11 compass stays with the camera offline, through Back, Free Swim, rot
   await p.waitForFunction(() => document.querySelector('#bearings').width > 250);
   await fit();
   await p.snap('compass-wide');
-  await jump(12);
+  await jump(13);
   assert.match(await read(), /wreck/);
   await p.click('#prev-beat');
   assert.doesNotMatch(await read(), /wreck/);
@@ -3456,7 +3459,7 @@ test('JB-G11 compass stays with the camera offline, through Back, Free Swim, rot
   await p.tap('#overview');
   await p.tap('#dive');
   await p.waitForSelector('#instruments');
-  assert.match(await read(), /View SE, about 5 ft deep, water 73°F/);
+  assert.match(await read(), /View SE, about 5 ft deep, water 76°F/);
   const picture = () => p.locator('#bearings').screenshot();
   const initial = await picture();
   await p.mouse.move(280, 20);
@@ -3775,8 +3778,7 @@ test('JB-G15 pause to find the V, surface, swim with friends and jump to differe
   await p.check('#swim-pair');
   await p.tap('#resume-swim');
   await p.waitForFunction((old) => document.querySelector('#foreground').toDataURL() !== old, empty);
-  await p.tap('#lamp');
-  await p.waitForFunction(() => document.querySelector('#lamp').innerText === 'Light on');
+  assert.equal(await p.innerText('#lamp'), 'Light on');
   await p.waitForTimeout(320);
   await p.snap('pair-swim');
   await p.tap('#pocket');
@@ -3792,7 +3794,7 @@ test('JB-G15 pause to find the V, surface, swim with friends and jump to differe
   await p.waitForSelector('#lamp:enabled');
   assert.doesNotMatch(await reading(), /about 0 ft/);
   const seen = new Set();
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 5; i++) {
     await p.tap('#pocket');
     const previous = await reading();
     await p.tap('#find');
@@ -3801,7 +3803,7 @@ test('JB-G15 pause to find the V, surface, swim with friends and jump to differe
     await p.snap('find-' + i);
     seen.add(await reading());
   }
-  assert.equal(seen.size, 4);
+  assert.equal(seen.size, 5);
   await p.tap('#pocket');
   await p.tap('#reset-v');
   await p.waitForFunction((x) => document.querySelector('#instruments').ariaLabel === x, initial);
@@ -4032,4 +4034,311 @@ test('JB-B6-4 portable scene, units, two bed taps, Follow and Pro-free QR', asyn
   await p.click('.code-tabs button:last-child');
   assert.match(await p.textContent('#content'), /member ID and email/);
   assert.equal(await p.locator('#content canvas,#content img,#content svg').count(), 1);
+});
+
+test('JB-L1 seasonal water changes in place, keeps the invitation and resets on arrival', async (t) => {
+  const p = await open(t, { phone: true, url: hash, localDate: '2026-12-01T12:00:00Z' });
+  await p.setViewportSize({ width: 320, height: 568 });
+  await dismiss(p);
+  await p.click('#open-world');
+  const gauge = (value) =>
+    p.waitForFunction((s) => document.querySelector('#gauge').textContent.includes(s), value);
+  await gauge('76°F');
+  await p.click('#layers');
+  assert.match(await p.innerText('#layer-band'), /25–35 ft · 74°F to 69°F/);
+  await p.snap('thermocline');
+  await p.selectOption('#season', '11');
+  assert.match(await p.innerText('#layer-band'), /61°F.*No distinct thermocline/);
+  await gauge('61°F');
+  await p.snap('seasons');
+  await p.click('#layers');
+  await p.click('#dive');
+  await p.waitForSelector('#instruments');
+  assert.equal(await p.innerText('#water-temp'), '61°F');
+  await p.click('#wet');
+  await p.click('#pocket');
+  assert.match(await p.innerText('#swim-band'), /No distinct thermocline/);
+  await p.selectOption('#swim-season', '1');
+  await p.click('#resume-swim');
+  const temp = (s) => p.waitForFunction((s) => document.querySelector('#water-temp').textContent === s, s);
+  await temp('42°F');
+  const frame = () => p.locator('#vista canvas').screenshot();
+  const cold = await frame();
+  await p.snap('winter');
+  await p.click('#pocket');
+  await p.selectOption('#swim-season', '11');
+  await p.click('#resume-swim');
+  await temp('61°F');
+  await p.snap('mixed');
+  assert.ok((await changedPixels(p, cold, await frame())) > 5000);
+  await p.click('#leave-swim');
+  await p.click('#adventure-tab');
+  await p.evaluate(() => {
+    for (let i = 0; i < 9; i++) document.querySelector('#advance').click();
+  });
+  await temp('76°F');
+  await p.click('#exit-beat');
+  await p.click('[data-tab=dossier]');
+  assert.match(await p.innerText('#itinerary'), /Bay A/);
+  await p.evaluate((h) => (location.hash = h), O.encode({ ...received, date: '2027-04-15' }));
+  await p.waitForFunction(() => document.body.dataset.month === '04');
+  assert.equal(await p.inputValue('#season'), '');
+  assert.equal(await p.inputValue('#swim-season'), '');
+});
+
+test('JB-L2 JB-L3 the guest points beside Bubbles, then turns to join two lit buddies', async (t) => {
+  const p = await open(t, { phone: true, url: '#adventure', offline: !!process.env.PORTABLE });
+  await p.setViewportSize({ width: 320, height: 568 });
+  await dismiss(p);
+  await p.waitForSelector('#vista canvas');
+  await p.waitForFunction(() => CoveCels.ready);
+  const jump = (n) =>
+    p.evaluate((n) => {
+      const proto = THREE.Scene.prototype,
+        prior = proto.onAfterRender;
+      let result;
+      proto.onAfterRender = function (renderer, scene, camera) {
+        prior.call(this, renderer, scene, camera);
+        const names = ['Torch in suspended silt', 'Bubbles torch', 'Wink torch', 'Buddy light'];
+        result = names.map((name) => scene.getObjectByName(name).visible);
+      };
+      try {
+        for (let i = 0; i < Math.abs(n); i++)
+          document.querySelector(n < 0 ? '#prev-beat' : '#advance').click();
+        return result;
+      } finally {
+        proto.onAfterRender = prior;
+      }
+    }, n);
+  const colors = () =>
+    p.locator('#foreground').evaluate((canvas) => {
+      const pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height).data;
+      let green = 0,
+        red = 0,
+        computer = 0;
+      for (let i = 0; i < pixels.length; i += 4) {
+        const x = (i / 4) % canvas.width,
+          y = Math.floor(i / 4 / canvas.width);
+        const [r, g, b, a] = pixels.subarray(i, i + 4);
+        if (a < 245) continue;
+        if (x < canvas.width / 2 && g > 175 && r < 100 && b < 85) green++;
+        if (x > canvas.width / 2 && r > 180 && g < 85 && b < 95) red++;
+        if (x > canvas.width / 2 && y > canvas.height / 2 && b > 210 && g > 160 && r < 110) computer++;
+      }
+      return { green, red, computer };
+    });
+  assert.deepEqual(await jump(21), [true, true, false, false]);
+  assert.match(await p.innerText('#speech'), /tire/);
+  const point = await colors();
+  assert.ok(point.green > 40 && point.computer > 5, JSON.stringify(point));
+  await p.snap('point');
+  assert.deepEqual(await jump(5), [true, false, false, true]);
+  assert.match(await p.innerText('#speech'), /circles twice/);
+  assert.match(await p.innerText('#advance'), /Turn around/);
+  await p.snap('sweep');
+  assert.deepEqual(await jump(1), [true, true, true, false]);
+  const team = await colors();
+  assert.ok(team.green > 40 && team.red > 20 && team.computer > 5, JSON.stringify(team));
+  await p.snap('loose');
+  await p.click('#prev-beat');
+  await p.click('#exit-beat');
+  await p.click('#adventure-tab');
+  assert.match(await p.innerText('#advance'), /Turn around/);
+  await p.setViewportSize({ width: 568, height: 320 });
+  await p.click('#advance');
+  await p.snap('loose-wide');
+  await jump(-6);
+  await p.snap('point-wide');
+  await onScreen(p, '#advance');
+});
+
+test('JB-L4 night stays dark from the invitation through late art, ascent and surfacing', async (t) => {
+  const p = await open(t, {
+    phone: true,
+    url: O.encode({ ...received, time: '22:00' }),
+    hold: 'assets/divers.webp',
+  });
+  await p.waitForSelector('body.moonlit');
+  p.setDefaultTimeout(60000);
+  const splash = p.locator('.panorama');
+  await splash.evaluate((img) => img.decode());
+  assert.match(await splash.getAttribute('src'), /#moon$/);
+  await p.snap('moonrise');
+  await dismiss(p);
+  await p.click('#adventure-tab');
+  await p.waitForSelector('#vista canvas');
+  await p.evaluate(() => {
+    for (let i = 0; i < 32; i++) document.querySelector('#advance').click();
+  });
+  assert.match(await p.innerText('#speech'), /moonlight again/);
+  assert.ok(await p.isHidden('#face'));
+  p.release();
+  await p.waitForSelector('#face');
+  assert.equal(await p.innerText('#speech'), 'I can see moonlight again!');
+  const sky = () =>
+    p.locator('#foreground').evaluate((c) => {
+      const pixels = c.getContext('2d').getImageData(0, 0, c.width, Math.floor(c.height * 0.15)).data;
+      let total = 0;
+      for (let i = 1; i < pixels.length; i += 4) total += (pixels[i] * pixels[i + 2]) / 255;
+      return (total * 4) / pixels.length;
+    });
+  assert.ok((await sky()) < 35, 'no daytime glow behind the heading');
+  await p.snap('moon-ascent');
+  await p.click('#advance');
+  await p.snap('moon-surface');
+  await p.click('#prev-beat');
+  assert.match(await p.innerText('#speech'), /moonlight again/);
+  await p.click('#exit-beat');
+  await p.click('#adventure-tab');
+  assert.match(await p.innerText('#speech'), /moonlight again/);
+});
+
+test('JB-L2 the moving light crosses a fixed beam and draws two visible circles', async (t) => {
+  const p = await open(t, { phone: true, url: '#adventure', offline: !!process.env.PORTABLE });
+  p.setDefaultTimeout(60000);
+  await dismiss(p);
+  await p.waitForSelector('#vista canvas');
+  await p.evaluate(() => {
+    for (let i = 0; i < 25; i++) document.querySelector('#advance').click();
+  });
+  await p.emulateMedia({ reducedMotion: 'no-preference' });
+  await p.evaluate(() => {
+    window.framesSeen = [];
+    const proto = THREE.Scene.prototype,
+      prior = proto.onAfterRender;
+    proto.onAfterRender = function (renderer, scene, camera) {
+      prior.call(this, renderer, scene, camera);
+      const u = scene.getObjectByName('Torch in suspended silt').material.uniforms;
+      if (!u.buddyOn.value) return;
+      const hit = u.buddyHit.value,
+        proj = hit.clone().project(camera),
+        gl = renderer.getContext(),
+        pixel = new Uint8Array(4);
+      gl.readPixels(
+        Math.floor(((1 + proj.x) * gl.drawingBufferWidth) / 2),
+        Math.floor(((1 + proj.y) * gl.drawingBufferHeight) / 2),
+        1,
+        1,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        pixel,
+      );
+      framesSeen.push({
+        t: u.elapsed.value,
+        x: hit.x,
+        z: hit.z,
+        guest: scene.children.find((o) => o.isSpotLight).target.position.toArray(),
+        blue: pixel[2],
+      });
+      if (u.elapsed.value - framesSeen[0].t > 3.45) proto.onAfterRender = prior;
+    };
+    document.querySelector('#advance').click();
+  });
+  await p.waitForFunction(() => framesSeen.length > 1 && framesSeen.at(-1).t - framesSeen[0].t > 3.45);
+  const frames = await p.evaluate(() => framesSeen);
+  const start = frames[0],
+    end = frames.at(-1);
+  assert.ok(start.x - end.x > 2);
+  assert.ok(frames.every((f) => f.guest.every((v, i) => Math.abs(v - start.guest[i]) < 0.001)));
+  assert.ok(start.x > start.guest[0] && end.x < start.guest[0]);
+  const turns = frames.filter((f) => f.t - start.t >= 1.23);
+  const angles = turns.map((f) => Math.atan2((f.z - end.z) / 0.38, (f.x - end.x - 0.48) / 0.48));
+  let arc = 0;
+  for (let i = 1; i < angles.length; i++) {
+    const delta = angles[i] - angles[i - 1];
+    arc += Math.atan2(Math.sin(delta), Math.cos(delta));
+  }
+  const lit = turns.filter((f) => f.blue > 160).length;
+  console.log('Return beam revolutions and lit samples', arc / (Math.PI * 2), lit, turns.length);
+  assert.ok(Math.abs(arc - 4 * Math.PI) < 0.45);
+  assert.ok(lit > turns.length * 0.75);
+  await p.emulateMedia({ reducedMotion: 'reduce' });
+  assert.ok(await p.isVisible('#lines:not(.quiet)'));
+  await p.click('#exit-beat');
+  await p.click('#adventure-tab');
+  assert.match(await p.innerText('#speech'), /circles twice/);
+});
+
+test('JB-L3 current log and actual map textures use the approved cels through Follow', async (t) => {
+  const p = await open(t, { phone: true, offline: !!process.env.PORTABLE });
+  await dismiss(p);
+  await p.click('#own');
+  await p.waitForSelector('#follow');
+  await p.evaluate(() => {
+    const proto = THREE.Scene.prototype,
+      prior = proto.onAfterRender;
+    window.pair = [];
+    proto.onAfterRender = function (renderer, scene, camera) {
+      prior.call(this, renderer, scene, camera);
+      const pair = ['Bubbles', 'Wink'].map((n) => scene.getObjectByName(n));
+      if (!pair.every((s) => s?.material?.map)) return;
+      window.pair = pair;
+      window.lamps = ['Torch in suspended silt', 'Bubbles torch', 'Wink torch'].map(
+        (n) => scene.getObjectByName(n).visible,
+      );
+    };
+    document.querySelector('#overview').click();
+  });
+  await p.waitForFunction(() => pair.length === 2);
+  await p.waitForFunction(() => !document.querySelector('#log-pair').hidden);
+  const match = () =>
+    p.evaluate(() => {
+      const sheet = document.querySelector('#diver-cels');
+      function equal(canvas, x, y, sx, sy, w, h) {
+        const ref = document.createElement('canvas');
+        ref.width = w;
+        ref.height = h;
+        const a = ref.getContext('2d');
+        a.drawImage(sheet, sx, sy, w, h, 0, 0, w, h);
+        const b = canvas.getContext('2d').getImageData(x, y, w, h).data;
+        return a.getImageData(0, 0, w, h).data.every((v, i) => v === b[i]);
+      }
+      const log = document.querySelector('#log-pair');
+      return [
+        equal(log, 190, 104, 829, 64, 23, 17),
+        equal(log, 383, 161, 820, 410, 25, 14),
+        ...pair.map((s, i) => {
+          const c = s.material.map.image;
+          if (c.width === 256)
+            return i ? equal(c, 52, 66, 820, 410, 25, 14) : equal(c, 181, 64, 829, 64, 23, 17);
+          return c.width === 128 && equal(c, 10, 4, 128 * s.userData.kick + 10, i ? 776 : 604, 108, 70);
+        }),
+      ];
+    });
+  assert.deepEqual(await match(), [true, true, true, true]);
+  await p.click('#follow');
+  await p.click('#play');
+  await p.evaluate(() => {
+    const $ = (id) => document.getElementById(id);
+    const set = (id, v) => {
+      $(id).value = v;
+      $(id).dispatchEvent(new Event('input'));
+    };
+    set('pool', 4870);
+    if (!$('water').innerText.includes('Lake')) $('water').click();
+    set('progress', 360);
+  });
+  await p.waitForFunction(() => pair[0].material.map.image.width === 128 && lamps.every(Boolean));
+  assert.deepEqual(await match(), [true, true, true, true]);
+  await p.snap('deep-team');
+  await p.click('#perspective');
+  await p.waitForFunction(() => pair[0].material.map.image.width === 256 && !lamps[0]);
+  assert.deepEqual(await match(), [true, true, true, true]);
+});
+
+test('JB-L1 local month and metric layer values survive changes of preview', async (t) => {
+  const p = await open(t, { phone: true, localDate: '2026-07-31T12:00:00Z' });
+  await dismiss(p);
+  await p.click('#own');
+  await p.waitForSelector('#gauge');
+  await p.click('#settings > summary');
+  await p.selectOption('#display-units', 'SI');
+  await p.click('#settings > summary');
+  await p.click('#layers');
+  assert.match(await p.innerText('#layer-band'), /8–11 m · 23°C to 21°C/);
+  await p.snap('metric-layer');
+  await p.selectOption('#season', '1');
+  assert.match(await p.innerText('#layer-band'), /winter/);
+  await p.selectOption('#season', '');
+  assert.match(await p.textContent('#swim-band'), /8–11 m · 23°C to 21°C/);
 });

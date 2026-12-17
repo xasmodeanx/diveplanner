@@ -1,5 +1,9 @@
 # Local release rehearsal
 
+## Beta 7 package
+
+Check the new conditions module, versioned scene modules, SVG day and moon views, diver-free log background and the portable file. Compare a warm Beta 6 visit after reload with a clean guest arrival. For rollback, restore the verified Beta 6.0 static tree in a new commit on the separate preview host and recheck the served files. Both versions read timed invitations. Reopen the original message to restore the outing. Existing downloads retain their embedded version.
+
 ## Beta 6 package
 
 The separate beta uses only the verified site/ contents. Compare with a second build from the exact source commit. Exclude the pressure experiment, tests, development notes and personal data files. Check the published root, versioned scripts, styles, art, dynamic scene imports and standalone HTML. Check an existing tab and a fresh visit. A rollback to 5.3 will not read timed v2 links. Retain the original message and use direct guide contact if rollback is necessary. Production stays separate.

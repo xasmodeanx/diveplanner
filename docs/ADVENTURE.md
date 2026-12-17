@@ -1,6 +1,6 @@
 # A guest’s first dive into the cove
 
-## Beta 6 entry points
+## Beta 7 entry points
 
 Adventure in the header resumes the story. Explore opens the world and Guide opens the reading drawer. Use Follow for the buddy camera and Free swim to steer. The measurement line belongs to the modeled bed. The night scene follows the meeting time when available. Temperature uses the month supplied in the invitation, falling back to the local browser month. The moon is part of the illustration. Pro actions are under Settings. Plan shows a guest reference with the two MySSI choices when a buddy is supplied. Earlier layouts below document prior iterations.
 
@@ -62,9 +62,13 @@ JB-058 overlays the level pose’s original pocket tiles on the four intermediat
 
 ### Reading the water
 
-The gold index follows the view, including the camera's turn around the pickup. It appears when the group floats in the V and leaves as the view lifts out of the water. Free Swim has the same display. Depth is the camera's approximate distance below the selected water level. It can jump across a cut to a close-up. At page load the device month selects winter (December–February), spring (March–May), summer (June–August) or fall (September–November). The original seasonal table gives ranges at the surface, 25 ft and 45 ft. We interpolate linearly between their midpoints in °F (42/41/40, 56/48/44.5, 76/62/54 and 60/52/47 respectively). Below 45 ft the last value holds. Neither an outing date nor a clock change during a visit alters the water. These simulated values describe the scene. The app takes no instrument readings.
+The gold index follows the view, including the camera’s turn around the pickup. It appears when the group floats in the V and leaves as the view lifts out of the water. Depth follows the camera and can jump across a cinematic cut. The outing month takes priority over the local month captured at page load. Explore and Free swim share a temporary preview that resets on a new arrival. Adventure keeps the outing month.
 
-The map's north arrow alone cannot show where a landmark lies in a tilted view. [Compass](../src/compass.js) uses the [lens](../src/lens.js) after the renderer updates the camera. It subtracts the map's north rotation from the eye direction, rounds depth to whole feet before interpolating a temperature and draws on a transparent surface. A quiet accessible description follows the view. No readings enter the map bookmark, worksheets or invitations.
+The [seasonal examples](../src/conditions.js) interpolate °F at 5, 15, …, 65 ft, hold the ends and round after unit conversion. They draw on local observations in April, July, August, October and November. Values between seasons or beyond sampled depths are illustrative. Winter is imagined. Summer shows an estimated 25–35 ft transition. A depth range summarizes the steepest part of that example. It cannot distinguish separate layers in any one dive. Late fall illustrates nearly uniform water. Haze is an independent artistic choice. The guide receives no live measurements.
+
+A light crosses the guest’s beam and circles twice. The visible caption stays in place when the motion finishes or the guest returns. Turning reveals both guides beside a loose tire on the slope. The mounted wheel and the loose tire are separate objects. The light movement recalls a particular encounter. It teaches no signal. All three divers start with a light underwater. Free swim lets the guest switch their own light off.
+
+The map's north arrow alone cannot show where a landmark lies in a tilted view. [Compass](../src/compass.js) uses the [lens](../src/lens.js) after the lens updates its camera matrix. It subtracts the map's north rotation from the eye direction, interpolates temperature at the unrounded depth and draws on a transparent surface. A quiet accessible description follows the view. No readings enter the map bookmark, worksheets or invitations.
 
 The flag marks the V, the peaked outline marks the cliff and the steps mark the East wall. Boulders mark the rock garden. The pickup appears only from its reveal or during Free Swim. These are bearings to five cove landmarks. Water and terrain can hide a landmark. Each anchor must project inside the offset camera frame, clear the dialogue and fit on the heading scale. At a steep pitch the scale can exclude a point almost directly below. Where symbols would overlap, the pickup takes priority, then the V, rocks, wall and cliff.
 
