@@ -1,5 +1,15 @@
 # Evidence and release boundaries
 
+## Beta 9.4 · Compare readings
+
+[Tests](../tests/beta94.test.cjs) · [Pro browser path](../tests/qa-browser/compare.cjs) · [Acceptance](../tests/qa-browser/beta94/QA_PLAN.md).
+
+- JB-084 pairs explicit reference edits with unchanged modeled tissues. Check 37 seconds into a two-minute linear descent to 30 m against independent integration. Reject time gaps, invalid units or codes and distinguish 99 from an exact number.
+- JB-085 checks separate effects of pressure, GF low, GF high and ascent speed. The two-minute synthetic sample at 20 m and 0.85 bar gives current −48.545418% and instantaneous surface +0.571389%. Seek by touch and keyboard, switch cases and verify fixed time, missing pairs and direction.
+- JB-086 compares staged bytes with the synthetic generator. Check a previously rendered template, symlinks, prohibited CLI arguments and unfiltered recorded-mode fields. Verify popup isolation, storage, blocked page, previous root, invitation, team and Home paths. Preserve research exclusion from guest and Pro plans.
+
+Preserve aligned observations, transparent assumptions and separation from live plans. The exact synthetic times and fixed-rate comparisons belong to these fixtures. Human interpretation, device equivalence and operational qualification remain open.
+
 ## Beta 9.3 · Local synthetic research
 
 [Bench tests](../tests/beta93.test.cjs) · [Browser checks](../tests/qa-browser/research.cjs) · [Reader trial](../tests/qa-browser/beta93/QA_PLAN.md).

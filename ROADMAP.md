@@ -1,5 +1,9 @@
 # Juniper Breaks roadmap
 
+## Beta 9.4 · Compare readings
+
+[Inspect the first numerical gap](tests/qa-browser/beta94/QA_PLAN.md) while holding time constant across assumptions. Next verify device-specific display cadence, GF field encoding, prior tissue loading and pressure history on a controlled reference. Keep technical profiles, staged decompression and operational planning behind separate design and qualified verification.
+
 ## Beta 9.3 · How much carries over?
 
 [Compare synthetic exposures](tests/qa-browser/beta93/QA_PLAN.md). Next, reproduce differences on a documented reference trace with known initial loading, pressure, gas, ascent assumptions, rounding and display caps. Separate numerical verification from field evidence. Require independent operational review before using any result for planning. Open work includes full stop scheduling, changing altitude, multigas histories and human review of the research display.

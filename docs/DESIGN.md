@@ -1,5 +1,21 @@
 # Juniper Breaks · Outing experience
 
+## Beta 9.4 · When two readings diverge
+
+A guide investigating a surprising result wants to compare the same instant, isolate one assumption and understand whether two readings are actually available.
+
+- **JB-084** · At any elapsed second the guide shall distinguish an observed pair from unavailable, limited or interpolated evidence and identify the earliest comparable difference for each metric.
+- **JB-085** · A guide shall be able to compare the effects of surface pressure, ascent speed and gradient factors at the same point in the swim without changing the reference.
+- **JB-086** · A public comparison shall use synthetic examples only and leave the outing, stored work and other hosted editions unchanged.
+
+[Comparison](../tools/compare.cjs) advances [pressure states](../tools/pressure.cjs) directly. The 9.3 history path requires complete profiles with at most 512 knots. A partial observation stream can start below the surface, and a long trace can have many more samples. Each case assumes initial air equilibrium at one station. Prior loading, altitude travel and pressure changes between dives remain unknown. No adjustment is fitted to a device.
+
+The local compare input requires unit m, absolute stationBar, oxygen percent, low and high ordered integer percentages and 2–7201 rows of [seconds from first sample, pressure-equivalent freshwater metres, NDL whole minutes or null, whole current gradient percent or null]. Require regular two-second rows starting at zero. Depth uses 0–40 m. Single gas 21–40% oxygen, balance nitrogen. Reject gaps in depth or timing. Use null for unavailable readings. Remove stop times and device codes upstream. Elapsed time is nominal. Interpolate depth for odd seconds, never the comparison reading. One to four experiments supply [absolute station bar, ascent m/min (9 or 10), optional GF high]. Recompute the full history at each pressure. Use only GF high throughout the hypothetical direct ascent. Low is a constant ceiling sensitivity. No graduated stop algorithm is implemented.
+
+Each run reports current and instantaneous surface gradients, controlling compartments, 16 modeled tensions, fixed ceilings and the additional whole-minute limit. Model minus reference is in minutes or percentage points after rounding current gradient. Negative signed model gradients have no implied device code. Zero whole minutes is comparable. Surface, immediate violation, missing and capped readings are excluded. Track the first one-sided cap separately from numeric differences. Show last preceding match, first difference and largest absolute gap with earliest tie. The synthetic control shares the equations, so it tests comparison behavior only.
+
+[Stage](../tools/stage.py) generates [the page](../compare.html) from the fixed demo. The template in a raw checkout requires generation. The CLI takes no paths, reads no user files and emits HTML or --json. Nothing loads into the guide on startup. A constant Pro link opens an isolated tab without opener or referrer. The page uses inline data, no storage or network, no invite contract and no planning output. No private comparison belongs in the template or build. The earlier local lab stays separate.
+
 ## Beta 9.3 · A second dive at the same station
 
 A guide wants to freeze a swim and see the effect of an earlier dive without changing the point being compared.

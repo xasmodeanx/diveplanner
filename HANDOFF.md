@@ -1,5 +1,9 @@
 # Working branch handoff
 
+**Beta 9.4 · Compare readings.** [Guide trial](tests/qa-browser/beta94/QA_PLAN.md) · [Design](docs/DESIGN.md) · [Verification](docs/VERIFICATION.md) · [Recovery](docs/RELEASE.md). Stage with Python and Node. The comparison in beta9/ is synthetic and separate from planning. The root trial remains on 8.2. Keep recorded comparisons and generated local pages out of public history. Next resolve device timing and initialization against independent reference evidence. Operational approval remains open.
+
+## Previous local research
+
 **Beta 9.3 · Local research.** [Run the lab](tests/qa-browser/beta93/QA_PLAN.md) · [Model](docs/DESIGN.md) · [Evidence](docs/VERIFICATION.md) · [Recovery](docs/RELEASE.md). Preserve the hosted 9.2 preview and 8.2 trial. The clock carries nitrogen through earlier dives. Only the high factor drives the direct ascent experiment. Resolve discrepancies against independent comparison traces before considering any planner integration. A qualified review is required for operational use.
 
 ## Previous timed route

@@ -1,5 +1,7 @@
 # Browser regression plans
 
+Start with the [Beta 9.4 comparison trial](beta94/QA_PLAN.md) for the synthetic Pro workbench.
+
 Use the [Beta 9.3 research trial](beta93/QA_PLAN.md) for the local nitrogen comparison. The hosted trial remains separate.
 
 Start with the [Beta 9.2 cove trial](beta92/QA_PLAN.md). Select Wall explicitly when revisiting the earlier timed replay and team pressure fixtures.

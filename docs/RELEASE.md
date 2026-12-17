@@ -1,5 +1,9 @@
 # Local release rehearsal
 
+## Beta 9.4 · Separate beta9/ comparison
+
+Follow the [stage and test procedure](../tests/qa-browser/beta94/QA_PLAN.md). Use Node 24 and Python 3. Compare the generated compare.html against a second build from committed source. Publish only reviewed beta9/ files to diveplanner-beta. Never copy a generated personal comparison, private inputs or tools. Check every root byte against 6efef65 and verify the nested inventory, link, versioned assets and clean reload on Pages. For an authorized rollback, reconcile subsequent changes, restore only beta9/ from 6efef65 including removal of the new page, then repeat both checks. No production changes.
+
 ## Beta 9.3 · Source and local preview only
 
 Build the lab with [these commands](../tests/qa-browser/beta93/QA_PLAN.md). Compare the entire static manifest against 7647a03 (9.2) and verify the previous root alongside it. Neither hosted edition changes. Keep generated files outside the repository. To return to the 9.2 comparison, close the lab and use the existing guide. If a source reversal is needed, review a revert of the research change on the feature branch. No Pages rollback is needed.

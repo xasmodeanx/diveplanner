@@ -4,6 +4,7 @@ from pathlib import Path
 import argparse
 import json
 import os
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 # Review additions here. No recursive copy, source maps, local files or test data.
@@ -24,7 +25,8 @@ FILES = (
 def inputs():
     paths = {f"site/{name}": ROOT / name for name in FILES}
     paths["hold/index.html"] = ROOT / "tools" / "hold.html"
-    for path in paths.values():
+    generator = [ROOT / name for name in ("compare.html", "tools/compare.cjs", "tools/pressure.cjs")]
+    for path in [*paths.values(), *generator]:
         if path.resolve() != path or not path.is_file():
             raise ValueError(f"Expected a regular source file at {path}")
     return paths
@@ -42,6 +44,11 @@ def stage(folder, check):
     elif not folder.is_dir():
         raise ValueError("Missing stage")
     files = {name: path.read_bytes() for name, path in paths.items()}
+    # JB-086. Fixed synthetic generator only. The build accepts no log path.
+    files["site/compare.html"] = subprocess.check_output(
+        ["node", str(ROOT / "tools" / "compare.cjs")],
+        cwd=ROOT, stdin=subprocess.DEVNULL, env={"PATH": os.environ["PATH"]},
+    )
     files["site/.nojekyll"] = b""
     manifest = {name: sha256(data).hexdigest() for name, data in files.items()}
     files["manifest.json"] = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()

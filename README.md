@@ -1,8 +1,10 @@
 # Juniper Breaks · Lake Pueblo
 
-**Beta 9.3 · Local nitrogen lab.** [Compare two dives](tests/qa-browser/beta93/QA_PLAN.md) with the same clock and different surface intervals. Use the linked instructions to generate and open the preview locally. These synthetic calculations have no operational approval. The hosted guide stays on 9.2.
+**[Beta 9.4 · Compare readings](https://xasmodeanx.github.io/diveplanner-beta/beta9/compare.html?v=9.4)** · Settings → Pro → Compare readings. Hold the depth profile steady and change pressure, ascent speed or GF high. Both traces are synthetic. [Try the comparison](tests/qa-browser/beta94/QA_PLAN.md). The staged page needs Node at build time. No calculations enter an outing.
 
-**[Beta 9.2 · Replay the cove](https://xasmodeanx.github.io/diveplanner-beta/beta9/)** · Settings → Pro → Replay a dive. Follow the amber dot around the truck, then watch both gauges during the stop. Total time runs from descent to surfacing. Choose Wall for the earlier 23-minute swim. See the [phone trial](tests/qa-browser/beta92/QA_PLAN.md).
+**Beta 9.3 · Local nitrogen lab.** [Compare two dives](tests/qa-browser/beta93/QA_PLAN.md) with the same clock and different surface intervals. Use the linked instructions to generate and open the preview locally. These synthetic calculations have no operational approval. This earlier lab stays local.
+
+**[Replay the cove](https://xasmodeanx.github.io/diveplanner-beta/beta9/)** · Settings → Pro → Replay a dive. Follow the amber dot around the truck, then watch both gauges during the stop. Total time runs from descent to surfacing. Choose Wall for the earlier 23-minute swim. See the [phone trial](tests/qa-browser/beta92/QA_PLAN.md).
 
 To compare your team, open Settings → Pro → Edit dive plan → My prep → Cylinders & surface rates. Replay complete rows together. Choose Draft under Total time to try just the duration from your proposal. The profile, lake level and mix are examples. The cove supports 20–45 minutes with whole-second resolution. Other draft durations remain editable.
 
