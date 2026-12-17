@@ -8,7 +8,7 @@ Run from the repository root. Current checks and historical containment answer d
 
 ## Active suite
 
-Start with the [Beta 7.2 map checks](beta72/QA_PLAN.md) and [Beta 7.1 release checks](beta71/QA_PLAN.md). Older plans describe their own releases. File transfer checks retired in 7.1.
+Start with the [Beta 7.3 guest and cove replay](beta73/QA_PLAN.md), [Beta 7.2 map checks](beta72/QA_PLAN.md) and [Beta 7.1 release checks](beta71/QA_PLAN.md). Older plans describe their own releases. File transfer checks retired in 7.1.
 
 See [Beta 5.1 invitation and animation acceptance](one-link/QA_PLAN.md) for JB-054–058.
 

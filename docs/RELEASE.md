@@ -1,5 +1,9 @@
 # Local release rehearsal
 
+## Beta 7.3 package
+
+Use the [guest and cove checks](../tests/qa-browser/beta73/QA_PLAN.md) on the exact candidate. Include the versioned atlas and lazy field guide. Verify a normal reload from 7.2, an old invitation, the guest shortcuts and return from Discover. Compare the preview files to the staged inventory. The prior preview tree is `dc775179cf2e9056a8a335e42dd3bbacddcf286d`. If rollback is needed, restore that tree with an authorized forward commit on the separate preview and repeat the hosted checks. Keep the original Pages source unchanged.
+
 ## Beta 7.2 package
 
 Include the basin alongside the detailed grid. Check the versioned stop list and scene modules after a warm reload from 7.1. Verify #place-6 and the return to parking using the [map checks](../tests/qa-browser/beta72/QA_PLAN.md). Confirm the two retired files stay absent. Roll back the separate preview as a unit to its verified 7.1 inventory if required. That version lacks the west bend and its named link. Keep production separate.

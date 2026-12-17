@@ -1,5 +1,9 @@
 # Evidence and release boundaries
 
+## Beta 7.3 · Explore and guest Plan
+
+[JB-059 and JB-060](../tests/qa-browser/beta73/QA_PLAN.md) protect the return path, measurement geometry, guest context, destinations, late terrain and current buddy selection. A closed drawer previously left keyboard focus on a hidden item. A full Plan redraw after graphics startup could also replace a guest’s chosen units. Preserve these outcomes as the layout evolves. Retain JB-G7 for camera sharing, JB-G11 for landscape exit, JB-B6 for proposals and historical conflicts, and JB-L7 for parking and restroom access. Static captures cannot establish motion, QR recognition or human interpretation.
+
 ## Beta 7.2 · Around Picnic Road
 
 [JB-L6 and JB-L7](../tests/qa-browser/beta72/QA_PLAN.md) cover automatic map framing, terrain continuity, visible road texture, the west bend and the return to parking. The browser fallback check now compares a rejected legacy depth against the default example and opens the private notes via Pro. Earlier versions expected an empty depth and a top-level briefing tab. Continue testing the single-link workflow below.

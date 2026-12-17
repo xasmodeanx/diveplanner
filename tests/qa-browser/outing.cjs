@@ -32,15 +32,7 @@ after(async () => {
 });
 async function open(
   t,
-  {
-    url = '',
-    phone = false,
-    missing = '',
-    noJS = false,
-    hold = false,
-    rawFile = false,
-    localDate,
-  } = {},
+  { url = '', phone = false, missing = '', noJS = false, hold = false, rawFile = false, localDate } = {},
 ) {
   const context = await browser.newContext({
     ...(localDate ? { timezoneId: 'America/Denver' } : {}),
@@ -124,11 +116,16 @@ async function open(
   };
   return p;
 }
+async function guideHome(p) {
+  for (const id of ['#shelf', '#back', '#guide-up']) if (await p.isVisible(id)) await p.click(id);
+}
 async function menu(p, button) {
   if (button === '#codes') await p.click('nav [data-tab=dossier]');
   if (['#send-view', '#help'].includes(button) && !(await p.isVisible(button))) {
-    await p.click('#open-world');
+    if (!(await p.isVisible('#explore')) && !(await p.isVisible('#book'))) await p.click('#open-world');
+    if (await p.isVisible('#own')) await p.click('#own');
     if (await p.isVisible('#book')) await p.click('#book');
+    await guideHome(p);
   }
   if (!(await p.isVisible(button))) {
     if (!(await p.locator('#settings').evaluate((e) => e.open))) await p.click('#settings > summary');
@@ -158,6 +155,7 @@ async function openSection(p, box) {
   )
     await p.click('#book');
   const sel = '#' + box;
+  if (['extras', 'places', 'field'].includes(box) && !(await p.isVisible(sel))) await guideHome(p);
   if (!(await p.locator(sel).evaluate((e) => e.open))) await p.click(sel + ' > summary');
 }
 async function switchTo(p, name) {
@@ -270,6 +268,7 @@ test('V06 V08–11 V17 V20 pause, inspect, change views, resume and lose context
   await p.setViewportSize({ width: 1280, height: 720 });
   await p.click('#overview');
   await p.click('#layers');
+  await p.click('#map-tab');
   await p.uncheck('#layer-labels');
   assert.ok(await p.isHidden('#pins'));
   await p.check('#layer-labels');
@@ -493,6 +492,7 @@ async function views(p) {
   await p.snap('truck');
   await p.click('#jump');
   await p.click('#layers');
+  await p.click('#map-tab');
   await p.uncheck('#layer-labels');
   await p.keyboard.press('Escape');
   const diver = await sampleFrame(p);
@@ -534,11 +534,13 @@ test('V09–11 V25–26 scene changes, theme isolation and exact reset', async (
   await p.click('#water');
   assert.ok(original.equals(await sampleFrame(p)));
   await p.click('#layers');
+  await p.click('#map-tab');
   await p.uncheck('#layer-wreck');
   await p.keyboard.press('Escape');
   assert.ok(!original.equals(await sampleFrame(p)));
   await p.snap('survey');
   await p.click('#layers');
+  await p.click('#map-tab');
   await p.check('#layer-wreck');
   await p.keyboard.press('Escape');
   assert.ok(original.equals(await sampleFrame(p)));
@@ -633,6 +635,7 @@ test('V20 short landscape controls remain reachable', async (t) => {
     await p.keyboard.press('Escape');
     await p.click('#expand');
     await p.click('#layers');
+    await p.click('#map-tab');
     await p.uncheck('#layer-wreck');
     await p.check('#layer-wreck');
     await p.keyboard.press('Escape');
@@ -690,6 +693,7 @@ test('V32 V33 rock garden wildlife and underwater motion on a reduced-motion pho
   await p.waitForSelector('body.ready');
   async function layer(name, on) {
     await p.click('#layers');
+    await p.click('#map-tab');
     await p.setChecked('#layer-' + name, on);
     await p.keyboard.press('Escape');
   }
@@ -960,7 +964,11 @@ test('V28 keep unfinished work across views and re-enter conversions without lea
   await p.click('#preview');
   await p.click('#copyLink');
   const encoded = O.decode(new URL(await p.inputValue('#url')).hash);
-  assert.deepEqual(encoded.profile, { altitude: ['4858', 'ft'], depth: ['14.2', 'm'], start: ['200', 'bar'] });
+  assert.deepEqual(encoded.profile, {
+    altitude: ['4858', 'ft'],
+    depth: ['14.2', 'm'],
+    start: ['200', 'bar'],
+  });
   await p.click('#close');
   await p.selectOption('#units', 'SI');
   assert.equal(await p.inputValue('#depth'), '14.2');
@@ -1870,6 +1878,7 @@ test('V44 keyboard and layers restore the previous view without a jump in time',
   await openSection(p, 'extras');
   await p.click('#crew-view');
   await p.click('#layers');
+  await p.click('#map-tab');
   await p.uncheck('#layer-buddies');
   await p.keyboard.press('Escape');
   assert.equal(await p.getAttribute('#crew-view', 'aria-pressed'), 'false');
@@ -2087,12 +2096,14 @@ test('V46 inspect Wink at a fixed lens and return to a zoomed map after a short 
   };
   const buddy = await scene();
   await p.tap('#layers');
+  await p.click('#map-tab');
   await p.uncheck('#layer-buddies');
   await p.tap('#layers');
   const plain = await scene();
   const center = [0, 210, 1300, 575];
   assert.ok((await changedPixels(p, buddy, plain, center)) > 150);
   await p.tap('#layers');
+  await p.click('#map-tab');
   await p.check('#layer-buddies');
   await p.tap('#layers');
   assert.equal(await changedPixels(p, buddy, await scene(), center), 0);
@@ -2263,7 +2274,6 @@ test('V49 outside logging, changed plan and early return work in the same tab', 
   assert.doesNotMatch(await p.innerText('#edition-text'), /Catfish|SCRATCH/);
   assert.equal(await p.inputValue('#after'), 'SCRATCH');
   await p.click('#close');
-
 });
 
 test('V51 read larger guide cards in both palettes without losing the current question', async (t) => {
@@ -2434,7 +2444,7 @@ test('V53 beta identity, retired feedback and cancellation stay separate', async
       missing: 'webgl',
       url: canceled ? oldLinks.canceled : '',
     });
-    assert.match(await p.innerText('#welcome'), /Beta 7[.]2/i);
+    assert.match(await p.innerText('#welcome'), /Beta 7[.]3/i);
     assert.doesNotMatch(await p.innerText('#welcome'), /fictional details|truck|feedback/i);
     await p.snap(canceled ? 'beta-canceled' : 'beta-arrival');
     if (canceled) assert.match(await p.innerText('#arrival'), /practice outing is canceled/);
@@ -2442,7 +2452,7 @@ test('V53 beta identity, retired feedback and cancellation stay separate', async
     await switchTo(p, 'brief');
     await p.fill('#before', 'PRIVATE');
     await menu(p, '#help');
-    assert.match(await p.innerText('#title'), /Beta 7[.]2/);
+    assert.match(await p.innerText('#title'), /Beta 7[.]3/);
     assert.equal(await p.locator('#feedback').count(), 0);
     await p.click('#close');
     assert.equal(await p.inputValue('#before'), 'PRIVATE');
@@ -4224,14 +4234,24 @@ test('JB-L5 one open tab keeps work when reception drops or Home is tapped', asy
     p.on('download', () => events.push('download'));
     p.on('filechooser', () => events.push('chooser'));
     await dismiss(p);
-    assert.equal(await p.locator('[download],input[type=file],#saveNotes,#backups,#offline-guide').count(), 0);
+    assert.equal(
+      await p.locator('[download],input[type=file],#saveNotes,#backups,#offline-guide').count(),
+      0,
+    );
     await menu(p, '#help');
     assert.doesNotMatch(await p.innerText('#modal'), /download|offline|upload/i);
     await p.snap('site-info');
     await p.click('#close');
     await p.context().unrouteAll({ behavior: 'wait' });
     await p.context().setOffline(true);
-    assert.ok(await p.evaluate(() => fetch('blocked', { cache: 'no-store' }).then(() => false, () => true)));
+    assert.ok(
+      await p.evaluate(() =>
+        fetch('blocked', { cache: 'no-store' }).then(
+          () => false,
+          () => true,
+        ),
+      ),
+    );
     await switchTo(p, 'plan');
     await p.fill('#duration', '23');
     await p.locator('#reset').scrollIntoViewIfNeeded();
@@ -4375,4 +4395,150 @@ test('JB-L7 find the west bend in Guide on a short phone', async (t) => {
   await p.snap('short');
   await p.click('#across-loop');
   assert.ok(await p.isVisible('#directions'));
+});
+
+test('JB-059 return from a field page and a hidden landmark, then measure with keys', async (t) => {
+  const p = await open(t, { phone: true });
+  await dismiss(p);
+  await p.waitForSelector('body.ready');
+  await openSection(p, 'extras');
+  await p.click('#spot');
+  await p.click('#shelf');
+  assert.ok(await p.isVisible('#spot:focus'));
+  await p.click('#guide-up');
+  assert.ok(await p.isVisible('#extras summary:focus'));
+  await p.click('#fold');
+  await p.click('#layers');
+  await p.click('#map-tab');
+  await p.uncheck('#layer-animals');
+  await p.click('#close-options');
+  await openSection(p, 'places');
+  const rock = '#stops button:nth-child(4)';
+  await p.click(rock);
+  await p.click('#reveal-layer');
+  assert.ok(await p.isChecked('#layer-animals'));
+  assert.ok(await p.isHidden('#reveal-layer'));
+  await p.click('#back');
+  assert.ok(await p.isVisible(rock + ':focus'));
+  await p.click('#fold');
+  await p.click('#overview');
+  await p.click('#measure');
+  for (const key of ['ArrowLeft', 'Enter', 'ArrowRight', 'Enter']) await p.locator('#measure').press(key);
+  assert.match(await p.innerText('#gauge'), /Straight line/);
+  // Force an off-grid miss, then move the camera with a real drag.
+  const path = '#tape path';
+  const before = await p.getAttribute(path, 'd');
+  const canvas = p.locator('#map canvas');
+  for (const type of ['pointerdown', 'pointerup'])
+    await canvas.dispatchEvent(type, { pointerId: 35, isPrimary: true, clientX: -5000, clientY: -5000 });
+  assert.match(await p.innerText('#gauge'), /closer to the cove/);
+  await p.mouse.move(165, 330);
+  await p.mouse.down({ button: 'right' });
+  await p.mouse.move(215, 360, { steps: 4 });
+  await p.mouse.up({ button: 'right' });
+  await p.waitForFunction((old) => document.querySelector('#tape path').getAttribute('d') !== old, before);
+  assert.ok(
+    await p.evaluate(() => {
+      const [a, b] = document.querySelectorAll('#tape circle');
+      const path = document.querySelector('#tape path');
+      const near = (pt, dot) => Math.hypot(pt.x - dot.cx.baseVal.value, pt.y - dot.cy.baseVal.value) < 0.1;
+      return near(path.getPointAtLength(0), a) && near(path.getPointAtLength(path.getTotalLength()), b);
+    }),
+  );
+  await p.click('#restart-measure');
+  assert.match(await p.innerText('#gauge'), /Pick two/);
+  await p.keyboard.press('Escape');
+  assert.ok(await p.isHidden('#measure-cursor'));
+  assert.equal(await p.getAttribute('#measure', 'aria-pressed'), 'false');
+});
+test('JB-060 jump through a night invitation while the scene is late', async (t) => {
+  const p = await open(t, {
+    phone: true,
+    hold: true,
+    url: O.encode({
+      ...received,
+      time: '22:15',
+      meet: 'North gate',
+      system: 'US',
+      profile: { depth: ['45', 'ft'] },
+    }),
+  });
+  await p.setViewportSize({ width: 320, height: 568 });
+  await dismiss(p);
+  await p.click('[data-tab=dossier]');
+  const address = p.url();
+  assert.ok(await p.isVisible('#to-gear'));
+  assert.match(await p.innerText('#itinerary'), /MEET · JUN 15, 2027 · 10:15 PM MT/i);
+  assert.match(await p.getAttribute('.plan-cover img', 'src'), /#moon/);
+  assert.match(await p.innerText('#itinerary article:first-of-type'), /North gate/);
+  assert.equal(await p.locator('#itinerary article:first-of-type a').count(), 0);
+  await p.click('#to-gear');
+  const links = p.locator('#itinerary a[href*="google.com/maps"]');
+  assert.match(
+    decodeURIComponent(await links.first().getAttribute('href')),
+    /Diventures Colorado Springs, 4940 Rusina/,
+  );
+  assert.match(await links.last().getAttribute('href'), /38.2714019%2C-104.758087/);
+  assert.equal(await p.getAttribute('#itinerary a[href^="tel:"]', 'href'), 'tel:+17195993483');
+  await p.click('#to-dive');
+  const jump = await p.locator('#plan-jumps').boundingBox();
+  const focus = await p.locator('#itinerary article:focus').boundingBox();
+  assert.ok(jump.y > 0 && focus.y >= jump.y + jump.height - 1 && focus.y < 320);
+  const toggle = p.locator('#itinerary dl + button');
+  await toggle.click();
+  assert.match(await p.innerText('#itinerary dl'), /≈ 13.716 m/);
+  p.release();
+  await p.waitForSelector('body.ready');
+  assert.ok(await p.isVisible('#itinerary dl + button:focus'));
+  assert.match(await p.innerText('#itinerary dl'), /≈ 13.716 m/);
+  await toggle.click();
+  assert.match(await p.innerText('#itinerary dl'), /45 ft/);
+  await p.click('#to-meet');
+  assert.equal(p.url(), address);
+  assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await p.snap('guest-night');
+});
+test('JB-060 missing arrangements stay open and the guest gets only the current codes', async (t) => {
+  const leader = { id: 'TEST111', first: 'River', last: 'Lake', email: 'test@example.invalid' };
+  const p = await open(t, {
+    missing: 'webgl',
+    url: O.encode({ ...received, leader, meet: '', profile: {} }),
+  });
+  await dismiss(p);
+  await p.click('[data-tab=dossier]');
+  assert.match(await p.innerText('#itinerary'), /meeting point/);
+  assert.match(await p.innerText('#itinerary'), /meeting time/);
+  assert.ok(await p.isHidden('#itinerary dl'));
+  await p.click('#codes');
+  await p.click('.code-tabs button:last-child');
+  assert.match(await p.innerText('#modal'), /River/);
+  await p.evaluate((h) => (location.hash = h), hash);
+  await p.waitForFunction(() => document.getElementById('title').textContent === 'Your dive');
+  assert.doesNotMatch(await p.innerText('#modal'), /River/);
+  assert.equal(await p.locator('#modal .code-tabs').count(), 0);
+  await p.click('#close');
+  await p.click('[data-tab=dossier]');
+  await p.click('#codes');
+  assert.ok(await p.isHidden('.code-tabs button:last-child'));
+  assert.doesNotMatch(await p.innerText('#modal'), /River/);
+});
+
+test('JB-060 a late survey repaints the same landmark without WebGL', async (t) => {
+  const p = await open(t, { phone: true, missing: 'vendor/three.min.js', hold: 'src/grid.js' });
+  await dismiss(p);
+  await p.click('[data-tab=dossier]');
+  await p.click('#to-dive');
+  assert.ok(await p.isVisible('#sample-label'));
+  await p.click('#itinerary dl + button');
+  const next = '#itinerary .atlas-bar button:last-child';
+  await p.click(next);
+  assert.ok(await p.isHidden('#itinerary .atlas canvas'));
+  const step = await p.innerText('#itinerary .atlas-title');
+  assert.match(step, /^2 /);
+  p.release();
+  await p.waitForSelector('#itinerary .atlas canvas');
+  assert.equal(await p.innerText('#itinerary .atlas-title'), step);
+  assert.ok(await p.isVisible(next + ':focus'));
+  assert.match(await p.innerText('#itinerary dl'), /13.716 m/);
+  await p.snap('atlas-restored');
 });

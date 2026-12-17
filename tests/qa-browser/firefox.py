@@ -103,6 +103,7 @@ try:
     if js("return document.body.classList.contains('ready')"):
         # Sample only the unobstructed central canvas. Controls cannot prove a rendered change.
         click("#layers")
+        click("#map-tab")
         click("#layer-labels")
         click("#layers")
         assert js("return !document.getElementById('layer-motion').checked")
