@@ -1,5 +1,7 @@
 # Browser regression plans
 
+Use the [9.9 ascent trial](beta99/QA_PLAN.md) for travel times, NDL comparisons, unit changes and isolation.
+
 Use the [9.8 depth trial](beta98/QA_PLAN.md) to check the depth comparison alongside the slower display.
 
 Run the [9.7 timing trial](beta97/QA_PLAN.md) for the Pro display experiment.

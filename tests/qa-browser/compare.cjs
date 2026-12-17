@@ -55,7 +55,7 @@ async function test() {
       if (process.env.CAPTURES)
         await page.screenshot({ path: join(process.env.CAPTURES, name + '.png'), fullPage: true });
     };
-    assert.deepEqual(requests, [[base + 'compare.html?v=9.8', undefined]]);
+    assert.deepEqual(requests, [[base + 'compare.html?v=9.9', undefined]]);
     assert.equal(
       await page.evaluate(() => window.opener === null && document.referrer === '' && location.hash === ''),
       true,
@@ -66,6 +66,44 @@ async function test() {
     assert.equal(await text('right'), '63 min');
     assert.match(await text('context'), /1:28/);
     await shot('mobile');
+    // JB-098–100. Same model in both units, separate travel and NDL.
+    const rise = page.locator('#rise');
+    const estimates = () => rise.locator('dd').allTextContents();
+    const transit = () => rise.locator('dt small').allTextContents();
+    const trip = async (t) => page.locator('[data-rise="' + t + '"]').press('Enter');
+    await rise.locator('summary').tap();
+    assert.deepEqual(await estimates(), ['NDL 62 min', 'NDL 63 min', 'NDL 60 min']);
+    assert.match(await text('rise-time'), /Dive time 1:30/);
+    assert.match(await text('rise-effect'), /1 min more.*2 min less/);
+    assert.match(await text('rise-list'), /32.8 ft\/min/);
+    assert.deepEqual((await transit()).slice(0, 2), ['1:30 travel (min:sec)', '1:40 travel (min:sec)']);
+    await page.selectOption('#units', 'm');
+    await trip(130);
+    assert.equal(await page.locator('[data-rise="130"]').getAttribute('aria-pressed'), 'true');
+    assert.match(await text('rise-list'), /10 m\/min/);
+    assert.deepEqual((await transit()).slice(0, 2), ['2:00 travel (min:sec)', '2:13 travel (min:sec)']);
+    assert.deepEqual(await estimates(), ['NDL 31 min', 'NDL 31 min', 'NDL 27 min']);
+    assert.match(await text('rise-effect'), /same whole minutes/);
+    await page.selectOption('#variant', '3');
+    assert.equal(await text('clock'), '2:10');
+    assert.match(await text('rise-context'), /GF high 75/);
+    assert.deepEqual(await estimates(), ['NDL 23 min', 'NDL 24 min', 'NDL 20 min']);
+    await page.selectOption('#variant', '0');
+    assert.equal(await text('clock'), '2:10');
+    assert.deepEqual(await estimates(), ['NDL 36 min', 'NDL 36 min', 'NDL 33 min']);
+    await page.selectOption('#variant', '1');
+    await trip(610);
+    assert.deepEqual(await estimates(), ['NDL 27 min', 'NDL 27 min', 'NDL 24 min']);
+    await page.click('#next');
+    assert.match(await text('rise-time'), /Interpolated/);
+    await page.click('#gf');
+    assert.equal(await rise.isVisible(), false);
+    await page.click('#ndl');
+    await page.locator('#seek').press('Home');
+    assert.deepEqual(await estimates(), []);
+    await page.selectOption('#units', 'ft');
+    await trip(90);
+    await rise.locator('summary').press('Enter');
     // JB-095/096/097. Same instant, same history, different projection.
     const smooth = page.locator('#smooth');
     const readings = () => smooth.locator('dd').allTextContents();
@@ -103,6 +141,10 @@ async function test() {
     await toSecond(8);
     assert.match(await text('smooth-effect'), /0:10/);
     await toSecond(74);
+    assert.deepEqual(await estimates(), ['NDL 98 min', 'NDL 99+ min', 'NDL 96 min']);
+    await rise.locator('summary').press('Enter');
+    assert.match(await text('rise-effect'), /99 min/);
+    await rise.locator('summary').press('Enter');
     assert.equal((await readings())[1], '98 min');
     assert.equal((await readings())[3], '99+ min');
     assert.match(await text('smooth-effect'), /No exact/);
@@ -121,6 +163,13 @@ async function test() {
     await page.evaluate(() => (document.documentElement.style.fontSize = '150%'));
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await captureDepth('narrow');
+    await rise.locator('summary').press('Enter');
+    await page.locator('#timing summary').press('Enter');
+    await trip(90);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    if (process.env.CAPTURES) await rise.screenshot({ path: join(process.env.CAPTURES, 'rise-large.png') });
+    await page.locator('#timing summary').press('Enter');
+    await rise.locator('summary').press('Enter');
     await page.evaluate(() => (document.documentElement.style.fontSize = ''));
     await page.setViewportSize({ width: 390, height: 844 });
     await smooth.locator('summary').press('Enter');
@@ -395,6 +444,7 @@ async function test() {
     assert.equal(await local.isVisible('#matrix'), false);
     assert.equal(await local.isVisible('#timing'), false);
     assert.equal(await local.isVisible('#smooth'), false);
+    assert.equal(await local.isVisible('#rise'), false);
     await local.close();
     await page.close();
     if (!(await link.isVisible())) {
@@ -405,7 +455,7 @@ async function test() {
     const fail = await popup();
     assert.equal(await fail.innerText('body'), 'missing');
     await fail.close();
-    assert.equal(await main.textContent('#edition-label'), 'Beta 9.8');
+    assert.equal(await main.textContent('#edition-label'), 'Beta 9.9');
     assert.deepEqual(errors, []);
     console.log(
       'PASS Pro link, isolation, touch/keyboard, GF, pressure, units, caps, missing page, reflow, reload.',

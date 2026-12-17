@@ -1,5 +1,9 @@
 # Local release rehearsal
 
+## Beta 9.9 · Ascent comparison
+
+Run the [ascent trial](../tests/qa-browser/beta99/QA_PLAN.md) from the verified package and compare the clean rebuild. Publish only the static delta under beta9/ on the separate preview. Check root 8.2 against 8facef6, warm 9.8 reload, both links, the versioned comparison and excluded local paths. For an authorized rollback reconcile later work, restore only beta9/ from 8facef6 in a forward commit and recheck both paths.
+
 ## Beta 9.8 · Comparing depth inputs
 
 Run the [depth trial](../tests/qa-browser/beta98/QA_PLAN.md) on the checked synthetic package. Verify smoothing.cjs as a generator input only. Compare manifests with a clean rebuild from committed source. Ship only the reviewed static delta under beta9/ on the separate test site. Verify the entire root against 5517c0b, a warm 9.7 reload, the comparison and all versioned assets. For an authorized rollback reconcile subsequent changes, restore only beta9/ from 5517c0b and repeat both edition checks.

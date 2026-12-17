@@ -1,5 +1,9 @@
 # Juniper Breaks roadmap
 
+## Beta 9.9 · Ascent assumptions
+
+[Compare travel and no-stop time](tests/qa-browser/beta99/QA_PLAN.md) at a shared instant. Next pursue a synchronized display, pressure and log sequence from a single instrument. Keep experimental comparisons separate from operational model selection until independent validation and qualified review.
+
 ## Beta 9.8 · Depth inputs
 
 [Compare three projection depths](tests/qa-browser/beta98/QA_PLAN.md) against the same exposure history. Next seek a synchronized record of the same instrument’s screen, pressure and log. Preserve the distinction between depth filtering, calculation cadence and display refresh. Keep operational model selection behind independent qualification.

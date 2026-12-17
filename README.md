@@ -1,5 +1,7 @@
 # Juniper Breaks · Lake Pueblo
 
+**[Beta 9.9 · How much does the ascent change NDL?](https://xasmodeanx.github.io/diveplanner-beta/beta9/compare.html?v=9.9)** · Open the ascent comparison under the slider. Try Level to see why two different travel times can give the same whole minutes at depth. [Replay the checks](tests/qa-browser/beta99/QA_PLAN.md).
+
 **[Beta 9.8 · What if we average the depth?](https://xasmodeanx.github.io/diveplanner-beta/beta9/compare.html?v=9.8)** · Below the slider, compare the three estimates on descent. Try Level and Ascent to see when they agree and when the gap reverses. [Run the synthetic trial](tests/qa-browser/beta98/QA_PLAN.md).
 
 **[Beta 9.7 · Try a slower NDL display](https://xasmodeanx.github.io/diveplanner-beta/beta9/compare.html?v=9.7)** · Open the timing panel below the time slider. Start at 1:30 and step forward twice to watch the display catch up. [Try the synthetic example](tests/qa-browser/beta97/QA_PLAN.md).

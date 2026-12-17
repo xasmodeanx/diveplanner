@@ -4,7 +4,7 @@
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { evaluate, synthetic } = require('./snapshots.cjs');
-const { segment, projection, gradients } = require('./pressure.cjs');
+const { segment, projection, gradients, predict } = require('./pressure.cjs');
 
 function check(ok) {
   if (!ok) throw RangeError('Invalid comparison trace');
@@ -154,6 +154,14 @@ function demo() {
   for (const run of example.runs) {
     run.predictions = matrix(run, trace.oxygen);
     run.depthTrials = depthTrials(run, trace.oxygen);
+    // JB-098. Keep the four-minute tissue history fixed. Only compute
+    // the other speed. The matrix already tested no gas exchange.
+    const other = run.rate === 10 ? 9 : 10;
+    run.ascentTrials = run.frames.map(({ depth, n2, ndl }, t) => {
+      const q = predict(n2, run.station, depth, trace.oxygen, run.limit, other, 4);
+      const surface = run.predictions.trace[t].find((x) => x.rule === 'instant' && x.t1 === 4);
+      return { [run.rate]: ndl, [other]: q.minutes ?? q.status, surface: surface.value };
+    });
   }
   // JB-093. No timing fixtures in the recorded comparison path.
   example.schedules = require('./timing.cjs').schedules(rows.at(-1)[0]);

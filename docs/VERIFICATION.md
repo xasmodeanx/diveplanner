@@ -1,5 +1,13 @@
 # Evidence and release boundaries
 
+## Beta 9.9 · Ascent assumptions
+
+[Calculation checks](../tests/beta99.test.cjs) · [Phone checks](../tests/qa-browser/beta99/QA_PLAN.md)
+
+- JB-098 compare the three rules at all synthetic instants, then check fixed expectations from independent numerical integration at descent, level and ascent. Change station and GF high separately without moving time.
+- JB-099 compare the whole-minute tie at 2:10 with the nearest-minute split. Verify separate travel clocks and unit conversions. Check the same values via the generated page and CLI.
+- JB-100 verify both endpoints, asymmetric caps, invalid rules, zero passing minutes versus an immediate failure, recorded-mode exclusion and reload. Rerun earlier comparison controls and both test paths. Synthetic agreement alone cannot identify a device algorithm.
+
 ## Beta 9.8 · Hold depth versus exposure history
 
 [Calculation tests](../tests/beta98.test.cjs) · [Staged experience](../tests/qa-browser/beta98/QA_PLAN.md)

@@ -1,5 +1,7 @@
 # Working branch handoff
 
+**Beta 9.9 · [Ascent comparison](tests/qa-browser/beta99/QA_PLAN.md).** [Delivery and rollback](docs/RELEASE.md). Compare equally loaded tissues at fixed station, gas and GF high. Separate travel from whole minutes at depth. Use synthetic data only under beta9/ and preserve root 8.2. Next seek same-instrument evidence with synchronized clocks. Device agreement, physical phone testing and operational approval remain open.
+
 **Beta 9.8 · [Depth averaging trial](tests/qa-browser/beta98/QA_PLAN.md).** [Release and rollback](docs/RELEASE.md). Keep the comparison synthetic and isolated under beta9/. The selected model’s tissue history is unchanged. Logged depth alone cannot identify firmware behavior. Next obtain synchronized evidence for the same instrument. Preserve root 8.2, private records and the operational review boundary.
 
 **Beta 9.7 · [Timing trial](tests/qa-browser/beta97/QA_PLAN.md).** [Build and rollback](docs/RELEASE.md). Keep beta9/ isolated from root 8.2. The Pro example varies the age of a synthetic reading. The device refresh policy remains unknown. Keep personal records private. Next check a controlled display and log sequence. No operational approval.

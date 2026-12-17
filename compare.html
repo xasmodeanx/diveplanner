@@ -414,6 +414,7 @@
     #matrix details {
       padding: 0.25rem 0.75rem;
     }
+    #rise,
     #smooth,
     #timing {
       margin-top: 0.8rem;
@@ -421,6 +422,7 @@
       background: #061a29;
       border-color: #356075;
     }
+    #rise summary,
     #smooth summary,
     #timing summary {
       color: var(--a);
@@ -453,24 +455,29 @@
     #age {
       font-weight: 700;
     }
+    #rise p,
     #smooth p,
     #timing p {
       font-size: 0.89rem;
     }
+    #rise .jumps,
     #smooth .jumps {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.7rem), 1fr));
       gap: 0.35rem;
       margin: 0.25rem 0 0.7rem;
     }
+    #rise button,
     #smooth button {
       padding: 0.32rem 0.15rem;
       font-size: 0.86rem;
     }
+    #rise button small,
     #smooth button small {
       display: block;
       color: inherit;
     }
+    #rise h3,
     #smooth h3 {
       font-size: 1rem;
       margin: 0.5rem 0;
@@ -512,9 +519,43 @@
     #smooth-list:empty {
       display: none;
     }
+    #rise-list {
+      display: grid;
+      gap: 0.4rem;
+      margin: 0.6rem 0;
+    }
+    #rise-list div {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.7rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 0.6rem;
+      background: #103349;
+    }
+    #rise-list div:first-child {
+      background: #134650;
+    }
+    #rise-list dt {
+      flex: 1 1 8rem;
+      font-size: 0.93rem;
+      font-weight: 700;
+    }
+    #rise-list small {
+      display: block;
+      font-weight: 400;
+    }
+    #rise-list dd {
+      margin: 0;
+      font-weight: 700;
+      color: var(--a);
+    }
+    #rise-effect {
+      font-weight: 650;
+    }
   </style>
   <main>
-    <header><span>JUNIPER BREAKS &nbsp; / &nbsp; PRO</span><span class="gold">Beta 9.8</span></header>
+    <header><span>JUNIPER BREAKS &nbsp; / &nbsp; PRO</span><span class="gold">Beta 9.9</span></header>
     <h1>Where do the readings split?</h1>
     <p id="intro"></p>
     <div class="controls">
@@ -560,6 +601,24 @@
           <button id="back">−1 sec</button><span id="clock"></span><button id="next">+1 sec</button>
         </div>
         <div class="flex"><span id="depth"></span><span id="pressure"></span></div>
+        <details id="rise" hidden>
+          <summary>How much does the ascent change NDL?</summary>
+          <div class="jumps">
+            <button data-rise="90">Descent<small>1:30</small></button>
+            <button data-rise="130">Level<small>2:10</small></button>
+            <button data-rise="610">Ascent<small>10:10</small></button>
+          </div>
+          <div role="status" aria-atomic="true">
+            <h3 id="rise-time"></h3>
+            <small id="rise-context"></small>
+            <dl id="rise-list"></dl>
+            <p id="rise-effect"></p>
+          </div>
+          <p>
+            NDL counts extra whole minutes at this depth. The two ascents allow nitrogen to move in and out of
+            the tissues on the way up. The shortcut tests surface pressure without that gas exchange.
+          </p>
+        </details>
         <details id="smooth" hidden>
           <summary>What if we average the depth?</summary>
           <small>Jump to a point on the synthetic dive</small>
@@ -1073,6 +1132,66 @@
                 ' than the current model.',
         );
       }
+      // JB-099/100. All differences use the local 10 m/min case.
+      // The reference at the top may have a different station or GF.
+      const rise = get('rise');
+      const jumps = rise.querySelectorAll('button');
+      for (const button of jumps) button.onclick = () => draw(Number(button.dataset.rise));
+      function showAscent(t) {
+        const list = get('rise-list');
+        list.replaceChildren();
+        rise.hidden = recorded || metric !== 'ndl' || !run.ascentTrials;
+        if (rise.hidden) return;
+        for (const button of jumps) button.setAttribute('aria-pressed', Number(button.dataset.rise) === t);
+        const { depth } = run.frames[t];
+        const values = run.ascentTrials[t];
+        put('rise-time', 'Dive time ' + clock(t) + ' · ' + m(depth) + (t % 2 ? ' · Interpolated' : ''));
+        put(
+          'rise-context',
+          'Synthetic · ' + run.station + ' bar · ' + oxygen + '% O₂ · GF high ' + run.limit,
+        );
+        if (!depth) {
+          put('rise-effect', 'At the surface. Choose a point underwater.');
+          return;
+        }
+        const rateLabel = (rate) =>
+          units.value === 'ft' ? (rate / 0.3048).toFixed(1) + ' ft/min' : rate + ' m/min';
+        for (const rate of [10, 9, 'surface']) {
+          const row = document.createElement('div'),
+            label = document.createElement('dt'),
+            time = document.createElement('small'),
+            hold = document.createElement('dd');
+          const val = values[rate];
+          label.textContent = rate === 'surface' ? 'Model shortcut' : rateLabel(rate);
+          time.textContent =
+            rate === 'surface'
+              ? 'Skips travel to the surface'
+              : clock(Math.round((60 * depth) / rate)) + ' travel (min:sec)';
+          label.append(time);
+          hold.textContent = val === 'outside' ? 'Fails at once' : 'NDL ' + fmt(val, 'ndl');
+          row.append(label, hold);
+          list.append(row);
+        }
+        function describe(label, value) {
+          if (typeof value !== 'number') return '';
+          const d = value - values[10];
+          return (
+            label +
+            (d === 0
+              ? ' gives the same whole minutes.'
+              : ' gives ' + Math.abs(d) + ' min ' + (d > 0 ? 'more.' : 'less.'))
+          );
+        }
+        const differences =
+          typeof values[10] === 'number'
+            ? [describe('The slower ascent', values[9]), describe('The shortcut', values.surface)].filter(
+                Boolean,
+              )
+            : [];
+        if (differences.length) differences.unshift('Baseline · ' + rateLabel(10) + ' ·');
+        if (Object.values(values).includes('capped')) differences.push('The model stops counting at 99 min.');
+        put('rise-effect', differences.join(' '));
+      }
       // JB-095–097. Compare projection depths at one sampled instant.
       // Independent of the display clock and the deep example.
       const smooth = get('smooth');
@@ -1138,6 +1257,7 @@
         );
       }
       function draw(t) {
+        showAscent(t);
         showDepths(t);
         showTiming(t);
         seek.value = t;

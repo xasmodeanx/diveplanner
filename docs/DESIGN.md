@@ -1,5 +1,17 @@
 # Juniper Breaks · Outing experience
 
+## Beta 9.9 · Ascent assumptions
+
+A guide comparing no-stop estimates wants to know whether the trip to the surface explains a difference. They need to compare the same instant on a phone without carrying an outing or personal record into the experiment.
+
+- **JB-098** · The guide shall be able to isolate the effect of modeling a direct ascent at 9 or 10 m/min or applying surface pressure without allowing time for gas exchange.
+- **JB-099** · The guide shall be able to distinguish elapsed dive time, travel duration and additional whole minutes at depth in either unit system.
+- **JB-100** · The guide shall be able to distinguish a numeric difference from a capped, surface or immediately exceeded result.
+
+The synthetic generator adds one ascentTrials entry per second to each run. Keys 9 and 10 denote metres per minute. The surface key means a surface-pressure threshold after the hold. Values are additional whole minutes or a model status. Reuse the current frame and the matrix's four-minute T1 threshold. Calculate only the other rate with predict and that frame's nitrogen state, unrounded depth, station, oxygen and fixed GF high. Comparing across model runs could change pressure or GF. Use the local 10 m/min row for differences. The [Peregrine TX manual, p. 12](https://cdn.shopify.com/s/files/1/0838/3732/1530/files/Peregrine_TX_Manual_RevC_51037c95-4e6b-4c53-b0cf-516a926361ce.pdf?v=1715718477#page=12) gives that rate for predictions. It does not validate these estimates.
+
+The page derives travel seconds from metres divided by rate and rounds once for display. Travel excludes stops. The two direct projections account for nitrogen exchange throughout ascent. The shortcut omits transit. Keep all three separate from later profile samples, display timing, depth averaging, nearest rounding and the deep example. No additional generator inputs, storage, guest controls or recorded-mode output.
+
 ## Beta 9.8 · Depth averaging
 
 A guide investigating a surprising no-stop reading wants to see whether depth changes could explain a difference even when the display updates immediately. The synthetic comparison is separate from the outing and from operational calculations.
