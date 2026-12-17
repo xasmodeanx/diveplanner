@@ -1,5 +1,15 @@
 # Evidence and release boundaries
 
+## Beta 8 · Pro workspace
+
+See [JB-061 through JB-064](../tests/qa-browser/beta8/QA_PLAN.md). The earlier editor could rebuild a place tour when geography arrived, losing the current stop. Repaint the selected tour in place. A rehearsal shortcut must explicitly select its source, even after returning from a different one. Test both directions repeatedly.
+
+The first rate field captured a cylinder on every edit. Even a trailing space could silently reassign an existing pressure rate. The regression changes the cylinder, edits whitespace, checks the original label, then clears and re-enters a rate. Check actual field width after conversion as well as numeric equality. Keep the optional planner and both artwork URLs in the edition checks.
+
+Two historical checks conflicted with the current script. JB-G12 now requires the group proposal on the private limits cue while excluding the personal alternative and contact details. Check the guest-facing map separately for private cues and proposal values. JB-G13 follows the objectives on Get our bearings and The turn. Welcome is spoken. Preserve map navigation, interruption, cancellation and the covered return.
+
+Passing these checks establishes a rehearsal workflow. It leaves gas sufficiency, oxygen exposure, decompression, field behavior and human comprehension open.
+
 ## Beta 7.3 · Explore and guest Plan
 
 [JB-059 and JB-060](../tests/qa-browser/beta73/QA_PLAN.md) protect the return path, measurement geometry, guest context, destinations, late terrain and current buddy selection. A closed drawer previously left keyboard focus on a hidden item. A full Plan redraw after graphics startup could also replace a guest’s chosen units. Preserve these outcomes as the layout evolves. Retain JB-G7 for camera sharing, JB-G11 for landscape exit, JB-B6 for proposals and historical conflicts, and JB-L7 for parking and restroom access. Static captures cannot establish motion, QR recognition or human interpretation.

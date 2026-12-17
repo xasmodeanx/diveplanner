@@ -1,5 +1,13 @@
 # Working branch handoff
 
+**Beta 8.0 · development branch only.** See the [Pro replay](tests/qa-browser/beta8/QA_PLAN.md) and [remaining work](ROADMAP.md). The separate guest preview remains at 7.3. Neither site needs a change for this checkpoint.
+
+Open Settings → Pro → Edit dive plan. Compare a personal draft with a different invitation, then exercise both rehearsal buttons. Try changing units and cylinder after entering a pressure rate. Clear and re-enter the rate to attach it to a new cylinder. Check a second guest view using the copied URL. Keep private equipment notes and the briefing out of that URL.
+
+Next, rehearse the private script on a phone. Check line length, cues, interruptions, screen handoff and a return to the same thought with the person giving the briefing. Calculation qualification and release decisions remain separate.
+
+## Earlier preview checks
+
 Beta 7.3 targets the separate preview site. See [current behavior](README.md), [design](docs/DESIGN.md), [targeted replay](tests/qa-browser/beta73/QA_PLAN.md), [release and recovery](docs/RELEASE.md) and [remaining work](ROADMAP.md). The original site stays on its own main branch.
 
 Start with a guest invitation. Check the meeting, pickup, guest proposal and current MySSI codes. Test Back from a place and a story, the water and map controls, ruler and buddy swim. Pro planning and private prompts remain under Settings.

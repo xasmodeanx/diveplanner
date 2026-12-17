@@ -851,6 +851,7 @@ test('V17 changed beta resources carry the displayed edition through scene impor
     'assets/buddies.webp',
     'assets/divers.webp',
     'src/pixels.js',
+    'src/planner.js',
     'src/world.js',
     'src/site.js',
     'src/adventure.js',
@@ -858,6 +859,7 @@ test('V17 changed beta resources carry the displayed edition through scene impor
   ])
     assert.ok(html.includes('"' + file + '?v=' + edition + '"'), file);
   assert.ok(read('src/app.js').includes("'.js?v=" + edition + "'"));
+  assert.ok(read('src/guide.js').includes("'assets/lake.svg?v=" + edition + "'"));
   assert.ok(read('style.css').includes("'assets/bubbles.webp?v=" + edition + "'"));
 });
 

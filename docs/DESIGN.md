@@ -1,5 +1,24 @@
 # Juniper Breaks · Outing experience
 
+## Beta 8 · Pro planning
+
+A guide opens the example or an invitation, works through a different proposal, and prepares to speak. The guest sees the proposal selected when the guide made the link. The guide can return to that copy after experimenting.
+
+| ID | Guide need | Observable outcome |
+| --- | --- | --- |
+| JB-061 | Understand the proposed limits and the site while editing. | Vary depth and duration independently. Missing bounds or invalid inputs remove the old graphic. Switching units preserves original values. Late terrain keeps the selected place. |
+| JB-062 | Record each diver’s equipment and rate assumptions privately. | Each rate keeps its own units. Pressure rates identify their original cylinder or an unknown source until cleared. Reset requires confirmation and preserves the briefing. |
+| JB-063 | Know which dive I am about to describe. | Identify the group by date, meeting and objective. Repeatedly select either rehearsal and get the requested values every time. |
+| JB-064 | Check the exact proposal a guest will receive. | Opt in, inspect the included fields, copy a single link and open it independently. The guest receives the snapshot without private prep or subsequent edits. |
+
+### Ownership and failure behavior
+
+The app owns the editable profile and uses Outing for source quantities, comparisons, conversion and link fields. The optional planner module reads the profile and unit system to draw two scaled bounds. Only the compact converted label rounds for space. There is no assumed path between bounds. The text inputs, comparison and rehearsal remain usable if the module fails to load. The site supplies elevation. A historical copy with different elevation stays identifiable until explicitly reset.
+
+Equipment rows live only in the current document. Each captures its own unit and cylinder label. A different cylinder triggers a review message for pressure rates. No capacity, working pressure or gas budget follows from a label. These rows never enter Outing or the presenter. The session owns the active outing and rehearsal source. Explicit rehearsal actions select a source before opening the script. Preview selects a new group copy. A later change to the proposal or meeting clears inclusion. Editing private notes leaves that choice alone.
+
+The existing place tour returns a repaint function. Retaining it across terrain arrival keeps the selected stop and focus. Changes to objective rebuild the tour. See the [Pro checks](../tests/qa-browser/beta8/QA_PLAN.md).
+
 ## Beta 7 · Discoveries in changing water
 
 A guest follows two guides down, spots a wheel and turns to see what a second light picked out on the way home. Later the guest compares seasons or follows the pair from the map. The invitation and the guest’s briefing stay intact. A person using text or reduced motion gets the same discovery and can take their time.

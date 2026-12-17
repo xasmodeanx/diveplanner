@@ -91,7 +91,10 @@
   });
   document.addEventListener('input', (e) => {
     if (e.target.closest('#plan,#brief,#composer')) changed();
-    if (e.target.closest('#plan')) $('include').checked = false;
+    if (e.target.closest('#plan') && !e.target.closest('.prep-card')) {
+      $('include').checked = false;
+      if (e.target.id !== 'units') origin('Personal edits');
+    }
   });
   function top() {
     document.querySelector('aside').scrollTop = 0;
@@ -200,14 +203,33 @@
   // Plan edits update exactly one source quantity. A unit change redraws only.
   fill('goal', Outing.goals);
   $('goal').value = standard.goal;
+  // JB-061–064. Limits and private equipment are optional enhancements.
+  const planner = typeof ProPlanner === 'undefined' ? null : ProPlanner.mount($, el);
+  show('limit-plot', !!planner);
+  show('tank-notes', !!planner);
+  for (const button of all('#work-jumps button'))
+    button.onclick = () => {
+      const target = $(button.dataset.part);
+      target.tabIndex = -1;
+      target.scrollIntoView({ block: 'start' });
+      target.focus({ preventScroll: true });
+    };
+  function origin(label) {
+    $('draft-origin').textContent = label;
+  }
+  origin('Starting with the example dive');
   const inputs = {};
   let sources = {};
   for (const [key, [name]] of Object.entries(Outing.fields)) {
-    const label = el('label', '', $('numbers'));
+    const parent =
+      { altitude: 'site-reference', depth: 'numbers', duration: 'numbers', oxygen: 'mix-row' }[key] ||
+      'pressures';
+    const label = el('label', '', $(parent));
     const caption = el('span', name, label);
     const input = el('input', '', label);
     input.id = key;
     if (key === 'altitude') input.readOnly = true;
+    if (key === 'oxygen') input.setAttribute('aria-describedby', 'percent-help');
     input.inputMode = 'decimal';
     input.placeholder = '—';
     input.autocomplete = 'off';
@@ -258,6 +280,7 @@
     }
   }
   function validate() {
+    planner?.draw(profile, system);
     const message = Outing.issue(profile);
     $('issue').textContent = message;
     const blanks = compare();
@@ -272,10 +295,13 @@
     show('issue', !!message);
     return message;
   }
+  let paintPlaces;
   function previewPlaces() {
+    paintPlaces = null;
     const host = $('plan-places');
     host.replaceChildren();
-    if ($('preview-places').open) globalThis.CoveAtlas?.tour(host, $('goal').value, pool.valueAsNumber);
+    if ($('preview-places').open)
+      paintPlaces = globalThis.CoveAtlas?.tour(host, $('goal').value, pool.valueAsNumber);
   }
   $('preview-places').ontoggle = previewPlaces;
   show('preview-places', !!globalThis.CoveAtlas);
@@ -292,16 +318,22 @@
     show('restore-height', JSON.stringify(profile.altitude) !== JSON.stringify(standard.profile.altitude));
     const mix = profile.oxygen?.[0];
     $('blend').value = ['21', '32', '36'].includes(mix) ? mix : 'custom';
+    show('percent-help', $('blend').value === 'custom');
     inputs.oxygen.input.parentElement.hidden = $('blend').value !== 'custom';
     sources = { ...profile };
     for (const [key, { caption, input, name }] of Object.entries(inputs)) {
       const unit = Outing.unit(key, system);
-      caption.textContent = name + ' (' + unit + ')';
+      caption.textContent =
+        (key === 'altitude' ? ($('restore-height').hidden ? 'Site elevation' : 'Copied elevation') : name) +
+        ' (' +
+        unit +
+        ')';
       input.value = Outing.display(profile[key], unit);
     }
     validate();
   }
   click('restore-height', () => {
+    origin('Personal edits');
     profile.altitude = [...standard.profile.altitude];
     $('include').checked = false;
     changed();
@@ -310,6 +342,7 @@
   $('blend').onchange = () => {
     const input = inputs.oxygen.input;
     const custom = $('blend').value === 'custom';
+    show('percent-help', custom);
     input.parentElement.hidden = !custom;
     if (custom) input.focus();
     else {
@@ -336,11 +369,13 @@
   click('reset', () => {
     if (
       !confirm(
-        'Clear this personal profile, objective and packing checklist? Your notes and invitation will stay.',
+        'Clear the objective, limits, cylinder and rate notes, and checklist? Your briefing notes and invitation will stay.',
       )
     )
       return;
     changed();
+    planner?.reset();
+    origin('Personal draft');
     profile = { altitude: [...standard.profile.altitude] };
     $('include').checked = false;
     $('goal').selectedIndex = 0;
@@ -683,11 +718,30 @@
     session.briefing.outcome = $('outcome').value;
     briefing();
   };
+  // JB-063. Open a specific source even when a different rehearsal was last used.
+  function rehearse(personal) {
+    if (!personal && !session.active) return;
+    if (session.personal !== personal) session.switchSource();
+    mode('brief');
+    $('brief').querySelector('h1').focus();
+  }
+  click('rehearse-draft', () => rehearse(true));
+  click('rehearse-group', () => rehearse(false));
+  // JB-064. The opt-in summary uses the same source as the link, never the private notes.
+  function proposalText() {
+    const included = $('include').checked;
+    show('outgoing-proposal', included);
+    $('outgoing-proposal').textContent = included
+      ? Outing.issue(profile) || [$('goal').value, ...Outing.rows(profile, system)].join('\n')
+      : '';
+  }
+  $('include').onchange = proposalText;
   // Outgoing and incoming copies never share the draft object.
 
   function compose() {
     modal('Invite your group');
     show('composer', true);
+    proposalText();
     copyNotice();
     show('leader-fields', $('add-leader').checked);
     show('personal', $('personalize').checked);
@@ -707,7 +761,7 @@
       step('Plan', 'Review your personal draft and gear.', () => {
         $('modal').close();
         mode('plan');
-        $('goal').focus();
+        $('plan').querySelector('h1').focus({ preventScroll: true });
       });
     step('Invite the group', 'Choose what to share, then copy one link.', compose);
     step(
@@ -717,9 +771,7 @@
         : 'Review open questions and practice with guide cards.',
       () => {
         $('modal').close();
-        if (active && session.personal) session.switchSource();
-        mode('brief');
-        $('brief').querySelector('h1').focus();
+        rehearse(!active);
       },
     );
     if (active?.edition.status !== 'Canceled')
@@ -755,6 +807,7 @@
     $('add-leader').checked = false;
     show('leader-fields', false);
     $('personalize').checked = $('include').checked = false;
+    proposalText();
     show('personal', false);
   }
   $('time').oninput =
@@ -998,7 +1051,13 @@
   click('copyGroup', () => useProposal(session.active?.edition));
   function useProposal(group) {
     if (!group || group.status === 'Canceled' || Outing.issue(group.profile)) return;
-    if (!confirm('Replace your personal objective and profile with this proposal? Notes will stay.')) return;
+    if (
+      !confirm(
+        'Replace your objective and proposed limits? Cylinder notes, checklist and briefing notes will stay.',
+      )
+    )
+      return;
+    origin(group === standard ? 'Copied from the example dive' : 'Copied from ' + DiveGuide.when(group));
     system = group.system;
     profile = structuredClone(group.profile);
     $('include').checked = false;
@@ -1225,6 +1284,14 @@
     show('standard-brief', !owner);
     show('received', !!owner);
     show('group-tools', !!owner);
+    show('to-outing', !!owner);
+    $('active-context').textContent =
+      owner && owner.edition.status !== 'Canceled'
+        ? [owner.edition.meet, owner.edition.goal].filter(Boolean).join(' · ')
+        : '';
+    $('active-plan').textContent = owner ? activeHeading(owner) : '';
+    $('rehearse-group').textContent =
+      owner?.edition.status === 'Canceled' ? 'Review cancellation' : 'Rehearse this outing';
     $('received').textContent = '';
     if (owner) {
       const canceled = owner.edition.status === 'Canceled';
@@ -1990,7 +2057,7 @@
   }
   // Do not make the tour, notes or invitation wait for optional reading.
   async function fieldGuide() {
-    if (typeof createFieldGuide === 'undefined') await script('src/field.js?v=7.3');
+    if (typeof createFieldGuide === 'undefined') await script('src/field.js?v=8.0');
     journal = createFieldGuide(
       $,
       (index) => {
@@ -2009,7 +2076,7 @@
   // a device cannot start WebGL.
   const terrainNames = ['grid', 'terrain', 'geography'];
   const moduleFile = (name) =>
-    location.protocol === 'file:' ? script('src/' + name + '.js') : import('./' + name + '.js?v=7.3');
+    location.protocol === 'file:' ? script('src/' + name + '.js') : import('./' + name + '.js?v=8.0');
   const geography = (
     typeof createScene === 'undefined' ? Promise.all(terrainNames.map(moduleFile)) : Promise.resolve()
   ).then(
@@ -2019,7 +2086,7 @@
           CoveAtlas.ready();
           guide.refreshMap();
           show('levels', true);
-          previewPlaces();
+          paintPlaces?.();
         } catch {}
       }
       return true;

@@ -2444,7 +2444,7 @@ test('V53 beta identity, retired feedback and cancellation stay separate', async
       missing: 'webgl',
       url: canceled ? oldLinks.canceled : '',
     });
-    assert.match(await p.innerText('#welcome'), /Beta 7[.]3/i);
+    assert.match(await p.innerText('#welcome'), /Beta 8[.]0/i);
     assert.doesNotMatch(await p.innerText('#welcome'), /fictional details|truck|feedback/i);
     await p.snap(canceled ? 'beta-canceled' : 'beta-arrival');
     if (canceled) assert.match(await p.innerText('#arrival'), /practice outing is canceled/);
@@ -2452,7 +2452,7 @@ test('V53 beta identity, retired feedback and cancellation stay separate', async
     await switchTo(p, 'brief');
     await p.fill('#before', 'PRIVATE');
     await menu(p, '#help');
-    assert.match(await p.innerText('#title'), /Beta 7[.]3/);
+    assert.match(await p.innerText('#title'), /Beta 8[.]0/);
     assert.equal(await p.locator('#feedback').count(), 0);
     await p.click('#close');
     assert.equal(await p.inputValue('#before'), 'PRIVATE');
@@ -3433,10 +3433,24 @@ test('JB-G12 prepare a group dive and keep private questions off the cards', asy
     const heading = await p.innerText('#cue-heading');
     assert.ok(!seen.has(heading));
     seen.add(heading);
-    assert.doesNotMatch(await p.innerText('#cards'), /Which values|19 (?:ft|m)|14\.2 m|@|TEST111|River Lake/);
+    const privateCard = await p.innerText('#cards');
+    assert.doesNotMatch(privateCard, /Which values|19 (?:ft|m)|@|TEST111|River Lake/);
+    if (heading === 'Our limits')
+      assert.match(await p.innerText('#cards .script-plan'), /Depth limit · 14\.2 m/);
+    else assert.doesNotMatch(privateCard, /14\.2 m/);
+    if (await p.isVisible('#show-group')) {
+      await p.click('#show-group');
+      assert.doesNotMatch(
+        await p.innerText('#cards'),
+        /14\.2 m|19 (?:ft|m)|Which values|TEST111|@|River Lake|THINK|HYPE/,
+      );
+      await p.click('#end-cards');
+      await p.click('#return-private');
+    }
     await p.click('#cue-next');
   }
-  assert.ok(seen.has('Emergency roles'));
+  assert.ok(seen.has('Our limits'));
+  assert.ok(seen.has('Recall & emergency plan'));
 });
 test('JB-057 a damaged link clears the previous guide without leaking the example into the next invite', async (t) => {
   const p = await open(t, { phone: true, url: oldLinks.buddy, missing: 'webgl' });
@@ -3538,19 +3552,32 @@ test('JB-G13 personal walkthrough and group cards follow their own objectives, e
   await p.snap('wildlife');
   await switchTo(p, 'brief');
   await p.click('#present');
-  await p.waitForSelector('#cue-map canvas');
+  assert.equal(await p.innerText('#cue-heading'), 'Welcome');
   await p.snap('opening');
   assert.match(await p.innerText('#cue-source'), /Received[\s\S]*Your rehearsal · Preparing/);
   assert.doesNotMatch(await p.innerText('#cards'), /Issued|UTC/);
-  assert.match(await p.getAttribute('#cue-map canvas', 'aria-label'), /Wreck/);
   const map = p.locator('#cue-map');
-  for (let i = 0; i < 3; i++) await map.locator('button:last-child').click();
-  assert.match(await map.innerText(), /Wreck area/);
+  const advanceTo = async (title) => {
+    for (let i = 0; i < 10 && (await p.innerText('#cue-heading')) !== title; i++) {
+      assert.notEqual(await p.innerText('#cue-next'), 'Finish');
+      await p.click('#cue-next');
+    }
+    assert.equal(await p.innerText('#cue-heading'), title);
+  };
+  await advanceTo('Get our bearings');
+  await p.waitForSelector('#cue-map canvas');
+  assert.match(await p.getAttribute('#cue-map canvas', 'aria-label'), /Highlighted: Wreck area/);
+  await map.locator('button:first-child').click();
+  assert.doesNotMatch(await map.locator('.atlas-title').innerText(), /Wreck area/);
+  await map.locator('button:last-child').click();
+  assert.match(await map.locator('.atlas-title').innerText(), /Wreck area/);
   await map.scrollIntoViewIfNeeded();
   await p.snap('wreck-map');
-  for (let step = 0; step < 4; step++) await p.click('#cue-next');
-  assert.equal(await p.innerText('#cue-heading'), 'Rehearse the swim');
+  await advanceTo('The turn');
   assert.match(await p.getAttribute('#cue-map canvas', 'aria-label'), /Highlighted: Wreck area/);
+  await p.click('#show-group');
+  assert.match(await p.getAttribute('#cue-map canvas', 'aria-label'), /Highlighted: Wreck area/);
+  assert.equal(await p.textContent('#cue-source'), '');
   const replace = (h) => p.evaluate((h) => (location.hash = h), h);
   await replace(O.encode({ ...received, meet: 'Try A' }));
   await p.waitForSelector('#return-private');
@@ -4541,4 +4568,186 @@ test('JB-060 a late survey repaints the same landmark without WebGL', async (t) 
   assert.ok(await p.isVisible(next + ':focus'));
   assert.match(await p.innerText('#itinerary dl'), /13.716 m/);
   await p.snap('atlas-restored');
+});
+
+test('JB-061 the two proposed bounds move independently and invalid data clears the plot', async (t) => {
+  const p = await open(t, { phone: true, missing: 'vendor/three.min.js' });
+  await dismiss(p);
+  await switchTo(p, 'plan');
+  assert.match(await p.innerText('#plan'), /example dive/i);
+  assert.ok(await p.isVisible('#plot'));
+  const bounds = () =>
+    p.locator('#plot-area').evaluate((n) => [n.width.baseVal.value, n.height.baseVal.value]);
+  const [x, y] = await bounds();
+  assert.ok(Math.abs(x - (286 * 20) / 30) < 0.001 && y === 57);
+  const a = await p.locator('#plot').screenshot();
+  await p.fill('#depth', '30');
+  assert.deepEqual(await bounds(), [x, 38]);
+  assert.notDeepEqual(await p.locator('#plot').screenshot(), a);
+  await p.fill('#duration', '15');
+  assert.deepEqual(await bounds(), [143, 38]);
+  await p.selectOption('#blend', 'custom');
+  await p.fill('#oxygen', '32');
+  await p.selectOption('#units', 'SI');
+  assert.equal(await p.inputValue('#depth'), '9.144');
+  assert.match(await p.innerText('#limit-depth'), /≈ 9.14 m/);
+  await p.selectOption('#units', 'US');
+  assert.equal(await p.inputValue('#depth'), '30');
+  await p.fill('#turn', '500');
+  assert.ok(await p.isHidden('#plot-bounds'));
+  await p.fill('#turn', '1400');
+  await p.fill('#duration', '');
+  assert.ok(await p.isHidden('#plot-bounds'));
+  assert.match(await p.innerText('#limit-duration'), /Open/);
+  await p.fill('#duration', '25');
+  assert.ok(await p.isVisible('#plot-bounds'));
+  await p.setViewportSize({ width: 320, height: 568 });
+  await p.evaluate(() => (document.documentElement.style.fontSize = '20px'));
+  const fits = () => p.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+  assert.ok(await fits());
+  await p.snap('enlarged');
+  await p.setViewportSize({ width: 568, height: 320 });
+  assert.ok(await fits());
+  await p.snap('short');
+});
+test('JB-062 pressure rate retains its source, unfinished notes survive and reset clears only the draft', async (t) => {
+  const p = await open(t, { phone: true, missing: 'vendor/three.min.js' });
+  await dismiss(p);
+  await switchTo(p, 'brief');
+  await p.fill('#before', 'BRIEF-ONLY');
+  await switchTo(p, 'plan');
+  assert.ok(await p.isVisible('#tank-notes'));
+  await p.click('#tank-notes summary');
+  const row = p.locator('.tank-row').first();
+  const cylinder = row.locator('select').first(),
+    basis = row.locator('select').last(),
+    rate = row.locator('input').last();
+  await cylinder.selectOption('AL80');
+  await basis.selectOption('SAC · psi/min');
+  await rate.fill('15');
+  assert.ok(await basis.isDisabled());
+  await cylinder.selectOption('LP85');
+  await rate.fill('15 ');
+  assert.match(await row.innerText(), /recorded on AL80/);
+  await rate.fill('15');
+  assert.match(await row.innerText(), /recorded on AL80/);
+  await p.selectOption('#units', 'SI');
+  assert.equal(await rate.inputValue(), '15');
+  assert.equal(await basis.inputValue(), 'SAC · psi/min');
+  assert.equal(await p.inputValue('#start'), '206.8427188');
+  await p.snap('sac');
+  await p.click('[data-part=gas-panel]');
+  for (const width of [390, 320]) {
+    await p.setViewportSize({ width, height: 700 });
+    for (const size of [16, 20]) {
+      await p.evaluate((size) => (document.documentElement.style.fontSize = size + 'px'), size);
+      const fields = p.locator('#pressures input');
+      assert.equal(await fields.count(), 3);
+      assert.ok(await fields.evaluateAll((nodes) => nodes.every((n) => n.scrollWidth <= n.clientWidth)));
+      await p.snap('bar-' + width + '-' + size);
+    }
+  }
+  await p.evaluate(() => (document.documentElement.style.fontSize = ''));
+  await rate.fill('');
+  await rate.fill('13');
+  assert.match(await row.innerText(), /SAC on LP85/);
+  await rate.fill('');
+  await basis.selectOption('RMV · L/min');
+  await rate.fill('17.');
+  await p.click('#add-diver');
+  await p.locator('.tank-row').last().locator('input').first().fill('PRIVATE');
+  await p.click('[data-tab=dossier]');
+  await switchTo(p, 'plan');
+  assert.equal(await rate.inputValue(), '17.');
+  p.once('dialog', (d) => d.dismiss());
+  await p.click('#reset');
+  assert.equal(await rate.inputValue(), '17.');
+  p.once('dialog', (d) => d.accept());
+  await p.click('#reset');
+  assert.equal(await p.locator('.tank-row').count(), 1);
+  assert.equal(await rate.inputValue(), '');
+  assert.equal(await p.inputValue('#before'), 'BRIEF-ONLY');
+});
+test('JB-063 JB-064 rehearse a different draft, keep its notes private and open that proposal on another phone', async (t) => {
+  const p = await open(t, { url: hash, phone: true, missing: 'vendor/three.min.js' });
+  await dismiss(p);
+  await switchTo(p, 'plan');
+  await p.fill('#depth', '41');
+  await p.selectOption('#goal', 'Wildlife');
+  assert.ok(await p.isVisible('#rehearse-draft'));
+  await p.click('#tank-notes summary');
+  const name = p.locator('.tank-row input').first();
+  await name.fill('PRIVATE-TANK');
+  await p.click('#to-outing');
+  assert.ok(await p.isVisible('#group-panel:focus'));
+  assert.equal(await p.innerText('#active-context'), 'Bay A · ' + received.goal);
+  for (const id of ['draft', 'draft', 'group', 'group']) {
+    await p.click('#rehearse-' + id);
+    const text = await p.innerText('#spoken');
+    assert.match(text, id === 'draft' ? /41 ft/ : /14.2 m/);
+    assert.doesNotMatch(text, /PRIVATE-TANK/);
+    await switchTo(p, 'plan');
+  }
+  await p.click('#create-link');
+  await p.fill('#date', '2027-10-15');
+  await p.fill('#time', '20:00');
+  await p.check('#include');
+  assert.match(await p.innerText('#outgoing-proposal'), /41 ft/);
+  await p.fill('#meet', 'Bay C');
+  assert.ok(!(await p.isChecked('#include')));
+  assert.ok(await p.isHidden('#outgoing-proposal'));
+  await p.check('#include');
+  await p.click('#close');
+  await name.fill('PRIVATE-DIVER');
+  await p.click('#create-link');
+  assert.ok(await p.isChecked('#include'));
+  await p.click('#preview');
+  assert.match(await p.innerText('#edition-text'), /Wildlife/);
+  await p.click('#copyLink');
+  const link = new URL(await p.inputValue('#url')).hash;
+  const proposal = O.decode(link);
+  assert.deepEqual(proposal.profile.depth, ['41', 'ft']);
+  assert.doesNotMatch(JSON.stringify(proposal), /PRIVATE|Guide A|Bay A/);
+  await p.click('#close');
+  await p.fill('#depth', '31');
+  assert.equal(await p.innerText('#active-context'), 'Bay C · Wildlife');
+  await p.click('#rehearse-group');
+  assert.match(await p.innerText('#spoken'), /41 ft/);
+  await switchTo(p, 'plan');
+  await p.click('#create-link');
+  assert.ok(!(await p.isChecked('#include')));
+  await p.click('#close');
+  const guest = await open(t, { phone: true, url: link, missing: 'vendor/three.min.js' });
+  await dismiss(guest);
+  await guest.click('[data-tab=dossier]');
+  const plan = await guest.innerText('#itinerary');
+  assert.match(plan, /Bay C/);
+  assert.match(plan, /Wildlife/);
+  assert.match(plan, /41 ft/);
+  assert.doesNotMatch(plan, /PRIVATE|31 ft|DIVER|Guide A/);
+});
+test('JB-061 late geography repaints the selected Pro stop, even without WebGL', async (t) => {
+  const p = await open(t, { missing: 'vendor/three.min.js', hold: 'src/grid.js' });
+  await dismiss(p);
+  await switchTo(p, 'plan');
+  await p.click('#preview-places summary');
+  const next = '#plan-places .atlas-bar button:last-child';
+  await p.click(next);
+  assert.ok(await p.isHidden('#plan-places canvas'));
+  p.release();
+  await p.waitForSelector('#plan-places canvas');
+  assert.match(await p.innerText('#plan-places .atlas-title'), /^2 /);
+  assert.ok(await p.isVisible(next + ':focus'));
+});
+
+test('JB-061 optional artwork and notes can fail without blocking edits or rehearsal', async (t) => {
+  const p = await open(t, { phone: true, missing: 'src/planner.js' });
+  await dismiss(p);
+  await switchTo(p, 'plan');
+  for (const id of ['limit-plot', 'tank-notes', 'to-outing']) assert.ok(await p.locator('#' + id).isHidden());
+  await p.fill('#depth', '33');
+  await p.click('[data-part=review-panel]');
+  assert.ok(await p.isVisible('#review-panel:focus'));
+  await p.click('#rehearse-draft');
+  assert.match(await p.innerText('#spoken'), /33 ft/);
 });

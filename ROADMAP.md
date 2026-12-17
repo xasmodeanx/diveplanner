@@ -1,5 +1,15 @@
 # Juniper Breaks roadmap
 
+## Beta 8 · Guide preparation
+
+The development branch brings the example, personal limits, gas, per-diver equipment notes, comparison, rehearsal and one-link preview together in Settings → Pro. See [acceptance checks](tests/qa-browser/beta8/QA_PLAN.md). Guest Plan remains a reference. The illustrated swim, water and measurements cannot set a plan limit.
+
+1. **Next pass on the presenter.** Have a guide rehearse the original long script on a phone. Keep verbatim lines, prompts to think or act, and group material visually distinct with words as well as color. Test interruption, recovery, large text, bright sun and screen handoff.
+2. **Calculation qualification.** Specify the supported profiles, reference conditions, cylinder data and tolerances. Independently check pressure, oxygen, volume, consumption and reserve examples before integrating them. Check Bühlmann assumptions, altitude and repetitive exposure against independent results before offering any time limits. Obtain qualified review across every consumer.
+3. **Field and guest acceptance.** Walk a real link from the guide’s phone to a guest’s phone. Test a second site configuration for hidden Lake Pueblo assumptions. Rehearse recovery and rollback before seeking a release decision.
+
+The inventories below record earlier options. Guest links are snapshots. Guides handle changes and cancellations by message. File exchange, app-managed revocation and dive logging are retired. A useful outcome can replace an old page layout.
+
 ## Beta 7 review
 
 Try a summer invitation and a night dive. Can a first-time guest tell whose hand is pointing, notice a second beam, and explain what Wink found? Check the layered water in Explore and the return to the invitation after experimenting. On a real phone, try low brightness and rotate during the ascent.
