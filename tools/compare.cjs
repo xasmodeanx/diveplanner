@@ -196,6 +196,7 @@ function demo() {
   }
   // JB-093. No timing fixtures in the recorded comparison path.
   example.schedules = require('./timing.cjs').schedules(rows.at(-1)[0]);
+  example.engineCheck = require('./engines.cjs').examples();
   return example;
 }
 // JB-086. Local reference rendering is separate from the fixed public CLI.
@@ -204,7 +205,11 @@ function render(data, recorded = false) {
   check(page.split("'TRACE_DATA'").length === 2);
   if (recorded)
     check(data.rows.every(([t, , n, g]) => (t >= 10 || n === null) && (g === null || (g >= 2 && g <= 100))));
-  const json = JSON.stringify({ ...data, recorded }).replaceAll('<', '\\u003c');
+  const json = JSON.stringify({
+    ...data,
+    recorded,
+    engineCheck: recorded ? undefined : data.engineCheck,
+  }).replaceAll('<', '\\u003c');
   return page.replace("'TRACE_DATA'", () => json);
 }
 if (require.main === module) {

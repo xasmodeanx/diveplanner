@@ -1,5 +1,15 @@
 # Evidence and release boundaries
 
+## Beta 9.11 · Independent arithmetic check
+
+**JB-104** Use the [DecoTengu 0.14.1 source archive](https://pypi.org/project/decotengu/0.14.1/) with SHA256 1c59b41c0f753e1d769542d2f8228907c779171f1f668dc5c4001db873ac6f0b. With the verified extracted source root as PYTHONPATH in a clean offline environment, run python3 -B -S tools/check_engine.py and compare stdout byte for byte with tools/engine.ndjson using LF endings. This is an optional reproduction step. Do not include the package in the site. The adapter uses private methods pinned to this release.
+
+**JB-105** Start in equilibrium with air at station pressure, including for EAN32. Use nitrogen fraction 0.79, water vapour 0.0627 bar, freshwater 0.0980665 bar/m, ZH-L16C with four-minute first tissue, two minutes of linear descent and the indicated hold. Use the same breathing gas throughout. Check additional whole minutes from 0 through 99 and a 10 m/min direct ascent at fixed GF high. GF low does not set this limit. Juniper checks the whole ascent. [DecoTengu](https://wrobell.dcmod.org/decotengu/_modules/decotengu/engine.html#Engine._ndl_ascent) checks the surface after gas exchange. Shared coefficients and conventions limit independence. Agreement does not establish firmware behavior or operational suitability.
+
+Run node --test tests/beta911.test.cjs. Require exact lead and hold categories and differences below 1e-9 in bar or metres. At depth the maximum required pressure determines the leading tissue before converting to a nonnegative ceiling. The earlier gap groups rank nitrogen excess at projected failure, a different quantity.
+
+**JB-106** Follow the [browser plan](../tests/qa-browser/beta911/QA_PLAN.md) for isolation, units, navigation and reflow. Keep physical phone, spoken labels, synchronized device readings and qualified operational review open.
+
 ## Beta 9.10 · NDL differences
 
 [Calculation checks](../tests/beta910.test.cjs) · [Browser checks](../tests/qa-browser/beta910/QA_PLAN.md)

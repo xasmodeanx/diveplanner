@@ -252,6 +252,95 @@
       }
     }
 
+    #engines {
+      container-type: inline-size;
+      margin-bottom: 1rem;
+      overflow-wrap: anywhere;
+    }
+    #engines h2 {
+      font:
+        700 1.55rem Georgia,
+        serif;
+      margin: 0.4rem 0;
+    }
+    #engines table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+      margin: 0.7rem 0;
+    }
+    #engines th,
+    #engines td {
+      padding: 0.45rem 0.15rem;
+      text-align: center;
+      border-bottom: 1px solid #294757;
+    }
+    #engines th:first-child {
+      text-align: left;
+      color: var(--muted);
+    }
+    #engines thead {
+      color: var(--a);
+    }
+    #engine-limit tbody tr:first-child td {
+      font-weight: 800;
+      color: var(--b);
+      background: #13364a;
+    }
+    #engines summary {
+      padding: 0.4rem 0;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--a);
+    }
+    #engines details {
+      padding: 0.5rem;
+    }
+    #engine-back {
+      margin-top: 0.8rem;
+      width: 100%;
+    }
+    #engine-case {
+      width: 100%;
+      display: block;
+    }
+    @container (max-width: 20em) {
+      #engines thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      #engines table,
+      #engines tbody,
+      #engines tr,
+      #engines th,
+      #engines td {
+        display: block;
+      }
+      #engines th:first-child {
+        color: var(--a);
+        padding-top: 0.75rem;
+      }
+      #engines td {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.2em;
+        flex-wrap: wrap;
+        white-space: nowrap;
+      }
+      #engines td:before {
+        content: attr(data-name);
+        color: var(--muted);
+        font-weight: 500;
+      }
+      #engines td {
+        font-size: 0.83rem;
+      }
+    }
+    #open-engines,
     #open-matrix,
     #open-shots {
       width: 100%;
@@ -611,7 +700,7 @@
     }
   </style>
   <main>
-    <header><span>JUNIPER BREAKS &nbsp; / &nbsp; PRO</span><span class="gold">Beta 9.10</span></header>
+    <header><span>JUNIPER BREAKS &nbsp; / &nbsp; PRO</span><span class="gold">Beta 9.11</span></header>
     <h1>Where do the readings split?</h1>
     <p id="intro"></p>
     <div class="controls">
@@ -659,6 +748,7 @@
           >
         </details>
         <button id="open-matrix" hidden>Compare NDL predictions ↓</button>
+        <button id="open-engines" hidden>Compare two engines ↓</button>
         <button id="open-shots" hidden>Tissue snapshots ↓</button>
         <svg viewBox="0 0 340 115" aria-hidden="true">
           <path id="water" fill="#176876" opacity=".47" />
@@ -765,6 +855,66 @@
       </section>
     </div>
 
+    <section id="engines" hidden aria-labelledby="engines-title">
+      <header>
+        <span>Fixed examples · Separate from the replay</span><span class="gold">Research only</span>
+      </header>
+      <h2 id="engines-title" tabindex="-1">Do the engines agree?</h2>
+      <p>
+        Juniper and DecoTengu each calculated the same nine synthetic dives. Both use Bühlmann ZH-L16C. They
+        can agree with each other and still differ from your dive computer.
+      </p>
+      <label
+        >Example<select id="engine-case">
+          <option>Mountain lake</option>
+          <option>Sea level</option>
+          <option>EAN32</option>
+          <option>Lower GF high</option>
+          <option>8 min hold</option>
+          <option>30 min hold</option>
+          <option>At the limit</option>
+          <option>Past the limit</option>
+          <option>Shallow water</option>
+        </select></label
+      >
+      <p id="engine-profile"></p>
+      <p id="engine-answer" role="status" aria-atomic="true"></p>
+      <table id="engine-limit" aria-label="Extra time at depth in whole minutes">
+        <thead>
+          <tr>
+            <th scope="col">No-stop time</th>
+            <th scope="col">Juniper</th>
+            <th scope="col">DecoTengu</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <details>
+        <summary>Pressure and tissue loading</summary>
+        <p id="engine-method"></p>
+        <p>
+          Juniper checks the entire ascent. DecoTengu 0.14.1 checks the surface after ascent. Both use GF high
+          for this test.
+        </p>
+        <p>
+          Before ascent, the leading tissue sets the highest required pressure. The ceiling is the depth at
+          that pressure. It reads zero when surface pressure is enough. Tissue pressures can change on the way
+          up.
+        </p>
+        <table id="engine-load" aria-label="At depth before ascent">
+          <thead>
+            <tr>
+              <th scope="col">At depth</th>
+              <th scope="col">Juniper</th>
+              <th scope="col">DecoTengu</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <small>T1 through T16 show nitrogen pressure in each model tissue. All pressures are absolute.</small>
+      </details>
+      <button id="engine-back">Back to the replay ↑</button>
+    </section>
     <section id="matrix" aria-labelledby="matrix-title" hidden>
       <header><span>Synthetic dive</span><span class="gold">Research only</span></header>
       <h2 id="matrix-title" tabindex="-1">What changes the no-stop time?</h2>
@@ -1029,6 +1179,100 @@
             return card;
           }),
         );
+      }
+      // JB-106. Fixed comparisons have no replay clock or selectable model settings.
+      const engineCase = get('engine-case');
+      function showEngines() {
+        if (get('engines').hidden) return;
+        const {
+          input: [station, gas, gf, depth, time],
+          juniper,
+          tengu,
+        } = data.engineCheck[engineCase.selectedIndex];
+        put(
+          'engine-profile',
+          station +
+            ' bar at the surface · ' +
+            (gas === 21 ? 'Air' : 'EAN' + gas) +
+            ' · GF high ' +
+            gf +
+            '% · 2 min down to ' +
+            m(depth) +
+            (time ? ' + ' + time + ' min there' : ' · Just arrived'),
+        );
+        put(
+          'engine-method',
+          'Both start in equilibrium with air at the surface and use fresh water, a four-minute first tissue and a direct ascent at ' +
+            m(10) +
+            '/min.',
+        );
+        const h = juniper.hold;
+        put(
+          'engine-answer',
+          h !== tengu.hold
+            ? 'The engines differ on extra time.'
+            : h === 'outside'
+              ? 'Even an immediate ascent falls outside both no-stop limits.'
+              : h === 'capped'
+                ? 'Neither model exceeds its limit in the 99 extra minutes tested.'
+                : h === 0
+                  ? 'Both models show a no-stop ascent now. One more minute puts this example over both limits.'
+                  : 'Both models estimate ' +
+                    h +
+                    ' more ' +
+                    (h === 1 ? 'minute' : 'minutes') +
+                    ' at this depth in the example.',
+        );
+        function fill(id, lines) {
+          const body = get(id).tBodies[0];
+          body.replaceChildren();
+          for (const [label, value] of lines) {
+            const row = body.insertRow();
+            const head = document.createElement('th');
+            head.scope = 'row';
+            head.textContent = label;
+            row.append(head);
+            for (const result of [juniper, tengu]) {
+              const cell = row.insertCell();
+              cell.dataset.name = get(id).tHead.rows[0].cells[cell.cellIndex].textContent;
+              cell.textContent = value(result);
+            }
+          }
+        }
+        fill('engine-limit', [
+          [
+            'Extra time',
+            (r) =>
+              r.hold === 'outside' ? 'Over limit' : r.hold === 'capped' ? '≥99 min' : fmt(r.hold, 'ndl'),
+          ],
+          [
+            'First minute over',
+            (r) => (r.hold === 'outside' ? 'Now' : r.hold === 'capped' ? 'Not reached' : r.hold + 1 + ' min'),
+          ],
+        ]);
+        const bar = (value) => value.toFixed(5) + ' bar';
+        fill('engine-load', [
+          ['Ambient', (r) => bar(r.pressure)],
+          ['Required', (r) => bar(r.required)],
+          ['Ceiling', (r) => m(r.ceiling)],
+          ['Leading tissue', (r) => 'T' + r.lead],
+          ...juniper.n2.map((_, i) => ['T' + (i + 1), (r) => bar(r.n2[i])]),
+        ]);
+      }
+      if (!recorded && data.engineCheck) {
+        get('open-engines').hidden = false;
+        engineCase.onchange = showEngines;
+        get('open-engines').onclick = () => {
+          get('engines').hidden = false;
+          showEngines();
+          get('engines-title').focus({ preventScroll: true });
+          get('engines').scrollIntoView({ block: 'start' });
+        };
+        get('engine-back').onclick = () => {
+          get('engines').hidden = true;
+          get('open-engines').focus();
+        };
+        units.addEventListener('change', showEngines);
       }
       if (!recorded && runs.every((r) => r.predictions)) {
         get('open-matrix').hidden = false;

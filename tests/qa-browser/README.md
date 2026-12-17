@@ -1,5 +1,7 @@
 # Browser regression plans
 
+Use the [9.11 engine trial](beta911/QA_PLAN.md) for the nine fixed comparisons, boundary labels and replay isolation.
+
 Use the [9.10 comparison trial](beta910/QA_PLAN.md) for phase and tissue counts, exclusions and keyboard focus after jumping to a pair.
 
 Use the [9.9 ascent trial](beta99/QA_PLAN.md) for travel times, NDL comparisons, unit changes and isolation.

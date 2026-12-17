@@ -1,5 +1,7 @@
 # Juniper Breaks · Lake Pueblo
 
+**Beta 9.11** · Open Settings → Pro → Compare readings → Compare two engines. Try Mountain lake, then Sea level. The nine synthetic examples are separate from the replay. [How to reproduce them](docs/VERIFICATION.md).
+
 **[Beta 9.10 · Where does NDL differ most?](https://xasmodeanx.github.io/diveplanner-beta/beta9/compare.html?v=9.10)** · Open the question under the two readings. Choose a dive phase or model tissue and tap its largest gap to see both times. [Replay the comparison](tests/qa-browser/beta910/QA_PLAN.md).
 
 **[Beta 9.9 · How much does the ascent change NDL?](https://xasmodeanx.github.io/diveplanner-beta/beta9/compare.html?v=9.9)** · Open the ascent comparison under the slider. Try Level to see why two different travel times can give the same whole minutes at depth. [Replay the checks](tests/qa-browser/beta99/QA_PLAN.md).

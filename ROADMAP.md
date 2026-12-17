@@ -1,5 +1,9 @@
 # Juniper Breaks roadmap
 
+## Beta 9.11 · Comparing two implementations
+
+[Matched synthetic examples](docs/DESIGN.md) test the model arithmetic. Next isolate the remaining device gap using an existing time-aligned profile and recorded settings. Avoid fitting a correction to a single instrument. Keep operational use behind separate qualified review.
+
 ## Beta 9.10 · Locate the differences
 
 [Inspect discrepancies by phase and compartment](tests/qa-browser/beta910/QA_PLAN.md) with exact reference pairs. Next isolate persistent differences at steady depth with controlled synchronized observations. Keep firmware attribution and operational use behind independent validation and qualified review.

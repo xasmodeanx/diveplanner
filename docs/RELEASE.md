@@ -1,5 +1,9 @@
 # Local release rehearsal
 
+## Beta 9.11 · Matched examples
+
+Run the [comparison trial](../tests/qa-browser/beta911/QA_PLAN.md), rebuild from the source commit and compare manifests. Publish only the reviewed static changes under beta9/ on the separate test site. Check a warm 9.10 reload, a fresh Pro launch, synthetic invitation and the unchanged 8.2 root and production site. No engine tools, archives or logs belong in the package. If verification fails, pause and review. Roll back only beta9/ from the separate preview revision 47228ac17e60774ba336bbfa8ef67e7b1b8fe1ba after checking for intervening changes and confirming authorization.
+
 ## Beta 9.10 · Difference summaries
 
 Run the [grouping trial](../tests/qa-browser/beta910/QA_PLAN.md) and compare the stage to a clean source rebuild. Publish only the reviewed static delta under beta9/ on the separate preview site. Recheck the previous root 8.2 against df53f80, warm 9.9 reload, guest links and versioned assets. For an authorized rollback reconcile later changes and restore only beta9/ from df53f80 in a forward change. Repeat both edition checks.

@@ -1,5 +1,15 @@
 # Juniper Breaks · Outing experience
 
+## Beta 9.11 · Separate implementations
+
+A guide investigating different no-stop times needs to separate arithmetic from assumptions and instrument behavior. Keep this research in Pro. The guest plan and operational limits stay unchanged.
+
+- **JB-104** A reviewer can independently reproduce each fixed synthetic reference from its surface pressure, gas, GF high, depth and elapsed time. Reject changed reference data before packaging.
+- **JB-105** Show both estimates of extra whole minutes and the first minute over the limit under matched conditions. Distinguish zero, an immediate violation and a search that ends before a violation. Compare all 16 nitrogen pressures, ambient and required pressure, leading tissue and ceiling at the query time.
+- **JB-106** A reader can inspect either unit system without losing the replay position or confusing the examples with a log. Keep private readings and engine software outside the static build.
+
+The optional Python adapter generates nine fixed rows using DecoTengu. The Node generator checks their digest after CRLF normalization and calls the existing replay functions for the Juniper side. Each row pairs [surface bar, O₂ percent, GF high percent, metres, minutes after arrival] with two outputs. Pressure fields are absolute bar, ceiling is in metres and lead is one-based at the query. Hold is a whole number, outside or capped. Only demo() attaches the pairs. Recorded rendering drops the field. The example selector follows the fixture order independently of the main trace controls. [Verification](VERIFICATION.md) defines the common assumptions and the different ascent checks.
+
 ## Beta 9.10 · Finding NDL differences
 
 A dive professional looking at a synthetic profile wants to know where the model gives more or fewer whole minutes than the reference. The guide needs to inspect the readings behind a summary on a phone. No outcome establishes the behavior of a particular computer.

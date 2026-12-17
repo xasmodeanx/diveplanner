@@ -1,5 +1,7 @@
 # Working branch handoff
 
+**Beta 9.11 · [Compare two engines](tests/qa-browser/beta911/QA_PLAN.md).** [Build and rollback](docs/RELEASE.md). Nine fixed examples exercise matched pressure, gas, GF high and elapsed time. Independent arithmetic can agree while a device differs. Preserve the synthetic-only beta9/ boundary, 8.2 root and guest plan. Next compare time-aligned observations from one instrument. Human phone testing and qualified operational review remain open.
+
 **Beta 9.10 · [NDL difference summaries](tests/qa-browser/beta910/QA_PLAN.md).** [Release and rollback](docs/RELEASE.md). Pair only numeric reference samples. Distinguish group coverage from agreement. Preserve synthetic-only beta9/, root 8.2 and the planner boundary. Next verify persistent differences at stable pressure against synchronized observations on the same device. Physical phone, device and operational acceptance remain open.
 
 **Beta 9.9 · [Ascent comparison](tests/qa-browser/beta99/QA_PLAN.md).** [Delivery and rollback](docs/RELEASE.md). Compare equally loaded tissues at fixed station, gas and GF high. Separate travel from whole minutes at depth. Use synthetic data only under beta9/ and preserve root 8.2. Next seek same-instrument evidence with synchronized clocks. Device agreement, physical phone testing and operational approval remain open.

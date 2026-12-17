@@ -55,7 +55,7 @@ async function test() {
       if (process.env.CAPTURES)
         await page.screenshot({ path: join(process.env.CAPTURES, name + '.png'), fullPage: true });
     };
-    assert.deepEqual(requests, [[base + 'compare.html?v=9.10', undefined]]);
+    assert.deepEqual(requests, [[base + 'compare.html?v=9.11', undefined]]);
     assert.equal(
       await page.evaluate(() => window.opener === null && document.referrer === '' && location.hash === ''),
       true,
@@ -66,6 +66,64 @@ async function test() {
     assert.equal(await text('right'), '63 min');
     assert.match(await text('context'), /1:28/);
     await shot('mobile');
+    // JB-106. Compare fixed dives without moving the replay.
+    await page.tap('#open-engines');
+    const panel = page.locator('#engines');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'engines-title');
+    assert.match(await text('engine-profile'), /0.85 bar.*Air.*85%.*65.6 ft/);
+    const expected = [
+      ['31 min', '32 min'],
+      ['36 min', '37 min'],
+      ['53 min', '54 min'],
+      ['23 min', '24 min'],
+      ['23 min', '24 min'],
+      ['1 min', '2 min'],
+      ['0 min', '1 min'],
+      ['Over limit', 'Now'],
+      ['≥99 min', 'Not reached'],
+    ];
+    for (const [index, [hold, over]] of expected.entries()) {
+      await page.selectOption('#engine-case', { index });
+      assert.deepEqual(await panel.locator('#engine-limit td').allTextContents(), [hold, hold, over, over]);
+      if (process.env.CAPTURES && [0, 6, 7, 8].includes(index))
+        await panel.screenshot({ path: join(process.env.CAPTURES, 'example' + index + '.png') });
+    }
+    await page.selectOption('#engine-case', { index: 5 });
+    await panel.locator('summary').press('Enter');
+    await page.selectOption('#units', 'm');
+    assert.match(await text('engine-profile'), /20\.0 m.*30 min/);
+    assert.match(await text('engine-method'), /10\.0 m\/min/);
+    assert.equal(await panel.locator('#engine-load tbody tr').count(), 20);
+    assert.deepEqual(
+      await panel
+        .locator('#engine-load td')
+        .allTextContents()
+        .then((a) => a.slice(0, 8)),
+      ['2.81133 bar', '2.81133 bar', '0.87494 bar', '0.87494 bar', '0.3 m', '0.3 m', 'T3', 'T3'],
+    );
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.evaluate(() => (document.documentElement.style.fontSize = '150%'));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert.ok(
+      await panel.locator('#engine-load td').evaluateAll((cells) =>
+        cells.every((cell) => {
+          const range = document.createRange();
+          range.selectNodeContents(cell);
+          return range.getClientRects().length === 1 && cell.scrollWidth <= cell.clientWidth;
+        }),
+      ),
+    );
+    if (process.env.CAPTURES)
+      await panel.screenshot({ path: join(process.env.CAPTURES, 'example-large.png') });
+    await page.evaluate(() => (document.documentElement.style.fontSize = ''));
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.selectOption('#units', 'ft');
+    assert.match(await text('engine-method'), /32\.8 ft\/min/);
+    await page.locator('#engine-back').press('Enter');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'open-engines');
+    assert.ok(await panel.isHidden());
+    assert.equal(await text('clock'), '1:30');
+    assert.equal(await text('right'), '63 min');
     // JB-101–103. Pick an exact pair, then change the model without moving time.
     const gaps = page.locator('#gaps'),
       cards = page.locator('#gap-list article');
@@ -499,6 +557,8 @@ async function test() {
     await local.setContent(render(fixture, true));
     assert.match(await local.innerText('#badge'), /Private log/);
     assert.equal(await local.isVisible('#open-matrix'), false);
+    assert.equal(await local.isVisible('#open-engines'), false);
+    assert.equal(await local.isVisible('#engines'), false);
     assert.equal(await local.isVisible('#matrix'), false);
     assert.equal(await local.isVisible('#timing'), false);
     assert.equal(await local.isVisible('#smooth'), false);
@@ -514,7 +574,7 @@ async function test() {
     const fail = await popup();
     assert.equal(await fail.innerText('body'), 'missing');
     await fail.close();
-    assert.equal(await main.textContent('#edition-label'), 'Beta 9.10');
+    assert.equal(await main.textContent('#edition-label'), 'Beta 9.11');
     assert.deepEqual(errors, []);
     console.log(
       'PASS Pro link, isolation, touch/keyboard, GF, pressure, units, caps, missing page, reflow, reload.',
