@@ -131,7 +131,16 @@
     b.focus();
   };
   const version = $('edition-label').textContent;
+  let disposeReplay;
+  function stopReplay() {
+    disposeReplay?.();
+    disposeReplay = null;
+  }
+  $('modal').addEventListener('close', () => {
+    if (!$('modal').open) stopReplay();
+  });
   function modal(title) {
+    stopReplay();
     pause();
     const box = $('modal');
     $('title').textContent = title;
@@ -203,6 +212,20 @@
   // Plan edits update exactly one source quantity. A unit change redraws only.
   fill('goal', Outing.goals);
   $('goal').value = standard.goal;
+  // JB-072. A replay owns only its open dialog and the initial unit preference.
+  if (
+    typeof GasExample !== 'undefined' &&
+    typeof DiveProfile !== 'undefined' &&
+    typeof showDiveReplay === 'function' &&
+    globalThis.CoveWater
+  ) {
+    show('dive-replay', true);
+    click('dive-replay', () => {
+      closeSettings();
+      settings.querySelector('summary').focus();
+      disposeReplay = showDiveReplay(modal('Replay a dive'), el, system);
+    });
+  }
   // JB-061–064. Limits and private equipment are optional enhancements.
   if (typeof GasExample !== 'undefined' && typeof showGasExamples === 'function') {
     show('gas-examples', true);
@@ -1287,6 +1310,7 @@
     show('hello', true);
     show('limits', true);
     show('link-error', false);
+    stopReplay();
     if ($('modal').open) $('modal').close();
     resetManual();
     $('copyLink').onclick = null;
@@ -1738,7 +1762,7 @@
     const base =
       location.protocol === 'https:'
         ? location.origin + location.pathname.replace(/index\.html$/, '')
-        : 'https://xasmodeanx.github.io/diveplanner-beta/';
+        : 'https://xasmodeanx.github.io/diveplanner-beta/beta9/';
     choices.onchange = () => {
       link.value = base + choices.value;
       link.select();
@@ -2030,7 +2054,7 @@
   }
   // Do not make the tour, notes or invitation wait for optional reading.
   async function fieldGuide() {
-    if (typeof createFieldGuide === 'undefined') await script('src/field.js?v=8.2');
+    if (typeof createFieldGuide === 'undefined') await script('src/field.js?v=9.0');
     journal = createFieldGuide(
       $,
       (index) => {
@@ -2049,7 +2073,7 @@
   // a device cannot start WebGL.
   const terrainNames = ['grid', 'terrain', 'geography'];
   const moduleFile = (name) =>
-    location.protocol === 'file:' ? script('src/' + name + '.js') : import('./' + name + '.js?v=8.2');
+    location.protocol === 'file:' ? script('src/' + name + '.js') : import('./' + name + '.js?v=9.0');
   const geography = (
     typeof createScene === 'undefined' ? Promise.all(terrainNames.map(moduleFile)) : Promise.resolve()
   ).then(
@@ -2083,7 +2107,9 @@
       if (typeof createScene === 'undefined') {
         await Promise.all(
           modules
-            .filter((name) => !terrainNames.includes(name))
+            .filter(
+              (name) => !terrainNames.includes(name) && !(name === 'conditions' && globalThis.CoveWater),
+            )
             .map(async (name) => {
               try {
                 await moduleFile(name);

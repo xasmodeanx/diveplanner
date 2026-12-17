@@ -1,5 +1,11 @@
 # Local release rehearsal
 
+## Beta 9.0 parallel preview
+
+Publish the verified static site only under beta9/ in diveplanner-beta. Preserve every original path and hash at the preview root, previously 63a0b9c091bcf4c2c4a662b147573bc2b8ef6c49. Compare the two complete inventories. No production change. Keep personal and research files outside both sites. See the [two-tab check](../tests/qa-browser/beta9/QA_PLAN.md).
+
+For an authorized rollback first reconcile the current tip. Restore only the beta9/ subtree to its prior state with a forward commit. Preserve any parallel edits. Reverify the full root and production. Newly issued beta9 links would stop resolving if that folder were removed. Existing 8.2 links retain their path.
+
 ## Beta 8.2 package
 
 The separate preview advances from 7.3 and includes the 8.0 planner and 8.1 presenter and illustrated stop. Check [all three together](../tests/qa-browser/beta82/QA_PLAN.md). Stage the two example modules. Exclude research tools and personal files. Verify fresh and returning clients against the exact staged hashes, then recheck the original site.

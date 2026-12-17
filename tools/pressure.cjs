@@ -83,3 +83,37 @@ function ndlExperiment(options) {
   return { holdMinutes: null, firstViolation: null };
 }
 module.exports = { pressures, margin, ndlExperiment };
+
+// JB-074. Offline ZH-L16C N2 replay. History starts in air equilibrium,
+// at one station. Use air for explicit surface intervals. Return bar of N2
+// after each leg and interval. No implied ascent advice or time clearance.
+function tissueHistory(stationBar, dives) {
+  const { path } = require('../src/profile.js');
+  within(stationBar, 0.65, 1.1);
+  if (!Array.isArray(dives) || !dives.length || dives.length > 20) throw new RangeError('Expected dives');
+  let tension = halves.map(() => 0.79 * (stationBar - vapour));
+  return Array.from(dives, (d, i) => {
+    if (
+      !d ||
+      Object.keys(d).length !== 4 ||
+      !['unit', 'knots', 'oxygen', 'intervalMin'].every((k) => Object.hasOwn(d, k))
+    )
+      throw new TypeError('Unsupported history');
+    const points = path(d.knots, d.unit);
+    const n = 1 - within(d.oxygen, 21, 40) / 100;
+    const gap = within(d.intervalMin, i ? 1 : 0, i ? 1440 : 0);
+    tension = tension.map((p, j) => load(p, 0.79 * (stationBar - vapour), 0, gap, Math.LN2 / halves[j]));
+    const start = tension;
+    const inspired = (m) => (pressure(m, stationBar, 1 - n).ambientBar - vapour) * n;
+    const legs = points.slice(1).map((p, k) => {
+      const prior = points[k],
+        minutes = p.min - prior.min,
+        initial = inspired(prior.m);
+      const slope = (inspired(p.m) - initial) / minutes;
+      tension = tension.map((t, j) => load(t, initial, slope, minutes, Math.LN2 / halves[j]));
+      return { minutes: p.min, nitrogenBar: tension };
+    });
+    return { startBar: start, legs };
+  });
+}
+module.exports.tissueHistory = tissueHistory;

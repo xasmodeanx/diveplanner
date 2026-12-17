@@ -1,5 +1,7 @@
 # Juniper Breaks · Lake Pueblo
 
+**[Beta 9.0 engine preview](https://xasmodeanx.github.io/diveplanner-beta/beta9/)** · Settings → Pro → Replay a dive. Watch two divers make the same swim with different cylinders. Scrub through the return and the three-minute stop. The wall and two level profiles are fixed examples. The [phone trial](tests/qa-browser/beta9/QA_PLAN.md) can run alongside 8.2.
+
 An illustrated site guide for people joining a guided dive at Juniper Breaks in Colorado. Explore the cove, prepare a personal draft or rehearse a team briefing. This development build does not evaluate a dive, establish navigation or verify conditions.
 
 **[Beta 8.2 preview](https://xasmodeanx.github.io/diveplanner-beta/) · Compare cylinders.** Under Settings → Pro, compare two gauges on the same example dive. Change depth, gas, surface pressure or units, then expand the five legs. Examples stay separate from private planning and the briefing. See the [phone review](tests/qa-browser/beta82/QA_PLAN.md). A guest taps one link in a message. The guide handles any changes or cancellations directly. Each link continues to show what was sent. See [verification](docs/VERIFICATION.md) for limits.

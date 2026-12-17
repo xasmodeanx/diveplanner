@@ -1383,7 +1383,7 @@ body:not(.interactive) aside {
   height: 86px;
   flex: none;
   margin-left: -0.55rem;
-  background: url('assets/bubbles.webp?v=8.2') no-repeat calc(200% / 3) 0 / 400% 100%;
+  background: url('assets/bubbles.webp?v=9.0') no-repeat calc(200% / 3) 0 / 400% 100%;
   image-rendering: pixelated;
 }
 .guide-tools {
@@ -4141,4 +4141,100 @@ body[data-mode='plan'] aside {
 }
 .gas-caption {
   font-weight: 700;
+}
+
+/* JB-071. A legible time and depth trace in either palette. */
+.replay {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.replay-board {
+  background: linear-gradient(#123e51, #081e33);
+  color: #effaff;
+  border-radius: 1rem;
+  margin: 0.8rem 0;
+  padding: 0.85rem;
+}
+.replay-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.55rem;
+  align-items: center;
+  justify-content: space-between;
+}
+.replay-line:first-child strong {
+  color: #7bf5e8;
+}
+.replay-line:nth-child(2) strong {
+  font-size: 1.45rem;
+}
+.replay-line:last-child {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+}
+.replay-plot {
+  margin-top: 0.35rem;
+  background: repeating-linear-gradient(0deg, #89d4e61c 0 1px, transparent 1px 25%),
+    linear-gradient(#247890, #0f394d);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+.replay-plot svg {
+  display: block;
+  width: 100%;
+}
+#replay-time {
+  width: 100%;
+  min-width: 0;
+  height: 44px;
+  padding: 0;
+  margin: 0;
+  accent-color: #ffdb90;
+  background: transparent;
+}
+.replay .gas-pair strong {
+  display: block;
+}
+.replay-jump {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+  flex-wrap: wrap;
+}
+.replay-jump label {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+.replay-jump button {
+  flex: 1 1 auto;
+}
+.replay-jump select {
+  width: 100%;
+  min-width: 0;
+}
+.replay h3 {
+  margin: 1rem 0 0;
+}
+.replay-summary {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+@media (max-width: 375px) {
+  #modal:has(.replay) .pad {
+    padding: 0.8rem;
+  }
+}
+.replay-stop {
+  color: #ffdb90;
+  font-weight: 700;
+}
+.replay-jump label {
+  flex-basis: 11rem;
+}
+.replay-jump select {
+  padding-inline: 0.45rem;
 }

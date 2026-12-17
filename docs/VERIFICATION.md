@@ -1,5 +1,13 @@
 # Evidence and release boundaries
 
+## Beta 9.0 · Profiles and repetitive research
+
+[Trial](../tests/qa-browser/beta9/QA_PLAN.md) · [Numerical fixtures](../tests/beta9.test.cjs). JB-071 uses a synthetic 23 min freshwater wall dive. The depth integral is 712.5 ft·min. With 0.85 bar absolute station pressure and constant ambient ventilation of 18 L/min, the result is 725.633192687 L at one atmosphere. The 12 L cylinder starting at 200 bar ends at 138.729347293 bar. At minute 12 dry air PO₂ is 0.454938884 ATA. Verify the 19–22 min stop, repeated depths and every elapsed second in equivalent units. Tolerances are 1e-9 in the reported units, 1e-6 for rounded input conversions. Test the source cylinder and station reference independently. Compare all eight earlier examples.
+
+JB-074 uses air-equilibrated initial tissues, a fixed station and one nitrogen/oxygen mix per dive. Surface gaps use air. Independent Simpson integration at 256 and 512 subdivisions per minute gives the vectors at minutes 23, 83 and 106. Check all 48 values within 1e-9 bar. See the [nitrogen table and equations](https://wrobell.dcmod.org/decotengu/_modules/decotengu/model.html), [cylinder dependence](https://dan.org/alert-diver/article/estimating-your-air-consumption/) and [altitude](https://dan.org/alert-diver/article/diving-at-altitude/). These numerical comparisons cannot establish personalized NDL, oxygen dose, ascent policy, altitude acclimation or suitability for a real dive.
+
+Regression notes for JB-071 and JB-072. Subtracting nearby timestamps rejected an exact minimum interval at one minute. Test equality and just below against the absolute next threshold. Rounding elapsed time ahead of the hold countdown disagreed during the last half second. Test 21:59, the stage boundary and sparse frames. Display the breathing rate separately from rounded gas totals. Test visibility loss, replacement and the original invitation recipient. JB-073 needs the previous release inventory alongside the new one.
+
 ## Beta 8.2 · Pressure and gas examples
 
 [Phone checks](../tests/qa-browser/beta82/QA_PLAN.md) cover JB-068–070. The editor used to revert a blocked unit choice with the reason below the phone viewport. Each invalid input now describes its own error and a blocked change focuses the first one. Verify pressure order as well as invalid decimals. Inspect selected option text at larger type even when the dialog fits.

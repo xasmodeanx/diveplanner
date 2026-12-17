@@ -129,7 +129,10 @@ async function menu(p, button) {
   }
   if (!(await p.isVisible(button))) {
     if (!(await p.locator('#settings').evaluate((e) => e.open))) await p.click('#settings > summary');
-    if (['#share', '#guide-desk', '#gas-examples'].includes(button) && !(await p.isVisible(button)))
+    if (
+      ['#share', '#guide-desk', '#gas-examples', '#dive-replay'].includes(button) &&
+      !(await p.isVisible(button))
+    )
       await p.click('#pro summary');
   }
   await p.click(button);
@@ -2368,7 +2371,7 @@ test('V52 isolated Pages project path, holding page and return', async (t) => {
   assert.equal(stage('--check').status, 0);
 
   const manifest = JSON.parse(readFileSync(join(bundle, 'manifest.json')));
-  const prefix = 'https://lake.invalid/diveplanner-beta/';
+  const prefix = 'https://lake.invalid/diveplanner-beta/beta9/';
   const context = await browser.newContext({
     reducedMotion: 'reduce',
     viewport: { width: 390, height: 844 },
@@ -2395,7 +2398,7 @@ test('V52 isolated Pages project path, holding page and return', async (t) => {
   assert.ok(Object.hasOwn(manifest, 'site/.nojekyll'));
   assert.ok(!Object.hasOwn(manifest, 'site/offline.html'));
   assert.ok(!Object.hasOwn(manifest, 'site/src/worksheet.js'));
-  for (const script of ['gas', 'comparison', 'planner', 'presenter'])
+  for (const script of ['gas', 'comparison', 'planner', 'presenter', 'profile', 'replay', 'conditions'])
     assert.ok(Object.hasOwn(manifest, 'site/src/' + script + '.js'));
   assert.ok(!Object.keys(manifest).some((path) => path.includes('pressure.cjs')));
   await p.goto(prefix + hash);
@@ -2447,7 +2450,7 @@ test('V53 beta identity, retired feedback and cancellation stay separate', async
       missing: 'webgl',
       url: canceled ? oldLinks.canceled : '',
     });
-    assert.match(await p.innerText('#welcome'), /Beta 8[.]2/i);
+    assert.match(await p.innerText('#welcome'), /Beta 9[.]0/i);
     assert.doesNotMatch(await p.innerText('#welcome'), /fictional details|truck|feedback/i);
     await p.snap(canceled ? 'beta-canceled' : 'beta-arrival');
     if (canceled) assert.match(await p.innerText('#arrival'), /practice outing is canceled/);
@@ -2455,7 +2458,7 @@ test('V53 beta identity, retired feedback and cancellation stay separate', async
     await switchTo(p, 'brief');
     await p.fill('#before', 'PRIVATE');
     await menu(p, '#help');
-    assert.match(await p.innerText('#title'), /Beta 8[.]2/);
+    assert.match(await p.innerText('#title'), /Beta 9[.]0/);
     assert.equal(await p.locator('#feedback').count(), 0);
     await p.click('#close');
     assert.equal(await p.inputValue('#before'), 'PRIVATE');
@@ -5054,3 +5057,190 @@ for (const missing of ['src/comparison.js', 'src/gas.js'])
     await p.fill('#depth', '42');
     assert.match(await p.innerText('#limit-depth'), /42 ft/);
   });
+
+test('JB-071 JB-072 seek, play and preserve private work with graphics missing', async (t) => {
+  const p = await open(t, { phone: true, missing: 'vendor/three.min.js' });
+  await dismiss(p);
+  await switchTo(p, 'plan');
+  await p.fill('#depth', '47');
+  await p.click('#create-link');
+  await p.check('#include');
+  await p.click('#close');
+  const snapshot = () =>
+    p.evaluate(() =>
+      JSON.stringify([
+        location.href,
+        localStorage,
+        sessionStorage,
+        ...Array.from(document.querySelectorAll('#plan input,#composer input,#brief textarea'), (n) => [
+          n.value,
+          n.checked,
+        ]),
+      ]),
+    );
+  const before = await snapshot();
+  await menu(p, '#dive-replay');
+  assert.match(await p.textContent('.replay details'), /18 L\/min .about 0.636 ft³\/min/);
+  const board = p.locator('.replay-board'),
+    slider = p.locator('#replay-time');
+  const at = async (i) => p.selectOption('#replay-stage', String(i));
+  const seek = async (min) =>
+    slider.evaluate((n, v) => {
+      n.value = v;
+      n.dispatchEvent(new Event('input', { bubbles: true }));
+    }, min);
+  await p.snap('begin');
+  await seek(0.5);
+  assert.match(await board.innerText(), /15 ft/);
+  await at(1);
+  const first = await board.locator('.gas-pair strong').allTextContents();
+  await at(5);
+  assert.match(await board.innerText(), /30 ft/);
+  assert.notDeepEqual(await board.locator('.gas-pair strong').allTextContents(), first);
+  assert.match(await board.innerText(), /Thermocline · 72°F/);
+  await p.snap('wall');
+  await at(7);
+  const stop = await board.innerText();
+  assert.match(stop, /19:00/);
+  assert.match(stop, /Safety stop/);
+  assert.match(stop, /15 ft/);
+  assert.match(stop, /3:00 left at the stop/);
+  assert.deepEqual(await board.locator('.gas-pair strong').allTextContents(), ['2120 psi', '1964 psi']);
+  await seek(20.5);
+  assert.match(await board.innerText(), /1:30 left at the stop/);
+  await at(7);
+  await p.snap('stop');
+  await p.click('#replay-play');
+  await p.waitForFunction(() => +document.getElementById('replay-time').value > 19.15);
+  await p.click('#replay-play');
+  const paused = await slider.inputValue();
+  await p.setViewportSize({ width: 740, height: 360 });
+  await p.selectOption('#replay-units', 'SI');
+  await p.selectOption('#replay-mix', '32');
+  await p.selectOption('#replay-season', '10');
+  assert.equal(await slider.inputValue(), paused);
+  assert.match(await board.innerText(), /16°C/);
+  await p.selectOption('#replay-mix', '21');
+  await p.selectOption('#replay-season', '6');
+  await p.selectOption('#replay-units', 'US');
+  await at(7);
+  assert.equal(await board.innerText(), stop);
+  await at(8);
+  assert.match(await board.innerText(), /22:00/);
+  assert.match(await board.innerText(), /PO₂ 0.269 ATA/);
+  assert.ok(await p.isHidden('.replay-stop'));
+  await slider.press('Home');
+  assert.equal(await slider.inputValue(), '0');
+  await slider.press('ArrowRight');
+  assert.ok(+(await slider.inputValue()) > 0);
+  await at(8);
+  assert.match(await board.innerText(), /15 ft/);
+  await p.setViewportSize({ width: 320, height: 568 });
+  await p.evaluate(() => (document.documentElement.style.fontSize = '20px'));
+  await p.selectOption('#replay-units', 'SI');
+  await at(9);
+  assert.deepEqual(await board.locator('.gas-pair strong').allTextContents(), ['138.7 bar', '126.5 bar']);
+  await board.scrollIntoViewIfNeeded();
+  await p.snap('narrow');
+  assert.ok(await p.locator('#modal').evaluate((n) => n.scrollWidth <= n.clientWidth + 1));
+  await p.selectOption('#replay-route', '60');
+  await p.selectOption('#replay-station', '1.01325');
+  await p.selectOption('#replay-mix', '32');
+  await at(5);
+  assert.deepEqual(await board.locator('.gas-pair strong').allTextContents(), ['99.9 bar', '79.9 bar']);
+  await p.click('#replay-play');
+  await p.keyboard.press('Escape');
+  await menu(p, '#dive-replay');
+  assert.equal(await slider.inputValue(), '0');
+  await p.click('#close');
+  assert.equal(await snapshot(), before);
+});
+
+test('JB-072 late invitation retires the active replay and its clock', async (t) => {
+  const p = await open(t, { phone: true, missing: 'vendor/three.min.js' });
+  await dismiss(p);
+  await menu(p, '#dive-replay');
+  await p.click('#replay-play');
+  await p.waitForFunction(() => +document.getElementById('replay-time').value > 0);
+  await p.evaluate((h) => {
+    window.oldTime = document.querySelector('#replay-time');
+    location.hash = h;
+  }, hash);
+  await p.waitForFunction(() => !window.oldTime.isConnected);
+  const retired = await p.evaluate(() => window.oldTime.value);
+  await p.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))),
+  );
+  assert.equal(await p.evaluate(() => window.oldTime.value), retired);
+  assert.equal(await p.locator('.replay').count(), 0);
+  assert.match(await p.innerText('#edition-text'), /Bay A/);
+});
+for (const missing of ['src/profile.js', 'src/replay.js'])
+  test('JB-072 missing ' + missing + ' preserves the original comparison', async (t) => {
+    const p = await open(t, { phone: true, missing });
+    await dismiss(p);
+    assert.ok(await p.locator('#dive-replay').evaluate((n) => n.hidden));
+    await menu(p, '#gas-examples');
+    assert.match(await p.innerText('.gas-results'), /32.31 ft³/);
+  });
+
+test('JB-071 replay crosses the entire hold despite sparse frames and stays at the surface', async (t) => {
+  const p = await open(t, { phone: true, missing: 'vendor/three.min.js' });
+  await dismiss(p);
+  await menu(p, '#dive-replay');
+  // Advance the replay through discrete frames without advancing the dive in real time.
+  await p.evaluate(() => {
+    const callbacks = new Map();
+    let id = 0;
+    window.requestAnimationFrame = (cb) => {
+      callbacks.set(++id, cb);
+      return id;
+    };
+    window.cancelAnimationFrame = (key) => callbacks.delete(key);
+    const start = performance.now();
+    performance.now = () => start;
+    window.advanceReplay = (elapsed) => {
+      const batch = Array.from(callbacks.values());
+      callbacks.clear();
+      batch.forEach((cb) => cb(start + elapsed));
+    };
+    document.querySelector('#replay-play').click();
+  });
+  const sample = async (ms) =>
+    p.evaluate((ms) => {
+      window.advanceReplay(ms);
+      return document.querySelector('.replay-board').innerText;
+    }, ms);
+  assert.match(await sample(38000), /3:00 left at the stop/);
+  const midway = await sample(41000);
+  assert.match(midway, /1:30 left at the stop/);
+  const last = await sample(43992);
+  assert.match(last, /21:59/);
+  assert.match(last, /0:01 left/);
+  assert.match(await sample(44000), /Final ascent/);
+  const end = await sample(50000);
+  assert.match(end, /Surface/);
+  assert.match(end, /2012 psi/);
+  assert.equal(await sample(150000), end);
+  assert.match(await p.textContent('#replay-play'), /Play again/);
+});
+
+test('JB-072 an interrupted replay pauses and does not advance in the background', async (t) => {
+  const p = await open(t, { phone: true, missing: 'vendor/three.min.js' });
+  await dismiss(p);
+  await menu(p, '#dive-replay');
+  await p.click('#replay-play');
+  await p.waitForFunction(() => +document.querySelector('#replay-time').value > 0);
+  const paused = await p.evaluate(() => {
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+    delete document.hidden;
+    document.dispatchEvent(new Event('visibilitychange'));
+    return document.querySelector('#replay-time').value;
+  });
+  await p.evaluate(
+    () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))),
+  );
+  assert.equal(await p.inputValue('#replay-time'), paused);
+  assert.match(await p.innerText('#replay-play'), /Play ·/);
+});

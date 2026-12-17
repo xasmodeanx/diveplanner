@@ -1,5 +1,7 @@
 # Browser regression plans
 
+Use the [Beta 9.0 two-version trial](beta9/QA_PLAN.md) for elapsed profiles, interruption and coexistence with 8.2.
+
 See the [Beta 8.2 review](beta82/QA_PLAN.md) for the combined planner, briefing, stop and cylinder trial.
 
 Use the [Beta 7 seasonal and companion replay](beta7/QA_PLAN.md) for the water, current artwork and night scenes.

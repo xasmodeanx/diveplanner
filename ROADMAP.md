@@ -1,5 +1,9 @@
 # Juniper Breaks roadmap
 
+## Beta 9.0 · Timed profile engine
+
+[Try the replay](tests/qa-browser/beta9/QA_PLAN.md) independently of the ongoing 8.2 review. The new engine covers linear depth legs, reference-aware rates and cylinders. Multi-dive nitrogen loading stays in research. Next, reconcile the two human reviews and define what proposed duration includes before connecting profiles to drafts. Verify cylinder specifications, gas sharing, local pressure, repetitive exposures and qualified operational limits. Extend the seasonal evidence only where supported. Further thermoclines, second-site acceptance, real logs and custom operational schedules remain open.
+
 ## Beta 8.2 · Review together
 
 [Run the block review](tests/qa-browser/beta82/QA_PLAN.md) for guest flow, private prep, presenter, ascent and fixed comparisons. Next, settle the meaning of proposed duration with guides before using it in a calculation. Preserve historic links. Check a second site and realistic cylinder specifications, breathing-rate reference conditions, local station pressure, altitude transitions, gas sharing and repetitive exposures. Obtain qualified independent review before recommending a reserve, schedule or time limit. The worked examples do not complete that work.

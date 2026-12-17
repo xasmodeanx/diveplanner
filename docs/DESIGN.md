@@ -1,5 +1,22 @@
 # Juniper Breaks · Outing experience
 
+## Beta 9.0 · A guide walks through an example dive
+
+Two humans are evaluating the existing site. Meanwhile a guide needs to see how pressure, breathing gas, time and the illustrated water change together. A given depth can occur more than once. The time spent getting there matters.
+
+| ID | Outcome | Observable check |
+| --- | --- | --- |
+| JB-071 | Inspect both divers at any instant of the same example. | Seek in either direction. Compare repeated depths, the full stop, mix, units and the existing five-leg results. |
+| JB-072 | Interrupt an example without changing personal work. | Hide, reopen, change views and receive a different invitation mid-play. Check no continuing clock, lost edit or changed sharing choice. |
+| JB-073 | Continue the original trial in parallel. | Original bytes, old links and new links resolve to their intended editions on the test host. Verify clean and returning users separately. |
+| JB-074 | Account for nitrogen history across successive example dives. | Compare all 16 compartment tensions before and after the surface interval with an independent numerical solution. Exclude this research from both hosted editions. |
+
+A presentation-only animation would accumulate errors on seeks. A second independent calculator would duplicate the comparison. The shared gas module integrates a linear leg using its mean absolute pressure. The profile engine precomputes completed legs and evaluates only the partial leg at the cursor. The dialog owns time, controls and cancellation. Time derives from frame timestamps at 30×, so a slow frame cannot skip gas consumption. The water illustration supplies temperature and any supported bands independently of 3D. Changing season does not change ideal gas behavior.
+
+DiveProfile.compile accepts 3–512 increasing time and depth pairs, 0–240 elapsed minutes from zero, minimum spacing 0.000001 min, feet or metres to 40 m, starting and ending at the surface. Fresh water, one 21–40% oxygen mix and one absolute station pressure of 0.65–1.1 bar apply throughout. These are software input ranges. They establish no exposure clearance. One to twelve example divers carry starting gauge pressure in bar and either cylinder water litres or rated cubic feet at rated gauge psi. The latter uses a linear free-gas approximation at one atmosphere. Accept ambient litres or cubic feet per minute, or pressure SAC in bar/min with source cylinder and reference pressure. The derived breathing volume must be 1–150 L/min. Unsupported inputs throw. No inference from tank names.
+
+The returned at(min) reports metres, ambient and dry oxygen pressure, equivalent litres used, pressure remaining relative to the original surface and any shortage in equivalent litres. No underwater gauge correction, heat transfer, reserve judgment or real-gas compressibility model. The public dialog accepts only closed examples. It never reads an invitation, draft duration or personal equipment. Outing remains authoritative for wire compatibility. JB-022 and JB-B6-5 still apply.
+
 ## Beta 8.2 · Understand the gauges
 
 A guide wants to show why two divers breathing at the same rate can return with different gauge readings. A guest still needs a single link and a clear description of the outing.

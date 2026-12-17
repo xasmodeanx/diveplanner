@@ -1,5 +1,9 @@
 # Working branch handoff
 
+**Beta 9.0 · Parallel preview.** [Replay](tests/qa-browser/beta9/QA_PLAN.md) · [Scope](docs/DESIGN.md) · [Recovery](docs/RELEASE.md). The original preview root stays on 8.2 for human feedback. Share beta9/ only for the new trial. Exercise Pro replay with the wall and both comparison profiles. Preserve guest and proposal boundaries. The nitrogen work stays in source. Await the two testers before reconciling the experience. Field review and operational qualification remain open.
+
+## Prior review
+
 **Beta 8.2 · Separate test site.** [Phone review](tests/qa-browser/beta82/QA_PLAN.md) · [Scope](docs/DESIGN.md) · [Verification](docs/VERIFICATION.md) · [Recovery](docs/RELEASE.md). Try the Pro examples alongside a separate private draft. Check a guest link, private briefing, group handoff, Adventure and Follow. Resolve proposed duration and field assumptions before personal calculations. Human and operational reviews remain open. Keep production separate.
 
 ## Earlier checkpoint
