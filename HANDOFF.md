@@ -1,5 +1,9 @@
 # Working branch handoff
 
+**Beta 9.5 · [Tissue snapshots](tests/qa-browser/beta95/QA_PLAN.md).** Build the synthetic comparison with the existing [staging procedure](docs/RELEASE.md). Preserve 8.2 and keep the local decoder separate from the public page. The five-minute experiment varies historical T1 loading only. Verify device clocks and pressure units independently before attributing any difference to firmware. No change to operational approval.
+
+## Previous comparison
+
 **Beta 9.4 · Compare readings.** [Guide trial](tests/qa-browser/beta94/QA_PLAN.md) · [Design](docs/DESIGN.md) · [Verification](docs/VERIFICATION.md) · [Recovery](docs/RELEASE.md). Stage with Python and Node. The comparison in beta9/ is synthetic and separate from planning. The root trial remains on 8.2. Keep recorded comparisons and generated local pages out of public history. Next resolve device timing and initialization against independent reference evidence. Operational approval remains open.
 
 ## Previous local research

@@ -251,9 +251,117 @@
         text-align: center;
       }
     }
+
+    #open-shots {
+      width: 100%;
+      margin: 0.25rem 0 0.5rem;
+      color: var(--a);
+    }
+    #audit {
+      margin-bottom: 1rem;
+    }
+    #audit h2 {
+      font:
+        700 1.55rem Georgia,
+        serif;
+      margin: 0.35rem 0;
+    }
+    #audit .tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+      gap: 0.6rem;
+      margin: 0.75rem 0;
+    }
+    #audit .tiles div {
+      background: #103349;
+      padding: 0.75rem;
+      border-radius: 0.75rem;
+    }
+    #audit .tiles b,
+    #audit .tiles strong {
+      display: block;
+      font-size: 1.24rem;
+    }
+    #audit table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 0.92rem;
+      text-align: right;
+    }
+    #audit th,
+    #audit td {
+      padding: 0.36rem 0.16rem;
+      border-bottom: 1px solid #254355;
+    }
+    #audit th:first-child {
+      text-align: left;
+    }
+    #audit caption {
+      text-align: left;
+      color: var(--muted);
+      padding: 0.4rem 0;
+    }
+    #audit tr.peak {
+      background: #214256;
+      color: var(--b);
+    }
+    #audit summary {
+      padding: 0.4rem 0;
+    }
+    #audit .sheet {
+      overflow: auto;
+    }
+    #audit details {
+      padding: 0.35rem 0.65rem;
+    }
+    #audit .flex > * {
+      min-width: 0;
+    }
+    #audit .flex label {
+      flex: 1 1 10rem;
+    }
+    #audit [hidden] {
+      display: none;
+    }
+
+    @media (max-width: 42rem) {
+      #audit table,
+      #audit caption,
+      #audit tbody,
+      #audit tr,
+      #audit th {
+        display: block;
+      }
+      #audit thead {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      #audit tr {
+        padding: 0.45rem 0.15rem;
+        border-bottom: 1px solid #315263;
+      }
+      #audit tbody th,
+      #audit td {
+        border: none;
+        padding: 0.12rem 0;
+      }
+      #audit td {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.1rem;
+      }
+      #audit td:before {
+        content: attr(data-label);
+        color: var(--muted);
+      }
+    }
   </style>
   <main>
-    <header><span>JUNIPER BREAKS &nbsp; / &nbsp; PRO</span><span class="gold">Beta 9.4</span></header>
+    <header><span>JUNIPER BREAKS &nbsp; / &nbsp; PRO</span><span class="gold">Beta 9.5</span></header>
     <h1>Where do the readings split?</h1>
     <p id="intro"></p>
     <div class="controls">
@@ -281,6 +389,7 @@
           <div id="delta"></div>
           <p id="detail"></p>
         </div>
+        <button id="open-shots" hidden>Tissue snapshots ↓</button>
         <svg viewBox="0 0 340 115" aria-hidden="true">
           <path id="water" fill="#176876" opacity=".47" />
           <path id="curve" stroke="#65eadf" stroke-width="2.5" fill="none" />
@@ -322,6 +431,58 @@
         </div>
       </section>
     </div>
+
+    <section id="audit" aria-labelledby="shot-title" hidden>
+      <header><span id="origin"></span><span class="gold">Research only</span></header>
+      <h2 id="shot-title" tabindex="-1">Inside the tissues</h2>
+      <p id="experiment"></p>
+      <div class="flex">
+        <label>Snapshot time<select id="shot"></select></label><button id="return">Back to trace ↑</button>
+      </div>
+      <p id="moment" role="status" aria-atomic="true"></p>
+      <div id="sample">
+        <div class="tiles">
+          <div><small>T1 · Snapshot</small><strong id="saved"></strong></div>
+          <div><small>T1 · Replay (4 min)</small><b id="four"></b></div>
+          <div><small>T1 · Trial (5 min)</small><b id="five"></b></div>
+        </div>
+        <p id="peak"></p>
+        <details id="all-tissues">
+          <summary>Compare all 16 compartments</summary>
+          <div class="sheet" tabindex="0" role="region" aria-label="Nitrogen pressures">
+            <table>
+              <caption>
+                Nitrogen in bar · Δ is replay minus snapshot
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Snapshot</th>
+                  <th scope="col">Replay</th>
+                  <th scope="col">Δ</th>
+                </tr>
+              </thead>
+              <tbody id="values"></tbody>
+            </table>
+          </div>
+        </details>
+        <div class="rule">
+          <b>Does the no-stop time change?</b>
+          <p id="conditions"></p>
+          <div class="tiles">
+            <div><small>Air equilibrium start</small><b id="air-hold"></b></div>
+            <div><small>First snapshot start</small><b id="initial-hold"></b></div>
+            <div><small>Use this snapshot</small><strong id="local-hold"></strong></div>
+          </div>
+          <p id="local-reference"></p>
+          <p>
+            Each NDL estimate counts additional whole minutes at this depth before a direct ascent. We use the
+            same ascent test with three sets of nitrogen pressures. A 99+ result means the search stopped at
+            99 minutes.
+          </p>
+        </div>
+      </div>
+    </section>
     <details>
       <summary>How to read this comparison</summary>
       <p id="source"></p>
@@ -379,7 +540,7 @@
       put(
         'intro',
         recorded
-          ? 'Pueblo · Logged GF ' +
+          ? 'Logged GF ' +
               low +
               '/' +
               high +
@@ -392,7 +553,7 @@
       put(
         'source',
         (recorded
-          ? 'Log readings at two-second intervals. Time starts at the first sample. Initial loading is unknown.'
+          ? 'Log readings at two-second intervals. Time starts at the first sample. The main trace assumes air equilibrium.'
           : 'The reference uses a 10 m/min ascent. The same equations generate both traces. Matching them tests the comparison controls only.') +
           ' Reference pressure ' +
           stationBar +
@@ -405,7 +566,7 @@
       put(
         'limits',
         recorded
-          ? 'First 10 seconds of startup NDL omitted. GF99 is a raw field. Codes 0, 1 and 255 are withheld because their meaning here is uncertain. The remaining numbers are provisional. Tissue pressures are reconstructed.'
+          ? 'First 10 seconds of startup NDL omitted. GF99 is a raw field. Codes 0, 1 and 255 are withheld because their meaning here is uncertain. The remaining numbers are provisional. The snapshot panel also replays from the first stored state.'
           : 'Reference values appear every two seconds. Between them the model uses a straight line between depth samples. Both profiles start at the surface.',
       );
       put('end', clock(end));
@@ -432,8 +593,114 @@
         get('tissues').append(row);
         return row;
       });
+
+      const choices = get('shot');
+      const snapshots = runs[0].snapshots;
+      if (snapshots?.length) {
+        get('open-shots').hidden = false;
+        put('origin', recorded ? 'Private · Decoded log' : 'Synthetic · Loading experiment');
+        put(
+          'experiment',
+          recorded
+            ? 'These are stored model estimates. Times use an estimated offset from the first depth sample. The replay models nitrogen only.'
+            : 'We gave the first compartment (T1) a five-minute half-time in these synthetic snapshots. The replay uses four minutes. The original NDL reference stays fixed.',
+        );
+        choices.add(new Option('Choose a snapshot', ''));
+        snapshots.forEach(({ sec }, i) => choices.add(new Option(clock(sec) + (i ? '' : ' · Start'), sec)));
+        choices.onchange = () => {
+          if (choices.value === '') return showShot(+seek.value);
+          draw(+choices.value);
+        };
+        get('open-shots').onclick = () => {
+          get('audit').hidden = false;
+          const t = +seek.value;
+          draw((snapshots.find((s) => s.sec >= t) ?? snapshots.at(-1)).sec);
+          get('shot-title').focus({ preventScroll: true });
+          get('audit').scrollIntoView({ block: 'start' });
+        };
+        get('return').onclick = () => {
+          seek.focus({ preventScroll: true });
+          get('reading').scrollIntoView({ block: 'start' });
+        };
+      }
+      function showShot(t) {
+        if (!snapshots) return;
+        const destination = snapshots.find((x) => x.sec >= t) ?? snapshots.at(-1);
+        put('open-shots', 'Tissue snapshots · ' + clock(destination.sec) + ' ↓');
+        const s = run.snapshots.find((x) => x.sec === t);
+        choices.value = s ? String(t) : '';
+        get('sample').hidden = !s;
+        get('values').replaceChildren();
+        if (!s) {
+          for (const id of [
+            'saved',
+            'four',
+            'five',
+            'peak',
+            'air-hold',
+            'initial-hold',
+            'local-hold',
+            'conditions',
+            'local-reference',
+          ])
+            put(id, '');
+          put('moment', clock(t) + ' · No snapshot at this second. Choose a snapshot time.');
+          return;
+        }
+        const f = run.frames[t],
+          bar = (x) => x.toFixed(4) + ' bar';
+        put(
+          'moment',
+          clock(t) +
+            ' from the first depth sample · ' +
+            m(f.depth) +
+            (t % 2 ? ' (interpolated)' : '') +
+            (s.initial ? ' · Starting values only.' : ' · Replay starts at ' + clock(snapshots[0].sec) + '.'),
+        );
+        put('saved', bar(s.n2[0]));
+        put('four', bar(s.seeded[0]));
+        put('five', bar(s.slow));
+        const signed = (x) => (x >= 0.00005 ? '+' : '') + (Math.abs(x) < 0.00005 ? 0 : x).toFixed(4);
+        put(
+          'peak',
+          s.initial
+            ? 'This snapshot starts the replay. Agreement here is automatic.'
+            : Math.abs(s.delta[s.largest - 1]) < 0.00005
+              ? 'All compartments match at this precision.'
+              : 'Largest difference · T' +
+                s.largest +
+                ' at ' +
+                signed(s.delta[s.largest - 1]) +
+                ' bar (replay minus snapshot).',
+        );
+        s.n2.forEach((v, i) => {
+          const row = get('values').insertRow();
+          if (s.largest === i + 1 && Math.abs(s.delta[i]) >= 0.00005) row.className = 'peak';
+          const label = document.createElement('th');
+          label.scope = 'row';
+          label.textContent = 'T' + (i + 1);
+          row.append(label);
+          for (const text of [v.toFixed(4), s.seeded[i].toFixed(4), s.initial ? '—' : signed(s.delta[i])])
+            row.insertCell().textContent = text;
+        });
+        get('values')
+          .querySelectorAll('td')
+          .forEach((cell, i) => (cell.dataset.label = ['Snapshot', 'Replay', 'Δ'][i % 3]));
+        put('conditions', get('assumptions').textContent + ' · ' + oxygen + '% oxygen');
+        put('air-hold', fmt(f.ndl, 'ndl'));
+        put('initial-hold', fmt(s.seededHold, 'ndl'));
+        put('local-hold', fmt(s.snapshotHold, 'ndl'));
+        const n = t % 2 ? null : rows[t / 2][2];
+        put(
+          'local-reference',
+          n === null
+            ? 'No paired NDL reading at this second.'
+            : name + ' NDL · ' + (n === 99 ? '99 min cut-off' : n + ' min'),
+        );
+      }
       function draw(t) {
         seek.value = t;
+        showShot(t);
         const f = run.frames[t],
           raw = t % 2 ? null : rows[t / 2][metric === 'ndl' ? 2 : 3];
         const a = metric === 'ndl' && raw === 99 ? 'capped' : raw;
@@ -445,7 +712,9 @@
         put(
           'delta',
           gap === null
-            ? 'No paired value'
+            ? metric === 'ndl'
+              ? 'No paired NDL'
+              : 'No paired gradient'
             : gap === 0
               ? 'Same displayed value'
               : 'Model ' +

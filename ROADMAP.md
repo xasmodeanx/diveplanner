@@ -1,5 +1,9 @@
 # Juniper Breaks roadmap
 
+## Beta 9.5 · Tissue snapshots
+
+[Compare the stored state and two replays](tests/qa-browser/beta95/QA_PLAN.md). Next verify clock placement and compartment conventions against a controlled device trace with uncapped paired NDL. Retain the current projection until independently reviewed. Keep personal records out of the public package.
+
 ## Beta 9.4 · Compare readings
 
 [Inspect the first numerical gap](tests/qa-browser/beta94/QA_PLAN.md) while holding time constant across assumptions. Next verify device-specific display cadence, GF field encoding, prior tissue loading and pressure history on a controlled reference. Keep technical profiles, staged decompression and operational planning behind separate design and qualified verification.

@@ -1,5 +1,9 @@
 # Local release rehearsal
 
+## Beta 9.5 · Tissue snapshots
+
+Use the [9.5 trial](../tests/qa-browser/beta95/QA_PLAN.md) and the 9.4 build procedure below. Verify the generator and its snapshot helper, reproducible compare.html, and absence of the local PNF adapter, log inputs and private HTML from the package. Publish the static delta only under beta9/. Compare all root file hashes against 42fb922 and the nested package against the clean rebuild. Check Pro snapshots on a fresh page and after updating. For an authorized rollback, reconcile later changes and restore only beta9/ from 42fb922, then rerun both edition checks.
+
 ## Beta 9.4 · Separate beta9/ comparison
 
 Follow the [stage and test procedure](../tests/qa-browser/beta94/QA_PLAN.md). Use Node 24 and Python 3. Compare the generated compare.html against a second build from committed source. Publish only reviewed beta9/ files to diveplanner-beta. Never copy a generated personal comparison, private inputs or tools. Check every root byte against 6efef65 and verify the nested inventory, link, versioned assets and clean reload on Pages. For an authorized rollback, reconcile subsequent changes, restore only beta9/ from 6efef65 including removal of the new page, then repeat both checks. No production changes.

@@ -3,6 +3,7 @@
 'use strict';
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
+const { evaluate, synthetic } = require('./snapshots.cjs');
 const { segment, projection, gradients } = require('./pressure.cjs');
 
 function check(ok) {
@@ -84,7 +85,7 @@ function differences(rows, frames, metric) {
   }
   return { count, matches, first, largest, capSplit };
 }
-function compare(trace, variants) {
+function compare(trace, variants, snapshots) {
   check(
     trace &&
       Object.keys(trace).sort().join() === 'high,low,oxygen,rows,stationBar,unit' &&
@@ -110,7 +111,7 @@ function compare(trace, variants) {
     rows: rows.map((row) => row.slice()),
     runs: variants.map(([station, rate, limit = high]) => {
       const frames = replay({ ...trace, high: limit }, station, rate);
-      return {
+      const run = {
         station,
         rate,
         limit,
@@ -118,6 +119,8 @@ function compare(trace, variants) {
         ndl: differences(rows, frames, 'ndl'),
         gf: differences(rows, frames, 'gf'),
       };
+      if (snapshots !== undefined) run.snapshots = evaluate(run, oxygen, snapshots);
+      return run;
     }),
   };
 }
@@ -136,12 +139,16 @@ function demo() {
     row[2] = f.ndl === 'capped' ? 99 : typeof f.ndl === 'number' ? f.ndl : null;
     row[3] = Math.round(f.gf);
   }
-  return compare(trace, [
-    [1.01325, 10],
-    [0.85, 9],
-    [0.85, 10],
-    [0.85, 10, 75],
-  ]);
+  return compare(
+    trace,
+    [
+      [1.01325, 10],
+      [0.85, 9],
+      [0.85, 10],
+      [0.85, 10, 75],
+    ],
+    synthetic(reference, trace.oxygen),
+  );
 }
 // JB-086. Local reference rendering is separate from the fixed public CLI.
 function render(data, recorded = false) {

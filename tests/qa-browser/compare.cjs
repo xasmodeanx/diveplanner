@@ -55,7 +55,7 @@ async function test() {
       if (process.env.CAPTURES)
         await page.screenshot({ path: join(process.env.CAPTURES, name + '.png'), fullPage: true });
     };
-    assert.deepEqual(requests, [[base + 'compare.html?v=9.4', undefined]]);
+    assert.deepEqual(requests, [[base + 'compare.html?v=9.5', undefined]]);
     assert.equal(
       await page.evaluate(() => window.opener === null && document.referrer === '' && location.hash === ''),
       true,
@@ -66,6 +66,70 @@ async function test() {
     assert.equal(await text('right'), '63 min');
     assert.match(await text('context'), /1:28/);
     await shot('mobile');
+    // JB-089. The tissue and NDL pairs have independent availability.
+    await page.tap('#open-shots');
+    assert.equal(await text('clock'), '4:01');
+    assert.match(await text('moment'), /interpolated/);
+    assert.equal(await text('saved'), '1.1483 bar');
+    assert.equal(await text('four'), '1.2482 bar');
+    assert.equal(await text('five'), await text('saved'));
+    assert.match(await text('local-reference'), /No paired NDL/);
+    assert.equal(await text('initial-hold'), '29 min');
+    await page.locator('#all-tissues summary').press('Enter');
+    assert.equal(await page.locator('#values tr').count(), 16);
+    for (const [i, v] of d.runs[1].snapshots[1].n2.entries()) {
+      assert.equal(await page.locator('#values tr').nth(i).locator('td').first().textContent(), v.toFixed(4));
+    }
+    await page.selectOption('#variant', '0');
+    assert.equal(await text('saved'), '1.1483 bar');
+    assert.notEqual(await text('four'), '1.2482 bar');
+    await page.selectOption('#variant', '1');
+    await page.selectOption('#shot', '0');
+    assert.match(await text('peak'), /automatic/);
+    await page.selectOption('#shot', '480');
+    assert.equal(await text('clock'), '8:00');
+    assert.match(await text('local-reference'), /Reference NDL/);
+    await page.click('#return');
+    await page.keyboard.press('ArrowLeft');
+    assert.equal(await text('clock'), '7:59');
+    assert.equal(await page.isVisible('#sample'), false);
+    assert.equal(await page.textContent('#saved'), '');
+    assert.equal(await page.locator('#values tr').count(), 0);
+    await page.tap('#open-shots');
+    assert.equal(await text('clock'), '8:00');
+    await page.selectOption('#shot', '241');
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.evaluate(() => (document.documentElement.style.fontSize = '150%'));
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    const sheet = page.locator('#audit .sheet');
+    await sheet.focus();
+    await page.keyboard.press('End');
+    const last = page.locator('#values tr').last();
+    assert.equal(await last.locator('th').textContent(), 'T16');
+    assert.equal(await last.locator('td').last().textContent(), '0.0000');
+    assert.ok(await sheet.evaluate((e) => e.scrollWidth <= e.clientWidth));
+    await last.tap();
+    assert.ok(
+      await last.evaluate((e) =>
+        Array.from(e.children).every(
+          (c) => c.getBoundingClientRect().right <= innerWidth && c.getBoundingClientRect().left >= 0,
+        ),
+      ),
+    );
+    await shot('tissue-large');
+    await page.click('#return');
+    await page.keyboard.press('ArrowRight');
+    await page.selectOption('#variant', '2');
+    assert.equal(await text('clock'), '4:02');
+    assert.equal(await page.isVisible('#sample'), false);
+    assert.match(await text('open-shots'), /8:00/);
+    await page.locator('#seek').press('ArrowLeft');
+    assert.equal(await text('saved'), '1.1483 bar');
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.evaluate(() => (document.documentElement.style.fontSize = ''));
+    await page.reload();
+    assert.equal(await page.isVisible('#audit'), false);
+    assert.equal(await text('clock'), '1:30');
     await page.tap('#back');
     assert.equal(await text('left'), '—');
     assert.match(await text('detail'), /interpolated/);
@@ -131,7 +195,7 @@ async function test() {
     const fail = await popup();
     assert.equal(await fail.innerText('body'), 'missing');
     await fail.close();
-    assert.equal(await main.textContent('#edition-label'), 'Beta 9.4');
+    assert.equal(await main.textContent('#edition-label'), 'Beta 9.5');
     assert.deepEqual(errors, []);
     console.log(
       'PASS Pro link, isolation, touch/keyboard, GF, pressure, units, caps, missing page, reflow, reload.',

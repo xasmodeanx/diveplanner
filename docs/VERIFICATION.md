@@ -1,5 +1,15 @@
 # Evidence and release boundaries
 
+## Beta 9.5 · Tissue evidence
+
+[Unit cases](../tests/beta95.test.cjs) · [Browser path](../tests/qa-browser/compare.cjs) · [Trial](../tests/qa-browser/beta95/QA_PLAN.md).
+
+- JB-087 checks synthetic binary order, mixed endianness, explicit offset, residual helium and rejection of malformed records. Real clock mapping is a separate field question.
+- JB-088 independently computes all 16 constant-depth tensions. Raising only the stored fourth compartment by 0.100 bar changes a synthetic 28-minute projection to 26 while the replay remains unchanged. Check odd seconds, missing data, initial-state labeling, and stable reference values across pressure and GF changes.
+- JB-089 exercises navigation, keyboard and touch, stale values, reflow, synthetic-only staging, and unaffected 9.4 controls. Keep device observations separate from constructed agreements and never treat display precision as validation.
+
+Preserve explicit origin, timing, provenance, projection isolation and absence of private data. The chosen sample times and T1 contrast are fixture-specific. Physical-device, spoken accessibility and operational qualification remain open.
+
 ## Beta 9.4 · Compare readings
 
 [Tests](../tests/beta94.test.cjs) · [Pro browser path](../tests/qa-browser/compare.cjs) · [Acceptance](../tests/qa-browser/beta94/QA_PLAN.md).

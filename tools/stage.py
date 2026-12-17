@@ -25,7 +25,7 @@ FILES = (
 def inputs():
     paths = {f"site/{name}": ROOT / name for name in FILES}
     paths["hold/index.html"] = ROOT / "tools" / "hold.html"
-    generator = [ROOT / name for name in ("compare.html", "tools/compare.cjs", "tools/pressure.cjs")]
+    generator = [ROOT / name for name in ("compare.html", "tools/compare.cjs", "tools/pressure.cjs", "tools/snapshots.cjs")]
     for path in [*paths.values(), *generator]:
         if path.resolve() != path or not path.is_file():
             raise ValueError(f"Expected a regular source file at {path}")

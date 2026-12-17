@@ -1,5 +1,19 @@
 # Juniper Breaks · Outing experience
 
+## Beta 9.5 · Compare tissue loading at a known instant
+
+A guide wants to distinguish an initial loading assumption, a change in modeled loading during the dive and differences in a whole-minute projection.
+
+- **JB-087** · A local investigation shall retain compartment order, pressures and elapsed times independently of sample count, rejecting unsupported or ambiguous input.
+- **JB-088** · At an aligned snapshot, the investigator shall be able to compare 16 nitrogen tensions and direct ascent results from equilibrium replay, replay from the first stored state and substitution of the current state without changing later replay.
+- **JB-089** · The guide shall see which timestamp and source each comparison uses, including missing observations. Only a synthetic experiment shall ship on the beta site.
+
+[PNF adapter](../tools/pnf.cjs) is local only. Its input is an integrity-checked uncompressed Buffer of 32-byte records. It reads ordered six-record tissue groups, little-endian floats and a separate big-endian clock relative to the opening record. The [independent PNF description §7.1](https://github.com/snehankekre/pnf/blob/main/SPEC.md#71-tissue-loading-snapshots-0x700x75) is an interoperability hypothesis. A caller must check device and firmware, completeness, gas, density and sample spacing. Unknown words are ignored. The output includes N₂ and He vectors in bar, count of preceding samples and device-relative elapsed seconds. No absolute timestamp or identity is returned. An explicit signed clock offset maps seconds onto the first depth sample. Verify its uncertainty separately. Only verified air or nitrox traces are eligible for alignment. He words up to 0.00101 bar are treated as residual baseline. Larger values block nitrogen-only alignment.
+
+[Snapshot comparison](../tools/snapshots.cjs) optionally augments [each existing run](../tools/compare.cjs) with a strictly increasing series, origin first-sample, unit bar and samples of {sec, n2}. Each vector contains 16 finite positive tensions in T1–T16 order. Initialize once at the first snapshot, then integrate every elapsed second without resetting on later observations. Compare only exact whole-second instants. Show the signed replay minus snapshot difference, and separately the index of its largest magnitude. No difference is reported for initialization. The three direct ascent calculations use the same ambient pressure, mixture, GF high and rate at the instant being tested.
+
+The [synthetic display](../compare.html) keeps the original two-second reference, with separate tissue snapshots. Only their first compartment is generated with a five-minute half-time using one-second midpoint exposure. The main replay and the projection of future holds and ascents still use four minutes for T1. The illustrative five-minute match is constructed. It cannot establish a device algorithm. A snapshot may exist at a time with no NDL observation. Neither device states nor model estimates measure a diver’s physiology.
+
 ## Beta 9.4 · When two readings diverge
 
 A guide investigating a surprising result wants to compare the same instant, isolate one assumption and understand whether two readings are actually available.
