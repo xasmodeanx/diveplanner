@@ -1,5 +1,13 @@
 # Evidence and release boundaries
 
+## Beta 9.10 · NDL differences
+
+[Calculation checks](../tests/beta910.test.cjs) · [Browser checks](../tests/qa-browser/beta910/QA_PLAN.md)
+
+- JB-101 reconcile all 481 scheduled samples in each run. The slower model has 108 higher, 188 equal, zero lower, 183 capped and two surface pairs. Check exclusions for each phase. Agreement and no coverage must look different.
+- JB-102 independently group each eligible instant and compare peak times, signs and counts. Verify the selected direct projection. The default T4 group has 102 higher and 158 equal pairs.
+- JB-103 test touch and keyboard jumps in both directions, stable focus, settings changes and recorded-mode isolation. Changing the units preserves both values. Repeat the earlier Pro checks and both hosted edition paths.
+
 ## Beta 9.9 · Ascent assumptions
 
 [Calculation checks](../tests/beta99.test.cjs) · [Phone checks](../tests/qa-browser/beta99/QA_PLAN.md)

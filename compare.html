@@ -414,6 +414,7 @@
     #matrix details {
       padding: 0.25rem 0.75rem;
     }
+    #gaps,
     #rise,
     #smooth,
     #timing {
@@ -422,6 +423,7 @@
       background: #061a29;
       border-color: #356075;
     }
+    #gaps summary,
     #rise summary,
     #smooth summary,
     #timing summary {
@@ -553,9 +555,63 @@
     #rise-effect {
       font-weight: 650;
     }
+    #gaps {
+      margin-bottom: 0.7rem;
+    }
+    #gaps p {
+      font-size: 0.9rem;
+      margin: 0.6rem 0;
+    }
+    #gap-list article {
+      background: #103349;
+      border-radius: 0.65rem;
+      margin: 0.45rem 0;
+      padding: 0.6rem 0.7rem;
+    }
+    #gap-list h3 {
+      font-size: 1rem;
+      margin: 0;
+    }
+    #gap-list button {
+      text-wrap: balance;
+      background: #0b2535;
+      color: var(--a);
+      width: 100%;
+      font-size: 0.88rem;
+      margin-top: 0.5rem;
+    }
+    #gap-list small {
+      display: block;
+    }
+    #gap-list .strip {
+      display: flex;
+      overflow: hidden;
+      border-radius: 5px;
+      height: 0.5rem;
+      margin: 0.4rem 0;
+    }
+    .strip span:nth-child(1) {
+      background: #c2a0ff;
+    }
+    .strip span:nth-child(2) {
+      background: #55dfd1;
+    }
+    .strip span:nth-child(3) {
+      background: #ffce82;
+    }
+    #gap-list .numbers {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.3rem;
+      font-size: 0.86rem;
+    }
+    #reading {
+      scroll-margin-block: 0.75rem;
+    }
   </style>
   <main>
-    <header><span>JUNIPER BREAKS &nbsp; / &nbsp; PRO</span><span class="gold">Beta 9.9</span></header>
+    <header><span>JUNIPER BREAKS &nbsp; / &nbsp; PRO</span><span class="gold">Beta 9.10</span></header>
     <h1>Where do the readings split?</h1>
     <p id="intro"></p>
     <div class="controls">
@@ -575,7 +631,7 @@
           ><button id="gf" aria-pressed="false">Current GF</button>
         </div>
         <p id="assumptions"></p>
-        <div id="reading" role="status" aria-atomic="true">
+        <div id="reading" tabindex="-1" role="status" aria-atomic="true">
           <div class="pair">
             <div><small id="ref"></small><strong id="left"></strong></div>
             <div><small>Model</small><b id="right"></b></div>
@@ -583,6 +639,25 @@
           <div id="delta"></div>
           <p id="detail"></p>
         </div>
+        <details id="gaps" hidden>
+          <summary>Where does NDL differ most?</summary>
+          <label
+            >Group readings by<select id="group-by">
+              <option value="legs">Dive phase</option>
+              <option value="tissues">Model tissue</option>
+            </select></label
+          >
+          <p id="gap-note" hidden>
+            Each T number marks the compartment furthest over its limit at the first extra whole minute the
+            model rules out.
+          </p>
+          <p id="gap-total" role="status" aria-atomic="true"></p>
+          <div id="gap-list"></div>
+          <small
+            >Lower and higher compare the model with the synthetic reference. Counts skip the surface and
+            readings of 99+ min. Ties go to the earliest gap.</small
+          >
+        </details>
         <button id="open-matrix" hidden>Compare NDL predictions ↓</button>
         <button id="open-shots" hidden>Tissue snapshots ↓</button>
         <svg viewBox="0 0 340 115" aria-hidden="true">
@@ -1347,8 +1422,83 @@
           r.lastChild.textContent = f.n2[i].toFixed(3);
         });
       }
+      // JB-101–103. Summaries follow model changes, never the cursor.
+      const grouping = get('group-by');
+      function showGaps() {
+        const box = get('gaps'),
+          list = get('gap-list');
+        list.replaceChildren();
+        box.hidden = recorded || metric !== 'ndl' || !run.gaps;
+        if (box.hidden) return;
+        const byLeg = grouping.value === 'legs';
+        get('gap-note').hidden = byLeg;
+        const names = ['Descent', 'Level', 'Ascent', 'Stop to surface'];
+        const { count, matches } = run.ndl;
+        put(
+          'gap-total',
+          count -
+            matches +
+            ' of ' +
+            count +
+            ' pairs differ · ' +
+            run.gaps.capped +
+            ' capped · ' +
+            (rows.length - count - run.gaps.capped) +
+            ' at the surface',
+        );
+        for (const [i, g] of run.gaps[grouping.value].entries()) {
+          const card = document.createElement('article');
+          list.append(card);
+          const append = (tag, text = '') => {
+            const element = document.createElement(tag);
+            element.textContent = text;
+            card.append(element);
+            return element;
+          };
+          const title = byLeg ? names[i] + ' · ' + clock(g.key) : 'T' + g.key;
+          append('h3', title);
+          if (byLeg) append('small', g.skipped + ' skipped');
+          if (!g.higher && !g.same && !g.lower) {
+            append('small', 'No comparable readings');
+            continue;
+          }
+          const strip = append('div'),
+            numbers = append('div');
+          strip.className = 'strip';
+          strip.setAttribute('aria-hidden', 'true');
+          numbers.className = 'numbers';
+          for (const label of ['lower', 'same', 'higher']) {
+            const part = document.createElement('span'),
+              value = document.createElement('span');
+            part.style.flex = String(g[label]) + ' 0 0';
+            strip.append(part);
+            value.textContent = g[label] + ' ' + label;
+            numbers.append(value);
+          }
+          if (!g.peak) continue;
+          const { sec, delta } = g.peak;
+          const jump = append(
+            'button',
+            'Largest gap at ' +
+              clock(sec) +
+              ' · Model ' +
+              Math.abs(delta) +
+              ' min ' +
+              (delta > 0 ? 'higher' : 'lower'),
+          );
+          jump.setAttribute('aria-label', jump.textContent + ' in ' + title);
+          jump.onclick = () => {
+            draw(sec);
+            const reading = get('reading');
+            reading.focus({ preventScroll: true });
+            reading.scrollIntoView({ block: 'center' });
+          };
+        }
+      }
+      grouping.onchange = showGaps;
       function change(keepTime = false) {
         run = runs[+sel.value];
+        showGaps();
         put(
           'assumptions',
           'Model · ' + run.station + ' bar · ' + run.rate + ' m/min · GF ' + low + '/' + run.limit,

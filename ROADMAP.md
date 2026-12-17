@@ -1,5 +1,9 @@
 # Juniper Breaks roadmap
 
+## Beta 9.10 · Locate the differences
+
+[Inspect discrepancies by phase and compartment](tests/qa-browser/beta910/QA_PLAN.md) with exact reference pairs. Next isolate persistent differences at steady depth with controlled synchronized observations. Keep firmware attribution and operational use behind independent validation and qualified review.
+
 ## Beta 9.9 · Ascent assumptions
 
 [Compare travel and no-stop time](tests/qa-browser/beta99/QA_PLAN.md) at a shared instant. Next pursue a synchronized display, pressure and log sequence from a single instrument. Keep experimental comparisons separate from operational model selection until independent validation and qualified review.

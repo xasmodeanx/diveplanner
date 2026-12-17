@@ -1,5 +1,19 @@
 # Juniper Breaks · Outing experience
 
+## Beta 9.10 · Finding NDL differences
+
+A dive professional looking at a synthetic profile wants to know where the model gives more or fewer whole minutes than the reference. The guide needs to inspect the readings behind a summary on a phone. No outcome establishes the behavior of a particular computer.
+
+- **JB-101** · A guide shall be able to distinguish higher, equal, lower and excluded no-stop readings by dive phase.
+- **JB-102** · A guide shall be able to associate the same comparisons with the model compartment furthest over its limit at the first failing whole minute.
+- **JB-103** · A guide shall be able to inspect the earliest largest absolute difference in a selected group, with both readings at their original time.
+
+[Generator](../tools/compare.cjs) · [Pro view](../compare.html) · [Browser plan](../tests/qa-browser/beta910/QA_PLAN.md)
+
+The existing comparison passes numeric pairs to an optional visitor in chronological order. Only demo() builds gaps, keeping recorded traces and planner outputs unchanged. Each run groups the pairs twice. Leg keys are inclusive start seconds 0, 120, 600 and 720 on the fixed profile. The last period includes the 5 m stop, final ascent and surface. Tissue keys are one-based model compartment numbers from the matching direct ascent and four-minute T1 matrix row. They can differ from the current gradient leader. Reading pairs can cluster in a group because of exposure duration.
+
+Each group counts higher, same and lower. Peak is null for empty or equal groups. Otherwise it carries the first elapsed second with the largest absolute gap and the signed model minus reference minutes. Keep the original reference grid. Interpolated seconds are outside the population. Count a 99+ pair once even if both sides cap. The two unsupported endpoints in the fixed example are at the surface. Show the exclusion counts before comparing runs because their eligible sets can differ. Group membership follows the model, independent of cursor, units and other trials. Precomputing the summaries keeps the phone view and JSON on the same pairing rules.
+
 ## Beta 9.9 · Ascent assumptions
 
 A guide comparing no-stop estimates wants to know whether the trip to the surface explains a difference. They need to compare the same instant on a phone without carrying an outing or personal record into the experiment.

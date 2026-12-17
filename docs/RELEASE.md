@@ -1,5 +1,9 @@
 # Local release rehearsal
 
+## Beta 9.10 · Difference summaries
+
+Run the [grouping trial](../tests/qa-browser/beta910/QA_PLAN.md) and compare the stage to a clean source rebuild. Publish only the reviewed static delta under beta9/ on the separate preview site. Recheck the previous root 8.2 against df53f80, warm 9.9 reload, guest links and versioned assets. For an authorized rollback reconcile later changes and restore only beta9/ from df53f80 in a forward change. Repeat both edition checks.
+
 ## Beta 9.9 · Ascent comparison
 
 Run the [ascent trial](../tests/qa-browser/beta99/QA_PLAN.md) from the verified package and compare the clean rebuild. Publish only the static delta under beta9/ on the separate preview. Check root 8.2 against 8facef6, warm 9.8 reload, both links, the versioned comparison and excluded local paths. For an authorized rollback reconcile later work, restore only beta9/ from 8facef6 in a forward commit and recheck both paths.

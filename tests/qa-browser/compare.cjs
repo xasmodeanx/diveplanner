@@ -55,7 +55,7 @@ async function test() {
       if (process.env.CAPTURES)
         await page.screenshot({ path: join(process.env.CAPTURES, name + '.png'), fullPage: true });
     };
-    assert.deepEqual(requests, [[base + 'compare.html?v=9.9', undefined]]);
+    assert.deepEqual(requests, [[base + 'compare.html?v=9.10', undefined]]);
     assert.equal(
       await page.evaluate(() => window.opener === null && document.referrer === '' && location.hash === ''),
       true,
@@ -66,6 +66,64 @@ async function test() {
     assert.equal(await text('right'), '63 min');
     assert.match(await text('context'), /1:28/);
     await shot('mobile');
+    // JB-101–103. Pick an exact pair, then change the model without moving time.
+    const gaps = page.locator('#gaps'),
+      cards = page.locator('#gap-list article');
+    await gaps.locator('summary').tap();
+    assert.equal(await text('gap-total'), '108 of 296 pairs differ · 183 capped · 2 at the surface');
+    assert.match(await cards.first().innerText(), /38 skipped/);
+    assert.match(await cards.last().innerText(), /121 skipped/);
+    assert.match(await cards.last().innerText(), /No comparable readings/);
+    assert.equal(await cards.last().locator('button').count(), 0);
+    await cards.nth(1).locator('button').tap();
+    assert.equal(await text('clock'), '2:34');
+    assert.equal(await text('delta'), 'Model 1 min higher');
+    assert.ok(await page.locator('#reading').evaluate((el) => el === document.activeElement));
+    await page.selectOption('#variant', '3');
+    assert.equal(await text('clock'), '2:34');
+    await cards.nth(2).locator('button').press('Enter');
+    assert.equal(await text('clock'), '11:06');
+    assert.equal(await text('left'), '97 min');
+    assert.equal(await text('right'), '71 min');
+    assert.equal(await text('delta'), 'Model 26 min lower');
+    await page.selectOption('#variant', '0');
+    await cards.nth(2).locator('button').press('Enter');
+    assert.equal(await text('clock'), '10:58');
+    assert.equal(await text('delta'), 'Model 22 min higher');
+    await page.selectOption('#variant', '2');
+    assert.equal(await gaps.locator('button').count(), 0);
+    assert.match(await text('gap-total'), /^0 of 297/);
+    await page.selectOption('#variant', '1');
+    await page.selectOption('#group-by', 'tissues');
+    assert.equal(await cards.count(), 3);
+    assert.equal(await cards.first().locator('h3').innerText(), 'T4');
+    await page.selectOption('#units', 'm');
+    await page.click('#gf');
+    assert.equal(await gaps.isVisible(), false);
+    await page.click('#ndl');
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.evaluate(() => (document.documentElement.style.fontSize = '150%'));
+    await cards.first().locator('button').press('Enter');
+    assert.equal(await text('clock'), '1:44');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    assert.ok(
+      await page
+        .locator('#reading')
+        .evaluate(
+          (el) =>
+            el === document.activeElement &&
+            el.getBoundingClientRect().top >= 0 &&
+            el.getBoundingClientRect().bottom <= innerHeight,
+        ),
+    );
+    if (process.env.CAPTURES) await gaps.screenshot({ path: join(process.env.CAPTURES, 'gap-large.png') });
+    await page.evaluate(() => (document.documentElement.style.fontSize = ''));
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.selectOption('#units', 'ft');
+    await page.selectOption('#group-by', 'legs');
+    await cards.first().locator('button').press('Enter');
+    await gaps.locator('summary').press('Enter');
+    assert.equal(await text('clock'), '1:30');
     // JB-098–100. Same model in both units, separate travel and NDL.
     const rise = page.locator('#rise');
     const estimates = () => rise.locator('dd').allTextContents();
@@ -445,6 +503,7 @@ async function test() {
     assert.equal(await local.isVisible('#timing'), false);
     assert.equal(await local.isVisible('#smooth'), false);
     assert.equal(await local.isVisible('#rise'), false);
+    assert.equal(await local.isVisible('#gaps'), false);
     await local.close();
     await page.close();
     if (!(await link.isVisible())) {
@@ -455,7 +514,7 @@ async function test() {
     const fail = await popup();
     assert.equal(await fail.innerText('body'), 'missing');
     await fail.close();
-    assert.equal(await main.textContent('#edition-label'), 'Beta 9.9');
+    assert.equal(await main.textContent('#edition-label'), 'Beta 9.10');
     assert.deepEqual(errors, []);
     console.log(
       'PASS Pro link, isolation, touch/keyboard, GF, pressure, units, caps, missing page, reflow, reload.',

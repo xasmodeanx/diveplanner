@@ -56,7 +56,7 @@ function replay(trace, stationBar, rate) {
     };
   });
 }
-function differences(rows, frames, metric) {
+function differences(rows, frames, metric, visit) {
   const offset = metric === 'ndl' ? 2 : 3;
   let capSplit = null;
   let count = 0,
@@ -77,6 +77,7 @@ function differences(rows, frames, metric) {
       capSplit = sec;
     if (reference === null || typeof value !== 'number' || (metric === 'ndl' && reference === 99)) continue;
     const delta = (metric === 'gf' ? Math.round(value) : value) - reference;
+    visit?.(sec, delta);
     count++;
     if (delta === 0) matches++;
     else if (first === null) first = { sec, prior, delta };
@@ -124,6 +125,35 @@ function compare(trace, variants, snapshots) {
     }),
   };
 }
+// JB-101–103. Fixed demo legs start at the profile knots. Only paired
+// two-second readings count. Deltas are model minus reference in minutes.
+function gapGroups(rows, run) {
+  const group = (key) => ({ key, higher: 0, same: 0, lower: 0, peak: null });
+  const legs = [0, 120, 600, 720].map(group);
+  const tissues = new Map();
+  function add(bucket, sec, delta) {
+    bucket[delta > 0 ? 'higher' : delta < 0 ? 'lower' : 'same']++;
+    if (Math.abs(delta) > Math.abs(bucket.peak?.delta ?? 0)) bucket.peak = { sec, delta };
+  }
+  differences(rows, run.frames, 'ndl', (sec, delta) => {
+    const tissue = run.predictions.trace[sec].find((x) => x.rule === run.rate && x.t1 === 4).tissue;
+    check(Number.isInteger(tissue) && tissue >= 1 && tissue <= 16);
+    if (!tissues.has(tissue)) tissues.set(tissue, group(tissue));
+    add(
+      legs.findLast((x) => x.key <= sec),
+      sec,
+      delta,
+    );
+    add(tissues.get(tissue), sec, delta);
+  });
+  for (const [i, leg] of legs.entries()) {
+    const end = legs[i + 1]?.key ?? Infinity;
+    const scheduled = rows.filter(([t]) => t >= leg.key && t < end).length;
+    leg.skipped = scheduled - leg.lower - leg.same - leg.higher;
+  }
+  const capped = rows.filter(([sec, , n]) => n === 99 || run.frames[sec].ndl === 'capped').length;
+  return { capped, legs, tissues: [...tissues.values()].sort((a, b) => a.key - b.key) };
+}
 // JB-085. Synthetic reference sampled every two seconds. All controls vary
 // just one assumption relative to the reference or reproduce it exactly.
 function demo() {
@@ -153,6 +183,7 @@ function demo() {
   const { depthTrials } = require('./smoothing.cjs');
   for (const run of example.runs) {
     run.predictions = matrix(run, trace.oxygen);
+    run.gaps = gapGroups(rows, run);
     run.depthTrials = depthTrials(run, trace.oxygen);
     // JB-098. Keep the four-minute tissue history fixed. Only compute
     // the other speed. The matrix already tested no gas exchange.
