@@ -41,3 +41,18 @@ test('JB-107 donor inherits only post-event demand and a delay, preserving unmet
   for (const bad of [{ donor: 0 }, { factor: NaN }, { markerBar: -1 }, { delay: 31 }, { when: 10 }])
     assert.throws(() => B.review(s, divers, { ...event, ...bad }));
 });
+const I = require('../src/itinerary.js'),
+  site = require('../src/site.js');
+test('JB-108 a custom swim uses one clock, with a stationary stop and reversible position', () => {
+  const swim = I.compile(I.sample, 21, 0.85, divers, site, D);
+  assert.equal(swim.end, 30);
+  near(swim.at(10).metres, 13.716);
+  assert.equal(swim.at(25).x, swim.at(27).x);
+  assert.notEqual(swim.at(15).x, swim.at(25).x);
+  near(swim.at(30).metres, 0);
+  const changed = I.compile([30, ...I.sample.slice(1)], 21, 0.85, divers, site, D);
+  near(swim.at(10).x, changed.at(11).x);
+  assert.ok(swim.at(10).divers[0].usedL < changed.at(11).divers[0].usedL);
+  for (const value of [[], [0, ...I.sample.slice(1)], I.sample.with(9, 16e6), I.sample.with(7, NaN)])
+    assert.throws(() => I.describe(value));
+});

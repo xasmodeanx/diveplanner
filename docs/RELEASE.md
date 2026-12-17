@@ -1,5 +1,9 @@
 # Local release rehearsal
 
+## Beta 9.13 · Edit the swim
+
+Stage only the reviewed allowlist. Run the [trial](../tests/qa-browser/beta913/QA_PLAN.md) and check the fresh build against the tested manifest. Preserve 8.2 at the root. For a rollback of this series, review and restore only beta9/ from preview c8ea01f after checking for intervening changes and confirming approval.
+
 ## Beta 9.12 · Team gas scenarios
 
 Stage only the reviewed allowlist. Run the [trial](../tests/qa-browser/beta912/QA_PLAN.md) and check the fresh build against the tested manifest. Preserve 8.2 at the root. For a rollback of this series, review and restore only beta9/ from preview c8ea01f after checking for intervening changes and confirming approval.

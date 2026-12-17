@@ -1,5 +1,9 @@
 # Juniper Breaks roadmap
 
+## Beta 9.13 · Edit the swim
+
+JB-108 · A guide can change seven leg durations and the wall, truck and stop depths while following one elapsed swim on the map, trace and gauges. Next evaluate the edited profile under explicit research assumptions.
+
 ## Beta 9.12 · Team gas scenarios
 
 JB-107 · A guide can compare each cylinder against a chosen reserve during a delay, faster breathing or a shared supply. Next allow edits to the timed route. Retire exact device parity as a target. Keep the comparison for research and require qualified review of planning policy.

@@ -103,11 +103,18 @@ function showDiveReplay(host, el, system, team, draftMinutes) {
   // JB-080. The team may borrow just the draft duration. Example choices
   // are local to this dialog and never write back to the editor.
   const hasCove = typeof CoveProfile !== 'undefined' && !!examples && Array.isArray(Site.circuitExtrema);
+  const editable = hasCove && typeof Itinerary !== 'undefined' && typeof buildLegs === 'function';
   const fromDraft = team && hasCove && CoveProfile.fits(draftMinutes);
   const route = choose(
     'Profile',
     'route',
-    [...(hasCove ? [['cove', 'Cove']] : []), ['wall', 'Wall'], ['45', '45 ft'], ['60', '60 ft']],
+    [
+      ...(hasCove ? [['cove', 'Cove']] : []),
+      ...(editable ? [['custom', 'Edit swim']] : []),
+      ['wall', 'Wall'],
+      ['45', '45 ft'],
+      ['60', '60 ft'],
+    ],
     selectors,
   );
   const runtime = choose(
@@ -144,6 +151,8 @@ function showDiveReplay(host, el, system, team, draftMinutes) {
     [1.01325, '1.01325 · Sea level'],
   ]);
   surface.parentElement.style.gridColumn = '1 / -1';
+  const editor = editable ? buildLegs(box, el, () => units.value === 'SI', reset) : null;
+  if (editor) selectors.after(editor.form);
   const notes = el('details', '', box);
   el('summary', 'How this dive works', notes);
   const assumptions = el('div', '', notes, 'fine');
@@ -172,6 +181,10 @@ function showDiveReplay(host, el, system, team, draftMinutes) {
     pause();
     if (restart) now = 0;
     const cove = route.value === 'cove';
+    const custom = route.value === 'custom';
+    if (editor) editor.form.hidden = !custom;
+    if (custom && editor.incomplete()) units.value = editor.unit();
+    units.disabled = custom && editor.incomplete();
     const useDraft = runtime.value === 'draft';
     runtime.parentElement.hidden = !cove;
     timing.hidden = !cove;
@@ -183,11 +196,28 @@ function showDiveReplay(host, el, system, team, draftMinutes) {
     }
     timing.textContent = cove ? note : '';
     const divers = members.map((m) => m.diver);
-    profile = cove
-      ? CoveProfile.compile(useDraft ? draftMinutes : +runtime.value, +mix.value, +surface.value, divers)
-      : team
-        ? DiveProfile.onRoute(route.value, +mix.value, +surface.value, divers)
-        : DiveProfile.example(route.value, +mix.value, +surface.value);
+    let legs;
+    if (custom) {
+      try {
+        legs = editor.read();
+      } catch (e) {
+        editor.error(e.message);
+        profile = null;
+        summary.textContent = '';
+        for (const node of [board, jumps, notes, box.querySelector('#gas-scenario')])
+          if (node) node.hidden = true;
+        return;
+      }
+    }
+    for (const node of [board, jumps, notes, box.querySelector('#gas-scenario')])
+      if (node) node.hidden = false;
+    profile = custom
+      ? Itinerary.compile(legs, +mix.value, +surface.value, divers, Site, DiveProfile)
+      : cove
+        ? CoveProfile.compile(useDraft ? draftMinutes : +runtime.value, +mix.value, +surface.value, divers)
+        : team
+          ? DiveProfile.onRoute(route.value, +mix.value, +surface.value, divers)
+          : DiveProfile.example(route.value, +mix.value, +surface.value);
     map.set(profile.track);
     if (team)
       team.forEach((m, i) => {
@@ -217,25 +247,34 @@ function showDiveReplay(host, el, system, team, draftMinutes) {
       }));
     whatIf?.(profile, stages);
     select.replaceChildren();
-    stages.forEach((s, i) => select.add(new Option((cove ? time(s.min) + ' · ' : '') + s.name, i)));
+    stages.forEach((s, i) => select.add(new Option((cove || custom ? time(s.min) + ' · ' : '') + s.name, i)));
     seek.max = profile.end;
     line.setAttribute('d', 'M' + profile.points.map((p) => position(p.min, p.m).join(',')).join(' L'));
     for (const opt of Array.from(route.options).filter((o) => Number(o.value)))
       opt.textContent = length(Number(opt.value) * 0.3048);
     assumptions.replaceChildren();
-    const hold = length(15 * 0.3048);
+    const hold = length(custom ? legs[9] / 1e6 : 15 * 0.3048);
     for (const note of [
-      team
-        ? 'The example uses your team’s starting pressures and rates. It includes three minutes at ' +
+      custom
+        ? 'Your edited swim includes ' +
+          legs[5] / 10 +
+          ' min at ' +
           hold +
-          '. The profile and mix here are separate from the proposal.'
-        : 'Both divers start at ' +
-          psi(200) +
-          ' and breathe ' +
-          (si() ? '18 L/min' : '18 L/min (about 0.636 ft³/min)') +
-          ' at the surrounding pressure. They spend three minutes at ' +
-          hold +
-          '.',
+          '. ' +
+          (team
+            ? 'The gauges use your private cylinders.'
+            : 'Both example divers breathe 18 L/min at ambient pressure.')
+        : team
+          ? 'The example uses your team’s starting pressures and rates. It includes three minutes at ' +
+            hold +
+            '. The profile and mix here are separate from the proposal.'
+          : 'Both divers start at ' +
+            psi(200) +
+            ' and breathe ' +
+            (si() ? '18 L/min' : '18 L/min (about 0.636 ft³/min)') +
+            ' at the surrounding pressure. They spend three minutes at ' +
+            hold +
+            '.',
       team
         ? 'Pressure remaining is relative to the surface. Gas volumes are at one atmosphere. A shortfall shows demand after the cylinder runs out. The example sets no reserve.'
         : 'The numbers show pressure left relative to the surface. Cylinder sizes are internal volumes. Gas used is measured at one atmosphere.',
@@ -258,9 +297,10 @@ function showDiveReplay(host, el, system, team, draftMinutes) {
     draw(true);
   }
   function position(min, m) {
-    return [7 + (306 * min) / profile.end, 8 + (75 * m) / 18.288];
+    return [7 + (306 * min) / profile.end, 8 + (75 * m) / Math.max(18.288, profile.maxM || 0)];
   }
   function draw(announce = false) {
+    if (!profile) return;
     const data = profile.at(now);
     const index = stages.findLastIndex((s) => now >= s.min);
     if (profile.track) map.move(data);

@@ -1,5 +1,11 @@
 # Juniper Breaks · Outing experience
 
+## Beta 9.13 · Edit the swim
+
+**JB-108** A guide can change seven leg durations and the wall, truck and stop depths while following one elapsed swim on the map, trace and gauges.
+
+Itinerary describes tenths of minutes and integer micrometres. Linear depth legs and a horizontal track share timestamps. The illustrated route supplies horizontal points only. The guide can change depth without implying terrain clearance. Durations total at most 120 minutes and the three depths follow stop below surface, wall, truck in increasing depth order through 40 m. Preserve original fixed and draft-time choices.
+
 ## Beta 9.12 · Team gas scenarios
 
 **JB-107** A guide can compare each cylinder against a chosen reserve during a delay, faster breathing or a shared supply.

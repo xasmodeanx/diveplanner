@@ -1,5 +1,7 @@
 # Browser regression plans
 
+[9.13 · Edit the swim](beta913/QA_PLAN.md) · JB-108
+
 [9.12 · Team gas scenarios](beta912/QA_PLAN.md) · JB-107
 
 Use the [9.11 engine trial](beta911/QA_PLAN.md) for the nine fixed comparisons, boundary labels and replay isolation.

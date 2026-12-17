@@ -1,5 +1,9 @@
 # Evidence and release boundaries
 
+## Beta 9.13 · Edit the swim
+
+**JB-108** [Browser trial](../tests/qa-browser/beta913/QA_PLAN.md). Select Edit swim. Set the circuit to 7.5 minutes and truck to 50 ft. Expect 32.5 minutes and 15.24 m. Seek from the truck to the stop and back. A blank duration hides the old gauges. Restore it and verify the same map position.
+
 ## Beta 9.12 · Team gas scenarios
 
 **JB-107** [Browser trial](../tests/qa-browser/beta912/QA_PLAN.md). Enter a reserve, change rates and add a delay. Compare a donor with two independent cylinders. Check equality, depletion, missing rates and a late change of units. Clear the marker and verify stale results disappear.

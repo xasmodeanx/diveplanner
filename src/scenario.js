@@ -154,15 +154,20 @@ function gasScenario(box, el, members, si, time, psi, volume) {
   return (profile, points) => {
     const key = JSON.stringify(points);
     if (key !== stageKey) {
+      const event = stages?.[start.selectedIndex]?.name;
       stageKey = key;
       start.replaceChildren();
       points.slice(0, -1).forEach((s, i) => start.add(new Option(time(s.min) + ' · ' + s.name, i)));
-      start.value = String(
-        Math.max(
-          0,
-          points.findIndex((p) => p.name === 'Turn for home'),
-        ),
-      );
+      const index = points.slice(0, -1).findIndex((p) => p.name === event);
+      start.value =
+        index >= 0
+          ? String(index)
+          : String(
+              Math.max(
+                0,
+                points.findIndex((p) => p.name === 'Turn for home'),
+              ),
+            );
     }
     swim = profile;
     stages = points;

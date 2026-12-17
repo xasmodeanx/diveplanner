@@ -1383,7 +1383,7 @@ body:not(.interactive) aside {
   height: 86px;
   flex: none;
   margin-left: -0.55rem;
-  background: url('assets/bubbles.webp?v=9.12') no-repeat calc(200% / 3) 0 / 400% 100%;
+  background: url('assets/bubbles.webp?v=9.13') no-repeat calc(200% / 3) 0 / 400% 100%;
   image-rendering: pixelated;
 }
 .guide-tools {
@@ -4369,4 +4369,16 @@ body[data-mode='plan'] aside {
 .trial-alert {
   font-weight: 750;
   color: var(--ember);
+}
+.leg-input label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(4.5rem, 30%);
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.4rem 0;
+}
+.leg-input input {
+  min-width: 0;
+  text-align: right;
+  width: 100%;
 }

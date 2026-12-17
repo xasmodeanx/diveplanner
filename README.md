@@ -1,5 +1,7 @@
 # Juniper Breaks · Lake Pueblo
 
+**Beta 9.13 · Edit the swim.** Settings → Pro → Replay a dive. [Walkthrough](tests/qa-browser/beta913/QA_PLAN.md). A guide can change seven leg durations and the wall, truck and stop depths while following one elapsed swim on the map, trace and gauges.
+
 **Beta 9.12 · Team gas scenarios.** Settings → Pro → Replay a dive. [Walkthrough](tests/qa-browser/beta912/QA_PLAN.md). A guide can compare each cylinder against a chosen reserve during a delay, faster breathing or a shared supply.
 
 **Beta 9.11** · Open Settings → Pro → Compare readings → Compare two engines. Try Mountain lake, then Sea level. The nine synthetic examples are separate from the replay. [How to reproduce them](docs/VERIFICATION.md).
