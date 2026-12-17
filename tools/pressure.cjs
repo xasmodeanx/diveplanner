@@ -2,6 +2,7 @@
 // ZH-L16C nitrogen (4 min first tissue) table cross-check:
 // https://wrobell.dcmod.org/decotengu/_modules/decotengu/model.html#ZH_L16C_GF
 'use strict';
+const { pressure } = require('../src/gas.js');
 const halves = [4, 8, 12.5, 18.5, 27, 38.3, 54.3, 77, 109, 146, 187, 239, 305, 390, 498, 635];
 const a = [
   1.2599, 1, 0.8618, 0.7562, 0.62, 0.5043, 0.441, 0.4, 0.375, 0.35, 0.3295, 0.3065, 0.2835, 0.261, 0.248,
@@ -29,9 +30,7 @@ function pressures(options) {
     history !== 'air-equilibrium'
   )
     throw Error('Unsupported profile');
-  const ambientBar = within(stationBar, 0.65, 1.1) + (within(metres, 0, 40) * 1000 * 9.80665) / 100000;
-  const oxygenBar = ambientBar * within(oxygenFraction, 0.21, 0.4);
-  return { metres, ambientBar, oxygenBar, oxygenAta: oxygenBar / 1.01325 };
+  return pressure(within(metres, 0, 40), within(stationBar, 0.65, 1.1), within(oxygenFraction, 0.21, 0.4));
 }
 
 // Exact solution to dP/dt = k(Pinspired - P) for a linear segment.

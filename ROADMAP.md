@@ -1,5 +1,9 @@
 # Juniper Breaks roadmap
 
+## Beta 8.2 · Review together
+
+[Run the block review](tests/qa-browser/beta82/QA_PLAN.md) for guest flow, private prep, presenter, ascent and fixed comparisons. Next, settle the meaning of proposed duration with guides before using it in a calculation. Preserve historic links. Check a second site and realistic cylinder specifications, breathing-rate reference conditions, local station pressure, altitude transitions, gas sharing and repetitive exposures. Obtain qualified independent review before recommending a reserve, schedule or time limit. The worked examples do not complete that work.
+
 ## Beta 8.1 · Guide and guest trial
 
 The branch has resumable private guide cards, a map handoff and the shared illustrated stop. [Run the phone trial](tests/qa-browser/beta81/QA_PLAN.md) with a guide who gets interrupted and a guest who has never seen the cove. Check the story’s pacing, timer comprehension and readability outdoors. Revisit the card layout if the guide has to hunt for the next spoken thought. Calculation validation remains a separate workstream.

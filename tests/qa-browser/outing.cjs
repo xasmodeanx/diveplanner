@@ -129,7 +129,7 @@ async function menu(p, button) {
   }
   if (!(await p.isVisible(button))) {
     if (!(await p.locator('#settings').evaluate((e) => e.open))) await p.click('#settings > summary');
-    if (['#share', '#guide-desk'].includes(button) && !(await p.isVisible(button)))
+    if (['#share', '#guide-desk', '#gas-examples'].includes(button) && !(await p.isVisible(button)))
       await p.click('#pro summary');
   }
   await p.click(button);
@@ -2395,6 +2395,9 @@ test('V52 isolated Pages project path, holding page and return', async (t) => {
   assert.ok(Object.hasOwn(manifest, 'site/.nojekyll'));
   assert.ok(!Object.hasOwn(manifest, 'site/offline.html'));
   assert.ok(!Object.hasOwn(manifest, 'site/src/worksheet.js'));
+  for (const script of ['gas', 'comparison', 'planner', 'presenter'])
+    assert.ok(Object.hasOwn(manifest, 'site/src/' + script + '.js'));
+  assert.ok(!Object.keys(manifest).some((path) => path.includes('pressure.cjs')));
   await p.goto(prefix + hash);
   await p.waitForSelector('body.ready');
   assert.match(await p.innerText('#arrival'), /Bay A/);
@@ -2444,7 +2447,7 @@ test('V53 beta identity, retired feedback and cancellation stay separate', async
       missing: 'webgl',
       url: canceled ? oldLinks.canceled : '',
     });
-    assert.match(await p.innerText('#welcome'), /Beta 8[.]1/i);
+    assert.match(await p.innerText('#welcome'), /Beta 8[.]2/i);
     assert.doesNotMatch(await p.innerText('#welcome'), /fictional details|truck|feedback/i);
     await p.snap(canceled ? 'beta-canceled' : 'beta-arrival');
     if (canceled) assert.match(await p.innerText('#arrival'), /practice outing is canceled/);
@@ -2452,7 +2455,7 @@ test('V53 beta identity, retired feedback and cancellation stay separate', async
     await switchTo(p, 'brief');
     await p.fill('#before', 'PRIVATE');
     await menu(p, '#help');
-    assert.match(await p.innerText('#title'), /Beta 8[.]1/);
+    assert.match(await p.innerText('#title'), /Beta 8[.]2/);
     assert.equal(await p.locator('#feedback').count(), 0);
     await p.click('#close');
     assert.equal(await p.inputValue('#before'), 'PRIVATE');
@@ -4918,3 +4921,136 @@ test('JB-065 the full script survives a missing presenter and identifies the und
   assert.doesNotMatch(await p.innerText('#spoken'), /Decide whether to assign a sweep/);
   assert.match(await p.innerText('#spoken'), /Identify the last pair/);
 });
+
+test('JB-068 JB-069 fixed examples change together without changing a proposal', async (t) => {
+  const p = await open(t, { phone: true, missing: 'vendor/three.min.js' });
+  await dismiss(p);
+  const dirty = () =>
+    p.evaluate(() => !window.dispatchEvent(new Event('beforeunload', { cancelable: true })));
+  const snapshot = () =>
+    p.evaluate(() =>
+      JSON.stringify([
+        location.href,
+        localStorage,
+        sessionStorage,
+        document.querySelector('#draft-origin').textContent,
+        ...Array.from(document.querySelectorAll('#plan input,#composer input,#brief textarea'), (n) => [
+          n.value,
+          n.checked,
+        ]),
+      ]),
+    );
+  const original = await snapshot();
+  assert.equal(await dirty(), false);
+  await menu(p, '#gas-examples');
+  await p.snap('compare');
+  const box = p.locator('.gas-results');
+  const originalText = await box.innerText();
+  assert.match(originalText, /32.31 ft³/);
+  const legs = p.locator('.gas-example summary').first();
+  await legs.click();
+  assert.match(await p.innerText('.gas-example details'), /45 ft · Air · 0.85 bar at the surface/);
+  assert.match(await p.innerText('.gas-example details'), /32.31 ft³ in 25.44 min/);
+  assert.equal(await box.innerText(), originalText);
+  await legs.click();
+  for (const units of ['SI', 'US']) {
+    await p.selectOption('#example-units', units);
+    for (const [feet, station, litres, air, nitrox, large, small] of [
+      ['45', '0.85', 915.042086, '0.455', '0.693', 122.736134, 107.283361],
+      ['45', '1.01325', 988.815329, '0.489', '0.745', 116.506906, 99.808287],
+      ['60', '0.85', 1109.272885, '0.548', '0.835', 106.335771, 87.602925],
+      ['60', '1.01325', 1185.403308, '0.582', '0.886', 99.907508, 79.88901],
+    ]) {
+      await p.selectOption('#example-depth', feet);
+      await p.selectOption('#example-surface', station);
+      for (const [mix, ata] of [
+        ['21', air],
+        ['32', nitrox],
+      ]) {
+        await p.selectOption('#example-mix', mix);
+        const text = await box.innerText();
+        assert.ok(text.includes('PO₂ ' + ata + ' ATA'));
+        assert.ok(
+          text.includes(
+            units === 'US' ? (litres / 28.316846592).toFixed(2) + ' ft³' : litres.toFixed(1) + ' L',
+          ),
+        );
+        const finish = await box.locator('.gas-pair strong').allTextContents();
+        assert.deepEqual(
+          finish,
+          [large, small].map((v) =>
+            units === 'US' ? Math.round(v * 14.503773773) + ' psi' : v.toFixed(1) + ' bar',
+          ),
+        );
+      }
+    }
+  }
+  await p.selectOption('#example-units', 'SI');
+  await p.locator('.gas-example summary').first().click();
+  await p.locator('.gas-leg').last().scrollIntoViewIfNeeded();
+  await p.snap('breakdown');
+  assert.match(await p.innerText('.gas-example details'), /18.288 m · EAN32 · 1.01325 bar at the surface/);
+  assert.match(await p.innerText('.gas-example details'), /1185.4 L in 26.25 min/);
+  assert.match(await p.innerText('.gas-example'), /Stop at 4.572 m · 3 min/);
+  await p.setViewportSize({ width: 320, height: 568 });
+  await p.evaluate(() => (document.documentElement.style.fontSize = '21px'));
+  await p.evaluate(() => (document.querySelector('#modal').scrollTop = 0));
+  assert.ok(await p.locator('#modal').evaluate((n) => n.scrollWidth <= n.clientWidth + 1));
+  assert.ok(await p.locator('#example-depth').evaluate((n) => n.clientWidth >= 8.6 * 21));
+  await p.locator('#example-depth').scrollIntoViewIfNeeded();
+  await p.snap('narrow');
+  await p.locator('.gas-example details').last().locator('summary').click();
+  await p.locator('.gas-example details').last().locator('p').last().scrollIntoViewIfNeeded();
+  await p.snap('assumptions');
+  await p.click('#close');
+  assert.equal(await dirty(), false);
+  assert.equal(await snapshot(), original);
+  await switchTo(p, 'plan');
+  await p.fill('#depth', '48');
+  await p.click('#create-link');
+  await p.check('#include');
+  await p.click('#close');
+  const edited = await snapshot();
+  await menu(p, '#gas-examples');
+  assert.equal(await box.innerText(), originalText);
+  await p.selectOption('#example-units', 'SI');
+  await p.keyboard.press('Escape');
+  assert.equal(await snapshot(), edited);
+  assert.ok(await p.isChecked('#include'));
+});
+
+test('JB-070 phone recovers a blocked unit switch at the actual field', async (t) => {
+  const p = await open(t, { phone: true, missing: 'vendor/three.min.js' });
+  await dismiss(p);
+  await switchTo(p, 'plan');
+  await p.setViewportSize({ width: 320, height: 568 });
+  for (const [field, value, correct] of [
+    ['depth', '-1', '45'],
+    ['reserve', '4000', '500'],
+  ]) {
+    await p.fill('#' + field, value);
+    await p.locator('#units').focus();
+    await p.keyboard.press('End');
+    await p.waitForFunction((id) => document.activeElement.id === id, field);
+    assert.equal(await p.inputValue('#units'), 'US');
+    assert.equal(await p.getAttribute('#' + field, 'aria-invalid'), 'true');
+    assert.equal(await p.getAttribute('#' + field, 'aria-describedby'), field + '-error');
+    const rect = await p.locator('#' + field + '-error').boundingBox();
+    assert.ok(rect.y >= 0 && rect.y + rect.height <= 568);
+    await p.snap('fix-' + field);
+    await p.fill('#' + field, correct);
+    assert.equal(await p.getAttribute('#' + field, 'aria-invalid'), null);
+  }
+  await p.selectOption('#units', 'SI');
+  assert.equal(await p.inputValue('#depth'), '13.716');
+});
+
+for (const missing of ['src/comparison.js', 'src/gas.js'])
+  test('JB-069 optional ' + missing + ' failure leaves editing available', async (t) => {
+    const p = await open(t, { missing, phone: true });
+    await dismiss(p);
+    assert.ok(await p.locator('#gas-examples').evaluate((n) => n.hidden));
+    await switchTo(p, 'plan');
+    await p.fill('#depth', '42');
+    assert.match(await p.innerText('#limit-depth'), /42 ft/);
+  });

@@ -204,6 +204,14 @@
   fill('goal', Outing.goals);
   $('goal').value = standard.goal;
   // JB-061–064. Limits and private equipment are optional enhancements.
+  if (typeof GasExample !== 'undefined' && typeof showGasExamples === 'function') {
+    show('gas-examples', true);
+    click('gas-examples', () => {
+      closeSettings();
+      settings.querySelector('summary').focus();
+      showGasExamples(modal('Compare cylinders'), el, system);
+    });
+  }
   const planner = typeof ProPlanner === 'undefined' ? null : ProPlanner.mount($, el);
   show('limit-plot', !!planner);
   show('tank-notes', !!planner);
@@ -239,7 +247,12 @@
       else delete profile[key];
       validate();
     });
-    inputs[key] = { caption, input, name };
+    caption.id = key + '-label';
+    input.setAttribute('aria-labelledby', caption.id);
+    const error = el('span', '', label, 'field-error');
+    error.id = key + '-error';
+    error.hidden = true;
+    inputs[key] = { caption, input, name, error };
   }
   function compare() {
     const { rows, missing, invalid, unit } = Outing.comparePressures(profile, system);
@@ -283,6 +296,27 @@
     planner?.draw(profile, system);
     const message = Outing.issue(profile);
     $('issue').textContent = message;
+    // Check each field separately, then each adjacent pair in pressure order.
+    // A unit switch must never strand a phone user away from the failing value.
+    const pressures = ['start', 'turn', 'reserve'].filter((k) => profile[k]);
+    for (const [key, { input, error }] of Object.entries(inputs)) {
+      const index = pressures.indexOf(key);
+      const prior = pressures[index - 1];
+      const invalid = profile[key] && Outing.issue({ [key]: profile[key] });
+      const conflict =
+        prior &&
+        !invalid &&
+        !Outing.issue({ [prior]: profile[prior] }) &&
+        Outing.issue({ [prior]: profile[prior], [key]: profile[key] });
+      error.textContent =
+        invalid || (conflict ? 'Must be below ' + Outing.fields[prior][0].toLowerCase() + '.' : '');
+      error.hidden = !error.textContent;
+      if (error.hidden) input.removeAttribute('aria-invalid');
+      else input.setAttribute('aria-invalid', 'true');
+      const ids = [key === 'oxygen' ? 'percent-help' : '', error.hidden ? '' : error.id].filter(Boolean);
+      if (ids.length) input.setAttribute('aria-describedby', ids.join(' '));
+      else input.removeAttribute('aria-describedby');
+    }
     const blanks = compare();
     const summary = $('draft-values');
     summary.replaceChildren();
@@ -353,6 +387,9 @@
   $('units').onchange = () => {
     if (validate()) {
       $('units').value = system;
+      const invalid = $('plan').querySelector('input[aria-invalid=true]');
+      invalid?.focus();
+      invalid?.parentElement.scrollIntoView({ block: 'center' });
       return;
     }
     system = $('units').value;
@@ -1993,7 +2030,7 @@
   }
   // Do not make the tour, notes or invitation wait for optional reading.
   async function fieldGuide() {
-    if (typeof createFieldGuide === 'undefined') await script('src/field.js?v=8.1');
+    if (typeof createFieldGuide === 'undefined') await script('src/field.js?v=8.2');
     journal = createFieldGuide(
       $,
       (index) => {
@@ -2012,7 +2049,7 @@
   // a device cannot start WebGL.
   const terrainNames = ['grid', 'terrain', 'geography'];
   const moduleFile = (name) =>
-    location.protocol === 'file:' ? script('src/' + name + '.js') : import('./' + name + '.js?v=8.1');
+    location.protocol === 'file:' ? script('src/' + name + '.js') : import('./' + name + '.js?v=8.2');
   const geography = (
     typeof createScene === 'undefined' ? Promise.all(terrainNames.map(moduleFile)) : Promise.resolve()
   ).then(

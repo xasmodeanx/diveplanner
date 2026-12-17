@@ -1,5 +1,11 @@
 # Local release rehearsal
 
+## Beta 8.2 package
+
+The separate preview advances from 7.3 and includes the 8.0 planner and 8.1 presenter and illustrated stop. Check [all three together](../tests/qa-browser/beta82/QA_PLAN.md). Stage the two example modules. Exclude research tools and personal files. Verify fresh and returning clients against the exact staged hashes, then recheck the original site.
+
+For a separately authorized rollback, restore the prior preview tree at `7cb8c53f241143155c636b866ccb3341823246c1` with a new commit on diveplanner-beta main. Include deletions of new modules. Verify the prior inventory and versioned resources, warm reload, old invitation and original site again. Open tabs may retain newer code. No production branch changes.
+
 ## Beta 7.3 package
 
 Use the [guest and cove checks](../tests/qa-browser/beta73/QA_PLAN.md) on the exact candidate. Include the versioned atlas and lazy field guide. Verify a normal reload from 7.2, an old invitation, the guest shortcuts and return from Discover. Compare the preview files to the staged inventory. The prior preview tree is `dc775179cf2e9056a8a335e42dd3bbacddcf286d`. If rollback is needed, restore that tree with an authorized forward commit on the separate preview and repeat the hosted checks. Keep the original Pages source unchanged.

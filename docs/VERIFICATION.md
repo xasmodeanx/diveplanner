@@ -1,5 +1,17 @@
 # Evidence and release boundaries
 
+## Beta 8.2 · Pressure and gas examples
+
+[Phone checks](../tests/qa-browser/beta82/QA_PLAN.md) cover JB-068–070. The editor used to revert a blocked unit choice with the reason below the phone viewport. Each invalid input now describes its own error and a blocked change focuses the first one. Verify pressure order as well as invalid decimals. Inspect selected option text at larger type even when the dialog fits.
+
+For JB-068 use tests/beta82.test.cjs. Absolute pressure in bar is the selected 0.85 or 1.01325 plus depth in metres × 1000 × 9.80665 / 100000. Neither is a local measurement. Multiply by dry oxygen fraction for bar and divide by 1.01325 for ATA. A foot is 0.3048 m, a cubic foot is 28.316846592 L and a psi is about 0.068947573 bar.
+
+For one diver at constant actual ventilation of 18 L/min, sum time × mean absolute pressure × ventilation / 1.01325 for equivalent litres at one atmosphere. Use ideal gas at constant temperature and exclude inflation, leaks, sharing and workload changes. Subtract equivalent litres × 1.01325 / internal litres from 200 bar gauge at the same surface. Compare to a 50 bar line before rounding. Pressure SAC here uses local surface pressure. See [DAN on consumption and cylinder differences](https://dan.org/alert-diver/article/estimating-your-air-consumption/) and [altitude](https://dan.org/alert-diver/article/diving-at-altitude/).
+
+At 45 ft and 0.85 bar, descend at 15 m/min, hold for 20 min, rise at 9 m/min with three minutes at 4.572 m. Independent phase integration gives 25.4384 min, 915.042086 L and 122.736134 or 107.283361 bar remaining for 12 or 10 L. Compare all legs and both depths, pressures and mixes within 0.000001 in tabulated units. Check a negative difference separately. Display precision does not establish field accuracy.
+
+For JB-B6-5 and JB-069 the source-only direct ascent has **no stop**. At both pressures, test the last whole hold and next minute for all eight examples. Independent fourth-order Runge–Kutta integration at 4096 and 8192 steps per segment agreed on the compartment and sign with minima at surfacing. Compare margins within 0.000000001 bar. A nitrogen result alone ignores oxygen and gas constraints. Keep the solver off both sites. No personal NDL or operational validation follows from these tests.
+
 ## Beta 8.1 · Presenter and safety stop
 
 [JB-065 through JB-067](../tests/qa-browser/beta81/QA_PLAN.md) cover private recovery, safe map handoff and the illustrated stop. The prior handoff rebuilt the atlas at a default place. The old ascent shot used a fixed elevation, which at low water put the eye above the intended stop. Test the model crossing across every hundredth of a foot in the supported range. Test arrival during playback separately from a jump. Applying the movement cap to the clock made the hold run long on slow devices. Check sparse frames against elapsed time and keep movement bounded on exit. Keep the guest OK, thumbs-up, moving fins, night ascent, hand signals and lighting checks as story positions change.

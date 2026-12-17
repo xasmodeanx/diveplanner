@@ -852,6 +852,8 @@ test('V17 changed beta resources carry the displayed edition through scene impor
     'assets/divers.webp',
     'src/pixels.js',
     'src/planner.js',
+    'src/gas.js',
+    'src/comparison.js',
     'src/presenter.js',
     'src/world.js',
     'src/site.js',

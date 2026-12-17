@@ -1,5 +1,9 @@
 # Working branch handoff
 
+**Beta 8.2 · Separate test site.** [Phone review](tests/qa-browser/beta82/QA_PLAN.md) · [Scope](docs/DESIGN.md) · [Verification](docs/VERIFICATION.md) · [Recovery](docs/RELEASE.md). Try the Pro examples alongside a separate private draft. Check a guest link, private briefing, group handoff, Adventure and Follow. Resolve proposed duration and field assumptions before personal calculations. Human and operational reviews remain open. Keep production separate.
+
+## Earlier checkpoint
+
 **Beta 8.1 · Development branch.** The separate preview remains at 7.3. See the [phone replay](tests/qa-browser/beta81/QA_PLAN.md). Try Settings → Pro → DM briefing. Pause in the middle of a cue, rotate and resume. Choose a map stop before showing it to someone, then end group view. Confirm the guide can recover without exposing private material.
 
 In Adventure, look for the safety stop before the last buddy check. In Explore → Follow, play the return or use Depth profile → Stop. The timer represents three minutes at 30×. The plot tracks position along the route. Check these with a guide and a guest on a phone, including spoken accessibility. Separate calculation qualification and release decisions remain open.

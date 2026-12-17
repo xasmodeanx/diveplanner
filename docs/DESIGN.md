@@ -1,5 +1,19 @@
 # Juniper Breaks · Outing experience
 
+## Beta 8.2 · Understand the gauges
+
+A guide wants to show why two divers breathing at the same rate can return with different gauge readings. A guest still needs a single link and a clear description of the outing.
+
+| Need | Outcome | Acceptance |
+| --- | --- | --- |
+| JB-068 | Explain gas use, pressure and time on the same example. | Trace each leg and the surface result for two cylinder sizes. Both unit systems describe the same dive. Distinguish gas pressure at depth from the reading on a gauge. |
+| JB-069 | Keep examples distinct from the group’s dive. | Opening, changing or losing an example cannot alter a proposal, permission to share, link, guest view or rehearsal. Keep personal time limits and reserve judgments out. |
+| JB-070 | Recover from a blocked unit change on a phone. | Keep the original quantities and units, identify the field and correction together, and permit conversion once corrected. |
+
+The Pro dialog owns selections. It receives only an initial unit preference and has no save path. The pure gas module accepts a closed set of example choices. It computes five linear legs, each cylinder’s pressure change and dry oxygen partial pressure. Unit conversion happens on display. The research wrapper reuses the absolute pressure identity in one direction. No tissue model comes back into the site. The proposal still has independent depth and duration bounds. Neither supplies a timed profile.
+
+JB-068 permits fixed worked examples in Pro. JB-B6-5 continues to exclude the experimental nitrogen solver and personal decision guidance from both packages. A comparison line illustrates subtraction. It cannot establish whether a reserve covers an emergency.
+
 ## Beta 8.1 · A guide’s place and a guest’s ascent
 
 A guide wants to look up, answer a question and find the next line. A guest may hold the phone to point out the way back. On the illustrated dive the same guest should recognize a brief pause before the group surfaces.
@@ -58,7 +72,7 @@ The guest opens the professional’s message, checks the meeting, gets direction
 | JB-B6-2 | A timed invitation preserves one unambiguous local meeting time. | Round-trip Denver time, reject gap and fold, preserve untimed bytes and compare night with day. |
 | JB-B6-3 | A presenter can show a location without revealing private prompts. | Interrupt a map, cover the screen, return to the same cue. Withhold conflicted limits on all new projections. |
 | JB-B6-4 | Guests can examine the cove at their own pace. | Identify landmarks, follow the pair, swim freely and check a distance in both unit systems. |
-| JB-B6-5 | Research calculations stay out of the guest and professional guide. | Compare pressure and nitrogen fixtures independently and inspect both package inventories. |
+| JB-B6-5 | Keep experimental nitrogen results and operational judgments out of both guides. See JB-068 and JB-069 for worked examples. | Compare pressure and nitrogen fixtures independently and inspect both package inventories. |
 
 ### Contracts and decisions
 
