@@ -1383,7 +1383,7 @@ body:not(.interactive) aside {
   height: 86px;
   flex: none;
   margin-left: -0.55rem;
-  background: url('assets/bubbles.webp?v=8.0') no-repeat calc(200% / 3) 0 / 400% 100%;
+  background: url('assets/bubbles.webp?v=8.1') no-repeat calc(200% / 3) 0 / 400% 100%;
   image-rendering: pixelated;
 }
 .guide-tools {
@@ -2637,7 +2637,7 @@ body.ready.unlocked[data-mode='explore'] #ocean {
   white-space: nowrap;
   background: transparent;
 }
-.dock #dive,
+#viewer:has(#player[hidden]) .dock #dive,
 .dock button[aria-pressed='true'] {
   background: #63ecdf;
   color: #092339;
@@ -3867,5 +3867,187 @@ body[data-mode='plan'] aside {
 @media (max-width: 800px) {
   .work-card {
     scroll-margin-top: 7.2rem;
+  }
+}
+
+/* JB-067 · The route ruler stays still while the swimmers wait. */
+#hold-strip small {
+  color: var(--sea);
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  display: block;
+  font-size: 0.7rem;
+}
+#hold-time {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+#seekmarks {
+  flex-wrap: wrap;
+}
+#seekmarks button {
+  min-height: 42px;
+}
+
+/* JB-065 · Spoken lines and stage directions keep their own type and color. */
+#brief #script-key {
+  margin: 1rem 0;
+}
+#script-key summary {
+  font-weight: 700;
+  color: var(--sea);
+}
+#cards[open] {
+  width: min(100%, 43rem);
+  height: min(100dvh, 55rem);
+  max-height: 100dvh;
+  max-width: 100%;
+  padding: 0.85rem 1rem;
+  display: flex;
+  flex-flow: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+#cards article {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: 0.55rem 0;
+  padding: 0.18rem;
+}
+#cards .row {
+  margin: 0;
+  align-items: center;
+}
+#cards #cue-source {
+  max-height: 3.3rem;
+  font-size: 0.88rem;
+  line-height: 1.4;
+  overflow: auto;
+  text-wrap: wrap;
+  margin: 0.4rem 0 0;
+}
+#cue-source:empty,
+#cue-step:empty {
+  display: none;
+}
+#cue-step {
+  color: var(--sea);
+  font-weight: 750;
+}
+#cue-heading {
+  font-size: 1.75rem;
+  margin: 0.32rem 0 0.72rem;
+  line-height: 1.1;
+  outline: none;
+}
+#cards #cue-lines [class^='script-'] {
+  border-radius: 0.3rem 0.9rem 0.9rem 0.3rem;
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  margin: 0.6rem 0;
+  padding: 0.72rem 0.82rem;
+}
+#cards:not(.large) #cue-lines .script-think {
+  font-size: 1rem;
+}
+#cards:not(.large) #cue-lines .script-say {
+  font-size: 1.36rem;
+  font-weight: 600;
+}
+#cue-lines .script-plan {
+  font-variant-numeric: tabular-nums;
+}
+#cards .row:last-child {
+  margin-top: 0.35rem;
+  flex-wrap: nowrap;
+}
+#cards[data-view='cover'] article {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+}
+#cards #end-cards {
+  margin-left: auto;
+}
+#cards #show-group {
+  min-height: 44px;
+}
+@media (max-width: 560px) {
+  #cards[open] {
+    border-radius: 0;
+    padding: 0.52rem 0.68rem max(0.52rem, env(safe-area-inset-bottom));
+  }
+  #cards button {
+    padding: 0.5rem 0.65rem;
+    min-height: 44px;
+  }
+}
+@media (max-height: 470px) {
+  #cards[open] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 8.5rem;
+    grid-template-rows: auto 1fr auto auto;
+    gap: 0.22rem;
+    padding: 0.35rem 0.55rem;
+  }
+  #cards article {
+    grid-row: 1/-1;
+    grid-column: 1;
+    margin: 0;
+  }
+  #cards .row,
+  #cards #cue-source,
+  #cards #show-group {
+    grid-column: 2;
+  }
+  #cards .row {
+    flex-direction: column;
+    gap: 0.22rem;
+    padding: 0;
+  }
+  #cards .row:last-child {
+    grid-row: 4;
+  }
+  #cards .row button,
+  #cards #show-group {
+    width: 100%;
+    min-height: 40px;
+    font-size: 0.9rem;
+    padding: 0.35rem 0.25rem;
+  }
+  #cards #cue-source {
+    margin: 0;
+    font-size: .8rem;
+    line-height: 1.2;
+    max-height: 100%;
+    min-height: 0;
+  }
+}
+
+#cards #cue-more {
+  flex: 0 0 auto;
+  padding-inline: 0.3rem;
+  min-width: 0;
+  font-size: 0.9rem;
+}
+@media (max-width: 360px) {
+  #cards .row:last-child {
+    gap: 0.35rem;
+  }
+  #cards .row:last-child button {
+    padding-inline: 0.3rem;
+  }
+  #cards:not(.large) #cue-lines .script-say {
+    font-size: 1.2rem;
+  }
+  #cards #cue-lines [class^='script-'] {
+    padding: 0.5rem 0.65rem;
+  }
+}
+@media (max-height: 470px) {
+  #cards #cue-more {
+    min-height: 32px;
+    padding-block: 0.18rem;
   }
 }

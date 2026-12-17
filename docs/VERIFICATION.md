@@ -1,5 +1,11 @@
 # Evidence and release boundaries
 
+## Beta 8.1 · Presenter and safety stop
+
+[JB-065 through JB-067](../tests/qa-browser/beta81/QA_PLAN.md) cover private recovery, safe map handoff and the illustrated stop. The prior handoff rebuilt the atlas at a default place. The old ascent shot used a fixed elevation, which at low water put the eye above the intended stop. Test the model crossing across every hundredth of a foot in the supported range. Test arrival during playback separately from a jump. Applying the movement cap to the clock made the hold run long on slow devices. Check sparse frames against elapsed time and keep movement bounded on exit. Keep the guest OK, thumbs-up, moving fins, night ascent, hand signals and lighting checks as story positions change.
+
+A browser capture cannot validate physical screen sharing, an assistive speech queue, a guide’s confidence in front of people or a dive plan. Rehearse these with the people who will use the app.
+
 ## Beta 8 · Pro workspace
 
 See [JB-061 through JB-064](../tests/qa-browser/beta8/QA_PLAN.md). The earlier editor could rebuild a place tour when geography arrived, losing the current stop. Repaint the selected tour in place. A rehearsal shortcut must explicitly select its source, even after returning from a different one. Test both directions repeatedly.

@@ -852,6 +852,7 @@ test('V17 changed beta resources carry the displayed edition through scene impor
     'assets/divers.webp',
     'src/pixels.js',
     'src/planner.js',
+    'src/presenter.js',
     'src/world.js',
     'src/site.js',
     'src/adventure.js',
@@ -925,10 +926,17 @@ test('JB-L1 separated layers hold steady between temperature breaks', () => {
 
 test('JB-L5 guests and guides never need file transfers', () => {
   const read = (name) => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
-  assert.doesNotMatch(read('index.html').match(/<[^>]+>/g).filter((tag) =>
-    /\bdownload\b|\btype\s*=\s*["']?file\b|offline\.html|worksheet\.js/i.test(tag)).join('\n'), /./);
+  assert.doesNotMatch(
+    read('index.html')
+      .match(/<[^>]+>/g)
+      .filter((tag) => /\bdownload\b|\btype\s*=\s*["']?file\b|offline\.html|worksheet\.js/i.test(tag))
+      .join('\n'),
+    /./,
+  );
   for (const file of fs.readdirSync(path.join(__dirname, '../src')).filter((name) => name.endsWith('.js'))) {
-    const transfer = read('src/' + file).match(/\b(?:FileReader|showOpenFilePicker|showSaveFilePicker|createObjectURL|FormData)\b|\.download\s*=|offline\.html|\.files\s*\[/i);
+    const transfer = read('src/' + file).match(
+      /\b(?:FileReader|showOpenFilePicker|showSaveFilePicker|createObjectURL|FormData)\b|\.download\s*=|offline\.html|\.files\s*\[/i,
+    );
     assert.equal(transfer?.[0], undefined, file + ' contains ' + transfer?.[0]);
   }
 });
@@ -943,9 +951,7 @@ test('JB-L6 wider survey is checked, agrees with the cove and shares every seam 
     assert.throws(() => readJuniperBasin(damaged, terrain));
   for (let j = 75; j <= 121; j++)
     for (let i = 115; i <= 170; i++)
-      assert.ok(
-        Math.abs(basin.height(i, j) - terrain.survey(basin.x0 + i * 20, basin.z0 + j * 20)) < 1e-8,
-      );
+      assert.ok(Math.abs(basin.height(i, j) - terrain.survey(basin.x0 + i * 20, basin.z0 + j * 20)) < 1e-8);
   const T = require('../vendor/three.min.js');
   const scene = new T.Scene();
   createLake(T, scene, terrain, Site, basin);
@@ -954,10 +960,8 @@ test('JB-L6 wider survey is checked, agrees with the cove and shares every seam 
   const bed = scene.getObjectByName('Reservoir bed').geometry;
   const seam = new Map();
   const key = (a, b) => Math.min(a, b) * bed.attributes.position.count + Math.max(a, b);
-  for (let row of [0, 368])
-    for (let a = row * 441; a < row * 441 + 440; a++) seam.set(key(a, a + 1), 0);
-  for (let col of [0, 440])
-    for (let a = col; a < 368 * 441; a += 441) seam.set(key(a, a + 441), 0);
+  for (let row of [0, 368]) for (let a = row * 441; a < row * 441 + 440; a++) seam.set(key(a, a + 1), 0);
+  for (let col of [0, 440]) for (let a = col; a < 368 * 441; a += 441) seam.set(key(a, a + 441), 0);
   const triangles = bed.index.array;
   for (let i = 0; i < triangles.length; i += 3)
     for (let j = 0; j < 3; j++) {
@@ -974,7 +978,7 @@ test('JB-L7 the west bend is a dry, named destination outside the inner map', ()
   createShore(scene, terrain, geography, basin);
   const { restroom, parking } = geography.landmarks(terrain, Site, Site.level.max);
   const roof = scene.getObjectByName('Restroom').position;
-  assert.ok(Math.hypot(roof.x + 1388.88, roof.z + 601.10) < 1);
+  assert.ok(Math.hypot(roof.x + 1388.88, roof.z + 601.1) < 1);
   assert.equal(roof.y, basin.surface(restroom.x, restroom.z));
   assert.ok(roof.y > Site.level.max - Site.level.origin && roof.x < terrain.x0 && roof.x < parking.x);
   assert.equal(Site.stops[6][3], 'restroom');
@@ -993,4 +997,41 @@ test('JB-L7 the west bend is a dry, named destination outside the inner map', ()
       assert.ok(Math.abs(128 * uv.getX(i) - position.getX(i)) < 0.001);
     }
   }
+});
+
+test('JB-067 the shared safety stop tracks the return at every water setting', () => {
+  for (let i = 0; i <= 2500; i++) {
+    const level = 4845 + i / 100,
+      at = Site.stopAt(level);
+    assert.ok(at > 0.64 && at < 1);
+    const [x, y, z] = Site.position(at, level);
+    assert.ok(Math.abs(level - 4800 - y - 15) < 1e-7);
+    assert.ok(y - terrain.surface(x, z) > 13);
+    const arrival = Site.advanceSwim(at - 0.001, 0, 0.055 + 1 / 30, at);
+    assert.equal(arrival.t, at);
+    assert.ok(Math.abs(arrival.elapsed - 1) < 1e-8);
+    const start = Site.advanceSwim(at, arrival.elapsed, 178 / 30, at);
+    assert.equal(start.t, at);
+    assert.ok(Math.abs(start.elapsed - 179) < 1e-8);
+    const done = Site.advanceSwim(start.t, start.elapsed, 1.3 / 30, at);
+    assert.equal(done.elapsed, 180);
+    assert.ok(Math.abs(done.t - at - 0.01 / 55) < 1e-9);
+    assert.ok(Site.advanceSwim(done.t, done.elapsed, 1, at).t > done.t);
+  }
+  assert.equal(Site.stopAt(NaN), null);
+  assert.equal(Site.stopAt(4800), null);
+});
+
+test('JB-067 slow rendering does not extend the stop clock or jump the camera', () => {
+  const stop = Site.stopAt(Site.level.reference);
+  let state = { t: stop, elapsed: 0 };
+  for (let i = 1; i <= 6; i++) {
+    state = Site.advanceSwim(state.t, state.elapsed, 1, stop);
+    assert.equal(state.t, stop);
+    assert.equal(state.elapsed, 30 * i);
+  }
+  const resumed = Site.advanceSwim(stop, 179, 3, stop);
+  assert.ok(resumed.t > stop && resumed.t - stop <= 0.18 / 55 + 1e-12);
+  assert.equal(resumed.elapsed, 180);
+  assert.equal(Site.advanceSwim(0, 0, 10, null).t, 0.18 / 55);
 });

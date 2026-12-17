@@ -1,5 +1,19 @@
 # Juniper Breaks · Outing experience
 
+## Beta 8.1 · A guide’s place and a guest’s ascent
+
+A guide wants to look up, answer a question and find the next line. A guest may hold the phone to point out the way back. On the illustrated dive the same guest should recognize a brief pause before the group surfaces.
+
+| ID | Need | Observable outcome |
+| --- | --- | --- |
+| JB-065 | Recover the correct passage in a private briefing. | Read a line, distinguish spoken text from actions, pause, rotate and resume in that passage. A different outing or script cannot inherit the bookmark. |
+| JB-066 | Share a specific landmark without revealing the script. | Keep the selected occurrence of a place through handoff. Hide private cues and require explicit return. A newer invitation takes priority. |
+| JB-067 | Recognize the illustrated safety stop on the return. | Both experiences show 15 ft for three minutes, permit an abbreviated viewing and continue to the surface. Water level changes move the stop. |
+
+**Presenter.** The guide module supplies named cues. The app assembles a scenario. The optional presenter consumes a script, an in-memory owner reference, source, objective and validity check. The full written briefing remains available if presentation fails to load. The presenter retains one local place. It restores the scroll position at unchanged geometry and the visible passage after reflow. A new script, lake setting or outing invalidates that place. A group view renders only site text and a map. The atlas reports the selected index because the return may revisit the same feature. No storage or sharing format change is needed.
+
+**Stop.** Site finds the return crossing by bisection against the active pool elevation in feet. Follow advances the route cursor and a separate elapsed duration. Keeping the original path preserves tangents, direction, terrain clearance and the distance profile. The model spends 180 seconds at the crossing, consuming six seconds of playback at 30×. Only camera travel is capped on slow frames. The stop clock uses active elapsed time and the display updates on the next rendered frame. Seeking resets the hold. Adventure places its eye at the same crossing and advances by explicit time jump. Route and clock never write proposal or computer values.
+
 ## Beta 8 · Pro planning
 
 A guide opens the example or an invitation, works through a different proposal, and prepares to speak. The guest sees the proposal selected when the guide made the link. The guide can return to that copy after experimenting.

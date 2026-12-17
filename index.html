@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
-<title>Juniper Breaks · Beta 8.0 · Lake Pueblo</title>
+<title>Juniper Breaks · Beta 8.1 · Lake Pueblo</title>
 <link rel="icon" href="assets/flag.svg">
-<link rel="stylesheet" href="style.css?v=8.0">
+<link rel="stylesheet" href="style.css?v=8.1">
 </head>
 <body>
 <script>
@@ -21,9 +21,9 @@
   });
 </script>
 <dialog open id="welcome" aria-labelledby="welcome-title">
-  <img class="panorama" src="assets/lake.svg?v=8.0" alt="Illustration of a boat flying the diver down flag between the bluffs at Lake Pueblo">
+  <img class="panorama" src="assets/lake.svg?v=8.1" alt="Illustration of a boat flying the diver down flag between the bluffs at Lake Pueblo">
   <div class="pad">
-    <small>Lake Pueblo, CO &nbsp; / &nbsp; <span id="edition-label">Beta 8.0</span></small>
+    <small>Lake Pueblo, CO &nbsp; / &nbsp; <span id="edition-label">Beta 8.1</span></small>
     <h1 id="welcome-title" tabindex="-1">Juniper Breaks</h1>
     <div id="hello">
       <p class="plain-guide">Take a look around the cove before you meet your guide.</p>
@@ -50,7 +50,7 @@
   }, 4000);
 </script>
 <header>
-  <button class="brand" id="home" aria-label="Juniper Breaks home"><img src="assets/flag.svg" alt=""><span>Juniper Breaks<small>Lake Pueblo · Beta 8.0</small></span></button>
+  <button class="brand" id="home" aria-label="Juniper Breaks home"><img src="assets/flag.svg" alt=""><span>Juniper Breaks<small>Lake Pueblo · Beta 8.1</small></span></button>
   <nav aria-label="Workspace">
     <button id="adventure-tab" aria-pressed="false">Adventure</button>
     <button data-tab="explore" id="open-world" aria-pressed="true">Explore</button>
@@ -115,7 +115,7 @@
           <small>From Bubbles’ dive log</small>
           <h2>Meet Wink</h2>
           <div class="buddy-portrait">
-            <img id="buddies" width="1536" height="1024" src="assets/buddies.webp?v=8.0" alt="Pip watches a crayfish from above.">
+            <img id="buddies" width="1536" height="1024" src="assets/buddies.webp?v=8.1" alt="Pip watches a crayfish from above.">
             <canvas id="log-pair" hidden width="600" height="400" role="img" aria-label="Bubbles and Wink shine their lights on the crayfish."></canvas>
             <canvas id="log-wink" hidden width="600" height="400" aria-hidden="true"></canvas>
           </div>
@@ -327,7 +327,11 @@
       <label>Rehearsal scenario<select id="outcome"><option>Preparing</option><option>Changed</option><option>Returned</option><option>Ended early</option><option>Canceled</option></select></label>
       <label id="sweep-label">Team setup for rehearsal<select id="sweep"><option>To discuss</option><option>With a sweep</option><option>No sweep</option></select></label>
       <details id="open-items"><summary>What needs a decision?</summary><div id="questions"></div></details>
-      <button id="present" class="outline wide"><span data-i="ClipboardList"></span>Show guide cards</button>
+      <button id="resume-cards" class="primary wide" hidden></button>
+      <button id="present" class="primary wide" hidden>Show guide cards</button>
+      <details id="script-key"><summary>Reading the cards</summary>
+        <p>Read the green lines aloud. Blue cues are just for you. Check the gold numbers together. Pink lines are yours to play with.</p>
+      </details>
       <div id="spoken" aria-live="polite"></div>
       <div id="notes">
         <h3>My private notes</h3>
@@ -347,7 +351,7 @@
   <section id="viewer" aria-label="Site illustration">
     <div id="stage">
       <div id="map"></div><div id="pins"></div>
-      <div id="fallback"><img src="assets/lake.svg?v=8.0" alt=""><p id="scene-status" role="status">Opening the cove…</p></div>
+      <div id="fallback"><img src="assets/lake.svg?v=8.1" alt=""><p id="scene-status" role="status">Opening the cove…</p></div>
       <div class="row top-left controls"><button id="overview"><span data-i="Focus"></span>Overview</button><button id="water"><span data-i="Waves"></span><span>Clear water</span></button></div>
       <div class="top-right controls">
         <button class="icon" id="expand" aria-label="Expand view" title="Expand view" data-i="Maximize2"></button>
@@ -398,7 +402,10 @@
     <div id="player" hidden>
       <div class="row spaced">
         <button class="primary icon" id="play" aria-label="Play swim" data-i="Play"></button>
-        <div class="track"><small id="swim-view">Diver’s view</small><strong id="chapter">The inlet</strong></div>
+        <div class="track">
+          <small id="swim-view">Diver’s view</small><strong id="chapter">The inlet</strong>
+          <div id="hold-strip" hidden><small>Safety stop · 3 min</small><strong id="hold-time"></strong></div>
+        </div>
         <button id="perspective" class="outline"><span data-i="Eye"></span><span>Diver view</span></button>
       </div>
       <details id="profile-toggle"><summary><span data-i="ChartNoAxesCombined"></span>Depth profile<span data-i="ChevronDown"></span></summary><div id="scrub">
@@ -408,7 +415,7 @@
         </svg>
         <input type="range" aria-label="Virtual swim progress" id="progress" min="0" max="1000" value="0">
       </div>
-      <div id="seekmarks" class="row spaced fine"><button data-position="0">Inlet</button><button data-position="535">Wreck</button><button data-position="910">Return</button></div></details>
+      <div id="seekmarks" class="row spaced fine"><button data-position="0">Inlet</button><button data-position="535">Wreck</button><button data-position="910">Return</button><button id="seek-stop" hidden>Stop</button></div></details>
     </div>
   </section>
 </main>
@@ -435,18 +442,18 @@
   </div>
 </dialog>
 <dialog id="cards" aria-labelledby="cue-heading">
-  <small>Juniper Breaks · Rehearsal</small>
+
   <div class="row spaced"><button class="text" id="size-cards" aria-pressed="false">Larger text</button><button class="outline" id="end-cards">Close cards</button></div>
   <p class="fine" id="cue-source"></p>
-  <article aria-live="polite" aria-atomic="true">
+  <article tabindex="0" aria-labelledby="cue-heading">
     <small id="cue-step"></small><h2 tabindex="-1" id="cue-heading"></h2>
     <div id="cue-lines"></div>
     <div id="cue-map" class="atlas"></div>
   </article>
   <button id="show-group" class="outline wide" hidden>Show group</button>
-  <div class="row"><button id="cue-back" class="outline">Back</button><button id="cue-next" class="primary">Next card</button><button class="outline" hidden id="return-private">Return to private briefing</button></div>
+  <div class="row"><button id="cue-back" class="outline">Back</button><button id="cue-more" hidden class="primary" aria-label="Read further down this card">More ↓</button><button id="cue-next" class="primary">Next card</button><button class="outline" hidden id="return-private">Return to private briefing</button></div>
 </dialog>
-<img id="diver-cels" hidden alt="" width="1024" height="944" src="assets/divers.webp?v=8.0">
+<img id="diver-cels" hidden alt="" width="1024" height="944" src="assets/divers.webp?v=8.1">
 <dialog id="cinema" aria-label="Explore Juniper Breaks">
   <div id="vista"></div>
   <canvas id="foreground" aria-hidden="true"></canvas>
@@ -527,17 +534,18 @@
 <script id="scene-modules" type="application/json">["grid","basin","terrain","geography","shore","conditions","lake","wreck","habitat","scenery","crew","journey","compass","lens","scene"]</script>
 <script src="vendor/qrcode.js"></script>
 <script src="vendor/icons.js"></script>
-<script src="src/outing.js?v=8.0"></script>
-<script src="src/juniper.js?v=8.0"></script>
-<script src="src/guide.js?v=8.0"></script>
-<script src="src/world.js?v=8.0"></script>
+<script src="src/outing.js?v=8.1"></script>
+<script src="src/juniper.js?v=8.1"></script>
+<script src="src/guide.js?v=8.1"></script>
+<script src="src/world.js?v=8.1"></script>
 <script src="src/session.js"></script>
-<script src="src/site.js?v=8.0"></script>
+<script src="src/site.js?v=8.1"></script>
 <script src="src/sound.js"></script>
-<script src="src/pixels.js?v=8.0"></script>
-<script src="src/adventure.js?v=8.0"></script>
-<script src="src/atlas.js?v=8.0"></script>
-<script src="src/planner.js?v=8.0"></script>
-<script src="src/app.js?v=8.0"></script>
+<script src="src/pixels.js?v=8.1"></script>
+<script src="src/adventure.js?v=8.1"></script>
+<script src="src/atlas.js?v=8.1"></script>
+<script src="src/planner.js?v=8.1"></script>
+<script src="src/presenter.js?v=8.1"></script>
+<script src="src/app.js?v=8.1"></script>
 </body>
 </html>

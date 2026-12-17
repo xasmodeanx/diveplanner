@@ -1,5 +1,11 @@
 # A guest’s first dive into the cove
 
+## Beta 8.1 · A pause on the way up
+
+Wink and Bubbles settle opposite one another on the return. The guest sees the depth, the three-minute interval and the time jump before the last OK exchange. Removing characters keeps the stop in the plain tour. Follow holds the swimmers at the same depth while the illustrated clock runs at 30×. Free swim stays under the guest’s control.
+
+[JB-067](../tests/qa-browser/beta81/QA_PLAN.md) uses the [DAN example of a recreational safety stop](https://dan.org/alert-diver/article/boat-collision-and-propeller-safety/). This is a story choice. It cannot set an outing’s ascent plan or determine decompression obligations.
+
 ## Beta 7 entry points
 
 Adventure in the header resumes the story. Explore opens the world and Guide opens the reading drawer. Use Follow for the buddy camera and Free swim to steer. The measurement line belongs to the modeled bed. The night scene follows the meeting time when available. Temperature uses the month supplied in the invitation, falling back to the local browser month. The moon is part of the illustration. Pro actions are under Settings. Plan shows a guest reference with the two MySSI choices when a buddy is supplied. Earlier layouts below document prior iterations.

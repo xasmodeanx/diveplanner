@@ -2444,7 +2444,7 @@ test('V53 beta identity, retired feedback and cancellation stay separate', async
       missing: 'webgl',
       url: canceled ? oldLinks.canceled : '',
     });
-    assert.match(await p.innerText('#welcome'), /Beta 8[.]0/i);
+    assert.match(await p.innerText('#welcome'), /Beta 8[.]1/i);
     assert.doesNotMatch(await p.innerText('#welcome'), /fictional details|truck|feedback/i);
     await p.snap(canceled ? 'beta-canceled' : 'beta-arrival');
     if (canceled) assert.match(await p.innerText('#arrival'), /practice outing is canceled/);
@@ -2452,7 +2452,7 @@ test('V53 beta identity, retired feedback and cancellation stay separate', async
     await switchTo(p, 'brief');
     await p.fill('#before', 'PRIVATE');
     await menu(p, '#help');
-    assert.match(await p.innerText('#title'), /Beta 8[.]0/);
+    assert.match(await p.innerText('#title'), /Beta 8[.]1/);
     assert.equal(await p.locator('#feedback').count(), 0);
     await p.click('#close');
     assert.equal(await p.inputValue('#before'), 'PRIVATE');
@@ -2475,6 +2475,7 @@ const storyPhases = [
   'The truck',
   'The turn',
   ...Array(5).fill('Return'),
+  'Safety stop',
   'Ascent',
   'Ascent',
   'Surface',
@@ -2485,7 +2486,8 @@ async function checkPhase(p, i) {
   assert.equal(await p.textContent('#dive-phase'), storyPhases[i]);
   await onScreen(p, '#dive-phase');
   if (i === 9) assert.match(await p.innerText('#speech'), /deeper.*darker/i);
-  if (i === 32) assert.match(await p.innerText('#speech'), /bright.*back up/i);
+  if (i === 31) assert.match(await p.innerText('#speech'), /15 ft for 3 minutes/);
+  if (i === 33) assert.match(await p.innerText('#speech'), /bright.*back up/i);
 }
 
 test('JB-G1 G2 G3 adventure, reveal and exact reduced-motion detour on a phone', async (t) => {
@@ -2502,14 +2504,14 @@ test('JB-G1 G2 G3 adventure, reveal and exact reduced-motion detour on a phone',
     await onScreen(p, '#advance');
     await checkPhase(p, i);
     const instrument = await p.getAttribute('#instruments', 'aria-label');
-    assert.equal(await p.isVisible('#instruments'), i >= 8 && i <= 34, 'display at ' + i);
+    assert.equal(await p.isVisible('#instruments'), i >= 8 && i <= 35, 'display at ' + i);
     if (i < 22) assert.doesNotMatch(instrument || '', /wreck|pickup|truck/i);
     if (i === 22) assert.match(instrument, /wreck/);
     if (i === 8) assert.match(instrument, /View SE, about 0 ft deep, water 42°F/);
     if (i === 9) assert.match(instrument, /View SE, about 5 ft deep, water 42°F/);
     if (i === 12) assert.match(instrument, /View E, about 26 ft deep, water 41°F, East wall/);
     if (i === 19) assert.match(instrument, /41°F/);
-    if (i === 33) assert.match(instrument, /View NW, about 0 ft deep, water 42°F, The V/);
+    if (i === 34) assert.match(instrument, /View NW, about 0 ft deep, water 42°F, The V/);
     if (i === 8) assert.doesNotMatch(await p.innerText('#instruments'), /sim/i);
     const line = await p.innerText('#lines');
     if (i < 21) assert.doesNotMatch(line, /truck|trailer|tire|wreck/i);
@@ -2542,7 +2544,7 @@ test('JB-G1 G2 G3 adventure, reveal and exact reduced-motion detour on a phone',
     }
     if (i === 21) assert.match(line, /tire/);
     if (i === 23) assert.match(line, /parking/);
-    if (i === 34) assert.match(line, /wetsuit/);
+    if (i === 35) assert.match(line, /wetsuit/);
     await p.tap('#advance');
   }
   assert.ok(await p.isHidden('#cinema'));
@@ -2948,10 +2950,10 @@ test('JB-G9 text adventure keeps the reveal in order and the exit in reach', asy
     if (i === 8) assert.match(words, /Bubbles signals down.*Wink gives the OK sign/);
     if (i === 10) assert.match(words, /Wink gives you the OK sign.*Bubbles waits/);
     if (i === 12) assert.match(words, /We had to go slow and stay close/);
-    if (i === 31) assert.match(words, /Bubbles gives you the OK sign.*Wink waits/);
+    if (i === 32) assert.match(words, /Bubbles gives you the OK sign.*Wink waits/);
     if (i === 9) assert.match(words, /flashlight in your black glove/);
-    if (i === 32) assert.match(words, /You signal OK.*Bubbles and Wink both give a thumbs-up/);
-    if ([10, 16, 24, 25, 26, 27, 32, 34].includes(i)) await p.snap('reading-' + i);
+    if (i === 33) assert.match(words, /You signal OK.*Bubbles and Wink both give a thumbs-up/);
+    if ([10, 16, 24, 25, 26, 27, 31, 33, 35].includes(i)) await p.snap('reading-' + i);
     await onScreen(p, '#exit-beat');
     await p.locator('#advance').press('Enter');
   }
@@ -2997,7 +2999,7 @@ test('JB-G9 both buddies wait for the guest at each check-in', async (t) => {
   await checkPair('buddy-check', 'All good?', 'Wink', 'Bubbles');
   await p.tap('#advance');
   assert.match(await p.innerText('#speech'), /All three of us/);
-  await jump(20);
+  await jump(21);
   await checkPair('buddy-return', 'All good back there?', 'Bubbles', 'Wink');
   await p.tap('#advance');
   assert.match(await p.textContent('#visual-cue'), /You signal OK/);
@@ -3089,8 +3091,8 @@ test('JB-G9 the guest follows moving fins, returns OK and sees a held Stop', asy
   };
   await checkReply(320, 568, 'return-ok');
   await checkReply(568, 320, 'reply-landscape');
-  await jump(21);
-  await checkPhase(p, 32);
+  await jump(22);
+  await checkPhase(p, 33);
   assert.match(await p.textContent('#visual-cue'), /Bubbles and Wink both give a thumbs-up/);
   for (const [width, height] of [
     [320, 568],
@@ -3115,7 +3117,7 @@ test('JB-G9 the guest follows moving fins, returns OK and sees a held Stop', asy
     });
     assert.ok(hands.green > 9 && hands.red > 9, JSON.stringify(hands));
   }
-  await jump(-21);
+  await jump(-22);
   await p.setViewportSize({ width: 320, height: 568 });
   await p.waitForFunction(() => document.querySelector('#foreground').width === 320);
   await jump(4);
@@ -3236,7 +3238,8 @@ test('JB-G9 hiding the guides keeps the guest’s light and removes buddy cues',
   await p.snap('plain-ascent');
   assert.equal(await p.textContent('#dive-phase'), 'Ascent');
   await p.tap('#prev-beat');
-  assert.equal(await p.textContent('#dive-phase'), 'Return');
+  assert.equal(await p.textContent('#dive-phase'), 'Safety stop');
+  assert.match(await p.innerText('#speech'), /15 ft for 3 minutes/);
   await p.tap('#advance');
   assert.equal(await p.textContent('#dive-phase'), 'Ascent');
 });
@@ -3271,7 +3274,7 @@ test('JB-G10 the opening holds and the guest carries the light for the entire di
       };
       tap('advance');
       tap('prev-beat');
-      for (let i = 1; i < 36; i++) tap('advance');
+      for (let i = 1; i < 37; i++) tap('advance');
       tap('prev-beat');
       tap('prev-beat');
       tap('prev-beat');
@@ -3294,7 +3297,7 @@ test('JB-G10 the opening holds and the guest carries the light for the entire di
   assert.ok(Math.abs(entry[12] + 197) < 0.3 && Math.abs(entry[14] + 66.72) < 0.3);
   assert.ok(-entry[8] > 0 && -entry[10] > 0);
   for (const shot of frames) assert.equal(shot.light, shot.wet);
-  assert.equal(frames.filter((s) => s.light).length, 25);
+  assert.equal(frames.filter((s) => s.light).length, 26);
 });
 
 test('JB-G11 compass stays with the camera, through Back, Free Swim, rotation and exit', async (t) => {
@@ -4078,7 +4081,7 @@ test('JB-L4 night stays dark from the invitation through late art, ascent and su
   await p.click('#adventure-tab');
   await p.waitForSelector('#vista canvas');
   await p.evaluate(() => {
-    for (let i = 0; i < 32; i++) document.querySelector('#advance').click();
+    for (let i = 0; i < 33; i++) document.querySelector('#advance').click();
   });
   assert.match(await p.innerText('#speech'), /moonlight again/);
   assert.ok(await p.isHidden('#face'));
@@ -4750,4 +4753,168 @@ test('JB-061 optional artwork and notes can fail without blocking edits or rehea
   assert.ok(await p.isVisible('#review-panel:focus'));
   await p.click('#rehearse-draft');
   assert.match(await p.innerText('#spoken'), /33 ft/);
+});
+
+test('JB-067 pause with the pair, stay at fifteen and continue the same swim', async (t) => {
+  const p = await open(t, { phone: true });
+  p.setDefaultTimeout(60000);
+  await p.setViewportSize({ width: 320, height: 568 });
+  await dismiss(p);
+  await p.click('#own');
+  await p.waitForSelector('#gauge');
+  await p.click('#follow');
+  await p.click('#profile-toggle summary');
+  await p.locator('#progress').evaluate((n) => {
+    n.value = '890';
+    n.dispatchEvent(new Event('input'));
+  });
+  assert.ok(await p.isHidden('#hold-strip'));
+  await p.click('#play');
+  await p.waitForSelector('#hold-strip');
+  await p.waitForFunction(() => document.querySelector('#gauge').textContent.includes('15 ft'));
+  await p.click('#play');
+  assert.equal(await p.inputValue('#progress'), '900');
+  await p.click('#seek-stop');
+  await p.waitForFunction(() => document.querySelector('#gauge').textContent.includes('15 ft'));
+  assert.match(await p.innerText('#hold-time'), /3:00 left · 30×/);
+  await p.click('#profile-toggle summary');
+  const before = await p.inputValue('#progress');
+  await p.snap('hold');
+  await p.click('#play');
+  await p.waitForFunction(() => document.querySelector('#hold-time').textContent.startsWith('2:'));
+  await p.click('#play');
+  const paused = await p.innerText('#hold-time');
+  await p.waitForTimeout(400);
+  assert.equal(await p.innerText('#hold-time'), paused);
+  assert.equal(await p.inputValue('#progress'), before);
+  await p.click('#play');
+  await p.waitForSelector('#hold-strip', { state: 'hidden', timeout: 60000 });
+  await p.waitForFunction(
+    (start) => Number(document.querySelector('#progress').value) > Number(start),
+    before,
+  );
+  await p.click('#profile-toggle summary');
+  await p.click('#seek-stop');
+  await p.click('#seekmarks button:first-child');
+  assert.ok(await p.isHidden('#hold-strip'));
+  await p.click('#perspective');
+  await p.click('#adventure-tab');
+  await p.waitForSelector('#vista canvas');
+  await p.evaluate(() => {
+    for (let i = 0; i < 31; i++) document.querySelector('#advance').click();
+  });
+  await checkPhase(p, 31);
+  assert.match(await p.innerText('#view-depth'), /15 ft/);
+  assert.match(await p.innerText('#advance'), /3 minutes later/);
+  await p.snap('story-stop');
+  await p.click('#advance');
+  assert.match(await p.innerText('#speech'), /All good back there/);
+  await p.click('#prev-beat');
+  await checkPhase(p, 31);
+});
+
+test('JB-065 JB-066 pause in a thought, return to the right group and keep the exact map stop', async (t) => {
+  const p = await open(t, { phone: true, missing: 'vendor/three.min.js', url: hash });
+  await p.setViewportSize({ width: 320, height: 568 });
+  await dismiss(p);
+  await switchTo(p, 'brief');
+  await p.fill('#before', 'SECRET');
+  await p.click('#present');
+  await p.snap('welcome-card');
+  await p.click('#cue-more');
+  assert.equal(await p.innerText('#cue-heading'), 'Welcome');
+  assert.ok(await p.locator('#cards article').evaluate((n) => n.scrollTop > 0));
+  await p.click('#cue-next');
+  const article = p.locator('#cards article');
+  await p.click('#cue-map button:last-child');
+  const stop = await p.innerText('#cue-map .atlas-title');
+  await p.click('#show-group');
+  assert.equal(await p.innerText('#cue-map .atlas-title'), stop);
+  assert.doesNotMatch(await p.innerText('#cards'), /SECRET|Private|SAY|THINK|14\.2|Guide A/);
+  assert.match(await p.innerText('#cue-lines'), /wreck area.*upside-down truck/);
+  await p.snap('handoff');
+  await p.keyboard.press('Escape');
+  assert.equal(await p.innerText('#cue-heading'), 'Group view closed');
+  assert.equal(await p.textContent('#cue-map'), '');
+  await p.click('#return-private');
+  assert.equal(await p.innerText('#cue-map .atlas-title'), stop);
+  await p.click('#size-cards');
+  await p.click('#cue-next');
+  await article.evaluate((n) => (n.scrollTop = 128));
+  const y = await article.evaluate((n) => n.scrollTop);
+  assert.ok(y > 80);
+  await p.click('#end-cards');
+  await p.click('#return-private');
+  assert.match(await p.innerText('#resume-cards'), /Conditions today/);
+  await p.snap('paused');
+  await p.click('#resume-cards');
+  assert.equal(await p.innerText('#cue-heading'), 'Conditions today');
+  assert.equal(await article.evaluate((n) => n.scrollTop), y);
+  await p.locator('#cue-lines .script-say').evaluate((n) => n.scrollIntoView({ block: 'start' }));
+  await p.click('#end-cards');
+  await p.click('#return-private');
+  await p.setViewportSize({ width: 568, height: 320 });
+  await p.click('#resume-cards');
+  const top = await article.boundingBox(),
+    read = await p.locator('#cue-lines .script-say').boundingBox();
+  assert.ok(Math.abs(top.y - read.y) < 3, JSON.stringify({ top, read }));
+  await p.snap('resumed');
+  await p.click('#cue-next');
+  await p.snap('limits-landscape');
+  assert.ok(await p.isVisible('#cue-more.primary'));
+  for (let n = 0; n < 8 && (await p.isVisible('#cue-more')); n++) await p.click('#cue-more');
+  assert.ok(await p.isVisible('#cue-next.primary'));
+  assert.equal(await p.innerText('#cue-heading'), 'Our limits');
+  assert.match(await p.innerText('#cue-lines .script-plan'), /14\.2 m/);
+  await p.snap('numbers');
+  await onScreen(p, '#cue-next');
+  await p.click('#end-cards');
+  await p.click('#return-private');
+  await p.selectOption('#sweep', 'With a sweep');
+  assert.ok(await p.isHidden('#resume-cards'));
+  await p.click('#present');
+  await p.click('#cue-next');
+  await p.click('#show-group');
+  await p.evaluate((h) => (location.hash = h), O.encode({ ...received, meet: 'South' }));
+  await p.waitForSelector('#return-private');
+  await p.evaluate((h) => (location.hash = h), O.encode({ ...received, meet: 'North' }));
+  await p.waitForFunction(() => !location.hash);
+  assert.equal(await p.innerText('#cue-heading'), 'New link received');
+  await p.click('#return-private');
+  await p.waitForSelector('#edition-text');
+  assert.match(await p.innerText('#edition-text'), /North/);
+  await p.click('#close');
+  await switchTo(p, 'brief');
+  assert.ok(await p.isHidden('#resume-cards'));
+});
+test('JB-065 scenario changes and private edits retire the previous place', async (t) => {
+  const p = await open(t, { phone: true, missing: 'webgl' });
+  await dismiss(p);
+  await switchTo(p, 'brief');
+  for (const scenario of ['Changed', 'Ended early', 'Returned', 'Canceled', 'Preparing']) {
+    await p.selectOption('#outcome', scenario);
+    assert.ok(await p.isHidden('#resume-cards'));
+    await p.click('#present');
+    assert.ok(await p.isVisible('#cue-lines .script-say'));
+    await p.click('#cue-next');
+    assert.ok((await p.innerText('#cue-lines')).length > 10);
+    await p.keyboard.press('Escape');
+    await p.click('#return-private');
+    assert.ok(await p.isVisible('#resume-cards'));
+  }
+  await switchTo(p, 'plan');
+  await p.fill('#depth', '39');
+  await p.click('#rehearse-draft');
+  assert.ok(await p.isHidden('#resume-cards'));
+});
+
+test('JB-065 the full script survives a missing presenter and identifies the undecided sweep', async (t) => {
+  const p = await open(t, { phone: true, missing: 'src/presenter.js' });
+  await dismiss(p);
+  await switchTo(p, 'brief');
+  assert.ok(await p.isHidden('#present'));
+  assert.match(await p.innerText('#spoken'), /Decide whether to assign a sweep/);
+  await p.selectOption('#sweep', 'No sweep');
+  assert.doesNotMatch(await p.innerText('#spoken'), /Decide whether to assign a sweep/);
+  assert.match(await p.innerText('#spoken'), /Identify the last pair/);
 });

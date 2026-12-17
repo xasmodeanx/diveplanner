@@ -1,10 +1,14 @@
 # Juniper Breaks roadmap
 
+## Beta 8.1 · Guide and guest trial
+
+The branch has resumable private guide cards, a map handoff and the shared illustrated stop. [Run the phone trial](tests/qa-browser/beta81/QA_PLAN.md) with a guide who gets interrupted and a guest who has never seen the cove. Check the story’s pacing, timer comprehension and readability outdoors. Revisit the card layout if the guide has to hunt for the next spoken thought. Calculation validation remains a separate workstream.
+
 ## Beta 8 · Guide preparation
 
 The development branch brings the example, personal limits, gas, per-diver equipment notes, comparison, rehearsal and one-link preview together in Settings → Pro. See [acceptance checks](tests/qa-browser/beta8/QA_PLAN.md). Guest Plan remains a reference. The illustrated swim, water and measurements cannot set a plan limit.
 
-1. **Next pass on the presenter.** Have a guide rehearse the original long script on a phone. Keep verbatim lines, prompts to think or act, and group material visually distinct with words as well as color. Test interruption, recovery, large text, bright sun and screen handoff.
+1. **Presenter acceptance.** Have a guide rehearse the original long script on a phone. Keep verbatim lines, prompts to think or act, and group material visually distinct with words as well as color. Test interruption, recovery, large text, bright sun and screen handoff.
 2. **Calculation qualification.** Specify the supported profiles, reference conditions, cylinder data and tolerances. Independently check pressure, oxygen, volume, consumption and reserve examples before integrating them. Check Bühlmann assumptions, altitude and repetitive exposure against independent results before offering any time limits. Obtain qualified review across every consumer.
 3. **Field and guest acceptance.** Walk a real link from the guide’s phone to a guest’s phone. Test a second site configuration for hidden Lake Pueblo assumptions. Rehearse recovery and rollback before seeking a release decision.
 

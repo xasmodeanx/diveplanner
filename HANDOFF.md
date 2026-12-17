@@ -1,5 +1,11 @@
 # Working branch handoff
 
+**Beta 8.1 · Development branch.** The separate preview remains at 7.3. See the [phone replay](tests/qa-browser/beta81/QA_PLAN.md). Try Settings → Pro → DM briefing. Pause in the middle of a cue, rotate and resume. Choose a map stop before showing it to someone, then end group view. Confirm the guide can recover without exposing private material.
+
+In Adventure, look for the safety stop before the last buddy check. In Explore → Follow, play the return or use Depth profile → Stop. The timer represents three minutes at 30×. The plot tracks position along the route. Check these with a guide and a guest on a phone, including spoken accessibility. Separate calculation qualification and release decisions remain open.
+
+## Previous checkpoint
+
 **Beta 8.0 · development branch only.** See the [Pro replay](tests/qa-browser/beta8/QA_PLAN.md) and [remaining work](ROADMAP.md). The separate guest preview remains at 7.3. Neither site needs a change for this checkpoint.
 
 Open Settings → Pro → Edit dive plan. Compare a personal draft with a different invitation, then exercise both rehearsal buttons. Try changing units and cylinder after entering a pressure rate. Clear and re-enter the rate to attach it to a new cylinder. Check a second guest view using the copied URL. Keep private equipment notes and the briefing out of that URL.
