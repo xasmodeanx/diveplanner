@@ -1,4 +1,20 @@
-# Writing for Juniper Breaks
+# Voice and experience at Juniper Breaks
+
+Use [Audience](AUDIENCE.md) to identify everyone who can see, hear or receive the result. Follow the same [scenario](CONOPS.md) across its transitions. Read the heading, first visible line and accessible name before the rest of the page.
+
+## When the viewpoint changes
+
+| Scenario | Design choice | Try it in context |
+| --- | --- | --- |
+| S1 · A message arrives | Lead with status and the host’s own words when present. Keep a missing meeting open. A shore walk stays a walk even in the title. | Read the banner and reopened details aloud. “Meeting details to come” leaves room for the guide to decide. A parking pin in that spot would invent a decision. |
+| S2–S3 · A guest explores | Let the gesture point to the discovery. When a visible reaction answers the guest’s gesture, keep that buddy in frame. Identify an off-screen speaker by name. In text, give the observation before the reveal. Identify whose gauge appears before the first number. | Switch from Adventure to Follow and Free swim. Ask whose hand, position and gas the visitor sees. Repeat without sound, motion or images. |
+| S4 · A draft changes | Name the source and consequence beside the control. Keep units beside the value. Make the selected fields visible before sharing. | During a delayed copy, switch to a guest screen. Check visible and announced feedback. The new audience has no use for the previous sender’s copy prompt. |
+| S5 · A screen turns outward | Use distinct visual treatments for lines to say, private directions and the group map. Keep the cover quiet about the incoming outing. | Read through a pause with enlarged type. Face the phone outward, interrupt, then turn it back. Check focus, spoken labels and the next visible passage. |
+| S6 · Reception fails | Say what is still available. Keep the destination and call action explicit. | Read the loaded details without the map. Do not promise a reload or place a test call. |
+| S7 · A number is questioned | Put the source and limits with the claim. Keep the calculation method available to the curious reader. | Take a reading out of context. Can someone still tell a sample from a measurement? |
+| S8 · An old link opens | Keep the test identity visible without interrupting the host’s welcome. | Compare the old and current addresses, including a cancellation. |
+
+These are design expectations. See [known differences](VERIFICATION.md#review-findings) before assuming the current wording meets them.
 
 ## The guide and the people on shore
 
@@ -10,7 +26,7 @@ Picture a first-time guest opening a link from their instructor on the way home 
 
 ## Give every line a job
 
-- **Arrival.** Let the host speak first. Put the date, status and meeting details where the guest can find them. When a trip is canceled, help the guest acknowledge the news. Read a historical notice on its own. Name the parking destination separately from the meeting a guide chose.
+- **Arrival.** Lead with the status. Use the guide’s greeting, date and meeting details when supplied. Leave missing arrangements open. When a trip is canceled, help the guest acknowledge the news. Read a historical notice on its own. Name the parking destination separately from the meeting a guide chose.
 - **Exploration.** Start with something you can point to. “A catfish against dark rock looks a lot like a shadow. Then the shadow grows whiskers.” Let the guest discover a detail without turning every stop into a quiz.
 - **The log.** Bubbles remembers what happened to him. Wink brings his buddy along. A joke can take two beats. Let the reader choose the second. Keep the memory separate from today’s conditions, equipment choices and advice.
 - **Planning.** Use the diver’s units. Say what a check covers where the result matters. Explain what will be replaced, lost or shared before the person acts.
@@ -29,4 +45,4 @@ For the guest adventure, let Bubbles and Wink talk to the guest as their third b
 
 Keep the swim readouts short. Explain seasonal examples once in Site info. Distinguish what the guest sees from where the group is going. Put the source beside a proposal or open question, and name the contact fields a person will reveal before they open them.
 
-A guest opens one link. Lead with the meeting and the guide’s own greeting. The professional handles changes through messages. Keep copy instructions in Pro. Name the example when a link fails, and let guests keep exploring. A historical cancellation must still be unmistakable.
+A guest opens one link. The professional handles changes through messages. Keep invitation copy instructions in Pro. A guest can share a public view separately. Name the example when a link fails, and let guests keep exploring. A historical cancellation must still be unmistakable.

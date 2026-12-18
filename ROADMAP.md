@@ -2,6 +2,8 @@
 
 RC1 freezes the experience for acceptance. [One preview](https://xasmodeanx.github.io/diveplanner-beta/) replaces parallel builds. The next decision is whether to promote this candidate after testing.
 
+The [review findings](docs/VERIFICATION.md#review-findings) distinguish the guest title issue, missing invitation details, briefing recovery, guest debrief scope and comparison coverage. Review these during acceptance. Decide on any behavior change separately before promotion.
+
 | Open gate | Responsible reviewer | Evidence to collect |
 | --- | --- | --- |
 | Guest visit | Local guest and facilitator | From a real message identify the proposed meeting, distinguish the lake pin, find a discovery and explain the buddy display without coaching. |
@@ -10,6 +12,8 @@ RC1 freezes the experience for acceptance. [One preview](https://xasmodeanx.gith
 | Local facts | Local guide | Reconfirm directions, public rules, emergency access and the actual meaning of the terrain estimates. Preserve uncertainty around the truck. |
 | Operational interpretation | Qualified diving reviewer | Check spoken claims, calculation domains, altitude and gradient assumptions, residual differences from instruments and the risk of mistaking examples for permission to dive. |
 | Release | Maintainer and owner | Complete regression and production build rehearsal, check recovery, review the final diff and decide on promotion. |
+
+The [two walkthrough failures](docs/VERIFICATION.md#walkthrough-results-on-rc1) remain open on RC1. Check keyboard entry and the route back to Adventure before relying on the walkthrough for acceptance.
 
 Record a failing scenario against its [requirement](docs/REQUIREMENTS.md). Fix and retest critical defects before proposing another candidate. Keep research on differences from physical instruments separate from guest readiness.
 

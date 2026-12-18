@@ -37,11 +37,11 @@ Open [the staged site](http://127.0.0.1:8000/). Keep the server bound to loopbac
 
 | Question | Start here |
 | --- | --- |
-| Who uses it, and where? | [Concept of operations](docs/CONOPS.md) |
-| What must keep working? | [Requirements and acceptance](docs/REQUIREMENTS.md) · [Design record](docs/DESIGN.md) |
-| Where does a change belong? | [Architecture and contracts](docs/ARCHITECTURE.md) · [Maintenance](docs/SUSTAINMENT.md) |
+| Who uses it, and where? | [Concept of operations](docs/CONOPS.md) · [Audience](docs/AUDIENCE.md) |
+| What must keep working? | [Current requirements](docs/REQUIREMENTS.md) · [Individual checks](docs/VERIFICATION.md#individual-checks) |
+| Where does a change belong? | [Architecture and contracts](docs/ARCHITECTURE.md) · [Historical decisions](docs/DESIGN.md) · [Maintenance](docs/SUSTAINMENT.md) |
 | What shapes the experience? | [Adventure](docs/ADVENTURE.md) · [Voice](docs/VOICE.md) · [Terrain and data sources](docs/TERRAIN.md) |
 | What evidence is required? | [Verification](docs/VERIFICATION.md) · [Browser plans](tests/qa-browser/README.md) · [Shore exercise](docs/shore.html) |
 | How do we ship or recover? | [Release and rollback](docs/RELEASE.md) · [Contribution guide](AGENTS.md) |
 
-The hosted page loads optional graphics with native JavaScript imports. A classic script path keeps local files usable without a server or a build step. See [survey attribution and model limits](docs/TERRAIN.md). The included Three.js r128 and matching OrbitControls are the same bytes as the checkpoint's integrity-pinned scripts. See [Three.js license](vendor/three-LICENSE.txt). Selected Lucide 1.8.0 paths are bundled with their [license](vendor/lucide-LICENSE.txt). The QR encoder is [qrcode-generator 1.4.4](vendor/qrcode-LICENSE.txt) with line endings and trailing whitespace normalized. The lake artwork is an original illustration. See [project license](LICENSE).
+The hosted page loads optional graphics with native JavaScript imports. A developer can open local project files using the classic scripts. Guests need a connection to open an invitation. The site provides no downloadable offline guide. See [survey attribution and model limits](docs/TERRAIN.md). The included Three.js r128 and matching OrbitControls are the same bytes as the checkpoint's integrity-pinned scripts. See [Three.js license](vendor/three-LICENSE.txt). Selected Lucide 1.8.0 paths are bundled with their [license](vendor/lucide-LICENSE.txt). The QR encoder is [qrcode-generator 1.4.4](vendor/qrcode-LICENSE.txt) with line endings and trailing whitespace normalized. The lake artwork is an original illustration. See [project license](LICENSE).

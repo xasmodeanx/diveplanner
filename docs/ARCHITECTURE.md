@@ -65,6 +65,19 @@ Quantities retain entered decimal text and unit. Convert at module boundaries. M
 
 The Follow example uses an AL80, air, 18 L/min, 0.85 bar and GF High 85. It starts at the first submerged frame with equilibrated tissues and runs for 1,830 seconds including the stop. Pro replay owns different profiles and histories. Preserve all 16 nitrogen compartments, elapsed-time units and ascent assumptions. A GF High no-stop projection, a ceiling comparison and a staged decompression schedule are different outputs. RC1 supplies no operational decompression schedule or dive clearance.
 
+## Which clock is running
+
+| Experience | What time measures | Boundary |
+| --- | --- | --- |
+| Full Pro cove example · JB-078–079 | From the surface back to the surface, including one three-minute stop | Position can repeat while time and gas continue. |
+| Edited route · JB-108–110 | Seven chosen durations including the edited hold | Only an explicitly applied and included proposal travels. |
+| Follow · JB-118 | The sample track starts submerged and includes time stationary at the stop | Its clock and readings belong to the example buddy. |
+| Investigation · JB-081–106 | A selected instant, projection or comparison under stated assumptions | Local records stay outside the public synthetic page. |
+
+## Who can see the result
+
+Follow the [audience transitions](AUDIENCE.md) and [presentation choices](VOICE.md) alongside the data flow. A private draft and a received snapshot can coexist in one tab. A public view shares a location without an invitation. In a briefing the private cue, group map and cover have different audiences even on the same device. [Presenter](../src/presenter.js) clears its saved position when [incoming link handling](../src/app.js) interrupts the cards. This avoids silently carrying a bookmark into another outing but leaves an [open question about returning to the earlier talk](VERIFICATION.md#review-findings).
+
 ## Decisions and alternatives
 
 - A self-contained fragment meets one-tap sharing without a database. The trade-off is no revocation or sender proof. Do not add a client-side secret or send personal fields in a query.

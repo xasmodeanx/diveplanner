@@ -1,6 +1,6 @@
-# Juniper Breaks · Design record
+# Juniper Breaks · Historical design record
 
-For RC1 start with the [operating scenarios](CONOPS.md), [active requirements and supersessions](REQUIREMENTS.md), [current architecture](ARCHITECTURE.md) and [acceptance plan](VERIFICATION.md). JB-123 and JB-124 consolidate release delivery. The earlier decisions below retain their original context, including retired layouts, parallel previews and superseded file workflows. The latest numbered section for a subject takes precedence within this history. No historical test report constitutes RC1 acceptance.
+For RC1 start with the [operating scenarios](CONOPS.md), [active requirements and supersessions](REQUIREMENTS.md), [current architecture](ARCHITECTURE.md) and [acceptance plan](VERIFICATION.md). JB-123 and JB-124 consolidate release delivery. The earlier decisions below retain their original context, including retired layouts, parallel previews and superseded file workflows. Use the current register to resolve conflicts. Beta sections record decisions at the time. No historical test report constitutes RC1 acceptance.
 
 ## Beta 9.16 · From the logbook to the briefing
 
