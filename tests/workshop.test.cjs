@@ -163,3 +163,134 @@ test('JB-110 only the validated schedule enters v3 and outstanding copies retain
     assert.equal(s.active.edition.host, 'Other');
   }
 });
+
+// JB-113. Synthetic geometry, deliberately unrelated to the Juniper lakebed.
+test('JB-113 a second route changes positions and labels without changing the clock, gas or earlier links', () => {
+  const hash =
+    '#invite=3.WyIyMDI3LTA3LTA3IiwiRXhhbXBsZSBjb3ZlIiwiIiwiIiwiVHJ1Y2sgJiB0cmFpbGVyIiwiVVMiLHsiZGVwdGgiOlsiMTUuMjQiLCJtIl0sImR1cmF0aW9uIjpbIjMyLjUiLCJtaW4iXSwib3h5Z2VuIjpbIjMyIiwiJSJdfSxudWxsLCIwOTowMCIsWzIwLDgwLDc1LDgwLDIwLDMwLDIwLDkxNDQwMDAsMTUyNDAwMDAsNDU3MjAwMF1d.eo74jn';
+  const e = O.decode(hash),
+    values = e.swim;
+  const route = {
+    names: ['Steps', 'Line', 'Arch', 'Turn', 'Rise', 'Hold', 'Up', 'Dock'],
+    marks: [0.1, 0.25, 0.52, 0.7],
+  };
+  const other = {
+    level: { reference: 62 },
+    stopAt: (pool) => (pool === 62 ? 0.78 : NaN),
+    position: (t, pool) => [pool - 100 * t, 500, t * 10],
+  };
+  const home = I.compile(values, 32, 0.85, divers, site, D);
+  const compile = (r, s = other) => I.compile(values, 32, 0.85, divers, s, D, r);
+  const visitor = compile(route);
+  assert.deepEqual(I.timeline(values, 'SI', route), [
+    '0:00 · Steps',
+    '2:00 · Line · 9.144 m',
+    '10:00 · Arch · 15.24 m',
+    '17:30 · Turn · 15.24 m',
+    '25:30 · Rise · 9.144 m',
+    '27:30 · Hold · 4.572 m for 3 min',
+    '30:30 · Up · 4.572 m',
+    '32:30 · Dock',
+  ]);
+  assert.equal(visitor.stages[2].name, 'Arch');
+  near(visitor.at(10).x, 37);
+  near(visitor.at(10).z, 2.5);
+  near(home.at(10).x, -2.5);
+  near(home.at(10).z, 57);
+  for (const t of [27.5, 28.75, 30.5]) near(visitor.at(t).x, -16);
+  for (const t of [0, 2, 10, 16.4, 27.5, 30, 32.5]) {
+    const { x, z, ...a } = visitor.at(t),
+      { x: u, z: v, ...b } = home.at(t);
+    assert.deepEqual(a, b);
+  }
+  near(visitor.at(32.5).divers[0].usedL, 1101.393390022206);
+  for (const invalid of [
+    null,
+    {},
+    { ...route, names: [] },
+    { ...route, marks: [0.2, 0.1, 0.3, 0.4] },
+    { ...route, marks: [0.1, 0.2, 0.3, 0.78] },
+  ])
+    assert.throws(() => compile(invalid));
+  assert.throws(() => compile(route, { ...other, position: () => [1, 2, NaN] }));
+  assert.equal(O.encode({ ...e, route }), hash);
+  assert.equal(O.timeline(values, 'US')[2], '10:00 · Circle the truck · 50 ft');
+  assert.equal(O.timeline(values, 'US').at(-1), '32:30 · Surface');
+  assert.equal(I.describe([100, 200, 300, 300, 100, 100, 100, 12000000, 40000000, 5000000]).minutes, 120);
+  assert.throws(() => I.describe([101, 200, 300, 300, 100, 100, 100, 12000000, 40000000, 5000000]));
+  assert.throws(() => I.describe(values.with(9, values[7])));
+});
+test('JB-107 reserve check distinguishes a trace remaining, exact depletion and a deficit', () => {
+  // Independently integrated volume for this profile is 292.608 metre-minutes.
+  const spent = (18 * (0.85 * 30 + 0.0980665 * 292.608)) / 12;
+  for (const startBar of [81.31, spent, 81.28]) {
+    const team = [{ tank: { waterL: 12 }, rate: { litresMin: 18 }, startBar }];
+    const swim = I.compile(I.sample, 21, 0.85, team, site, D);
+    const r = B.review(swim, team, { markerBar: 0, when: 0, person: 0, donor: null, factor: 1, delay: 0 })
+      .rows[0];
+    near(r.remainingBar, Math.max(0, startBar - spent));
+    assert.equal(r.crossing === null, startBar > spent);
+    assert.equal(r.shortfallL > 0, startBar < spent);
+  }
+});
+const Q = require('../src/estimates.js'),
+  G = require('../src/gas.js'),
+  T = require('../src/team.js');
+test('JB-114 same interval gives the same volume in replay at altitude and sea level', () => {
+  const water = { waterL: 12 };
+  const sample = { startBar: 200, endBar: 160, stationBar: 0.85, minutes: 10, depthM: 10, tank: water };
+  const first = Q.sac(sample);
+  near(first.barMin, 2.2139496);
+  near(first.psiMin, 32.11062379);
+  near(first.litresMin, 26.21998017);
+  const al = T.ratedTank('AL80');
+  assert.deepEqual(al, { ratedFt3: 77.4, ratedPsi: 3000 });
+  for (const stationBar of [0.85, 1.01325])
+    for (const tank of [water, al, T.ratedTank('HP100'), T.ratedTank('LP85')]) {
+      const r = Q.sac({ ...sample, stationBar, tank });
+      near(r.barMin, (4 * 1.01325) / (stationBar + 0.980665));
+      near(D.breathing({ barMin: r.barMin, referenceBar: r.referenceBar, source: tank }), r.litresMin);
+      near(G.volume(10, 10, 10, stationBar, r.litresMin), 40 * D.capacity(tank));
+    }
+  const r = Q.sac({
+    ...sample,
+    tank: al,
+    depthM: 0,
+    startBar: 3000 * D.psiBar,
+    endBar: 1500 * D.psiBar,
+    minutes: 30,
+    stationBar: G.atm,
+  });
+  assert.equal(r.aboveRating, false);
+  assert.equal(Q.sac({ ...sample, startBar: 3442 * D.psiBar, tank: al }).aboveRating, true);
+  near(r.psiMin, 50);
+  near(r.ft3Min, 1.29);
+  for (const patch of [
+    { endBar: 201 },
+    { endBar: 200 },
+    { minutes: 0 },
+    { stationBar: NaN },
+    { stationBar: 850 },
+    { depthM: -1 },
+    { tank: { waterL: 0 } },
+    { tank: null },
+  ])
+    assert.throws(() => Q.sac({ ...sample, ...patch }));
+});
+test('JB-115 freshwater AL80 total ballast follows body mass and exposure suit', () => {
+  for (const [suit, lowLb, highLb] of [
+    ['wet3', 9, 9],
+    ['wet5', 18, 18],
+    ['wet6', 18, 18],
+    ['wet7', 21, 23],
+    ['neoprene', 25, 28],
+    ['light', 21, 23],
+    ['heavy', 25, 32],
+  ]) {
+    assert.deepEqual(Q.ballast(180, suit), { lowLb, highLb });
+    assert.ok(Q.ballast(200, suit).lowLb > lowLb);
+  }
+  near(Q.ballast(81.6466266 / Q.kgPerLb, 'heavy').highLb * Q.kgPerLb, 14.51495584);
+  for (const v of [undefined, NaN, '80', 0, -9, Infinity]) assert.throws(() => Q.ballast(v, 'wet3'));
+  assert.throws(() => Q.ballast(180, 'other'));
+});

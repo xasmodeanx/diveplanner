@@ -2450,7 +2450,7 @@ test('V53 beta identity, retired feedback and cancellation stay separate', async
       missing: 'webgl',
       url: canceled ? oldLinks.canceled : '',
     });
-    assert.match(await p.innerText('#welcome'), /Beta 9[.]2/i);
+    assert.match(await p.innerText('#welcome'), /Beta 9[.]16\b/i);
     assert.doesNotMatch(await p.innerText('#welcome'), /fictional details|truck|feedback/i);
     await p.snap(canceled ? 'beta-canceled' : 'beta-arrival');
     if (canceled) assert.match(await p.innerText('#arrival'), /practice outing is canceled/);
@@ -2458,7 +2458,7 @@ test('V53 beta identity, retired feedback and cancellation stay separate', async
     await switchTo(p, 'brief');
     await p.fill('#before', 'PRIVATE');
     await menu(p, '#help');
-    assert.match(await p.innerText('#title'), /Beta 9[.]2/);
+    assert.match(await p.innerText('#title'), /Beta 9[.]16\b/);
     assert.equal(await p.locator('#feedback').count(), 0);
     await p.click('#close');
     assert.equal(await p.inputValue('#before'), 'PRIVATE');
@@ -3473,12 +3473,16 @@ test('JB-057 a damaged link clears the previous guide without leaking the exampl
   assert.doesNotMatch(await p.textContent('#content'), /River|TEST111/);
   await p.click('#status button');
   await switchTo(p, 'plan');
+  await p.click('#standard-plan > summary');
   assert.match(await p.innerText('#standard-plan'), /Example dive[\s\S]*45 ft[\s\S]*3000 psi/);
-  assert.equal(await p.inputValue('#depth'), '');
+  assert.equal(await p.inputValue('#depth'), '45');
   await p.fill('#depth', '17');
   await menu(p, '#codes');
-  assert.match(await p.innerText('#content'), /Example dive/);
-  assert.equal(await p.locator('#content canvas').count(), 2);
+  assert.match(await p.innerText('#content'), /Example dive/i);
+  assert.equal(await p.locator('#content canvas').count(), 1);
+  await p.click('.code-tabs button:last-child');
+  assert.equal(await p.locator('#content canvas').count(), 1);
+  assert.match(await p.innerText('#content'), /Jason/);
   await p.evaluate((h) => (location.hash = h), hash);
   await p.waitForSelector('#edition-view');
   assert.equal(await p.inputValue('#depth'), '17');
@@ -4530,12 +4534,12 @@ test('JB-060 jump through a night invitation while the scene is late', async (t)
   const jump = await p.locator('#plan-jumps').boundingBox();
   const focus = await p.locator('#itinerary article:focus').boundingBox();
   assert.ok(jump.y > 0 && focus.y >= jump.y + jump.height - 1 && focus.y < 320);
-  const toggle = p.locator('#itinerary dl + button');
+  const toggle = p.locator('#guest-units');
   await toggle.click();
   assert.match(await p.innerText('#itinerary dl'), /≈ 13.716 m/);
   p.release();
   await p.waitForSelector('body.ready');
-  assert.ok(await p.isVisible('#itinerary dl + button:focus'));
+  assert.ok(await p.isVisible('#guest-units:focus'));
   assert.match(await p.innerText('#itinerary dl'), /≈ 13.716 m/);
   await toggle.click();
   assert.match(await p.innerText('#itinerary dl'), /45 ft/);
@@ -4575,7 +4579,7 @@ test('JB-060 a late survey repaints the same landmark without WebGL', async (t) 
   await p.click('[data-tab=dossier]');
   await p.click('#to-dive');
   assert.ok(await p.isVisible('#sample-label'));
-  await p.click('#itinerary dl + button');
+  await p.click('#guest-units');
   const next = '#itinerary .atlas-bar button:last-child';
   await p.click(next);
   assert.ok(await p.isHidden('#itinerary .atlas canvas'));

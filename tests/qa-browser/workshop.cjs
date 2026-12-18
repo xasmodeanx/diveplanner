@@ -33,11 +33,107 @@ const base = 'https://example.invalid/beta9/';
       };
     await p.goto(base);
     await tap('#enter');
+    // JB-114/115. Private tools use one dialog. Never touch draft, URL or storage.
+    const privateState = () =>
+      p.evaluate(() =>
+        JSON.stringify([
+          location.href,
+          localStorage,
+          sessionStorage,
+          document.getElementById('include').checked,
+          ...['depth', 'duration', 'blend'].map((k) => document.getElementById(k).value),
+        ]),
+      );
+    const baseline = await privateState();
+    async function quick() {
+      await tap('#settings > summary');
+      await tap('#pro > summary');
+      await tap('#quick-tools');
+    }
+    await p.setViewportSize({ width: 320, height: 568 });
+    await quick();
+    assert.equal(await p.inputValue('#sac-tank'), 'AL80');
+    await p.selectOption('#sac-units', 'SI');
+    await p.selectOption('#sac-tank', 'custom');
+    for (const [key, v] of Object.entries({ water: 12, start: 200, end: 160, mean: 10, time: 10 }))
+      await p.fill('#sac-' + key, String(v));
+    const output = () => text('#sac-answer');
+    assert.match(await output(), /2.21 bar\/min/);
+    assert.match(await output(), /26.2 L\/min/);
+    async function toolShot(id) {
+      const box = p.locator('.quick');
+      assert.ok(await box.evaluate((n) => n.scrollWidth <= n.clientWidth + 1));
+      await p.setViewportSize({ width: 390, height: 1260 });
+      await shot(id, '.quick');
+      await p.setViewportSize({ width: 320, height: 568 });
+    }
+    await toolShot('sac');
+    await p.selectOption('#sac-units', 'US');
+    assert.match(await output(), /32.1 psi\/min/);
+    await p.selectOption('#sac-units', 'SI');
+    assert.equal(await p.inputValue('#sac-mean'), '10');
+    for (const [name, val] of [
+      ['end', '201'],
+      ['time', '0'],
+      ['mean', ''],
+      ['station', '850'],
+    ]) {
+      const id = '#sac-' + name,
+        old = await p.inputValue(id);
+      await p.fill(id, val);
+      assert.doesNotMatch(await output(), /L\/min/);
+      await p.fill(id, old);
+    }
+    await p.selectOption('#sac-tank', 'AL80');
+    await p.fill('#sac-start', '240');
+    assert.match(await output(), /exceeds this cylinder/);
+    await p.fill('#sac-start', '200');
+    assert.doesNotMatch(await output(), /exceeds this cylinder/);
+    const preset = await output();
+    await p.selectOption('#sac-tank', 'rated');
+    assert.doesNotMatch(await output(), /L\/min/);
+    await p.fill('#sac-rated', '77.4');
+    await p.fill('#sac-fill', '3000');
+    assert.equal(await output(), preset);
+    await p.getByRole('button', { name: 'Weight check', exact: true }).press('Enter');
+    await p.fill('#weight-body', '180');
+    await p.selectOption('#weight-suit', 'heavy');
+    assert.match(await text('#weight-answer'), /25–32 lb\s+11.3–14.5 kg/);
+    await toolShot('weight');
+    await p.fill('#weight-last', '22');
+    await p.selectOption('#weight-units', 'kg');
+    assert.match(await text('#weight-answer'), /10 kg\s+22 lb/);
+    await p.selectOption('#weight-suit', 'wet3');
+    assert.equal(await p.inputValue('#weight-last'), '');
+    assert.match(await text('#weight-answer'), /4.1 kg\s+9 lb/);
+    await p.fill('#weight-body', '');
+    assert.doesNotMatch(await text('#weight-answer'), /9 lb/);
+    assert.equal(await privateState(), baseline);
+    await p.keyboard.press('Escape');
+    await p.waitForSelector('.quick', { state: 'detached' });
+    assert.ok(await p.locator('#settings > summary').evaluate((n) => n === document.activeElement));
+    await quick();
+    assert.equal(await p.inputValue('#sac-start'), '');
+    assert.equal(await p.inputValue('#weight-body'), '');
+    await p.evaluate(() => {
+      document.getElementById('close').click();
+      document.getElementById('quick-tools').click();
+    });
+    await p.fill('#sac-start', '2539');
+    await p.evaluate(
+      () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))),
+    );
+    assert.equal(await p.inputValue('#sac-start'), '2539');
+    await tap('#close');
+    await p.waitForSelector('.quick', { state: 'detached' });
+    await p.setViewportSize(options.viewport);
+
     await tap('#settings > summary');
     await tap('#pro > summary');
     await tap('#dive-replay');
     // JB-107
     await tap('#gas-scenario > summary');
+    // JB-107. Exercise the actual 12 L gauge in the team setup below.
     await p.fill('#case-marker', '500');
     await p.fill('#case-delay', '2');
     await p.selectOption('#case-source', '1');
@@ -124,6 +220,7 @@ const base = 'https://example.invalid/beta9/';
       }),
     );
     await shot('transfer', '.trial:has(#apply-swim)');
+    assert.ok(await p.isVisible('#apply-swim'));
     await tap('#apply-swim');
     assert.equal(await p.inputValue('#duration'), '32.5');
     assert.equal(await p.inputValue('#blend'), '32');
@@ -135,6 +232,38 @@ const base = 'https://example.invalid/beta9/';
     await p.locator('.tank-row input').first().fill('PRIVATE-DRILL');
     await tap('#rehearse-draft');
     assert.match(await text('.written-cues'), /32:30 · Surface/);
+    // JB-111. Rehearse from the phone, including the return from showing a public map.
+    await p.setViewportSize({ width: 320, height: 568 });
+    await tap('#present');
+    await tap('#size-cards');
+    await tap('#cue-next');
+    const article = p.locator('#cards article');
+    const enter = (sel) => p.press(sel, 'Enter');
+    const passage = async () => {
+      assert.equal(await article.evaluate((n) => document.activeElement === n), true);
+      assert.equal(await article.evaluate((n) => n.scrollTop), 175);
+      assert.ok(await article.evaluate((n) => n.clientWidth >= n.scrollWidth - 1));
+    };
+    await article.evaluate((n) => (n.scrollTop = 175));
+    await enter('#show-group');
+    assert.doesNotMatch(await text('#cards'), /PRIVATE-DRILL|THINK|SAY/);
+    await p.keyboard.press('Escape');
+    assert.equal(await text('#cue-heading'), 'Group view closed');
+    await enter('#return-private');
+    await passage();
+    await enter('#end-cards');
+    await enter('#return-private');
+    await enter('#resume-cards');
+    await passage();
+    await shot('resume', '#cards');
+    await enter('#cue-next');
+    await enter('#cue-next');
+    assert.match(await text('#cue-lines .script-plan'), /32:30 · Surface/);
+    assert.match(await text('#cue-lines .script-think'), /turn pressure and reserve/);
+    await enter('#end-cards');
+    await enter('#return-private');
+    await p.setViewportSize(options.viewport);
+
     async function pro(sel) {
       await tap('#settings > summary');
       if (!(await p.isVisible(sel))) await tap('#pro > summary');
@@ -169,6 +298,25 @@ const base = 'https://example.invalid/beta9/';
     assert.match(await g.innerText('.swim-card'), /32:30 · Surface/);
     assert.match(await g.innerText('.swim-card'), /50 ft/);
     assert.doesNotMatch(await g.innerText('body'), /PRIVATE-DRILL/);
+    // JB-112. Switch before reading, identify the change, retain focus.
+    await g.setViewportSize({ width: 320, height: 568 });
+    const toggle = g.locator('#itinerary button').filter({ hasText: 'Show ' }).first();
+    assert.ok(await toggle.evaluate((n) => n.nextElementSibling.nextElementSibling.tagName === 'DL'));
+    assert.equal(
+      await g
+        .getByRole('listitem')
+        .filter({ hasText: /Turn for home/ })
+        .count(),
+      1,
+    );
+    await toggle.press('Enter');
+    assert.equal(await toggle.evaluate((n) => n === document.activeElement), true);
+    assert.match(await g.innerText('.unit-status'), /metres/);
+    assert.match(await g.innerText('.swim-card'), /4\.572 m for 3 min/);
+    assert.ok(await g.locator('.swim-card').evaluate((n) => n.scrollWidth <= n.clientWidth));
+    await toggle.press('Enter');
+    assert.match(await g.innerText('.unit-status'), /feet/);
+    assert.match(await g.innerText('.swim-card'), /17:30 · Turn for home/);
     await g.getByRole('button', { name: 'Show m / bar', exact: true }).click();
     assert.match(await g.innerText('.swim-card'), /15.24 m/);
     await g.setViewportSize({ width: 390, height: 980 });
@@ -202,6 +350,54 @@ const base = 'https://example.invalid/beta9/';
     await tap('#preview');
     assert.doesNotMatch(await text('#edition-text'), /32:30/);
 
+    await p.evaluate(() => (window.sent = null));
+    await tap('#copyLink');
+    await p.waitForFunction(() => window.sent);
+    const next = await p.evaluate(() => window.sent);
+    assert.notEqual(next, url);
+    const other = await browser.newContext(options);
+    await other.route('**/*', intercept);
+    const reading = await other.newPage();
+    reading.setDefaultTimeout(5500);
+    reading.on('pageerror', (e) => errors.push(e.message));
+    for (const [link, timed] of [
+      [next, false],
+      [url, true],
+    ]) {
+      await reading.goto('about:blank');
+      await reading.goto(link);
+      await reading.tap('#enter');
+      await reading.tap('nav [data-tab=dossier]');
+      assert.equal(await reading.locator('.swim-card').count(), Number(timed));
+      assert.match(await reading.innerText('#itinerary dl'), timed ? /32\.5 min/ : /35 min/);
+    }
+    await other.close();
+    await tap('#close');
+    await pro('#pro [data-tab=plan]');
+    const gear = (k) => p.locator('[data-gear=' + k + ']').first();
+    if (!(await gear('kind').isVisible())) await tap('#tank-notes summary');
+    await gear('kind').selectOption('Other');
+    await gear('label').fill('Trial');
+    await gear('water').fill('12');
+    await gear('unit').selectOption('bar');
+    await gear('start').fill('81.31');
+    await gear('amount').fill('18');
+    await tap('#team-replay');
+    await p.selectOption('#replay-route', 'custom');
+    await p.selectOption('#replay-stage', '7');
+    await tap('#gas-scenario > summary');
+    await p.fill('#case-marker', '0');
+    await tap('#gas-scenario details > summary');
+    for (const [system, trace] of [
+      ['US', '< 1 psi'],
+      ['SI', '< 0.1 bar'],
+    ]) {
+      await p.selectOption('#replay-units', system);
+      assert.equal(await text('.gas-pair strong'), trace);
+      assert.ok((await text('#gas-scenario .trial-result')).includes(trace));
+      assert.ok((await text('#gas-scenario details')).includes(trace));
+    }
+    await shot('trace', '#gas-scenario .trial-result');
     assert.deepEqual(errors, []);
     console.log('PASS workshop');
   } finally {

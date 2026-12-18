@@ -1,5 +1,27 @@
 # Juniper Breaks · Outing experience
 
+## Beta 9.16 · From the logbook to the briefing
+
+- **JB-111** A guide returning from a pause or group map can continue at the same visible passage with keyboard focus in view.
+- **JB-112** A guest can choose units before reading the proposed limits and distinguish elapsed swim times from planned depths.
+- **JB-113** A second route with the same seven legs can change landmarks and positions without changing the underlying time, depth and gas calculation.
+- **JB-114** A guide can estimate cylinder-specific SAC and volume rate from one logged freshwater interval without changing a proposal.
+- **JB-115** A guide can compare an initial freshwater AL80 ballast estimate based on body weight and exposure suit with a previous check in that kit. The guest receives neither value.
+
+A guide can privately consult one logged interval or prepare for a weight check before rehearsing the proposed swim. Choosing a calculator never replaces the invitation or changes a limit. The guest reads the same elapsed swim on a separate phone.
+
+**JB-111 and JB-112.** Both the map and pause paths restored the scroll offset but then focused a hidden heading. Focus the named article for an offset passage, including after the dialog opens. The heading still identifies a new card. Use one structured schedule for spoken and visible times, derived from the validated tuple. Keep the precise proposed values across unit changes. A plain timeline remains available during an asset update. The units button precedes the values and confirms its action through a status region.
+
+**JB-107 and JB-113.** The gauge had a special near-zero formatter but the private scenario used an ordinary decimal. Share a single pressure formatter so positive remainders cannot appear as zero. Retain the distinction between a trace, depletion and unmet demand. Compare sharing and delays separately from the proposal. The rehearsal asks each pair to confirm their own turn and reserve. Neither a shared marker nor a preset policy is imposed on the team.
+
+The optional route contract accepts eight trusted captions and four increasing progress fractions before a stationary stop. Each site supplies its reference level, stop progress and position sampler. Reject bad geometry. A second fixture changes those inputs, preserving the same vertical itinerary and station pressure. Sharing stays Juniper-only. Version 3 carries no site identifier. Issuing alternate routes with that format could send guests to the wrong site.
+
+**JB-114.** QuickEstimates.sac accepts local absolute station pressure in bar, depth in freshwater metres averaged over the same interval, gauge readings in bar, minutes and a single rated or water-volume cylinder. Divide pressure loss per minute by mean ambient pressure in atmospheres. Multiply that SAC by the existing free litres per bar at one atmosphere to get estimated RMV. The local pressure starts at 0.85 bar as a Pueblo example. SAC is normalized to 1.01325 bar even here. The calculator uses the full entered interval, unlike a rolling display. See [Shearwater SAC calculations](https://www.shearwater.com/wp-content/uploads/2022/05/Perdix-2_Technical_Manual_RevB.pdf#page=47). The linear approximation includes other gas drawn from the cylinder. A start above rated pressure prompts a check. Team replay enforces rated fill for preset cylinders only.
+
+**JB-115.** QuickEstimates.ballast returns a rough total in pounds for one standard AL80 in fresh water. Convert once using 0.45359237 kg per lb. The [Alberta Underwater Council table](https://www.albertaunderwatercouncil.com/diver-safety) uses 5% of body weight in a 3 mm wetsuit and 10% in a 5 mm. Add 3–5 lb to the 10% base for 7 mm with hood and gloves, 7–10 lb for neoprene dry and 7–14 lb for a shell with heavy insulation. We extend the same setup to a 6 mm full suit at 10% from [DAN](https://dan.org/alert-diver/article/weight-up/) and a light shell at 10% plus 3–5 lb from [Scuba Diving](https://www.scubadiving.com/training/basic-skills/buoyancy-calculator-how-figure-out-how-much-lead-you-need). The 60–550 lb input bounds are software limits. These heuristics cannot resolve individual buoyancy, existing ballast, plate, suit fit, compression or layer differences. Prefer a prior check in the same kit, show it separately, and confirm weighting with a pro in water accounting for end pressure. No body composition inference.
+
+**Privacy.** A private calculator dialog receives the initial unit preference only. Entered measurements stay in the live dialog. A unit switch reformats the original values. Invalid readings clear results. Replacing the dialog or closing it discards the inputs. A delayed close event cannot remove a newly opened tool. No storage, link fields, automatic plan transfer or remote calculation service.
+
 ## Beta 9.15 · One proposal from the V and back
 
 **JB-110** A guide can apply an edited swim to a private proposal, rehearse it and send the same timing in one link. Guests can read it in either unit system.

@@ -1,5 +1,19 @@
 # Juniper Breaks roadmap
 
+## Beta 9.16 · From the logbook to the briefing
+
+- **JB-111** A guide returning from a pause or group map can continue at the same visible passage with keyboard focus in view.
+- **JB-112** A guest can choose units before reading the proposed limits and distinguish elapsed swim times from planned depths.
+- **JB-113** A second route with the same seven legs can change landmarks and positions without changing the underlying time, depth and gas calculation.
+- **JB-114** A guide can estimate cylinder-specific SAC and volume rate from one logged freshwater interval without changing a proposal.
+- **JB-115** A guide can compare an initial freshwater AL80 ballast estimate based on body weight and exposure suit with a previous check in that kit. The guest receives neither value.
+
+**Now** · Close the 9 series with [the integrated trial](tests/qa-browser/beta916/QA_PLAN.md). Keep 8.2 at the preview root. Earlier entries below record the sequence of decisions. Exact matching of a single computer is retired.
+
+**Next** · Collect the [8.2 block review](tests/qa-browser/beta82/QA_PLAN.md) and repeat handoff with a guide and guest on real phones, including sun, screen reader and field interruptions. Reconcile actual team turn and reserve policy with qualified reviewers before operational use. No blanket recommendation follows from a successful calculation.
+
+**Later** · For a second public site specify identity, link compatibility, local time, terrain, landmarks, access and site evidence before publishing. A synthetic second route exercises only the reusable calculations. Keep technical diving behind a separate design and qualification.
+
 ## Beta 9.15 · One proposal from the V and back
 
 JB-110 · A guide can apply an edited swim to a private proposal, rehearse it and send the same timing in one link. Guests can read it in either unit system. Next gather the 8.2 human review and run the remaining 9.16 closeout including device, accessibility, team policy and second-site checks. Technical and operational use require separate design and qualification.

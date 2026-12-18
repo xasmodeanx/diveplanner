@@ -1,5 +1,7 @@
 # Juniper Breaks · Lake Pueblo
 
+**Beta 9.16 · From the logbook to the briefing.** Open Settings → Pro → SAC & weights for freshwater gas use and an AL80 weight check. Closing the window clears the entries. For the shared swim, use Edit dive plan → Edit a timed swim. Guests can change units at the top of the proposed values. [Try the phone walkthrough](tests/qa-browser/beta916/QA_PLAN.md).
+
 **Beta 9.15 · One proposal from the V and back.** Settings → Pro → Replay a dive. [Walkthrough](tests/qa-browser/beta915/QA_PLAN.md). A guide can apply an edited swim to a private proposal, rehearse it and send the same timing in one link. Guests can read it in either unit system.
 
 **Beta 9.14 · Review the edited swim.** Settings → Pro → Replay a dive. [Walkthrough](tests/qa-browser/beta914/QA_PLAN.md). A guide can compare an edited profile and an optional identical earlier exposure with explicit depth, oxygen and no-stop margins.

@@ -1,5 +1,11 @@
 # Evidence and release boundaries
 
+## Beta 9.16 · From the logbook to the briefing
+
+[Phone and calculator trial](../tests/qa-browser/beta916/QA_PLAN.md). JB-111–115 and JB-107 run in tests/workshop.test.cjs and tests/qa-browser/workshop.cjs. Check both tab order and the visible scroll position on return. Retain a 9.15 link as a fixed compatibility case. The independent gas sum and known-pressure cases distinguish an almost empty cylinder from actual depletion. Use tests/qa-browser/outing.cjs for damaged and older links, code selection, interrupted rehearsal and optional module failures. Test the real disclosure, example draft and one visible code at a time. An old test assumed a blank draft, two simultaneous codes and a collapsed example that exposed all its contents.
+
+These checks do not establish outdoor readability, device equivalence, diver weighting, team acceptance or a second deployable site. Human trials remain separate.
+
 ## Beta 9.15 · One proposal from the V and back
 
 **JB-110** [Browser trial](../tests/qa-browser/beta915/QA_PLAN.md). Apply a 32.5 minute EAN32 swim, add a synthetic private row and rehearse. Preview the proposal, copy one link and open it as a guest. Read 32:30 at the surface and 50 ft at the truck. Toggle to metres. Compare the spoken card, preview and draft. Change total time. Check that inclusion clears, earlier copies stay fixed and a new copy loses the detached timings. Interrupt a pending copy, test both outcomes and reject malformed inputs.

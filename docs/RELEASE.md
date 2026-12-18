@@ -1,5 +1,9 @@
 # Local release rehearsal
 
+## Beta 9.16 · From the logbook to the briefing
+
+Build from the exact checked feature revision. Compare the manifest, including estimates.js and calculators.js, with the staged trial. Keep tools, source notes and private inputs out of the site. Run the [closeout checks](../tests/qa-browser/beta916/QA_PLAN.md). Publish only beta9/ on the separate preview. Check the 9.15 reload, the untouched 8.2 root and working older links. To roll back after approval, check intervening edits and restore just beta9/ from preview 1520046 in a new commit. Recheck the build and both URLs.
+
 ## Beta 9.15 · One proposal from the V and back
 
 Stage only the reviewed allowlist. Run the [trial](../tests/qa-browser/beta915/QA_PLAN.md) and check the fresh build against the tested manifest. Preserve 8.2 at the root. For a rollback of this series, review and restore only beta9/ from preview c8ea01f after checking for intervening changes and confirming approval.
