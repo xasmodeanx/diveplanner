@@ -22,6 +22,24 @@ flowchart LR
   Math --> Replay
 ```
 
+## Two ways in
+
+[Operating constraints](CONSTRAINTS.md) and [scenarios](CONOPS.md) govern the boundaries below. The arrows above show the outing path. The ordinary address enters without a group snapshot. Sharing the current map view can include the displayed lake level. It conveys no group or private draft. Both paths use the same site and scene.
+
+| Entry | Owner and data | What survives |
+| --- | --- | --- |
+| Ordinary site address · S1, S2, JB-057, JB-125 | The site provides its original example. A whole class can use one address. | No organizer session, per-student identity or scheduled meeting is required. |
+| Outing link · S1, S4, JB-001, JB-005, JB-126 | The professional chooses the contents and sends the link. Each valid message supplies its own snapshot. | Reopening A after B selects A. Omitted fields stay absent. An invalid message clears the group and identifies the example. |
+| Public view · S3, JB-G8 | A location or story shortcut selects a view. | It conveys no outing or private work. An older complete plan is a separate undated format. |
+
+The professional sends a fresh link for changed arrangements and communicates cancellations directly. There is no automatic association, replacement, latest-version lookup or transfer of old choices. A registry would require trip identity, a network authority and rules for concurrent edits. None is needed for a guest to open a specific message. A separate class composer would duplicate the ordinary address.
+
+### Where the current implementation diverges
+
+- **Objectives · JB-127.** The current objectives list feeds both the authoring controls and validation. The branch can still create and rehearse a shore walk. A future correction should separate what a guide may create from what a historical reader recognizes. Check proposal adoption, indexed suggestions, map stops, rehearsal, preview and guest Plan together. Dropping a value from the decoder alone could turn an old non-dive into an example dive.
+- **Plan to speech · JB-129, JB-131, JB-132.** The form clears sharing choices after a date, meeting or time edit. Preview selects the resulting group copy. That observation does not imply a requirement to persist opt-ins. The guest view and speaker must derive facts from the chosen source. An empty proposal cannot supply numbers. Missing structured time cannot disprove an hour written in meeting details. Preserve the literal message. Separate cue roles belong to both script views.
+- **Evidence.** See [operational review](VERIFICATION.md#operational-review). Correcting these boundaries is pending application work.
+
 ## Component contracts
 
 Files in this table live in [src](../src). The browser loads classic scripts in the order in [index.html](../index.html). Many numerical and parsing modules also expose CommonJS exports for the Node checks. Preserve both call paths.
@@ -57,6 +75,8 @@ Files in this table live in [src](../src). The browser loads classic scripts in 
 
 The app removes consumed fragments from the address bar when history replacement succeeds. Reopen the original message after reload. The hash is absent from HTTP requests, but visible to recipients and browser-side code. Legacy query data may already have reached the original host. Redirect pages drop queries and suppress the referrer. The retired field list must stay aligned with the incoming handler. Recheck every reader before extending the writer.
 
+Historical writers include the original complete fragment at `9f97cca`, status-bearing copies at `21bbb15` and the three invitation generations introduced at `6ea3773`, `9305c6f` and `bb250c3`. These are fixtures for testing meaning. They do not establish distribution or support for every malformed input. The old status reader checks then discards the code and issue time. Two notices on the same date can be indistinguishable. Preserve the canceled meaning. Revisit support against real messages before retiring a reader. Path redirects are a separate contract under JB-123.
+
 Copy attempts belong to an immutable preview. A pending write cannot be revoked. The session rejects overlaps and the browser lock coordinates cooperating tabs where supported. Recheck the active preview before showing fallback text. The operating system clipboard remains outside the application’s control.
 
 ## Physical and numerical boundaries
@@ -72,13 +92,15 @@ The Follow example uses an AL80, air, 18 L/min, 0.85 bar and GF High 85. It star
 | Full Pro cove example · JB-078–079 | From the surface back to the surface, including one three-minute stop | Position can repeat while time and gas continue. |
 | Edited route · JB-108–110 | Seven chosen durations including the edited hold | Only an explicitly applied and included proposal travels. |
 | Follow · JB-118 | The sample track starts submerged and includes time stationary at the stop | Its clock and readings belong to the example buddy. |
-| Investigation · JB-081–106 | A selected instant, projection or comparison under stated assumptions | Local records stay outside the public synthetic page. |
+| Investigation · original JB-081–106 and their [successors](REQUIREMENTS.md#retired-requirements) | A selected instant, projection or comparison under stated assumptions | Local records stay outside the public synthetic page. |
 
 ## Who can see the result
 
-Follow the [audience transitions](AUDIENCE.md) and [presentation choices](VOICE.md) alongside the data flow. A private draft and a received snapshot can coexist in one tab. A public view shares a location without an invitation. In a briefing the private cue, group map and cover have different audiences even on the same device. [Presenter](../src/presenter.js) holds one private bookmark in memory. The group map keeps the private reading position even when the group scrolls. An interruption covers both views and retains only the latest pending link. Keeping the passage drops that link and returns to the pause cover. Opening it clears the bookmark before [the app](../src/app.js) reads the link, even when a damaged link leads to the labeled example. Finishing removes the bookmark. Nothing moves between tabs.
+The following describes the implementation at `7439966`. Follow the [audience transitions](AUDIENCE.md) and [presentation choices](VOICE.md) alongside the data flow. A private draft and a received snapshot can coexist in one tab. A public view shares a location without an invitation. In a briefing the private cue, group map and cover have different audiences even on the same device. [Presenter](../src/presenter.js) holds one private bookmark in memory. The group map keeps the private reading position even when the group scrolls. A same-document fragment change while cards are open covers both views and retains the most recently selected pending outing or damaged invitation. When the tour is available, the handler ignores a recognized public view shortcut while the cards are open. It does not replace the pending outing. Keeping the passage drops that link and returns to the pause cover. Opening it clears the bookmark before [the app](../src/app.js) reads the link, even when a damaged link leads to the labeled example. Finishing removes the bookmark. The rehearsal bookmark stays in this tab. The clipboard is a separate shared destination.
 
-The details heading follows the active snapshot. A cancellation takes precedence over the outing goal. A preview and an undated original each have their own heading. The guest plan distinguishes a walk from a dive or an undecided visit. [Outing](../src/outing.js) leaves meeting arrangements out of undated originals. [Review checks](VERIFICATION.md#review-findings) cover the transitions.
+Opening a message is deliberate. A fragment change is a browser event, never evidence of unsolicited delivery or trip currency. The current Keep my place / Open link choice is an implementation detail. Preserve the public cover, the private passage on ordinary pause and the separation of different scripts when evaluating alternatives. Test actual message taps, new tabs, same-document changes and reload separately.
+
+The details heading follows the active snapshot. A cancellation takes precedence over the outing goal. A preview and an undated original each have their own heading. The current reader can distinguish a historical walk from a dive or an undecided visit. New authoring is subject to JB-127. [Outing](../src/outing.js) leaves meeting arrangements out of undated originals. [Review checks](VERIFICATION.md#review-findings) cover the transitions.
 
 ## Decisions and alternatives
 

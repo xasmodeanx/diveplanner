@@ -1,9 +1,11 @@
-# Juniper Breaks · After RC1
+# Juniper Breaks · Operational review
 
-`xasmodeanx/diveplanner` · `feature/juniper-breaks-review` · PR #1 · RC1 baseline `966b483`
+`xasmodeanx/diveplanner` · `feature/juniper-breaks-review` · PR #1
 
-This review branch reconciles the [requirements](docs/REQUIREMENTS.md) and [checks](docs/VERIFICATION.md#individual-checks) with the [audiences](docs/AUDIENCE.md) and [voice](docs/VOICE.md) in eight scenarios. It fixes outing headings and gives guides a choice when a link interrupts a rehearsal. Guests finish at the V. The guide leads the debrief. Logging stays external.
+Start with [the current phase](ROADMAP.md#where-we-are), [visit](docs/CONOPS.md) and [constraints](docs/CONSTRAINTS.md). The [operational review](docs/VERIFICATION.md#operational-review) distinguishes the RC1 preview at `966b483` from the later application at `7439966`. The documentation pass changes the baseline for acceptance only.
 
-Start with the [review findings](docs/VERIFICATION.md#review-findings) and [focused plan](tests/qa-browser/rc1-review/QA_PLAN.md). Both revised walkthroughs passed in Chrome. The original failures remain recorded. The hosted preview remains on RC1.
+A class can open the ordinary address together. Professionals create fresh, independent outing links and tell people about changes or cancellations themselves. Opening another message is deliberate. A valid outing may omit a proposal. Protect private work and guide recovery. This is a dive, with the guest back at the V, a guide-led debrief and external logs.
 
-Next, select the build for [phone trials](ROADMAP.md). Physical phone, accessibility, field review, full regression and promotion remain open. Retire this temporary handoff before merge.
+Next compare the full guide script with the original at `9f97cca`. Check interrupted speech, absent values, a missed wreck, early return and the written fallback. Review JB-125–132 before changing behavior. Current walk creation, contradictory time text and missing-value speech remain unresolved.
+
+At `7439966`, 113 Node and 28 of 34 selected Chrome cases passed. Six assertions remain open. Follow the [replay instructions](docs/VERIFICATION.md#reproduce) with synthetic inputs. Full regression, phone and qualified reviews, production rehearsal and promotion remain open. Preserve the trial and production distinction. Retire this temporary handoff before merge after checking the durable records.

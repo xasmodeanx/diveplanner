@@ -1,13 +1,23 @@
 # Juniper Breaks · Release decisions
 
-**Current step · Review the changes after RC1.** The [hosted preview](https://xasmodeanx.github.io/diveplanner-beta/) stays on RC1. This branch corrects outing headings and interrupted rehearsals. The guest story still ends at the V and the guide leads the debrief. The [review findings](docs/VERIFICATION.md#review-findings) track the original failures and focused retests.
+## Where we are
 
-**Next decision · Select the build for phone trials.** Review the [focused plan](tests/qa-browser/rc1-review/QA_PLAN.md) on this branch before replacing the preview. Use a fresh browser profile for local review. The branch still carries the RC1 label. Before publishing a new build, update the label and all cache keys together under the [release procedure](docs/RELEASE.md). Record the tested revision for each trial. Full regression and approval for production remain separate.
+**Goal · A guest can picture the dive and arrive prepared. The professional can deliver the right briefing under pressure.** The current phase reconciles that journey with the release candidate. Exit requires a class visit without setup, an independently created outing that reads correctly, a guide rehearsal through return and the release checks below.
+
+**Build evidence.** The [hosted trial](https://xasmodeanx.github.io/diveplanner-beta/) remains RC1 from `966b483`. The branch at `7439966` improved headings and same-tab rehearsal recovery. [Operational checks](docs/VERIFICATION.md#operational-review) then found contradictions and six failing browser cases. This documentation update changes no runtime behavior, tests or hosted build.
+
+**Decisions.** One ordinary address serves a whole class. Professionals create independent links for outings and communicate changes or cancellations directly. No editing lifecycle, per-student setup or automatic transfer of past plans is required. Guests return at the V, the guide leads the debrief and personal logs stay external. See [the visit](docs/CONOPS.md) and [constraints](docs/CONSTRAINTS.md).
+
+**Next review.** Compare the original guide script with the complete current rehearsal, including missing numbers, early return, lost place and the written fallback. Preserve useful prompts without assuming an encounter. Review the guide’s ability to speak from the phone before deciding on implementation.
+
+**Pending application work.** Reconcile missing-limit speech and time contradictions (JB-131–132), remove new walk authoring while preserving old meanings (JB-127), and review cue roles and deliberate link selection (JB-065, JB-129). Preserve private draft, map cover, role and clipboard protections. Reconcile obsolete assertions with replacement fault checks. Any implementation and publication require separate decisions.
+
+Before replacing the preview, select an identified phone build, update its label and cache keys together under the [release procedure](docs/RELEASE.md) and record results at that revision. Use the [focused plan](tests/qa-browser/rc1-review/QA_PLAN.md) as historical replay alongside the [current exercises](docs/VERIFICATION.md#whole-visit-checks).
 
 | Open gate | Responsible reviewer | Evidence to collect |
 | --- | --- | --- |
-| Guest visit | Local guest and facilitator | From a real message identify the proposed meeting, distinguish the lake pin, find a discovery and explain the buddy display without coaching. |
-| Guide rehearsal | Outing leader | Read the script outdoors. Interrupt, enlarge, show the map, return privately and continue. Check shore-only and shortened outings. |
+| Guest visit | Local guest and facilitator | Try the ordinary class address first. From a separate real outing message identify the proposed meeting, distinguish the lake pin, find a discovery and explain the buddy display without coaching. |
+| Guide rehearsal | Outing leader | Read the script outdoors. Interrupt, enlarge, show the map, return privately and continue. Check both a normal dive and an early return with no sighting. |
 | Access and usability | Device testers | Android and iOS phone coverage, screen reader, landscape, enlarged text, reduced motion, intermittent reception and both MySSI scans. |
 | Local facts | Local guide | Reconfirm directions, public rules, emergency access and the actual meaning of the terrain estimates. Preserve uncertainty around the truck. |
 | Operational interpretation | Qualified diving reviewer | Check spoken claims, calculation domains, altitude and gradient assumptions, residual differences from instruments and the risk of mistaking examples for permission to dive. |

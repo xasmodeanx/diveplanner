@@ -1,28 +1,38 @@
-# Concept of operations · RC1
+# Diving Juniper Breaks
 
-A guide invites a group to Juniper Breaks at Lake Pueblo. Before they arrive, guests should be able to picture the cove, tell a buddy what caught their eye and explain the proposed outing. At the site the guide checks conditions and leads the briefing. Personal logbooks, dive computers, actual navigation and emergency response stay with the people and services responsible for them.
+An instructor finishes an Open Water class and sends everyone the same site address. Someone who has never dived Pueblo follows Wink’s fins into the murk. Someone else goes straight to the map. Either can see what a dive here could feel like before deciding whether to join one.
 
-The guide and guest can share a phone. The device may be in sunlight, the connection intermittent, and the person speaking may need to recover a line without showing private notes. Pro is a set of tools available to anyone on the page. It cannot verify credentials or the sender of a message.
+A professional organizing a particular dive sends a link with the details they choose. The guest reads Plan before arriving. At the lake the guide can spend the briefing reinforcing the plan and checking what has changed.
 
-[Who experiences each step](AUDIENCE.md) · [How it should sound and look](VOICE.md)
+[Operating constraints](CONSTRAINTS.md) · [Audience](AUDIENCE.md) · [Voice](VOICE.md) · [Requirements](REQUIREMENTS.md) · [Verification](VERIFICATION.md)
 
 ## How a visit unfolds
 
-| Scenario | Situation | Observable finish |
+| Scenario | Situation and interruption | Observable finish |
 | --- | --- | --- |
-| S1 · Invitation | A professional sends a link, then sends a new meeting in a second message. | The guest opens each independently, identifies the host and meeting when provided, recognizes missing details, and knows to ask the guide about changes. An old cancellation remains canceled. |
-| S2 · First visit | A guest arrives by link. A returning diver opens just the guide. | Each can distinguish the lake parking pin from a meeting elsewhere, choose the story or the map, and name a discovery without editing anything. Adventure ends back at the V. The guide leads the debrief. Guests use their own logs. |
-| S3 · Exploring together | Someone wants a closer look while the buddies are swimming. | The guest leaves the story near that landmark, explores in clear water, finds the cove again and resumes. They can identify whose depth and gas appear in Follow. |
-| S4 · Preparation | A guide switches units, measures a point and considers a different route. | The received plan stays intact. The guide can cancel a transfer, check what would be shared and send one link without including team notes. |
-| S5 · Speaking on shore | A speaker pauses or shows a map. In a separate interruption, a new invitation arrives. | No private cue appears on the map. The guide returns privately to the same passage after an ordinary pause or map. A new link stays covered. The guide can keep the passage and discard the pending link, or open the latest link privately and end the rehearsal. Confirm the outing before continuing. Practice a shortened outing and lead the debrief. |
-| S6 · Interruption | Service drops after loading, graphics fail, or a guest opens an undated plan. | The reader can distinguish a dated proposal, an undated plan and an example. Already loaded details remain readable. A new load requires connectivity and the original message. |
-| S7 · Challenged observation | A diver disputes the wreck depth, visibility or a no-stop reading. | The maintainer can locate the underlying assumptions and reproduce the example. Unresolved evidence stays open for qualified review. |
-| S8 · Changing builds | A guest opens an old test link while maintainers replace the preview. | The supported destination still opens, new links use the testing root and production remains independent. The operator can recover a known snapshot. |
+| S1 · Sharing | For a whole class, the instructor shares the ordinary address. For an outing, the professional creates a link, reviews its contents and sends it. If arrangements change they create a fresh link. They tell the group directly about changes or cancellation. | A guest opens the chosen message in one tap. Each copy stands alone, even when an earlier message is reopened. Only the professional can say which arrangements apply. |
+| S2 · First visit and return | A prospective diver opens the class link. An invited guest arrives from a message. Either may skip the story or come back later. | Each can describe a discovery and distinguish an example from an invitation. The invited guest can find the proposed meeting, gear pickup, pass information, parking and toilet. Adventure finishes back at the V. |
+| S3 · Exploring together | In Adventure the guest is the silent third diver with Bubbles and Wink. They stop to inspect a landmark, switch to clear water or join Follow. | The guest can locate the V, distinguish the cliff from the submerged East wall, recover the cove view and resume. They can tell whose depth and gas appear in Follow. |
+| S4 · Professional preparation | The guide or an independent diver using Pro prepares a private alternative, compares units, checks the selected dive and decides what to include. They can abandon a transfer or change views mid-draft. | The received copy stays intact. The guide can tell what the recipient will see. Private notes, team calculations and unchecked fields stay out of the link. |
+| S5 · Briefing, dive and return | A guide rehearses, pauses for a question or turns the phone toward the group. Conditions may shorten the dive. | The guide can pick up the right line without exposing private prompts, account for the group and lead the debrief. Guests can finish without a debrief form and use their own logs. |
+| S6 · Interruption | Reception drops after loading, graphics fail or the guest opens an incomplete message. | Already loaded details remain readable. Guests can recognize an example, an undated original and a valid invitation with optional details omitted. A new load needs connectivity. |
+| S7 · Challenged observation | A diver questions a wreck depth, the visibility or an instrument reading. | A reviewer can trace evidence and reproduce the example. Unknowns remain visible for qualified review. |
+| S8 · Changing builds | A tester opens an earlier address after the preview moves. | Supported paths reach the single trial. A maintainer can recover a known build independently of production. |
+
+## The dive day
+
+**Before arrival.** The ordinary address needs no form, trip date, guest list or personalized greeting. Plan shows the original example. A professional can send a dated outing with some details still open. A missing optional proposal carries no agreed dive limits. People needing tanks or rental gear can find Diventures Colorado Springs separately from lake parking. The professional confirms where the group meets.
+
+**On site.** The guide reviews current conditions and the selected plan. The short talk and the full script serve the same job. A speaker who loses their place needs the entire next sentence, a recognizable action cue and the right group's numbers. A map shown to guests has a different audience. An interruption during the talk calls for recovery. Opening another message is a deliberate action.
+
+**In the water.** The illustrated dive starts at the V and follows the submerged wall in low visibility. Lights, buddies and landmarks help guests picture the route. The group may miss the truck or turn early. The illustration returns along the wall to the V. The professional and divers make the actual decisions. There is no guided shore walk or expectation of using a phone underwater.
+
+**Back at the V.** The guest story ends. The professional checks the group and leads the discussion, including when the dive ended early. Divers can show the site code and an available professional’s buddy code for use with their own logging software.
 
 ## Boundaries
 
-The sender controls distribution. There is no account service, recall, live trip status or server-side draft. A shared device can display sensitive information. End group view before switching tasks and stop sharing the screen before uncovering private cards. Loaded data is temporary. A browser restart, closed tab or reload can lose work.
+Pro groups the authoring tools. Anyone with the page can open them. A link cannot authenticate a sender, report live status or revoke another copy. A lost tab can lose private work. The current same-tab cover and link handling are described in [architecture](ARCHITECTURE.md#who-can-see-the-result).
 
-A location on the illustrated bed is not a navigation fix. The model has no live measurements of water level, temperature, visibility, surface pressure or breathing. In an emergency, the people on site determine their actual location and access. The contacts panel is a reference. Do not place calls during acceptance tests.
+The lake illustration has no live instruments. A location on the bed is an estimate. The people on site determine actual location and emergency access. Never place calls during acceptance tests.
 
-Use the [requirements](REQUIREMENTS.md) for acceptance and the [field exercise](shore.html) to collect first impressions.
+For a first visit, ask what the guest noticed and what they would like to see in person. Give them room to say they would rather skip the dive. A completed tour alone cannot measure excitement. Use the [field exercise](shore.html) alongside the [whole visit checks](VERIFICATION.md#whole-visit-checks).

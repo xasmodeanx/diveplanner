@@ -8,18 +8,20 @@ Start with the [visit](CONOPS.md). Use [Voice](VOICE.md) for what to put on scre
 
 ### S1 · A guide sends a link
 
-The organizer knows the conversation that led to the invitation. The recipient may have just one forwarded message. Someone named on a buddy code may be neither the sender nor the person opening it.
+An instructor showing a class what Pueblo is like shares the ordinary address with everyone. No organizer setup or student details are necessary. The original guide and example in Plan describe the site. They do not assign an instructor or set a meeting.
+
+For a specific dive, the organizer knows the conversation that led to the invitation. The recipient may have just one forwarded message. Someone named on a buddy code may be neither the sender nor the person opening it.
 
 - **Organizer in Pro.** Checks the preview and decides whether to include identity, contact and proposal fields. Team entries, rehearsal notes and alternative drafts stay on this side. A delayed clipboard result still belongs to the original preview.
-- **Invited or returning guest.** Needs the status and what this particular copy says, including what remains open. A later message cannot rewrite an earlier link. Read a historical cancellation on its own.
+- **Invited or returning guest.** Needs the status and what this particular copy says, including what remains open. A fresh link carries its own details. The professional tells people which to use and communicates cancellations outside the app. Read a historical cancellation on its own.
 - **Forwarded recipient.** May have no idea who sent the first message. A name in the link is a supplied label. It cannot authenticate the sender. Anyone with the link can read its included details. A public view of the cove has no invitation.
 - **Person named in the link.** May never open the site. Their selected buddy details can travel with every forward. Check what the organizer sees before copying and what a stranger could see afterward.
 
-Follow JB-003–005, JB-027, JB-042, JB-054–056, JB-122 and JB-G8.
+Follow JB-125–126, JB-003–005, JB-027, JB-042, JB-054–056, JB-122 and JB-G8.
 
 ### S2 and S3 · A visitor looks around
 
-A first-time guest wants something to tell a buddy. A returning visitor may just want the map. A guest finishes the story back at the V. A guide takes over for the debrief. Each diver keeps their own log elsewhere. Both need to recognize the parking pin even if the meeting is elsewhere. A guest using text, a keyboard or a still image deserves the discovery in the same order as someone watching the scene.
+A prospective diver may be deciding whether to join a future dive. An invited guest wants to know what to expect before the briefing. A returning visitor may just want the map. A guest finishes the story back at the V. A guide takes over for the debrief. Each diver keeps their own log elsewhere. Both need to recognize the parking pin even if the meeting is elsewhere. A guest using text, a keyboard or a still image deserves the discovery in the same order as someone watching the scene.
 
 | Where am I? | Whose experience is this? | What could I mistake it for? |
 | --- | --- | --- |
@@ -32,9 +34,9 @@ Follow JB-009, JB-039–046, JB-067, JB-118, JB-G15 and JB-L3.
 
 ## When the phone changes hands
 
-### S4 · A diver tries a private alternative
+### S4 · A professional tries a private alternative
 
-Anyone can open Pro. A guest becomes a planner by choosing to edit a separate draft. Identify the source of each value before comparing a received plan, a private alternative and an example. A teammate whose rate or equipment appears in a calculation has a stake in what gets shared. Preserve the original units and check the eventual recipient’s link.
+Guest Plan is a reference. The professional uses Pro for a separate draft. An independent diver can also choose Pro to compare a private alternative without changing the received plan. Anyone can open the tools, so this role distinction provides no access control. Identify the source of each value before comparing a received plan, a private alternative and an example. A teammate whose rate or equipment appears in a calculation has a stake in what gets shared. Preserve the original units and check the eventual recipient’s link.
 
 Follow JB-014, JB-048, JB-062–064, JB-077, JB-110 and JB-117.
 
@@ -45,9 +47,11 @@ Follow JB-014, JB-048, JB-062–064, JB-077, JB-110 and JB-117.
 | Private rehearsal | Identify the source. Read the group proposal on its limits cue without personal alternatives or contacts. | Hear only the lines the speaker chooses to say. |
 | Phone facing outward | Show the chosen landmark, even when it occurs twice. | See the map without prompts, contact details or proposal values. |
 | Map closed or rehearsal interrupted | Keep the cover up until screen sharing stops. Check who can hear assistive speech, too. | See no incoming details or private cues during the change. |
-| Back in private | Resume the same passage or open the latest link and end the rehearsal. A link set aside must be reopened from the message. | The previous view grants no access to the next one. |
+| Back in private | Resume the same passage after a pause. If you deliberately switch copies, identify the new group before you speak. | The previous view grants no access to the next one. |
 
-A screen cover protects a transition. A person holding an unlocked phone can still open Pro. Follow JB-038, JB-065–066, JB-111 and JB-G12–13.
+After the dive the guide can use the full return prompts even when the team turned early. Guests hear the discussion and can use their own logs. Follow JB-128–131.
+
+A screen cover protects a transition. A person holding an unlocked phone can still open Pro. Follow JB-038, JB-065–066, JB-111, JB-G13, JB-140 and JB-148.
 
 ### S6 · Someone loses reception
 
@@ -61,10 +65,10 @@ Follow JB-017–018, JB-028, JB-121–122 and JB-L5.
 
 A curious guest wants to know what is measured. A maintainer needs reproducible inputs and a named clock. A qualified reviewer judges whether a claim has support for its intended use. A person whose recorded dive informed an investigation is also affected. Keep their trace out of public examples.
 
-Follow JB-021–023, JB-025, JB-083–089 and JB-104–106.
+Follow JB-021–023, JB-025, JB-083–089, JB-105, JB-133–135, JB-138, JB-141–143 and JB-146.
 
 ### S8 · A tester opens an old message
 
 The guest needs the intended destination and a clear test identity. The maintainer needs the exact package, old paths and recovery procedure. Keep deployment instructions in the [release guide](RELEASE.md). Do not put build diagnostics into the greeting.
 
-Follow JB-052–053 and JB-123–124.
+Follow JB-053, JB-123–124, JB-139 and JB-147.

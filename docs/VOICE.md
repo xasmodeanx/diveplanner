@@ -6,7 +6,7 @@ Use [Audience](AUDIENCE.md) to identify everyone who can see, hear or receive th
 
 | Scenario | Design choice | Try it in context |
 | --- | --- | --- |
-| S1 · A message arrives | Lead with status and the host’s own words when present. Keep a missing meeting open. A shore walk stays a walk even in the title. | Read the banner and reopened details aloud. “Meeting details to come” leaves room for the guide to decide. A parking pin in that spot would invent a decision. |
+| S1 · A class or an invited group | On the ordinary address invite curiosity. In an outing, lead with the guide’s supplied details and leave open decisions open. | Read the heading by itself. Can a student tell whether anyone has arranged a dive? Can a guest distinguish lake parking from the meeting? |
 | S2–S3 · A guest explores | Let the gesture point to the discovery. When a visible reaction answers the guest’s gesture, keep that buddy in frame. Identify an off-screen speaker by name. In text, give the observation before the reveal. Identify whose gauge appears before the first number. | Switch from Adventure to Follow and Free swim. Ask whose hand, position and gas the visitor sees. Repeat without sound, motion or images. |
 | S4 · A draft changes | Name the source and consequence beside the control. Keep units beside the value. Make the selected fields visible before sharing. | During a delayed copy, switch to a guest screen. Check visible and announced feedback. The new audience has no use for the previous sender’s copy prompt. |
 | S5 · A screen turns outward | Use distinct visual treatments for lines to say, private directions and the group map. Describe what each choice keeps or ends. Keep incoming details off the cover. | Read through a pause with enlarged type. Face the phone outward, interrupt, then turn it back. Check focus, spoken labels and the next visible passage. |
@@ -18,7 +18,7 @@ These are design expectations. See [known differences](VERIFICATION.md#review-fi
 
 ## The guide and the people on shore
 
-Reserve personal memories for the buddy who lived them. A visiting guide can ask an honest question instead. Keep a shore invitation about the walk through arrival, Plan and the return. Read the heading alone, including its accessible name. A cancellation must sound canceled even if the original outing was a walk. An undecided outing cannot promise a dive. Show a time zone alongside an actual time. Say when the message lists no time. An undated plan cannot promise a future meeting. In Follow, identify the sample before showing a clock that differs from the guest’s proposal.
+Reserve personal memories for the buddy who lived them. A visiting guide can ask an honest question instead. When reading an old notice, preserve its meaning, including a cancellation or a historical walk. Keep this language out of new dive choices. Show Mountain time with a supplied hour. If the guide wrote “Picnic Road at 9 AM” in the meeting details, let those words stand. “No time listed” contradicts them. Never infer an appointment from an undated plan. In Follow, identify the sample before showing a clock that differs from the guest’s proposal.
 
 The guest is the quiet third diver. A black glove belongs to the guest. If Bubbles reacts to what the guest points out, show him in that shot. Describe an off-screen light without giving the guest dialogue. Keep what the guide says consistent with what this guest can see, including moonlight on the way up.
 
@@ -26,11 +26,11 @@ Picture a first-time guest opening a link from their instructor on the way home 
 
 ## Give every line a job
 
-- **Arrival.** Lead with the status. Use the guide’s greeting, date and meeting details when supplied. Leave missing arrangements open. When a trip is canceled, help the guest acknowledge the news. Read a historical notice on its own. Name the parking destination separately from the meeting a guide chose.
+- **Arrival.** For a class, let Bubbles point out the V. Give visitors an easy way to explore alone. For an outing, use the guide’s greeting, date and meeting details when supplied. Name lake parking separately. A historical cancellation takes priority.
 - **Exploration.** Start with something you can point to. “A catfish against dark rock looks a lot like a shadow. Then the shadow grows whiskers.” Let the guest discover a detail without turning every stop into a quiz.
 - **The log.** Bubbles remembers what happened to him. Wink brings his buddy along. A joke can take two beats. Let the reader choose the second. Keep the memory separate from today’s conditions, equipment choices and advice.
 - **Planning.** Use the diver’s units. Say what a check covers where the result matters. Explain what will be replaced, lost or shared before the person acts.
-- **Briefing.** Read every line aloud. A guide should be able to ask a real question and get a useful answer. Leave room for a changed plan, an early return or a dive where nobody finds the truck.
+- **Briefing.** Keep a full sentence ready to read after an interruption. Pair color with a visible role label for speech, action, numbers and optional lines, including the return. Read every line aloud. A guide should be able to ask a real question and get a useful answer. When no limits were sent, “Let’s agree on our limits together” gives the guide a line they can use. Promising to read numbers from a blank card leaves them improvising. Leave room for a changed plan, an early return or a dive where nobody finds the truck.
 - **Sources.** Put survey dates, methods and attribution where a curious reader goes to check them. Keep the distinction between the lakebed and the estimated wreck position. Avoid promising accuracy without a measured tolerance.
 
 ## Review a change
@@ -45,4 +45,4 @@ For the guest adventure, let Bubbles and Wink talk to the guest as their third b
 
 Keep the swim readouts short. Explain seasonal examples once in Site info. Distinguish what the guest sees from where the group is going. Put the source beside a proposal or open question, and name the contact fields a person will reveal before they open them.
 
-A guest opens one link. The professional handles changes through messages. Keep invitation copy instructions in Pro. A guest can share a public view separately. Name the example when a link fails, and let guests keep exploring. A historical cancellation must still be unmistakable.
+A guest chooses a message deliberately. A fresh link cannot declare another copy obsolete. The professional communicates changes and cancellations directly. Keep invitation copy instructions in Pro. A guest can share a public view separately. Name the example when a link fails, and let guests keep exploring. A historical cancellation must still be unmistakable.
