@@ -1,5 +1,9 @@
 # Juniper Breaks roadmap
 
+## Beta 9.14 · Review the edited swim
+
+JB-109 · A guide can compare an edited profile and an optional identical earlier exposure with explicit depth, oxygen and no-stop margins. Next connect only reviewed route details to the draft, guest proposal and spoken briefing. Keep previous exposures and research settings private.
+
 ## Beta 9.13 · Edit the swim
 
 JB-108 · A guide can change seven leg durations and the wall, truck and stop depths while following one elapsed swim on the map, trace and gauges. Next evaluate the edited profile under explicit research assumptions.

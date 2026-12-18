@@ -177,11 +177,19 @@ function showDiveReplay(host, el, system, team, draftMinutes) {
     typeof gasScenario === 'function' && typeof GasBudget !== 'undefined' && DiveProfile.capacity
       ? gasScenario(box, el, members, si, time, psi, volume)
       : null;
+  const inspect =
+    typeof limitsPanel === 'function' &&
+    typeof Nitrogen !== 'undefined' &&
+    Nitrogen &&
+    typeof Exposure !== 'undefined'
+      ? limitsPanel(box, el, si, time, length)
+      : null;
   function reset(restart) {
     pause();
     if (restart) now = 0;
     const cove = route.value === 'cove';
     const custom = route.value === 'custom';
+    inspect?.(null);
     if (editor) editor.form.hidden = !custom;
     if (custom && editor.incomplete()) units.value = editor.unit();
     units.disabled = custom && editor.incomplete();
@@ -246,6 +254,7 @@ function showDiveReplay(host, el, system, team, draftMinutes) {
         kind: i === names.length - 3 ? 'hold' : undefined,
       }));
     whatIf?.(profile, stages);
+    if (custom) inspect?.(profile, +surface.value, +mix.value);
     select.replaceChildren();
     stages.forEach((s, i) => select.add(new Option((cove || custom ? time(s.min) + ' · ' : '') + s.name, i)));
     seek.max = profile.end;

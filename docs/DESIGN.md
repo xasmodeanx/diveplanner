@@ -1,5 +1,11 @@
 # Juniper Breaks · Outing experience
 
+## Beta 9.14 · Review the edited swim
+
+**JB-109** A guide can compare an edited profile and an optional identical earlier exposure with explicit depth, oxygen and no-stop margins.
+
+The shared nitrogen module keeps one set of ZH-L16C coefficients and linear leg equations for the previous comparison and the private swim. The offline adapter retains existing exports. Evaluate the minimum pressure margin through each actual leg, including surface arrival, separately from hypothetical direct ascents at the knots and every 15 seconds between them. NDL margin checks use only the knots. Report oxygen pressure and duration above the chosen line for this swim only. No toxicity score, device adjustment, staged stops or gas sharing in this projection. Constant station, single gas, T1 four minutes, constant GF high, 10 m/min direct ascent and air between identical dives. Limits are comparison inputs only. Operational qualification remains open.
+
 ## Beta 9.13 · Edit the swim
 
 **JB-108** A guide can change seven leg durations and the wall, truck and stop depths while following one elapsed swim on the map, trace and gauges.

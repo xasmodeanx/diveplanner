@@ -56,3 +56,51 @@ test('JB-108 a custom swim uses one clock, with a stationary stop and reversible
   for (const value of [[], [0, ...I.sample.slice(1)], I.sample.with(9, 16e6), I.sample.with(7, NaN)])
     assert.throws(() => I.describe(value));
 });
+const { inspect } = require('../src/limits.js');
+test('JB-109 direct ascent can miss an actual surface breach, including on a prior dive', () => {
+  const args = { station: 0.8, oxygen: 21, high: 85, buffer: 3, depthM: 24, ata: 1.4, gap: null };
+  const fast = [
+    [0, 0],
+    [2, 24],
+    [20, 24],
+    [21, 0],
+  ];
+  const study = inspect(fast, args);
+  const [, , arrival] = study.current.legs;
+  assert.equal(study.current.legs[1].minutes, 1);
+  assert.equal(arrival.status, 'surface');
+  near(arrival.marginBar, -0.02053);
+  assert.equal(study.current.breach, true);
+  assert.equal(study.current.overDepth, false);
+  assert.equal(inspect(fast, { ...args, gap: 60 }).previous.breach, true);
+  assert.throws(() => inspect(fast, { ...args, gap: 0 }));
+  const short = [
+    [0, 0],
+    [2, 20],
+    [4, 0],
+  ];
+  const read = (o) => inspect(short, { ...args, station: 0.85, ...o }).current;
+  assert.equal(read({}).legs[0].minutes, 31);
+  assert.equal(read({ high: 75 }).legs[0].minutes, 23);
+  assert.equal(read({ oxygen: 32 }).legs[0].minutes, 53);
+  assert.equal(read({ station: 1.01325 }).legs[0].minutes, 36);
+  assert.ok(read({ gap: 1 }).legs[0].minutes < 31);
+  near(read({ ata: ((0.85 + 0.980665) * 0.21) / 1.01325 }).above, 2);
+});
+test('JB-109 a failing direct ascent between checkpoints is visible even when the actual leg passes', () => {
+  const s = inspect(
+    [
+      [0, 0],
+      [1, 8],
+      [2, 18],
+      [42, 18],
+      [48, 8],
+      [51, 5],
+      [54, 5],
+      [55, 0],
+    ],
+    { station: 0.85, oxygen: 21, high: 85, buffer: 0, depthM: 40, ata: 1.4, gap: null },
+  ).current;
+  assert.ok(!s.breach && s.legs.every((l) => l.status !== 'outside'));
+  assert.ok(s.firstOutside > 42 && s.firstOutside < 48);
+});

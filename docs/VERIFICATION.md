@@ -1,5 +1,9 @@
 # Evidence and release boundaries
 
+## Beta 9.14 · Review the edited swim
+
+**JB-109** [Browser trial](../tests/qa-browser/beta914/QA_PLAN.md). Choose Edit swim and enter limits. Try an identical prior swim. Invalid inputs must remove old findings. Compare the 20 m examples with the independent fixtures. At 0.8 bar after two minutes down to 24 m and 18 minutes there on air, GF high 85, a one-minute ascent ends with a negative tissue margin even though a projected 10 m/min ascent still allows a whole minute.
+
 ## Beta 9.13 · Edit the swim
 
 **JB-108** [Browser trial](../tests/qa-browser/beta913/QA_PLAN.md). Select Edit swim. Set the circuit to 7.5 minutes and truck to 50 ft. Expect 32.5 minutes and 15.24 m. Seek from the truck to the stop and back. A blank duration hides the old gauges. Restore it and verify the same map position.
