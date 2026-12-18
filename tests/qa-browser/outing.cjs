@@ -2371,7 +2371,7 @@ test('V52 isolated Pages project path, holding page and return', async (t) => {
   assert.equal(stage('--check').status, 0);
 
   const manifest = JSON.parse(readFileSync(join(bundle, 'manifest.json')));
-  const prefix = 'https://lake.invalid/diveplanner-beta/beta9/';
+  const prefix = 'https://lake.invalid/diveplanner-beta/beta10/';
   const context = await browser.newContext({
     reducedMotion: 'reduce',
     viewport: { width: 390, height: 844 },
@@ -2450,7 +2450,7 @@ test('V53 beta identity, retired feedback and cancellation stay separate', async
       missing: 'webgl',
       url: canceled ? oldLinks.canceled : '',
     });
-    assert.match(await p.innerText('#welcome'), /Beta 9[.]16\b/i);
+    assert.match(await p.innerText('#welcome'), /Beta 10[.]4\b/i);
     assert.doesNotMatch(await p.innerText('#welcome'), /fictional details|truck|feedback/i);
     await p.snap(canceled ? 'beta-canceled' : 'beta-arrival');
     if (canceled) assert.match(await p.innerText('#arrival'), /practice outing is canceled/);
@@ -2458,7 +2458,7 @@ test('V53 beta identity, retired feedback and cancellation stay separate', async
     await switchTo(p, 'brief');
     await p.fill('#before', 'PRIVATE');
     await menu(p, '#help');
-    assert.match(await p.innerText('#title'), /Beta 9[.]16\b/);
+    assert.match(await p.innerText('#title'), /Beta 10[.]4\b/);
     assert.equal(await p.locator('#feedback').count(), 0);
     await p.click('#close');
     assert.equal(await p.inputValue('#before'), 'PRIVATE');
@@ -4533,6 +4533,7 @@ test('JB-060 jump through a night invitation while the scene is late', async (t)
   await p.click('#to-dive');
   const jump = await p.locator('#plan-jumps').boundingBox();
   const focus = await p.locator('#itinerary article:focus').boundingBox();
+  await p.snap('jump-current');
   assert.ok(jump.y > 0 && focus.y >= jump.y + jump.height - 1 && focus.y < 320);
   const toggle = p.locator('#guest-units');
   await toggle.click();
@@ -5597,4 +5598,194 @@ test('JB-079 update interrupted before profile or route helpers refresh', async 
     assert.deepEqual(await p.locator('.gas-pair strong').allTextContents(), ['2012 psi', '1834 psi']);
     await p.click('#close');
   }
+});
+
+test('JB-116 JB-117 JB-118 phone ruler, Pro handoff and buddy exposure', async (t) => {
+  const p = await open(t, { phone: true });
+  p.setDefaultTimeout(40000);
+  await p.setViewportSize({ width: 320, height: 568 });
+  await dismiss(p);
+  await p.click('#own');
+  await p.waitForSelector('#gauge');
+  await p.snap('a');
+  await p.click('#measure');
+  for (const [x, y] of [
+    [143, 232],
+    [180, 285],
+    [148, 267],
+    [219, 335],
+  ])
+    await p.mouse.click(x, y);
+  await p.snap('b');
+  await p.click('#spans');
+  await p.snap('c');
+  assert.match(await p.innerText('#content'), /Leg 2/);
+  await p.click('text=Remove leg 1');
+  assert.doesNotMatch(await p.innerText('#content'), /Leg 1/);
+  await p.click('#close');
+  await p.click('#measure');
+  await p.click('#follow');
+  await p.waitForSelector('#buddy-watch');
+  await p.click('#play');
+  await p.click('#profile-toggle summary');
+  await p.click('#seek-stop');
+  await p.click('#profile-toggle summary');
+  await p.snap('d');
+  const watch = await p.innerText('#buddy-data');
+  assert.match(watch, /psi.*NDL/);
+  await p.click('#buddy-watch');
+  assert.match(await p.innerText('#content'), /GF 85/);
+  await p.click('#close');
+  assert.equal(await p.innerText('#buddy-data'), watch);
+  await p.click('#perspective');
+  await switchTo(p, 'plan');
+  await p.snap('e');
+  const limit = p.locator('#bed-limit');
+  assert.ok(await limit.isVisible());
+  p.once('dialog', (d) => d.dismiss());
+  const before = await p.innerText('#limit-depth');
+  await limit.click();
+  assert.equal(await p.innerText('#limit-depth'), before);
+  p.once('dialog', (d) => d.accept());
+  await limit.click();
+  assert.notEqual(await p.innerText('#limit-depth'), before);
+});
+test('JB-119 JB-120 JB-121 JB-122 original link, notes, script and help on a narrow phone', async (t) => {
+  const url =
+    '#first=Ada&last=Lake&email=a%40example.org&id=A123&sweep=Sam&alt=4858&gas=32&depth=45&time=25&start=3000&turn=1500&res=500&pool=20&hdg=-10&units=metric&night=1&pro=1';
+  const p = await open(t, { phone: true, url });
+  p.setDefaultTimeout(40000);
+  await p.setViewportSize({ width: 320, height: 568 });
+  await p.waitForSelector('#arrival');
+  await p.snap('f');
+  assert.match(await p.innerText('#arrival'), /Original plan · No date/i);
+  assert.ok(await p.isHidden('#plan'));
+  await dismiss(p);
+  assert.ok(await p.locator('body').evaluate((b) => b.classList.contains('moonlit')));
+  await p.click('#own');
+  await p.click('#book');
+  await p.click('#field summary');
+  await p.locator('#finds summary').first().click();
+  assert.match(await p.innerText('#finds'), /fins/);
+  await p.click('[data-tab=dossier]');
+  assert.match(await p.innerText('#itinerary'), /13.716 m/);
+  await p.context().setOffline(true);
+  await p.click('#emergency summary');
+  await p.snap('g');
+  assert.deepEqual(
+    await p.locator('#emergency a[href^="tel:"]').evaluateAll((links) => links.map((a) => a.href)),
+    ['tel:911', 'tel:+19196849111', 'tel:+17195619320'],
+  );
+  await p.context().setOffline(false);
+  await switchTo(p, 'brief');
+  await p.click('#present');
+  await p.snap('h');
+  assert.doesNotMatch(await p.innerText('#cards'), /undefined|Invalid Date|example.org/);
+  await p.click('#cue-next');
+  await p.click('#show-group');
+  await p.evaluate((h) => (location.hash = h), url.replace('Ada', 'Sue'));
+  await p.waitForSelector('#return-private');
+  assert.doesNotMatch(await p.innerText('#cards'), /Sue|Ada|THINK/);
+});
+
+test('JB-120 the group stays on shore through handoff and return', async (t) => {
+  const p = await open(t, {
+    phone: true,
+    missing: 'webgl',
+    url: O.encode({ ...received, goal: 'Shore orientation', profile: { depth: ['44', 'ft'] } }),
+  });
+  await dismiss(p);
+  await switchTo(p, 'dossier');
+  assert.doesNotMatch(await p.innerText('#itinerary'), /tanks|Proposed dive|before we get wet/i);
+  await switchTo(p, 'brief');
+  assert.doesNotMatch(await p.innerText('#spoken'), /turn pressure|Before we head down|While guiding/);
+  await p.click('#present');
+  assert.match(await p.innerText('#cue-lines'), /staying on shore/);
+  await p.keyboard.press('Escape');
+  await p.click('#return-private');
+  await p.selectOption('#outcome', 'Returned');
+  assert.doesNotMatch(await p.innerText('#spoken'), /logging the dive|the wreck|gas checks/);
+  await switchTo(p, 'plan');
+  await p.selectOption('#goal', { label: 'Shore orientation' });
+  await p.click('#rehearse-draft');
+  await p.selectOption('#outcome', 'Changed');
+  await p.click('#present');
+  await p.click('#cue-next');
+  await p.click('#cue-next');
+  assert.match(await p.innerText('#cue-lines'), /staying on shore/);
+});
+
+test('JB-117 JB-119 a boat tap, hidden boat, interrupted hold and discarded picks', async (t) => {
+  const p = await open(t, { phone: true });
+  p.setDefaultTimeout(25000);
+  await dismiss(p);
+  await p.click('#own');
+  await p.waitForSelector('#gauge');
+  await p.click('#layers');
+  await p.click('#map-tab');
+  await p.click('#layer-labels');
+  await p.click('#close-options');
+  await p.snap('boat');
+  await p.mouse.click(225, 552);
+  await p.waitForSelector('#modal[open]', { timeout: 4000 });
+  assert.match(await p.innerText('#title'), /Crossing wakes/);
+  await p.snap('boat-read');
+  await p.click('#close');
+  await p.click('#layers');
+  await p.click('#map-tab');
+  await p.click('#layer-boats');
+  await p.click('#close-options');
+  await p.mouse.click(225, 552);
+  assert.ok(!(await p.isVisible('#modal')));
+  const canvas = p.locator('#map canvas');
+  const hold = {
+    pointerId: 22,
+    pointerType: 'touch',
+    clientX: 225,
+    clientY: 552,
+    button: 0,
+    isPrimary: true,
+  };
+  await canvas.dispatchEvent('pointerdown', hold);
+  await p.evaluate((h) => (location.hash = h), hash);
+  await p.waitForSelector('#modal[open]');
+  await p.waitForTimeout(700);
+  assert.match(await p.innerText('#title'), /Your dive/i);
+  await canvas.dispatchEvent('pointercancel', hold);
+  await p.click('#close');
+  await p.mouse.click(225, 552, { button: 'right' });
+  await p.waitForSelector('#modal[open]');
+  assert.match(await p.innerText('#content'), /deep/);
+  await p.click('#close');
+  await p.click('#restart-measure');
+  await switchTo(p, 'plan');
+  assert.ok(await p.isHidden('#bed-limit'));
+});
+
+test('JB-120 a guide changes a populated draft to a shore invitation', async (t) => {
+  const p = await open(t, { phone: true, missing: 'webgl' });
+  await dismiss(p);
+  await switchTo(p, 'plan');
+  await p.fill('#depth', '51');
+  await p.selectOption('#goal', { label: 'Shore orientation' });
+  await menu(p, '#share');
+  await p.fill('#date', '2027-10-15');
+  await p.fill('#meet', 'Parking');
+  await p.check('#include');
+  assert.doesNotMatch(await p.innerText('#outgoing-proposal'), /51 ft|psi/);
+  await p.click('#preview');
+  await p.click('#copyLink');
+  const url = new URL(await p.inputValue('#url')).hash;
+  assert.deepEqual(O.decode(url).profile, {});
+  await p.click('#close');
+  await switchTo(p, 'plan');
+  assert.equal(await p.inputValue('#depth'), '51');
+  const guest = await open(t, { phone: true, url, missing: 'webgl' });
+  await guest.waitForSelector('#arrival');
+  assert.doesNotMatch(await guest.innerText('#arrival'), /Dive goal|Proposed dive|51 ft/);
+  await dismiss(guest);
+  await switchTo(guest, 'dossier');
+  await guest.snap('shore');
+  assert.match(await guest.innerText('#itinerary'), /walk/i);
+  assert.doesNotMatch(await guest.innerText('#itinerary'), /Our dive|51 ft|tanks|Proposed dive/);
 });

@@ -1,5 +1,7 @@
 # Browser regression plans
 
+[10.4 · From the pullout to the return](beta104/QA_PLAN.md) · JB-116–122
+
 [9.16 · From the logbook to the briefing](beta916/QA_PLAN.md) · JB-107, JB-111–115
 
 [9.15 · One proposal from the V and back](beta915/QA_PLAN.md) · JB-110

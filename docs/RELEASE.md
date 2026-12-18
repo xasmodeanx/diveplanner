@@ -1,5 +1,11 @@
 # Local release rehearsal
 
+## Beta 10.4 · Parallel trial
+
+Use a clean staging directory and compare its manifest with the exact reviewed build. Only the site subtree belongs under beta10/ in the preview repository. Verify the other preview paths and original site separately. Check both a fresh visit and a direct invitation under the new prefix. Review the [trial](../tests/qa-browser/beta104/QA_PLAN.md).
+
+For a rollback, verify the preview tip and any later work first. After approval, revert only the beta10/ addition or restore the last accepted package there. Verify the root and beta9/ again. Preserve source history and keep production separate.
+
 ## Beta 9.16 · From the logbook to the briefing
 
 Build from the exact checked feature revision. Compare the manifest, including estimates.js and calculators.js, with the staged trial. Keep tools, source notes and private inputs out of the site. Run the [closeout checks](../tests/qa-browser/beta916/QA_PLAN.md). Publish only beta9/ on the separate preview. Check the 9.15 reload, the untouched 8.2 root and working older links. To roll back after approval, check intervening edits and restore just beta9/ from preview 1520046 in a new commit. Recheck the build and both URLs.

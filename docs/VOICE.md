@@ -1,5 +1,9 @@
 # Writing for Juniper Breaks
 
+## The guide and the people on shore
+
+Reserve personal memories for the buddy who lived them. A visiting guide can ask an honest question instead. Keep a shore invitation about the walk through arrival, Plan and the return. An undated plan cannot say when to meet. In Follow, identify the sample before showing a clock that differs from the guest’s proposal.
+
 The guest is the quiet third diver. A black glove belongs to the guest. If Bubbles reacts to what the guest points out, show him in that shot. Describe an off-screen light without giving the guest dialogue. Keep what the guide says consistent with what this guest can see, including moonlight on the way up.
 
 Picture a first-time guest opening a link from their instructor on the way home from work. They want to know what’s happening, who they’re going with and what they might see. Give them something to tell their buddy.

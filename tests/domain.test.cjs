@@ -164,6 +164,7 @@ test('V17 static assets and scripts are local and parse independently', () => {
   const html = read('index.html');
   for (const [, file] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (file.startsWith('#')) assert.ok(html.includes(' id="' + file.slice(1) + '"'));
+    else if (file.startsWith('tel:')) assert.ok(['tel:911', 'tel:+19196849111', 'tel:+17195619320'].includes(file));
     else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=\d+\.\d+$/, '')));
   }
   for (const file of [
@@ -422,7 +423,7 @@ test('V36 guide names the expected cameras, seven plates and five optional disco
   for (const entry of [...spots, ...stories]) {
     assert.ok(entry.title && entry.text && spots[entry.art]);
     if (entry.source)
-      assert.ok(['www.usbr.gov', 'cpw.state.co.us'].includes(new URL(entry.source[1]).hostname));
+      assert.ok(['www.usbr.gov', 'cpw.state.co.us', 'www.pueblowestmetro.us'].includes(new URL(entry.source[1]).hostname));
   }
 });
 

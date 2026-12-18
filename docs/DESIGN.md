@@ -521,3 +521,17 @@ A fragment avoids sending the payload to the static host. A missing fragment loo
 The [workspace](../src/app.js) separates the guide page from the camera selection. Closing clears the panel, Back returns to the parent and Overview resets the camera. Hidden wildlife and wreck layers offer an explicit reveal at their stops. A shared landmark restores the same subject framing. [Measurement](../src/world.js) projects the last valid pair every frame, even if a subsequent tap misses the grid.
 
 [Guest Plan](../src/guide.js) reads only the current edition or site example. Shortcuts focus sections without writing a URL fragment. The invitation still owns the fragment and the Pro editor owns the draft. A changed edition drops the previous map callback. [Atlas](../src/atlas.js) returns a repaint function capturing the current step, so survey arrival can repaint the map even without WebGL. The rest of the guest page and the display units stay in place. This changes neither the invitation format nor proposed limits.
+
+## Beta 10 · From the pullout to the return
+
+A guide inspects the cove before the group arrives. A guest opens a years-old message, explores the site and watches the buddies. On shore the speaker needs a line to read after losing their place. Anyone with the loaded page needs to find help without starting a rehearsal.
+
+| Need | Design and trade-off | Acceptance |
+| --- | --- | --- |
+| JB-116 · Compare several measured legs and their reverses in either system. | Preserve JB-059 terrain picks in memory. Straight spans include rise. Compass correction applies only to measured courses. Changing terrain invalidates picks. | Compare known vectors, reverse, dry land, zero, keyboard and two successive pairs. Delete one or all. |
+| JB-117 · Choose whether a measured depth replaces a personal limit. | Explicit Pro action with captured value. No automatic writes from the camera. | Cancel, accept, check timing removal and unchanged received values. |
+| JB-118 · Follow a buddy’s exposure through a replay including stops. | Integrate the existing submerged track using shared gas and tissue functions. Keep guest proposals separate. | Seek both ways, pause, change lake height and units. Compare the hold with an independent calculation. |
+| JB-119 · Discover the stories behind visible objects and terminology without requiring a precise tap. | Provide guide alternatives and scene hits. | Try touch, keyboard, hidden layer and fallback. |
+| JB-120 · Recover the spoken briefing at a glance and rehearse through the return. | One script drives private and presentation views. Keep notes out of group visuals. | Exercise shore, dive, changed outcome, sweep and privacy cover. |
+| JB-121 · Find local emergency resources without opening Pro. | Bundle dated public contact details, require user action for calls. | Check loaded page without network and compare destinations without placing calls. |
+| JB-122 · Recognize an original shared plan without confusing it with a dated invitation. | Strict original fragment adapter beside JB-054. Preserve historical values, avoid guessing a date or authorizing edits. | Round-trip original units, identity, night and malformed links. Check interruption and private drafts. |

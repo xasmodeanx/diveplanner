@@ -130,19 +130,20 @@ const Site = (() => {
     }
     return b;
   }
+  const travelSeconds = 55;
   function advanceSwim(t, elapsed, delta, stop) {
     // Bound camera travel on a slow frame. Once the stop is visible,
     // count all active playback time until the clock finishes.
     const maxTravel = 0.18;
     if (t !== stop) delta = Math.min(delta, maxTravel);
-    if (stop !== null && t <= stop && elapsed < safety.seconds && t + delta / 55 >= stop) {
-      const seconds = elapsed + (delta - (stop - t) * 55) * safety.speed;
+    if (stop !== null && t <= stop && elapsed < safety.seconds && t + delta / travelSeconds >= stop) {
+      const seconds = elapsed + (delta - (stop - t) * travelSeconds) * safety.speed;
       if (seconds < safety.seconds) return { t: stop, elapsed: Math.max(0, seconds) };
       t = stop;
       delta = (seconds - safety.seconds) / safety.speed;
       elapsed = safety.seconds;
     }
-    return { t: Math.min(1, t + Math.min(delta, maxTravel) / 55), elapsed };
+    return { t: Math.min(1, t + Math.min(delta, maxTravel) / travelSeconds), elapsed };
   }
   const chapters = [
     [0, 'The V'],
@@ -175,6 +176,7 @@ const Site = (() => {
     safety,
     stopAt,
     advanceSwim,
+    travelSeconds,
   };
 })();
 if (typeof module !== 'undefined') module.exports = Site;

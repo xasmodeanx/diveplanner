@@ -1,5 +1,9 @@
 # Juniper Breaks · Lake Pueblo
 
+**Beta 10.4 · Phone trial.** [Walkthrough and regression checks](tests/qa-browser/beta104/QA_PLAN.md). Start in Explore. Tap a boat, compare two legs or follow the team. Plan has emergency contacts. Settings → Pro holds draft changes and private guide cards. Older shared plans open without a date.
+
+The sample computer follows a separate 30½-minute underwater example. Tap its display for the gas, pressure and tissue assumptions. The bed is a model, and marked distances are straight spans. The preview still needs qualified review before operational use.
+
 **Beta 9.16 · From the logbook to the briefing.** Open Settings → Pro → SAC & weights for freshwater gas use and an AL80 weight check. Closing the window clears the entries. For the shared swim, use Edit dive plan → Edit a timed swim. Guests can change units at the top of the proposed values. [Try the phone walkthrough](tests/qa-browser/beta916/QA_PLAN.md).
 
 **Beta 9.15 · One proposal from the V and back.** Settings → Pro → Replay a dive. [Walkthrough](tests/qa-browser/beta915/QA_PLAN.md). A guide can apply an edited swim to a private proposal, rehearse it and send the same timing in one link. Guests can read it in either unit system.

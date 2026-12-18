@@ -2,7 +2,7 @@
 const { chromium } = require('playwright'),
   assert = require('node:assert/strict'),
   path = require('node:path');
-const base = 'https://example.invalid/beta9/';
+const base = 'https://example.invalid/beta10/';
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
   try {

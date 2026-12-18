@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = (
     "index.html", "style.css", "LICENSE",
     *(f"src/{name}.js" for name in (
-        "adventure", "app", "basin", "conditions", "juniper", "guide", "world", "atlas", "compass", "lens", "pixels", "sound", "crew", "field", "geography", "grid", "habitat", "journey", "lake",
+        "adventure", "app", "basin", "conditions", "juniper", "guide", "instrument", "world", "atlas", "compass", "lens", "pixels", "sound", "crew", "field", "geography", "grid", "habitat", "journey", "lake",
         "estimates", "calculators", "nitrogen", "limits", "review", "itinerary", "legs", "budget", "scenario", "outing", "team", "profile", "cove", "replay", "gas", "comparison", "planner", "presenter", "scene", "scenery", "session", "shore", "site", "terrain",
         "wreck",
     )),

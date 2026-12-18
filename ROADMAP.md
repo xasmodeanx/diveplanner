@@ -1,5 +1,17 @@
 # Juniper Breaks roadmap
 
+## Beta 10.4 · Human trial
+
+**Now** · Freeze additions and collect first impressions from a local guest and guide. Use the [trial](tests/qa-browser/beta104/QA_PLAN.md) and [design](docs/DESIGN.md). Older restoration tables below preserve the reasons and earlier state. Use this section for current coverage.
+
+- **10.0 · JB-116–117** Compare independent model legs, inspect a point and explicitly propose its bed depth in a private draft.
+- **10.1 · JB-118** Follow a single clock through travel, seeking and the safety stop. This sample remains independent of custom proposals.
+- **10.2 · JB-119** Explore object stories, map layers, model depths and terms. Check the touch targets outdoors.
+- **10.3 · JB-120–121** Rehearse the spoken cards and locate emergency details. Confirm site access, roles, training relevance and actual communications separately.
+- **10.4 · JB-122** Read complete original writer fragments. Preserve historical intent without applying old terrain offsets or reusing personal information in another invitation.
+
+**Next** · Address trial failures before proposing a production change. Field accuracy, SSI evaluation, emergency arrangements and operational calculations remain open. Preserve the older test paths and production until separate approval.
+
 ## Beta 9.16 · From the logbook to the briefing
 
 - **JB-111** A guide returning from a pause or group map can continue at the same visible passage with keyboard focus in view.

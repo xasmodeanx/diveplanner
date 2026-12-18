@@ -1383,7 +1383,7 @@ body:not(.interactive) aside {
   height: 86px;
   flex: none;
   margin-left: -0.55rem;
-  background: url('assets/bubbles.webp?v=9.16') no-repeat calc(200% / 3) 0 / 400% 100%;
+  background: url('assets/bubbles.webp?v=10.4') no-repeat calc(200% / 3) 0 / 400% 100%;
   image-rendering: pixelated;
 }
 .guide-tools {
@@ -3365,7 +3365,7 @@ body.unlocked #player .track {
   font-size: 0.9rem;
   padding: 0.58rem 1rem;
 }
-#viewer:has(.measuring) .dock button:not(#restart-measure, #measure) {
+#viewer:has(.measuring) .dock button:not(#restart-measure, #measure, #spans) {
   display: none;
 }
 #viewer:has(.measuring) .dock button {
@@ -3921,7 +3921,7 @@ body[data-mode='plan'] aside {
   align-items: center;
 }
 #cards #cue-source {
-  max-height: 3.3rem;
+  max-height: 3.75rem;
   font-size: 0.88rem;
   line-height: 1.4;
   overflow: auto;
@@ -4465,3 +4465,53 @@ body[data-mode='plan'] aside {
 .quick .trial-result strong { display: block; margin-block: 0.3rem; }
 .quick a { display: block; padding: 0.7rem 0; }
 .quick-grid:has(#sac-water:not([hidden])) > label:first-child:not([hidden]) { grid-column: 1 / -1; }
+
+/* JB-116 · Keep all three ruler actions reachable at 320px. */
+#viewer:has(.measuring) .dock button { padding-inline: clamp(.44rem, 2vw, 1rem); }
+#viewer #tape .saved-leg { stroke: #62ffed; stroke-dasharray: 5 4; }
+#buddy-watch {
+  position: absolute;
+  top: 4.7rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  width: max-content;
+  max-width: 96%;
+  gap: .18rem;
+  background: #061928ed;
+  color: #edfffb;
+  border: 1px solid #9deadd73;
+  border-radius: .9rem;
+  padding: .45rem .72rem;
+  font: bold .79rem/1.35 ui-monospace, monospace;
+  white-space: pre-line;
+}
+#buddy-watch small { color: #72fbe2; }
+#viewer:has(#player[hidden], #options:not([hidden])) #buddy-watch,
+#buddy-watch[hidden] { display: none; }
+@media (max-height: 490px) {
+  #buddy-watch { top: .25rem; padding: .2rem; font-size: .7rem; }
+  #buddy-watch small { display: none; }
+}
+#emergency { margin: .15rem 0 .6rem; border-left: .25rem solid #ff8969; }
+#emergency > div { padding: .25rem .9rem 1rem; }
+#emergency a:not(.fine a) { display: flex; align-items: center; min-height: 46px; }
+#emergency .primary { justify-content: center; border-radius: .85rem; font-weight: 800; }
+#emergency h3 { margin: 1.1rem 0 .15rem; }
+#finds summary, #terms summary { cursor: pointer; padding-block: .65rem; }
+/* Follow has a Map action in its player. Keep the team in view. */
+#viewer:has(#buddy-watch:not([hidden])) .top-left { visibility: hidden; }
+#viewer #buddy-watch {
+  top: .45rem;
+  left: .5rem;
+  transform: none;
+  max-width: calc(100% - 4.4rem);
+  font-size: clamp(.73rem, 3.5vw, .86rem);
+}
+@media (min-width: 600px) {
+  #viewer #buddy-watch { left: 50%; transform: translateX(-50%); }
+  #viewer:has(#buddy-watch:not([hidden])) .top-left { visibility: visible; }
+}
+
+#plan-jumps #codes:not(:hover) { color: var(--sea); background: transparent; }
+#viewer #tape .saved-leg { stroke-width: 3; }

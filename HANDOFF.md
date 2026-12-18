@@ -2,8 +2,8 @@
 
 xasmodeanx/diveplanner · feature/juniper-breaks-review
 
-## Beta 9.16 · Final 9-series preview
+## Beta 10.4 · Human trial
 
-Keep the separate beta9/ preview and 8.2 phone trial at the root. [The closeout](tests/qa-browser/beta916/QA_PLAN.md) covers guide focus, guest timing, private SAC and weighting, near-zero gas and a synthetic second route. Reuse the calculations. Invitations and the rendered scene remain specific to Juniper. Exact device parity is retired.
+Keep the 8.2 and 9.16 previews in place. Use beta10/ for the separate [phone trial](tests/qa-browser/beta104/QA_PLAN.md). See [the design](docs/DESIGN.md) for JB-116–122. The map can suggest a bed depth to a private draft. Follow uses its own exposure history. Original links have no date and apply no historical map corrections.
 
-Use [the release rehearsal](docs/RELEASE.md), node --test tests/*.test.cjs and the [browser checks](tests/qa-browser/README.md) against a fresh stage. Browser emulation and synthetic calculations cover the engineering trial. Collect real guide and guest feedback, outdoor and screen reader results and qualified planning review separately. See [open work](ROADMAP.md) before deciding what follows. No operational or technical qualification.
+Run the Node, staged workshop, comparison and affected browser checks before serving a changed build. See [verification](docs/VERIFICATION.md) and the [release rehearsal](docs/RELEASE.md). Gather first-use evidence on actual phones next. Field, guide, accessibility and operational reviews remain open. Keep production unchanged.

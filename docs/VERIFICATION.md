@@ -1,5 +1,13 @@
 # Evidence and release boundaries
 
+## Beta 10.4 · Phone trial
+
+[JB-116–122](../tests/qa-browser/beta104/QA_PLAN.md) covers the map, submerged model, emergency access, script and original links. The Node cases in tests/beta10.test.cjs and the matching browser cases in tests/qa-browser/outing.cjs cover different outcomes. Keep both. Repeat the workshop and comparison page on the exact package.
+
+At 15 ft the example three-minute hold uses 94.71 psi on the rated AL80 within 0.01 psi. At reference pool, t = 0.36 gives 77 additional whole minutes in the stated model. At the end, independent numerical integration gives about 1,821.35 psi. These are regression anchors for this example only.
+
+The first phone checks found a covered buddy pair, scrolling of the entire page on a Plan jump and a shore invitation that retained the previous dive’s limits. The computer now occupies the upper corner on narrow screens. Shortcuts scroll the Plan container. The writer omits shore limits, the reader suppresses stale ones and the personal draft survives. Keep the test with a populated proposal. An empty proposal missed that failure.
+
 ## Beta 9.16 · From the logbook to the briefing
 
 [Phone and calculator trial](../tests/qa-browser/beta916/QA_PLAN.md). JB-111–115 and JB-107 run in tests/workshop.test.cjs and tests/qa-browser/workshop.cjs. Check both tab order and the visible scroll position on return. Retain a 9.15 link as a fixed compatibility case. The independent gas sum and known-pressure cases distinguish an almost empty cylinder from actual depletion. Use tests/qa-browser/outing.cjs for damaged and older links, code selection, interrupted rehearsal and optional module failures. Test the real disclosure, example draft and one visible code at a time. An old test assumed a blank draft, two simultaneous codes and a collapsed example that exposed all its contents.
