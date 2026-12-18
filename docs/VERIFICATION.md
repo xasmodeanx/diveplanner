@@ -1,5 +1,9 @@
 # Evidence and release boundaries
 
+## Beta 9.15 · One proposal from the V and back
+
+**JB-110** [Browser trial](../tests/qa-browser/beta915/QA_PLAN.md). Apply a 32.5 minute EAN32 swim, add a synthetic private row and rehearse. Preview the proposal, copy one link and open it as a guest. Read 32:30 at the surface and 50 ft at the truck. Toggle to metres. Compare the spoken card, preview and draft. Change total time. Check that inclusion clears, earlier copies stay fixed and a new copy loses the detached timings. Interrupt a pending copy, test both outcomes and reject malformed inputs.
+
 ## Beta 9.14 · Review the edited swim
 
 **JB-109** [Browser trial](../tests/qa-browser/beta914/QA_PLAN.md). Choose Edit swim and enter limits. Try an identical prior swim. Invalid inputs must remove old findings. Compare the 20 m examples with the independent fixtures. At 0.8 bar after two minutes down to 24 m and 18 minutes there on air, GF high 85, a one-minute ascent ends with a negative tissue margin even though a projected 10 m/min ascent still allows a whole minute.

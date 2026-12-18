@@ -72,6 +72,18 @@ const Itinerary = (() => {
     }
     return { ...swim, at, stages, track, maxM };
   }
-  return { sample, describe, compile };
+  // Public elapsed landmarks are derived from the same numeric input as the replay.
+  function timeline(values, system) {
+    const { stages } = describe(values);
+    return stages.map(({ min, m, name }, i) => {
+      const seconds = Math.round(min * 60);
+      const at = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
+      const depth = system === 'SI' ? m + ' m' : +(m / 0.3048).toFixed(6) + ' ft';
+      return (
+        at + ' · ' + name + (m ? ' · ' + depth : '') + (i === 5 ? ' for ' + values[5] / 10 + ' min' : '')
+      );
+    });
+  }
+  return { sample, describe, compile, timeline };
 })();
 if (typeof module !== 'undefined') module.exports = Itinerary;

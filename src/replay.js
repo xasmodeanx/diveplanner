@@ -1,6 +1,6 @@
 // JB-071–072, JB-075–076. Render timed profiles into the shared Pro dialog. The returned
 // disposer cancels the clock and document listener when its audience changes.
-function showDiveReplay(host, el, system, team, draftMinutes) {
+function showDiveReplay(host, el, system, team, draftMinutes, draft) {
   'use strict';
   const box = el('section', '', host, 'replay');
   const dialog = host.closest('dialog');
@@ -100,8 +100,7 @@ function showDiveReplay(host, el, system, team, draftMinutes) {
     control.onchange = () => reset(control === route || control === runtime);
     return control;
   }
-  // JB-080. The team may borrow just the draft duration. Example choices
-  // are local to this dialog and never write back to the editor.
+  // JB-080 and JB-110. Fixed swims never write to the draft.
   const hasCove = typeof CoveProfile !== 'undefined' && !!examples && Array.isArray(Site.circuitExtrema);
   const editable = hasCove && typeof Itinerary !== 'undefined' && typeof buildLegs === 'function';
   const fromDraft = team && hasCove && CoveProfile.fits(draftMinutes);
@@ -151,7 +150,7 @@ function showDiveReplay(host, el, system, team, draftMinutes) {
     [1.01325, '1.01325 · Sea level'],
   ]);
   surface.parentElement.style.gridColumn = '1 / -1';
-  const editor = editable ? buildLegs(box, el, () => units.value === 'SI', reset) : null;
+  const editor = editable ? buildLegs(box, el, () => units.value === 'SI', reset, draft?.swim) : null;
   if (editor) selectors.after(editor.form);
   const notes = el('details', '', box);
   el('summary', 'How this dive works', notes);
@@ -184,12 +183,20 @@ function showDiveReplay(host, el, system, team, draftMinutes) {
     typeof Exposure !== 'undefined'
       ? limitsPanel(box, el, si, time, length)
       : null;
+  const transfer = editable && draft ? el('section', '', box, 'trial') : null;
+  const details = transfer && el('div', '', transfer);
+  const use = transfer && el('button', 'Apply to my draft', transfer, 'primary wide');
+  if (use) use.id = 'apply-swim';
   function reset(restart) {
     pause();
     if (restart) now = 0;
     const cove = route.value === 'cove';
     const custom = route.value === 'custom';
     inspect?.(null);
+    if (transfer) {
+      transfer.hidden = true;
+      use.onclick = null;
+    }
     if (editor) editor.form.hidden = !custom;
     if (custom && editor.incomplete()) units.value = editor.unit();
     units.disabled = custom && editor.incomplete();
@@ -226,6 +233,34 @@ function showDiveReplay(host, el, system, team, draftMinutes) {
         : team
           ? DiveProfile.onRoute(route.value, +mix.value, +surface.value, divers)
           : DiveProfile.example(route.value, +mix.value, +surface.value);
+    if (transfer && custom) {
+      transfer.hidden = false;
+      details.replaceChildren();
+      el('h3', 'Truck & trailer', details);
+      el(
+        'p',
+        'Use this swim, time, depth limit and mix in your draft. Your pressure entries stay the same.',
+        details,
+      );
+      el(
+        'strong',
+        profile.end +
+          ' min · ' +
+          (si() ? profile.maxM + ' m' : Outing.display([String(profile.maxM), 'm'], 'ft') + ' ft') +
+          ' · ' +
+          mix.selectedOptions[0].textContent,
+        details,
+      );
+      el(
+        'p',
+        'Check your pressures before sharing. What-if changes stay here. Links you’ve sent won’t change.',
+        details,
+        'fine',
+      );
+      use.onclick = () => {
+        if (!closed && dialog.open && box.isConnected) draft.apply(legs, +mix.value);
+      };
+    }
     map.set(profile.track);
     if (team)
       team.forEach((m, i) => {
@@ -421,6 +456,8 @@ function showDiveReplay(host, el, system, team, draftMinutes) {
     pause();
     document.removeEventListener('visibilitychange', hidden);
   }
+  if (editable && draft?.open) route.value = 'custom';
+  if (editable && draft?.swim) mix.value = String(draft.oxygen);
   reset(true);
   return dispose;
 }

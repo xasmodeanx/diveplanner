@@ -1383,7 +1383,7 @@ body:not(.interactive) aside {
   height: 86px;
   flex: none;
   margin-left: -0.55rem;
-  background: url('assets/bubbles.webp?v=9.14') no-repeat calc(200% / 3) 0 / 400% 100%;
+  background: url('assets/bubbles.webp?v=9.15') no-repeat calc(200% / 3) 0 / 400% 100%;
   image-rendering: pixelated;
 }
 .guide-tools {
@@ -4381,4 +4381,38 @@ body[data-mode='plan'] aside {
   min-width: 0;
   text-align: right;
   width: 100%;
+}
+.swim-card {
+  background: var(--foam);
+  color: var(--ink);
+  padding: 1rem;
+  margin: 0.85rem 0;
+  border-radius: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.swim-card h3 {
+  margin: 0 0 0.4rem;
+  font: bold 1.32rem Georgia, serif;
+}
+.swim-time {
+  position: relative;
+  padding: 0.38rem 0 0.38rem 1rem;
+  border-left: 2px solid var(--line);
+  margin-left: 0.4rem;
+}
+.swim-time::before {
+  content: '';
+  position: absolute;
+  left: -0.35rem;
+  top: 0.8rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--sea);
+  border-radius: 50%;
+}
+#draft-swim {
+  margin-block: 0.65rem;
+}
+#apply-swim {
+  margin-top: 0.6rem;
 }

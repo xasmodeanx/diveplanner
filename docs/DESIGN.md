@@ -1,5 +1,11 @@
 # Juniper Breaks · Outing experience
 
+## Beta 9.15 · One proposal from the V and back
+
+**JB-110** A guide can apply an edited swim to a private proposal, rehearse it and send the same timing in one link. Guests can read it in either unit system.
+
+Apply takes an immutable itinerary and replaces the truck objective, depth, total and mix. A change to those fields detaches timing. Keep pressures separate. The proposal carries only the seven leg durations and three depths as a fixed numeric tuple alongside ordinary public fields. Outing validates the redundant summary in both directions. Only scheduled copies use invite version 3, with nullable buddy and time slots. Guest Plan and both briefing sources read the same elapsed timeline. No scenario, model results, team or equipment are encoded. Keep existing link formats byte compatible. Never include a schedule without proposal consent.
+
 ## Beta 9.14 · Review the edited swim
 
 **JB-109** A guide can compare an edited profile and an optional identical earlier exposure with explicit depth, oxygen and no-stop margins.

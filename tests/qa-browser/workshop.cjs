@@ -6,22 +6,24 @@ const base = 'https://example.invalid/beta9/';
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH });
   try {
-    const ctx = await browser.newContext({
+    const options = {
       viewport: { width: 320, height: 700 },
       hasTouch: true,
       isMobile: true,
       reducedMotion: 'reduce',
-    });
+    };
+    const ctx = await browser.newContext(options);
     const errors = [];
     ctx.on('page', (p) => {
       p.on('pageerror', (e) => errors.push(e.message));
       p.setDefaultTimeout(5500);
     });
-    await ctx.route('**/*', (r) => {
+    const intercept = (r) => {
       const url = r.request().url().split('?')[0];
       if (!url.startsWith(base) || url.endsWith('three.min.js')) return r.abort();
       return r.fulfill({ path: path.join(process.env.STAGE, url.slice(base.length) || 'index.html') });
-    });
+    };
+    await ctx.route('**/*', intercept);
     const p = await ctx.newPage();
     const tap = (s) => p.tap(s),
       text = (s) => p.innerText(s),
@@ -104,13 +106,102 @@ const base = 'https://example.invalid/beta9/';
     await p.selectOption('#replay-units', 'US');
     await p.fill('#leg-depth-1', '40.8');
     await p.fill('#study-depth', '40.8');
+    assert.match(await text('.trial:has(#apply-swim)'), /40\.8 ft/);
     assert.doesNotMatch(await text('#limits-lab'), /Over your depth limit/);
     await p.fill('#study-depth', '40.7999');
     assert.match(await text('#limits-lab'), /Over your depth limit/);
     await p.fill('#study-depth', '60');
     await p.fill('#leg-depth-1', '50');
     await tap('#limits-lab > summary');
-    // NEXT
+    // JB-110
+    await p.evaluate(() =>
+      Object.defineProperty(navigator, 'clipboard', {
+        value: {
+          writeText: async (s) => {
+            window.sent = s;
+          },
+        },
+      }),
+    );
+    await shot('transfer', '.trial:has(#apply-swim)');
+    await tap('#apply-swim');
+    assert.equal(await p.inputValue('#duration'), '32.5');
+    assert.equal(await p.inputValue('#blend'), '32');
+    assert.match(await text('#draft-swim'), /32.5 min/);
+    await tap('#build-swim');
+    assert.equal(await p.inputValue('#leg-2'), '7.5');
+    await tap('#close');
+    await tap('#tank-notes summary');
+    await p.locator('.tank-row input').first().fill('PRIVATE-DRILL');
+    await tap('#rehearse-draft');
+    assert.match(await text('.written-cues'), /32:30 · Surface/);
+    async function pro(sel) {
+      await tap('#settings > summary');
+      if (!(await p.isVisible(sel))) await tap('#pro > summary');
+      await tap(sel);
+    }
+    await pro('#share');
+    await p.fill('#date', '2027-07-07');
+    await p.fill('#time', '09:00');
+    await p.fill('#meet', 'Example cove');
+    await p.check('#include');
+    assert.match(await text('#outgoing-proposal'), /32:30 · Surface/);
+    await tap('#preview');
+    await tap('#copyLink');
+    await p.waitForFunction(() => window.sent);
+    const url = await p.evaluate(() => window.sent);
+    const decoded = require('../../src/outing.js').decode(new URL(url).hash);
+    assert.deepEqual(decoded.swim, [20, 80, 75, 80, 20, 30, 20, 9144000, 15240000, 4572000]);
+    assert.ok(!JSON.stringify(decoded).includes('PRIVATE-DRILL'));
+    await tap('#close');
+    await pro('#pro [data-tab=brief]');
+    assert.match(await text('#brief-source'), /Group/i);
+    assert.match(await text('.written-cues'), /32:30 · Surface/);
+    assert.match(await text('.written-cues'), /Depth limit · 50 ft/);
+    const guest = await browser.newContext(options);
+    await guest.route('**/*', intercept);
+    const g = await guest.newPage();
+    g.on('pageerror', (e) => errors.push(e.message));
+    g.setDefaultTimeout(6000);
+    await g.goto(url);
+    await g.tap('#enter');
+    await g.tap('nav [data-tab=dossier]');
+    assert.match(await g.innerText('.swim-card'), /32:30 · Surface/);
+    assert.match(await g.innerText('.swim-card'), /50 ft/);
+    assert.doesNotMatch(await g.innerText('body'), /PRIVATE-DRILL/);
+    await g.getByRole('button', { name: 'Show m / bar', exact: true }).click();
+    assert.match(await g.innerText('.swim-card'), /15.24 m/);
+    await g.setViewportSize({ width: 390, height: 980 });
+    await g.locator('.swim-card').evaluate((n) => n.scrollIntoView({ block: 'center' }));
+    if (process.env.CAPTURES)
+      await g.locator('.swim-card').screenshot({ path: path.join(process.env.CAPTURES, 'guest.png') });
+    await g.close();
+    await guest.route('**/itinerary.js*', async (r) => {
+      const js = require('node:fs').readFileSync(path.join(process.env.STAGE, 'src/itinerary.js'), 'utf8');
+      assert.ok(js.includes('compile, timeline'));
+      return r.fulfill({
+        contentType: 'application/javascript',
+        body: js.replace('compile, timeline', 'compile'),
+      });
+    });
+    const stale = await guest.newPage();
+    stale.on('pageerror', (e) => errors.push(e.message));
+    stale.setDefaultTimeout(6000);
+    await stale.goto(url);
+    await stale.tap('#enter');
+    await stale.tap('nav [data-tab=dossier]');
+    assert.equal(await stale.locator('.swim-card').count(), 0);
+    assert.doesNotMatch(await stale.innerText('body'), /Example cove/);
+    await guest.close();
+    await pro('#pro [data-tab=plan]');
+    await p.fill('#duration', '35');
+    assert.match(await text('#draft-swim'), /Timing removed/);
+    await tap('#create-link');
+    assert.ok(!(await p.isChecked('#include')));
+    await p.check('#include');
+    await tap('#preview');
+    assert.doesNotMatch(await text('#edition-text'), /32:30/);
+
     assert.deepEqual(errors, []);
     console.log('PASS workshop');
   } finally {

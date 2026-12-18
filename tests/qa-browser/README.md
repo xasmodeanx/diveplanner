@@ -1,5 +1,7 @@
 # Browser regression plans
 
+[9.15 · One proposal from the V and back](beta915/QA_PLAN.md) · JB-110
+
 [9.14 · Review the edited swim](beta914/QA_PLAN.md) · JB-109
 
 [9.13 · Edit the swim](beta913/QA_PLAN.md) · JB-108

@@ -104,3 +104,62 @@ test('JB-109 a failing direct ascent between checkpoints is visible even when th
   assert.ok(!s.breach && s.legs.every((l) => l.status !== 'outside'));
   assert.ok(s.firstOutside > 42 && s.firstOutside < 48);
 });
+const O = require('../src/outing.js'),
+  session = require('../src/session.js');
+test('JB-110 only the validated schedule enters v3 and outstanding copies retain their original owner', async () => {
+  const swim = [...I.sample];
+  const e = {
+    goal: 'Truck & trailer',
+    system: 'US',
+    date: '2027-07-07',
+    host: 'Sky',
+    message: '',
+    meet: 'Cove',
+    profile: { depth: ['45', 'ft'], duration: ['30', 'min'], oxygen: ['21', '%'] },
+    swim,
+  };
+  for (const system of ['US', 'SI']) {
+    const target = O.unit('depth', system);
+    const precision = swim.with(8, 15246000);
+    assert.ok(O.timeline(precision, system)[2].endsWith(O.display(['15.246', 'm'], target) + ' ' + target));
+  }
+  const leader = { first: 'D', last: 'B', email: 'd@example.invalid', id: '00' };
+  for (const time of [undefined, '09:00'])
+    for (const buddy of [undefined, leader]) {
+      const input = { ...e, time, leader: buddy };
+      const h = O.encode({ ...input, team: 'PRIVATE' });
+      assert.match(h, /^#invite=3\./);
+      assert.deepEqual(O.decode(h), O.edition(input));
+      assert.equal(O.encode(O.decode(h)), h);
+      assert.ok(!JSON.stringify(O.decode(h)).includes('PRIVATE'));
+      const old = O.encode({ ...input, swim: undefined });
+      assert.ok(old.startsWith(time ? '#invite=2.' : '#invite=1.'));
+      assert.throws(() => O.decode(h.replace('=3', '=2')));
+    }
+  for (const patch of [
+    { goal: 'Wildlife' },
+    { swim: [...swim, 'PRIVATE'] },
+    { swim: swim.with(0, 5) },
+    { profile: { ...e.profile, depth: ['46', 'ft'] } },
+  ])
+    assert.throws(() => O.encode({ ...e, ...patch }));
+  for (const fail of [false, true]) {
+    const s = session();
+    s.activate(e, 'A');
+    const a = s.active;
+    assert.ok(Object.isFrozen(a.edition.swim));
+    let finish;
+    const pending = s.copy(
+      a,
+      () =>
+        new Promise((yes, no) => {
+          finish = fail ? no : yes;
+        }),
+    );
+    s.activate({ ...e, host: 'Other' }, 'B');
+    assert.equal(await s.copy(s.active, () => assert.fail()), 'blocked');
+    finish();
+    assert.equal(await pending, fail ? 'manual' : 'copied');
+    assert.equal(s.active.edition.host, 'Other');
+  }
+});
