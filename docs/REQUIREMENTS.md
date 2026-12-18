@@ -31,7 +31,7 @@ The guide has **146 current obligations** and **3 retired records**. Search for 
 | JB-005 | Sharing includes only information the sender elected to share. | Only selected information goes to recipients. | An invitation may be forwarded beyond the group. |
 | JB-006 | A visitor can discover a landmark without configuring a dive. | Look for the truck without filling in a plan. | Curiosity often comes before commitment. |
 | JB-007 | Visitors can explain why they want to visit. | A visitor can say what made the cove interesting to them. | Finishing the tour tells us little about what someone took away. |
-| JB-008 | Guests can rehearse the whole visit. | Rehearse the visit from arrival through the return. The [debrief question](VERIFICATION.md#review-findings) remains open. | Guests need to picture more than the underwater leg. |
+| JB-008 | Guests can rehearse the whole visit. | Follow the visit back to the V. The guide leads the debrief afterward. | Guests need to picture more than the underwater leg. |
 | JB-009 | Switching perspectives preserves the paused moment. | Look around and come back to the same instant. | A change of camera can otherwise skip what caught your eye. |
 | JB-010 | A guest can inspect the entire illustrative profile in clear water. | Clear the view to see the whole sample dive. | Murky scenery can hide the route. |
 | JB-011 | Presentation preferences have no effect on plan values. | Change the view without changing the proposal. | A brighter scene should have no effect on a briefing. |
@@ -63,7 +63,7 @@ The guide has **146 current obligations** and **3 retired records**. Search for 
 | JB-039 | Guests can enjoy a personal recollection or choose a plain tour without losing their place. | Choose a memory or a plain tour and keep your place. | A returning guest may want just the facts. |
 | JB-040 | Guests can distinguish a storyteller from their host, the outing status and the professional briefing. | Tell the story buddies apart from the host, trip status and actual briefing. | Fictional dialogue can sound like an instruction from the organizer. |
 | JB-041 | A guest can discover how a buddy made a new diver feel welcome, even without pictures or a connection in an already loaded guide. | Find the welcome story in the loaded guide even if pictures or reception fail. | The reason the buddy felt welcome should survive losing the artwork. |
-| JB-042 | Guests can tell what is happening and what remains undecided from each copy they receive. | Tell what is settled and what is still open from each message alone. | The recipient may have only one copy. |
+| JB-042 | Guests can tell what is happening and what remains undecided from each copy they receive. | Tell from the heading and message whether the outing is canceled, planned or still undecided. Recognize a shore walk. | The recipient may have only one copy. |
 | JB-043 | A guest can enjoy two buddies reacting to one another at their own pace and follow the story with motion off or the illustration unavailable. | Enjoy the exchange at your pace, even without movement or a picture. | A reaction carries part of the joke. |
 | JB-044 | Guests can recognize the two buddies in motion, pause and inspect them, and return to the same moment without changing their personal work. | Recognize the pair, pause to look and return to that instant with your work intact. | An interruption should not cost a discovery or a draft. |
 | JB-045 | Guests can experience a diver’s recollection of fading light, recover a clear view and distinguish that memory from the route and today’s conditions. | Experience the fading light, get a clear view back and recognize a memory as a memory. | One diver’s experience cannot describe today’s conditions. |
@@ -90,7 +90,7 @@ The guide has **146 current obligations** and **3 retired records**. Search for 
 | JB-062 | Record each diver’s equipment and rate assumptions privately. | Keep each diver’s equipment and breathing rate private and together. | A pressure rate depends on the cylinder it came from. |
 | JB-063 | Know which dive I am about to describe. | Identify which outing the rehearsal will describe. | A private alternative might resemble the group proposal. |
 | JB-064 | Check the exact proposal a guest will receive. | Inspect the actual snapshot that would open for a guest. | Private fields and later edits do not belong in an earlier message. |
-| JB-065 | Recover the correct passage in a private briefing. | Get back to the right passage in the same private rehearsal. | The speaker can be interrupted halfway through a thought. |
+| JB-065 | Recover the correct passage in a private briefing. | Keep your place through an interruption until you choose to open a new link or change the rehearsal. | The speaker can be interrupted halfway through a thought. |
 | JB-066 | Share a specific landmark without revealing the script. | Show the intended landmark without showing the script. | The same place may come up twice during a talk. |
 | JB-067 | Recognize the illustrated safety stop on the return. | Recognize the example stop on the way back. | A shortened replay can make the stop easy to miss. |
 | JB-068 | Explain gas use, pressure and time on the same example. | Relate elapsed time, gas used and gauge pressure on one example. | The same volume used can look different on two gauges. |

@@ -1,5 +1,11 @@
 # Juniper Breaks release notes
 
+## Unreleased
+
+- Outing details identify a shore walk, an undecided visit, an original plan and a cancellation. An undated plan no longer promises a meeting.
+- Guides can keep their place when a new link arrives during a rehearsal. Opening the link ends the rehearsal.
+- The [requirements register](docs/REQUIREMENTS.md) pairs each item with an explanation and its purpose. [Verification](docs/VERIFICATION.md) records the checks and the original walkthrough failures.
+
 ## RC1 · Candidate for phone and guide testing
 
 [Open the candidate](https://xasmodeanx.github.io/diveplanner-beta/) · [How to test](tests/qa-browser/rc1/QA_PLAN.md)

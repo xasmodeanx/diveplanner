@@ -76,7 +76,9 @@ The Follow example uses an AL80, air, 18 L/min, 0.85 bar and GF High 85. It star
 
 ## Who can see the result
 
-Follow the [audience transitions](AUDIENCE.md) and [presentation choices](VOICE.md) alongside the data flow. A private draft and a received snapshot can coexist in one tab. A public view shares a location without an invitation. In a briefing the private cue, group map and cover have different audiences even on the same device. [Presenter](../src/presenter.js) clears its saved position when [incoming link handling](../src/app.js) interrupts the cards. This avoids silently carrying a bookmark into another outing but leaves an [open question about returning to the earlier talk](VERIFICATION.md#review-findings).
+Follow the [audience transitions](AUDIENCE.md) and [presentation choices](VOICE.md) alongside the data flow. A private draft and a received snapshot can coexist in one tab. A public view shares a location without an invitation. In a briefing the private cue, group map and cover have different audiences even on the same device. [Presenter](../src/presenter.js) holds one private bookmark in memory. The group map keeps the private reading position even when the group scrolls. An interruption covers both views and retains only the latest pending link. Keeping the passage drops that link and returns to the pause cover. Opening it clears the bookmark before [the app](../src/app.js) reads the link, even when a damaged link leads to the labeled example. Finishing removes the bookmark. Nothing moves between tabs.
+
+The details heading follows the active snapshot. A cancellation takes precedence over the outing goal. A preview and an undated original each have their own heading. The guest plan distinguishes a walk from a dive or an undecided visit. [Outing](../src/outing.js) leaves meeting arrangements out of undated originals. [Review checks](VERIFICATION.md#review-findings) cover the transitions.
 
 ## Decisions and alternatives
 

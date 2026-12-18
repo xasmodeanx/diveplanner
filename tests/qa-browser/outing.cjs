@@ -264,6 +264,11 @@ test('V06 V08–11 V17 V20 pause, inspect, change views, resume and lose context
   await p.waitForSelector('body.ready');
   await contrast(p, '#limits');
   await p.snap('welcome');
+  // V20. Let screen readers start at the heading. Neither Tab should activate the parking link.
+  for (const id of ['welcome-title', 'meet-pin', 'enter']) {
+    if (id !== 'welcome-title') await p.keyboard.press('Tab');
+    assert.equal(await p.evaluate(() => document.activeElement.id), id);
+  }
   await p.keyboard.press('Enter');
   await p.waitForSelector('#welcome', { state: 'hidden' });
   await p.click('#own');
@@ -276,15 +281,17 @@ test('V06 V08–11 V17 V20 pause, inspect, change views, resume and lose context
   assert.ok(await p.isHidden('#pins'));
   await p.check('#layer-labels');
   await p.keyboard.press('Escape');
-  await p.click('#expand');
-  await p.waitForSelector('body.full');
-  await p.keyboard.press('Escape');
-  assert.ok(await p.isVisible('aside'));
   await p.waitForTimeout(350);
   await p.snap('short');
   await p.setViewportSize({ width: 1366, height: 850 });
   await switchTo(p, 'plan');
+  // Expand belongs to the split planner. Free swim already fills the map area.
   await p.fill('#depth', '45');
+  await p.click('#expand');
+  await p.waitForSelector('body.full');
+  await p.keyboard.press('Escape');
+  assert.ok(await p.isVisible('aside'));
+  assert.equal(await p.getAttribute('#expand', 'aria-label'), 'Expand view');
   await switchTo(p, 'brief');
   await p.fill('#before', 'before');
   await p.fill('#after', 'after');
@@ -300,7 +307,8 @@ test('V06 V08–11 V17 V20 pause, inspect, change views, resume and lose context
 
   await p.click('#water');
   await p.click('#night');
-  await p.click('#perspective');
+  // Map closes the player. Reopen the same paused swim through the guide.
+  await starter(p);
   assert.equal(await p.inputValue('#progress'), '535');
   await p.click('#play');
   await p.waitForFunction(() => Number(document.getElementById('progress').value) > 535);
@@ -339,7 +347,8 @@ test('V06 V08 V20 phone walkthrough and briefing at narrow widths', async (t) =>
   await p.waitForTimeout(400);
   await p.snap('phone-diver');
   await p.tap('#overview');
-  await p.tap('#walk');
+  await p.tap('#adventure-tab');
+  assert.ok(await p.isVisible('#cinema'));
   await p.tap('#exit-beat');
   assert.equal(await p.locator('#logbook').count(), 0);
   await switchTo(p, 'brief');
@@ -1224,21 +1233,92 @@ test('V36 missing field script leaves tour and rehearsal available', async (t) =
   assert.match(await p.innerText('#cards'), /Personal rehearsal/);
 });
 
+test('JB-065 keep a rehearsal privately through a second link and a damaged one', async (t) => {
+  const p = await open(t, { phone: true, missing: 'webgl', url: hash });
+  await p.setViewportSize({ width: 320, height: 568 });
+  await dismiss(p);
+  await switchTo(p, 'brief');
+  await p.fill('#before', 'PRIVATE');
+  await p.click('#present');
+  await p.click('#size-cards');
+  await p.click('#cue-next');
+  const article = p.locator('#cards article');
+  await p.click('#cue-map button:last-child');
+  const stop = await p.innerText('#cue-map .atlas-title');
+  const send = async (value) => {
+    await p.evaluate((h) => (location.hash = h), value);
+    await p.waitForFunction(() => !location.hash);
+    await p.waitForSelector('#keep-place');
+    assert.equal(await p.innerText('#cue-heading'), 'New link received');
+    assert.doesNotMatch(await p.innerText('#cards'), /PRIVATE|Guide A|Bay A|Bay B|14.2|Get our bearings/);
+    assert.equal(await p.locator('#cue-map').innerHTML(), '');
+  };
+  for (const state of ['guide', 'group', 'closed map', 'paused']) {
+    await article.evaluate((node) => (node.scrollTop = 130));
+    if (state === 'group' || state === 'closed map') {
+      await p.click('#show-group');
+      if (state === 'closed map') await p.click('#end-cards');
+    }
+    if (state === 'paused') await p.click('#end-cards');
+    await send(oldLinks.changed);
+    await send('#unsupported');
+    await p.keyboard.press('Escape');
+    assert.ok(await p.isVisible('#keep-place'));
+    await p.click('#keep-place');
+    assert.equal(await p.innerText('#cue-heading'), 'Rehearsal paused');
+    assert.ok(await p.isHidden('#keep-place'));
+    await p.click('#return-private');
+    assert.ok(await p.isHidden('#modal'));
+    assert.equal(await p.inputValue('#before'), 'PRIVATE');
+    await p.click('#resume-cards');
+    assert.equal(await p.innerText('#cue-heading'), 'Get our bearings');
+    assert.match(await p.innerText('#cue-source'), /Guide A/);
+    assert.equal(await p.innerText('#cue-map .atlas-title'), stop);
+    assert.equal(await article.evaluate((node) => node.scrollTop), 130);
+    assert.ok(await article.evaluate((node) => document.activeElement === node));
+  }
+  await send(oldLinks.changed);
+  await send(oldLinks.canceled);
+  await p.click('#return-private');
+  await p.waitForSelector('#modal[open]');
+  assert.equal(await p.innerText('#title'), 'Outing canceled');
+  assert.ok(await p.isHidden('#resume-cards'));
+  assert.equal(await p.inputValue('#before'), 'PRIVATE');
+});
+
+test('JB-065 a finished rehearsal has no place to keep', async (t) => {
+  const p = await open(t, { phone: true, missing: 'webgl', url: hash });
+  await dismiss(p);
+  await switchTo(p, 'brief');
+  await p.click('#present');
+  for (let n = 0; n < 30 && (await p.isVisible('#cue-next')); n++) await p.click('#cue-next');
+  assert.equal(await p.innerText('#cue-heading'), 'End of rehearsal');
+  await p.evaluate((h) => (location.hash = h), oldLinks.changed);
+  await p.waitForFunction(() => !location.hash);
+  assert.equal(await p.innerText('#cue-heading'), 'New link received');
+  assert.ok(await p.isHidden('#keep-place'));
+  await p.click('#return-private');
+  assert.ok(await p.isVisible('#modal'));
+  assert.ok(await p.isHidden('#resume-cards'));
+});
+
 test('V38 cards follow live edition changes, private notes stay off screen', async (t) => {
   const p = await open(t, { missing: 'webgl', url: hash, phone: true });
   await dismiss(p);
   await switchTo(p, 'brief');
-  await p.fill('#during', 'PRIVATE');
+  await p.fill('#during', 'NOTE-382');
   await p.selectOption('#sweep', 'No sweep');
   await p.click('#present');
-  assert.match(await p.innerText('#cue-source'), /2027-06-15/);
-  await p.click('#cue-next');
-  assert.match(await p.innerText('#cue-lines'), /without a sweep/);
+  assert.match(await p.innerText('#cue-source'), /Received · Jun 15, 2027 · Guide A/);
+  for (let n = 0; n < 12 && (await p.innerText('#cue-heading')) !== 'Buddy teams'; n++)
+    await p.click('#cue-next');
+  assert.equal(await p.innerText('#cue-heading'), 'Buddy teams');
+  assert.match(await p.innerText('#cue-lines'), /Identify the last pair and who will account for them/);
   await p.snap('no-sweep');
   await p.click('#cue-back');
   await p.evaluate((h) => (location.hash = h), O.encode({ ...received, message: 'REJECT ME' }));
   await p.waitForSelector('#return-private');
-  assert.doesNotMatch(await p.innerText('#cards'), /PRIVATE|REJECT ME/);
+  assert.doesNotMatch(await p.innerText('#cards'), /NOTE-382|REJECT ME/);
   await p.click('#return-private');
   assert.match(await p.innerText('#edition-text'), /REJECT ME/);
   await p.click('#close');
@@ -1246,10 +1326,14 @@ test('V38 cards follow live edition changes, private notes stay off screen', asy
   await p.evaluate(() => (location.hash = 'unsupported'));
   await p.waitForSelector('#return-private');
   assert.match(await p.innerText('#cards'), /New link received/);
+  assert.match(await p.innerText('#cue-lines'), /Stop sharing.*ends this rehearsal/);
+  assert.ok(await p.isVisible('#keep-place'));
+  await p.snap('interruption-cover');
   await p.keyboard.press('Escape');
   assert.ok(await p.isVisible('#cards'));
   await p.click('#return-private');
   assert.match(await p.innerText('#status'), /example dive/);
+  assert.ok(await p.isHidden('#resume-cards'));
   await p.click('#present');
   for (const status of ['Changed', 'Canceled']) {
     await p.evaluate(
@@ -1257,7 +1341,7 @@ test('V38 cards follow live edition changes, private notes stay off screen', asy
       status === 'Canceled' ? oldLinks.canceled : oldLinks.changed,
     );
     await p.waitForSelector('#return-private');
-    assert.doesNotMatch(await p.innerText('#cards'), /PRIVATE|Bay B|Welcome|14.2|ABC123/);
+    assert.doesNotMatch(await p.innerText('#cards'), /NOTE-382|Bay B|Welcome|14.2|ABC123/);
     await p.snap('interrupted-cards');
     p.once('dialog', (d) => d.accept());
     await p.click('#return-private');
@@ -1265,8 +1349,9 @@ test('V38 cards follow live edition changes, private notes stay off screen', asy
     assert.ok(!(await p.isVisible('#cards')));
     await p.click('#close');
     await p.click('#present');
-    assert.match(await p.innerText('#cue-source'), status === 'Changed' ? /Received/ : /Canceled/);
-    assert.doesNotMatch(await p.innerText('#cards'), /14.2|PRIVATE|Look for the wheels/);
+    assert.match(await p.innerText('#cue-source'), /Received/);
+    assert.equal(await p.innerText('#cue-heading'), status === 'Changed' ? 'Welcome' : 'Canceled');
+    assert.doesNotMatch(await p.innerText('#cards'), /14.2|NOTE-382|Look for the wheels/);
   }
   await p.snap('canceled-cards');
   assert.match(await p.innerText('#cue-lines'), /canceled/);
@@ -1277,7 +1362,7 @@ test('V38 cards follow live edition changes, private notes stay off screen', asy
   assert.match(await p.innerText('#cards'), /Stop sharing/);
   await p.click('#return-private');
   assert.ok(!(await p.isVisible('#cards')));
-  assert.equal(await p.inputValue('#during'), 'PRIVATE');
+  assert.equal(await p.inputValue('#during'), 'NOTE-382');
   await p.click('#brief-context button');
   for (const outcome of ['Preparing', 'Returned', 'Ended early', 'Changed', 'Canceled']) {
     await p.selectOption('#outcome', outcome);
@@ -1285,21 +1370,30 @@ test('V38 cards follow live edition changes, private notes stay off screen', asy
     const headings = [];
     while (await p.isVisible('#cue-next')) {
       assert.match(await p.innerText('#cue-source'), /Personal rehearsal/);
-      assert.doesNotMatch(await p.innerText('#cards'), /14.2|PRIVATE|Look for the wheels/);
-      const written = await p.innerText('#spoken');
-      for (const line of await p.locator('#cue-lines p').allTextContents()) assert.ok(written.includes(line));
+      assert.doesNotMatch(await p.innerText('#cards'), /14.2|NOTE-382|Look for the wheels/);
+      // The written checklist and the read-aloud cards format their role labels differently.
+      const written = await p.textContent('#spoken');
+      const lines = await p.locator('#cue-lines p span').allTextContents();
+      assert.ok(lines.length);
+      for (const line of lines) assert.ok(written.includes(line), line);
       headings.push(await p.innerText('#cue-heading'));
       assert.equal(new Set(headings).size, headings.length, 'A card must never loop back on itself');
-      assert.ok(headings.length <= (outcome === 'Changed' ? 9 : 8));
+      assert.ok(headings.length <= (outcome === 'Changed' ? 16 : outcome === 'Preparing' ? 14 : 8));
       await p.click('#cue-next');
     }
     await p.click('#return-private');
-    assert.equal(headings[0], outcome);
+    const preparing = ['Preparing', 'Changed'].includes(outcome);
+    assert.equal(headings[0], outcome === 'Preparing' ? 'Welcome' : outcome);
+    const checklist = await p.locator('#spoken h3').allTextContents();
     for (const title of ['Before entering', 'Buddy check', 'Emergency roles'])
-      assert.equal(headings.includes(title), ['Preparing', 'Changed'].includes(outcome));
+      assert.equal(checklist.includes(title), preparing);
+    for (const title of ['Welcome', 'Buddy teams', 'Recall & emergency plan', 'Ready together'])
+      assert.equal(headings.includes(title), preparing);
+    assert.equal(headings.includes('What’s different?'), outcome === 'Changed');
     assert.equal(headings.includes('Compare sightings'), ['Ended early', 'Returned'].includes(outcome));
     assert.equal(headings.includes('What changed?'), outcome === 'Ended early');
-    assert.equal(headings.includes('Guide feedback'), outcome !== 'Canceled');
+    assert.equal(checklist.includes('Guide feedback'), outcome !== 'Canceled');
+    if (!preparing) assert.equal(headings.includes('Guide feedback'), outcome !== 'Canceled');
   }
 });
 
@@ -1553,6 +1647,41 @@ test('V41 keyboard and missing crew art preserve both stories', async (t) => {
   assert.match(await p.innerText('#memory'), /always wears[\s\S]*buoy/);
   assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 });
+// JB-042. Check the visible title and accessible name on reopening, including after a change.
+test('V42 details follow the outing when a phone changes hands', async (t) => {
+  const shore = O.encode({ ...received, goal: 'Shore orientation', profile: {} });
+  const p = await open(t, { url: shore, phone: true, missing: 'webgl' });
+  await p.setViewportSize({ width: 320, height: 568 });
+  await dismiss(p);
+  await p.click('#received');
+  assert.ok(await p.getByRole('dialog', { name: 'Your shore walk', exact: true }).isVisible());
+  assert.match(await p.innerText('#edition-text'), /Shore orientation/);
+  assert.match(await p.innerText('#edition-text'), /No time listed/);
+  assert.doesNotMatch(await p.innerText('#edition-text'), /Mountain time/);
+  await p.snap('shore');
+  await p.click('#close');
+  await switchTo(p, 'plan');
+  await p.click('#readGroup');
+  assert.equal(await p.innerText('#title'), 'Your shore walk');
+  await p.click('#close');
+  const early = O.encode({ ...received, host: '', meet: '', goal: 'To discuss', profile: {} });
+  for (const [url, title] of [
+    [early, 'Outing details'],
+    [O.encode({ ...received, time: '09:30' }), 'Your dive'],
+    [oldLinks.canceled, 'Outing canceled'],
+  ]) {
+    await p.evaluate((h) => (location.hash = h), url);
+    await p.getByRole('dialog', { name: title, exact: true }).waitFor();
+    if (title === 'Your dive') assert.match(await p.innerText('#edition-text'), /09:30 Mountain time/);
+    if (url === early) {
+      assert.match(await p.innerText('#edition-text'), /Meeting details to come/);
+      assert.doesNotMatch(await p.innerText('#edition-text'), /Bay A|Guide A/);
+    }
+    assert.ok(await p.isHidden('#copyLink'));
+    await p.click('#close');
+  }
+});
+
 test('V42 cancellation stays clear on arrival and in outing details', async (t) => {
   const p = await open(t, {
     url: oldLinks.canceled,
@@ -1566,10 +1695,15 @@ test('V42 cancellation stays clear on arrival and in outing details', async (t) 
   await p.snap('canceled-notice');
   await dismiss(p);
   await p.click('#received');
+  assert.ok(await p.getByRole('dialog', { name: 'Outing canceled', exact: true }).isVisible());
+  await p.snap('canceled-details');
   const saved = await p.innerText('#edition-text');
   assert.match(saved, /outing is canceled/);
   assert.doesNotMatch(saved, /navigation|briefing|limits|route|Bay A|Wink/);
   assert.doesNotMatch(await p.innerText('#copyAdvice'), /for the lake|coverage/);
+  await p.click('#close');
+  await p.click('[data-tab=dossier]');
+  assert.equal(await p.innerText('#itinerary h1'), 'Outing canceled');
 });
 
 test('V42 an early invitation leaves the meeting open and shows the proposal once', async (t) => {
@@ -1577,7 +1711,7 @@ test('V42 an early invitation leaves the meeting open and shows the proposal onc
   await p.click('#arrival summary');
   const text = await p.innerText('#arrival');
   assert.match(text, /Meeting details to come/);
-  assert.match(text, /2027-06-15/);
+  assert.match(text, /Jun 15, 2027/i);
   for (const phrase of [received.message, '14.2 m']) assert.equal(text.split(phrase).length, 2);
   assert.doesNotMatch(text, /Bubbles|Wink|wetsuit/);
   await dismiss(p);
@@ -2216,6 +2350,46 @@ test('V47 worksheet refreshes when the received proposal is copied', async (t) =
   assert.equal(await p.inputValue('#depth'), '14.2');
 });
 
+test('V48 both objectives and all seven proposal entries keep their source', async (t) => {
+  const profile = {
+    altitude: ['0', 'm'],
+    depth: ['14.2', 'm'],
+    duration: ['31', 'min'],
+    oxygen: ['32', '%'],
+    start: ['200', 'bar'],
+    turn: ['120', 'bar'],
+    reserve: ['55', 'bar'],
+  };
+  const p = await open(t, { url: O.encode({ ...received, profile }), phone: true, missing: 'webgl' });
+  await dismiss(p);
+  await switchTo(p, 'plan');
+  await p.selectOption('#goal', 'East wall');
+  await p.selectOption('#blend', 'custom');
+  const draft = { depth: '42', duration: '24', oxygen: '30', start: '3100', turn: '1600', reserve: '600' };
+  for (const [key, value] of Object.entries(draft)) await p.fill('#' + key, value);
+  await p.click('#side-by-side summary');
+  for (const units of ['US', 'SI', 'US']) {
+    await p.selectOption('#units', units);
+    const original = await p
+      .locator('#proposals tbody tr')
+      .evaluateAll((rows) =>
+        rows.map((row) => Array.from(row.cells, (cell) => cell.textContent.split('\n')[0])),
+      );
+    assert.deepEqual(original, [
+      ['Objective', 'Truck & trailer', 'East wall'],
+      ['Elevation', '0 m', '4858 ft'],
+      ['Depth limit', '14.2 m', '42 ft'],
+      ['Duration', '31 min', '24 min'],
+      ['Oxygen', '32 %', '30 %'],
+      ['Start', '200 bar', '3100 psi'],
+      ['Turn', '120 bar', '1600 psi'],
+      ['Reserve', '55 bar', '600 psi'],
+    ]);
+  }
+  await p.snap('comparison');
+  for (const [key, value] of Object.entries(draft)) assert.equal(await p.inputValue('#' + key), value);
+});
+
 test('V48 personal edits, group changes and cancellation refresh both columns', async (t) => {
   const p = await open(t, { phone: true, missing: 'vendor/three.min.js', url: hash });
   await dismiss(p);
@@ -2551,6 +2725,11 @@ test('JB-G1 G2 G3 adventure, reveal and exact reduced-motion detour on a phone',
     if (i === 21) assert.match(line, /tire/);
     if (i === 23) assert.match(line, /parking/);
     if (i === 35) assert.match(line, /wetsuit/);
+    // JB-008. The guest returns to exploration. The guide leads the debrief in V49.
+    if (i === storyPhases.length - 1) {
+      assert.equal(await p.innerText('#advance'), 'Explore the cove ›');
+      assert.ok(await p.isHidden('#brief'));
+    }
     await p.tap('#advance');
   }
   assert.ok(await p.isHidden('#cinema'));
@@ -5662,6 +5841,10 @@ test('JB-119 JB-120 JB-121 JB-122 original link, notes, script and help on a nar
   assert.ok(await p.isHidden('#plan'));
   await dismiss(p);
   assert.ok(await p.locator('body').evaluate((b) => b.classList.contains('moonlit')));
+  await p.click('#received');
+  assert.equal(await p.innerText('#title'), 'Original plan');
+  assert.doesNotMatch(await p.innerText('#edition-text'), /Meeting details to come/);
+  await p.click('#close');
   await p.click('#own');
   await p.click('#book');
   await p.click('#field summary');

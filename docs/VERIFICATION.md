@@ -70,23 +70,28 @@ RC1 `966b483` was checked in Chrome 159 on Linux with invented messages at 390 �
 
 The [outing suite](../tests/qa-browser/outing.cjs) cases beginning V48 and JB-065 JB-066 passed on the same source, including the ordinary map and pause path at 320 × 568. Neither tests all seven fields or how an actual listener would understand the title.
 
-| Scenario | Finding and consequence | Acceptance still needed |
+### Review branch after RC1
+
+The [focused review plan](../tests/qa-browser/rc1-review/QA_PLAN.md) records how to repeat the checks. Observations below apply to the branch. The hosted RC1 trial and the [original walkthrough results](#walkthrough-results-on-rc1) remain separate.
+
+| Scenario | Cause and decision | Branch check and remaining limits |
 | --- | --- | --- |
-| S1 · JB-001, JB-042, JB-B6-1 | The old scenario assumes every link identifies a host and meeting. Both can be omitted. A public view, an early invitation and an undated original have different meanings. | Forward each without the conversation. Identify only the facts present. Do not infer the sender from a buddy code or use parking to fill a missing meeting. |
-| S1 · JB-003, JB-040, JB-042 | [Guest details](../src/app.js) uses “Your dive” in `viewEdition` even for a shore walk or old cancellation. The title may contradict the body. | Reopen each from its banner. Check the visible and spoken title before the body. Review a neutral or state-specific title separately. |
-| S5 · JB-038, JB-065, JB-066, JB-111 | [Presenter](../src/presenter.js) clears the saved position on an incoming invitation. The original S5 combines that event with ordinary return. The map alone should preserve the passage. | Test both paths with a passage mid-screen. Check the privacy cover, focus and announcements. Decide whether to retain the old position privately if the incoming link fails or the guide wants the earlier talk. |
-| S2/S5 · JB-008, JB-049 | The original V08 includes a debrief. The later return design ends guest Adventure at the V and reserves post-dive questions for guide rehearsal. The V08 walkthrough alone does not establish a guest debrief. | Rehearse both paths. Decide whether the guide-led conversation completes the visit or a guest also needs an independent debrief. Keep both records until resolved. |
-| S4 · JB-048 | V48 checks changed values, units, invalid input and cancellation. Its selected examples alone cannot establish coverage of all seven entries. | Compare each original value and objective independently in Pro, including missing values. Check both copies before adoption. |
+| S1 · JB-001, JB-042, JB-B6-1, JB-122 | The first scenario assumed a host and meeting. An early invitation may omit both. An undated plan promises neither. | V42 and the original-link case distinguish missing details and an undated plan. Ask a guest to interpret each forwarded copy without help. |
+| S1 · JB-003, JB-040, JB-042 | [Guest details](../src/app.js) used one dive heading for every received snapshot. Headings now follow the active outing and cancellation takes priority. | V42 checks the visible title and dialog name across a walk, an open objective, a dive and a cancellation. A time zone alone looked like a missing hour. Details now distinguish a listed time from an omission. Check actual spoken output separately. |
+| S5 · JB-038, JB-065, JB-066, JB-111 | [Presenter](../src/presenter.js) discarded the passage on arrival. A speaker can now keep the private bookmark until choosing to open the latest link. Opening even a damaged link ends the rehearsal. | JB-065 and V38 cover a private card, map, closed map, pause, finish, damaged link and successive arrivals. Rehearse with a group to check privacy and audible cues. |
+| S2/S5 · JB-008, JB-049 | The original V08 combined the return and debrief. The guest finishes at the V. The guide leads the debrief. Personal logging stays external. | JB-G1 checks the guest ending. V49 checks the separate guide path. Try a shortened visit with a guide. |
+| S4 · JB-048 | Earlier comparisons sampled a subset of entries. Both copies must preserve their sources. | V48 compares both objectives and all seven original quantities and units through two unit switches. It also exercises personal edits, invalid input and cancellation. |
+| S2/S6 · JB-008, JB-020 | The walkthroughs targeted a button before focus arrived, then controls on other screens or hidden at phone width. Preserve heading focus and exercise the visible controls. | Both corrected V06 V08 walkthroughs passed in Chrome. Check keyboard and touch on actual devices. |
 
 ### Walkthrough results on RC1
 
-Run from the repository root using the [browser setup](#reproduce) on Linux. Keep failures separate from diagnostic replays.
+To reproduce the original results use a disposable copy of `966b483` with its original tests and the [browser setup](#reproduce) on Linux. Keep failures separate from diagnostic replays.
 
 ```sh
 node --test --test-name-pattern='^V06 V08|^V48 |^JB-G12 |^JB-065 JB-066' tests/qa-browser/outing.cjs
 ```
 
-| Path | Observation on 966b483 in Chrome 159 | What remains open |
+| Path | Observation on 966b483 in Chrome 159 | Follow-up identified at the time |
 | --- | --- | --- |
 | V06 V08–11 desktop · JB-008, JB-020 | **Failed.** Enter left the welcome dialog open. A focused replay found the heading held focus. Moving focus to the ready entry button and pressing Enter closed the dialog. | Establish the intended initial focus and test keyboard navigation through the whole visit. A direct focus change checks one control only. |
 | V06 V08 phone · JB-008, JB-020 | **Failed.** After returning to Overview, the walkthrough tried to tap the hidden guided tour button. In a separate replay the visible Adventure tab opened the story and Exit worked. | Reconcile the intended entry path with the test. Preserve the original failure and exercise the rest of the walkthrough, including the return. |
@@ -113,7 +118,7 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 | JB-005 | S1/S4 · Design 355 | V05 Put unique markers in private and optional fields. Compare preview, link and recipient. | Outing | Exercise |
 | JB-006 | S2 · Design 356 | V06 Find the wreck and return to shore with touch and keyboard. | Guide | Exercise |
 | JB-007 | S2 · Design 357 | V07 First-visitor interview. Elicit an unprompted discovery and a question. Study guest comprehension before setting a population target. | Guide | Field review open |
-| JB-008 | S2/S5 · Design 358 | V08. Follow arrival through return. Skip a section and revisit it. Check the original debrief expectation separately under V49. | Tour | [Two walkthrough failures](#walkthrough-results-on-rc1). See review findings |
+| JB-008 | S2/S5 · Design 358 | V08. Follow arrival through return. Skip a section and revisit it. Check the guest ending at the V under JB-G1 and the guide-led debrief under V49. | Tour | [Focused retest](#review-findings) |
 | JB-009 | S3 · Design 359 | V09 Compare position and profile cursor before and after inspection. Resume advances from there. | Tour | Exercise |
 | JB-010 | S3 · Design 360 | V10 Locate the objective, route and current point after changing clarity. | Scene | Exercise |
 | JB-011 | S3 · Design 361 | V11 Change light, clarity, camera and layers. Compare plan and briefing. | Editor | Exercise |
@@ -125,7 +130,7 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 | JB-017 | S6 · Design 367 | V17 Delay or lose the renderer. Type and revisit notes. Test the basic no-script path separately. | Editor | Exercise |
 | JB-018 | S6 · Design 368 | V18 and JB-L5. Block requests after arrival and reopen details. Cold starts need connectivity. | Outing | Exercise |
 | JB-019 | S2 · Design 369 | V19 Dismiss and navigate. A specific failure must still reach the user. | Guide | Exercise |
-| JB-020 | S2/S6 · Design 370 | V20 Operate by keyboard, enlarged text, reduced motion and physical phone in sunlight. | Guide | [Two walkthrough failures](#walkthrough-results-on-rc1). Field review open |
+| JB-020 | S2/S6 · Design 370 | V20 Operate by keyboard, enlarged text, reduced motion and physical phone in sunlight. | Guide | [Focused retest](#review-findings). Field review open |
 | JB-021 | S7 · Design 371 | V21 Study chart editions, horizontal and vertical datums, control points, water reference and scale with a local reviewer. | Site | Qualified review open |
 | JB-022 | S7 · Design 372 | V22 Qualified independent reviewers must set methods, exclusions, tolerances and reference examples before use. | Review | Qualified review open |
 | JB-023 | S7 · Design 373 | V23 Check every dependency against current local, diving and training evidence. Repeat with one input missing. | Review | Qualified review open |
@@ -172,8 +177,8 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 | JB-062 | S4 · Design 270 | Each rate keeps its own units. Pressure rates identify their original cylinder or an unknown source until cleared. Reset requires confirmation and preserves the briefing. | Pro planner | Exercise |
 | JB-063 | S4 · Design 271 | Identify the source and supplied details. Include an absent meeting and an undated original. Repeatedly select either rehearsal and get the requested values every time. | Pro planner | Exercise |
 | JB-064 | S4 · Design 272 | Opt in, inspect the included fields, copy a single link and open it independently. The guest receives the snapshot without private prep or subsequent edits. | Pro planner | Exercise |
-| JB-065 | S5 · Design 255 | Read a line, distinguish spoken text from actions, pause, rotate and resume in that passage. A different outing or script cannot inherit the bookmark. | Guide and presenter | See review findings |
-| JB-066 | S5 · Design 256 | Keep the selected occurrence of a place through handoff. Hide private cues and require explicit return. A newer invitation takes priority. | Guide and presenter | See review findings |
+| JB-065 | S5 · Design 255 | Read a line, distinguish spoken text from actions, pause, rotate and resume in that passage. Keep the passage when setting a link aside. Opening a link or changing the script ends that bookmark. | Guide and presenter | See review findings |
+| JB-066 | S5 · Design 256 | Keep the selected occurrence of a place through handoff. Hide private cues and require explicit return. Only the newest link may open after an explicit choice. | Guide and presenter | See review findings |
 | JB-067 | S3 · Design 257 | Adventure and Follow show 15 ft for three minutes, permit an abbreviated viewing and continue to the surface. Water level changes move the stop. | Scene and map | [Related tests](../tests/domain.test.cjs) |
 | JB-068 | S4 · Design 241 | Trace each leg and the surface result for two cylinder sizes. Both unit systems describe the same dive. Distinguish gas pressure at depth from the reading on a gauge. | Profile and replay | [Related tests](../tests/beta82.test.cjs) |
 | JB-069 | S4 · Design 242 | Opening, changing or losing an example cannot alter a proposal, permission to share, link, guest view or rehearsal. Keep personal time limits and reserve judgments out. | Profile and replay | [Related tests](../tests/beta82.test.cjs) |

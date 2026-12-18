@@ -19,7 +19,7 @@ Follow JB-003–005, JB-027, JB-042, JB-054–056, JB-122 and JB-G8.
 
 ### S2 and S3 · A visitor looks around
 
-A first-time guest wants something to tell a buddy. A returning visitor may just want the map. Both need to recognize the parking pin even if the meeting is elsewhere. A guest using text, a keyboard or a still image deserves the discovery in the same order as someone watching the scene.
+A first-time guest wants something to tell a buddy. A returning visitor may just want the map. A guest finishes the story back at the V. A guide takes over for the debrief. Each diver keeps their own log elsewhere. Both need to recognize the parking pin even if the meeting is elsewhere. A guest using text, a keyboard or a still image deserves the discovery in the same order as someone watching the scene.
 
 | Where am I? | Whose experience is this? | What could I mistake it for? |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ Follow JB-014, JB-048, JB-062–064, JB-077, JB-110 and JB-117.
 | Private rehearsal | Identify the source. Read the group proposal on its limits cue without personal alternatives or contacts. | Hear only the lines the speaker chooses to say. |
 | Phone facing outward | Show the chosen landmark, even when it occurs twice. | See the map without prompts, contact details or proposal values. |
 | Map closed or rehearsal interrupted | Keep the cover up until screen sharing stops. Check who can hear assistive speech, too. | See no incoming details or private cues during the change. |
-| Back in private | Resume an unchanged passage. Treat a new invitation as a change of context. | The previous view grants no access to the next one. |
+| Back in private | Resume the same passage or open the latest link and end the rehearsal. A link set aside must be reopened from the message. | The previous view grants no access to the next one. |
 
 A screen cover protects a transition. A person holding an unlocked phone can still open Pro. Follow JB-038, JB-065–066, JB-111 and JB-G12–13.
 

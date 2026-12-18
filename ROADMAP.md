@@ -1,8 +1,8 @@
 # Juniper Breaks · Release decisions
 
-RC1 freezes the experience for acceptance. [One preview](https://xasmodeanx.github.io/diveplanner-beta/) replaces parallel builds. The next decision is whether to promote this candidate after testing.
+**Current step · Review the changes after RC1.** The [hosted preview](https://xasmodeanx.github.io/diveplanner-beta/) stays on RC1. This branch corrects outing headings and interrupted rehearsals. The guest story still ends at the V and the guide leads the debrief. The [review findings](docs/VERIFICATION.md#review-findings) track the original failures and focused retests.
 
-The [review findings](docs/VERIFICATION.md#review-findings) distinguish the guest title issue, missing invitation details, briefing recovery, guest debrief scope and comparison coverage. Review these during acceptance. Decide on any behavior change separately before promotion.
+**Next decision · Select the build for phone trials.** Review the [focused plan](tests/qa-browser/rc1-review/QA_PLAN.md) on this branch before replacing the preview. Use a fresh browser profile for local review. The branch still carries the RC1 label. Before publishing a new build, update the label and all cache keys together under the [release procedure](docs/RELEASE.md). Record the tested revision for each trial. Full regression and approval for production remain separate.
 
 | Open gate | Responsible reviewer | Evidence to collect |
 | --- | --- | --- |
@@ -12,8 +12,6 @@ The [review findings](docs/VERIFICATION.md#review-findings) distinguish the gues
 | Local facts | Local guide | Reconfirm directions, public rules, emergency access and the actual meaning of the terrain estimates. Preserve uncertainty around the truck. |
 | Operational interpretation | Qualified diving reviewer | Check spoken claims, calculation domains, altitude and gradient assumptions, residual differences from instruments and the risk of mistaking examples for permission to dive. |
 | Release | Maintainer and owner | Complete regression and production build rehearsal, check recovery, review the final diff and decide on promotion. |
-
-The [two walkthrough failures](docs/VERIFICATION.md#walkthrough-results-on-rc1) remain open on RC1. Check keyboard entry and the route back to Adventure before relying on the walkthrough for acceptance.
 
 Record a failing scenario against its [requirement](docs/REQUIREMENTS.md). Fix and retest critical defects before proposing another candidate. Keep research on differences from physical instruments separate from guest readiness.
 

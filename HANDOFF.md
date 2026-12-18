@@ -1,9 +1,9 @@
-# Juniper Breaks documentation review
+# Juniper Breaks · After RC1
 
-`xasmodeanx/diveplanner` · `docs/juniper-rc1-reconciliation` · based on RC1 `966b483`
+`xasmodeanx/diveplanner` · `feature/juniper-breaks-review` · PR #1 · RC1 baseline `966b483`
 
-This branch reconciles the [requirements](docs/REQUIREMENTS.md) with [individual checks](docs/VERIFICATION.md#individual-checks) and maps the eight scenarios to [audiences](docs/AUDIENCE.md) and [voice](docs/VOICE.md). It leaves the candidate application unchanged. The design record keeps historical context.
+This review branch reconciles the [requirements](docs/REQUIREMENTS.md) and [checks](docs/VERIFICATION.md#individual-checks) with the [audiences](docs/AUDIENCE.md) and [voice](docs/VOICE.md) in eight scenarios. It fixes outing headings and gives guides a choice when a link interrupts a rehearsal. Guests finish at the V. The guide leads the debrief. Logging stays external.
 
-Read the [review findings](docs/VERIFICATION.md#review-findings) and [walkthrough results](docs/VERIFICATION.md#walkthrough-results-on-rc1) before assessing RC1. The guest title needs review. Decide who leads the debrief and what happens to the prior bookmark after an unwanted link. Two original walkthroughs failed. Keep their evidence while checking initial focus and the current Adventure entry. The diagnostics reached both controls independently. They did not complete the original walkthroughs.
+Start with the [review findings](docs/VERIFICATION.md#review-findings) and [focused plan](tests/qa-browser/rc1-review/QA_PLAN.md). Both revised walkthroughs passed in Chrome. The original failures remain recorded. The hosted preview remains on RC1.
 
-Use the [reproduction steps](docs/VERIFICATION.md#reproduce) and [open release checks](ROADMAP.md). Physical phone, accessibility, field review, full regression and promotion remain open. Keep the release candidate separate while reconciling these findings. Retire this temporary handoff before integration.
+Next, select the build for [phone trials](ROADMAP.md). Physical phone, accessibility, field review, full regression and promotion remain open. Retire this temporary handoff before merge.

@@ -1231,10 +1231,18 @@
     buddy.onclick = () => select(true);
     select(false);
   });
+  // JB-042, JB-122. Label the active snapshot without inferring a dive from the private draft.
+  function editionTitle({ edition, source }) {
+    if (edition.status === 'Canceled') return 'Outing canceled';
+    if (source === 'Your preview') return 'Your preview';
+    if (edition.original) return 'Original plan';
+    if (edition.goal === 'Shore orientation') return 'Your shore walk';
+    return edition.goal === Outing.goals[0] ? 'Outing details' : 'Your dive';
+  }
   function viewEdition(pro = false) {
     const owner = session.active;
     const e = owner.edition;
-    modal(pro ? 'Preview link' : 'Your dive');
+    modal(pro ? 'Preview link' : editionTitle(owner));
     show('edition-view', true);
     $('edition-text').textContent = Outing.describe(e);
     if (e.leader) {

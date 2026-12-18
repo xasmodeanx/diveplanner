@@ -1,5 +1,7 @@
 # Browser regression plans
 
+**[After RC1 · Outing details and interrupted rehearsals](rc1-review/QA_PLAN.md)** · Current branch checks for guests and guides. The hosted RC1 phone trial remains separate.
+
 **[RC1 · One testing address](rc1/QA_PLAN.md)** · JB-123 and JB-124. Start with the [current verification commands](../../docs/VERIFICATION.md). Earlier plans retain their original build labels and setup for reproduction. Use the testing root for current work.
 
 ## Feature coverage by introduction

@@ -2,6 +2,8 @@
 
 [**Open release candidate 1**](https://xasmodeanx.github.io/diveplanner-beta/) · [Start the adventure](https://xasmodeanx.github.io/diveplanner-beta/#adventure) · [Phone trial](tests/qa-browser/rc1/QA_PLAN.md)
 
+The links above open RC1. See the [branch review](ROADMAP.md) for changes to invitation headings and guide rehearsals awaiting preview.
+
 Meet Bubbles and Wink at the pullout, follow those red and white fins into the cove, then take the controls and look around for yourself. If your guide sent you a link, open that message to see your group’s plan.
 
 | Where to go | What to try |
