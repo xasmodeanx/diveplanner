@@ -2,6 +2,10 @@
 
 The shoreline comes from a survey. The road and parking apron follow aerial imagery. The truck, trailer, loose tire, parked vehicles, rocks, vegetation, animals, divers and swim are illustrative. The mapped rise and the diver account make this a useful place to show the wreck. They do not establish a surveyed position. The scene provides no waypoints or current water reading.
 
+## RC1 measurement boundary
+
+The detailed grid supports straight spans and endpoint estimates. A guide can choose to copy one estimated bed depth to a draft. When the reconstructed wreck patch is active, the transfer excludes the patch and its boundary triangles. Water-level changes retire old picks. A map reading supplies neither a maximum along a path nor clearance. See [JB-116 and JB-117](REQUIREMENTS.md).
+
 ## Sources and reproduction
 
 - The Bureau of Reclamation [2023 Pueblo Reservoir topobathymetric survey](https://data.usbr.gov/catalog/4596/item/133939) supplies the five-foot DEM. Its [survey report](https://data.usbr.gov/catalog/4596/item/133865) explains the transformation from NAD83/NAVD88 to project NAD27/NGVD 29. Use the project raster directly. Applying the reported 2.73 ft vertical offset to this raster a second time would move the entire shoreline.

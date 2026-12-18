@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const { join } = require('node:path');
 const { readFileSync } = require('node:fs');
 const { render, demo, compare } = require('../../tools/compare.cjs');
-const base = 'https://example.invalid/diveplanner-beta/beta10/';
+const base = 'https://example.invalid/diveplanner-beta/';
 const stage = process.env.STAGE;
 async function test() {
   const d = demo();
@@ -55,7 +55,7 @@ async function test() {
       if (process.env.CAPTURES)
         await page.screenshot({ path: join(process.env.CAPTURES, name + '.png'), fullPage: true });
     };
-    assert.deepEqual(requests, [[base + 'compare.html?v=10.4', undefined]]);
+    assert.deepEqual(requests, [[base + 'compare.html?v=RC1', undefined]]);
     assert.equal(
       await page.evaluate(() => window.opener === null && document.referrer === '' && location.hash === ''),
       true,
@@ -574,7 +574,7 @@ async function test() {
     const fail = await popup();
     assert.equal(await fail.innerText('body'), 'missing');
     await fail.close();
-    assert.equal(await main.textContent('#edition-label'), 'Beta 10.4');
+    assert.equal(await main.textContent('#edition-label'), 'RC1');
     assert.deepEqual(errors, []);
     console.log(
       'PASS Pro link, isolation, touch/keyboard, GF, pressure, units, caps, missing page, reflow, reload.',

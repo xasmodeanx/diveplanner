@@ -35,7 +35,10 @@ test('JB-118 submerged track, stop, gas, oxygen, seek, caps and unit display', (
     assert.throws(() => sample(stop, -1));
   }
   assert.equal(Buddy.clock(0.58, 0.9, 0), 957);
-  const s = Buddy.build(4857.83).sample(0.36);
+  const reference = Buddy.build(4857.83);
+  // JB-118. Independent integration of the reference track, in psi.
+  assert.ok(Math.abs(reference.sample(1).remainingBar / 0.06894757293168 - 1821.35) < 0.01);
+  const s = reference.sample(0.36);
   assert.equal(s.ndl.minutes, 77);
   assert.equal(Buddy.screen({ ...s, ndl: { status: 'outside' } }, false)[2], 'NDL Outside model');
   assert.equal(Buddy.screen({ ...s, ndl: { status: 'boundary', minutes: 0 } }, true)[2], 'NDL 0 min');

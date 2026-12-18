@@ -25,14 +25,14 @@ FILES = (
 def inputs():
     paths = {f"site/{name}": ROOT / name for name in FILES}
     paths["hold/index.html"] = ROOT / "tools" / "hold.html"
-    generator = [ROOT / name for name in ("compare.html", "tools/compare.cjs", "tools/engines.cjs", "tools/engine.ndjson", "tools/pressure.cjs", "tools/snapshots.cjs", "tools/matrix.cjs", "tools/timing.cjs", "tools/smoothing.cjs")]
+    generator = [ROOT / name for name in ("compare.html", "tools/compare.html", "tools/compare.cjs", "tools/engines.cjs", "tools/engine.ndjson", "tools/pressure.cjs", "tools/snapshots.cjs", "tools/matrix.cjs", "tools/timing.cjs", "tools/smoothing.cjs")]
     for path in [*paths.values(), *generator]:
         if path.resolve() != path or not path.is_file():
             raise ValueError(f"Expected a regular source file at {path}")
     return paths
 
 
-def stage(folder, check):
+def stage(folder, check, preview=False):
     """Compare package bytes with this exact checkout, including file names."""
     resolved = folder.resolve()
     folder = Path(os.path.abspath(folder))
@@ -49,7 +49,20 @@ def stage(folder, check):
         ["node", str(ROOT / "tools" / "compare.cjs")],
         cwd=ROOT, stdin=subprocess.DEVNULL, env={"PATH": os.environ["PATH"]},
     )
+    # JB-124. Production Pages serves the checked-in root without a Node build.
+    if files["site/compare.html"] != (ROOT / "compare.html").read_bytes():
+        raise ValueError("Invalid comparison trace or stale compare.html. Rebuild with tools/compare.cjs")
     files["site/.nojekyll"] = b""
+    if preview:
+        # JB-123. These entry points belong only to the original test host.
+        redirect = ROOT / "tools" / "redirect.html"
+        if redirect.resolve() != redirect or not redirect.is_file():
+            raise ValueError("Expected a regular redirect template")
+        page = redirect.read_bytes()
+        for prefix in ("beta9", "beta10"):
+            for name in ("index.html", "compare.html"):
+                files[f"site/{prefix}/{name}"] = page
+        files["site/offline.html"] = page
     manifest = {name: sha256(data).hexdigest() for name, data in files.items()}
     files["manifest.json"] = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()
     if not check:
@@ -81,8 +94,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--check", action="store_true", help="read-only comparison")
+    parser.add_argument("--preview", action="store_true", help="include retired testing addresses")
     args = parser.parse_args()
     try:
-        stage(args.folder, args.check)
+        stage(args.folder, args.check, args.preview)
     except (OSError, ValueError) as error:
         parser.error(str(error))

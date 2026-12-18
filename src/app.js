@@ -1255,7 +1255,8 @@
     show('copyLink', pro && online);
     copyNotice();
     if (!pro || !online) return;
-    const link = location.origin + location.pathname + Outing.encode(e);
+    // JB-123. Direct index.html visits share the same directory as redirected guests.
+    const link = location.origin + location.pathname.replace(/index\.html$/, '') + Outing.encode(e);
     $('copyLink').onclick = async function copyFromPreview() {
       if (session.pending || session.active !== owner) return;
       resetManual();
@@ -1583,9 +1584,6 @@
     const owner = session.active;
     guide.display(owner?.edition, owner?.source);
     $('meet-pin').hidden = owner?.edition.status === 'Canceled';
-    $('meet-pin').textContent = owner
-      ? '📍 Lake parking · Picnic Road ↗'
-      : '📍 Meeting point · Picnic Road ↗';
     $('adventure-tab').disabled = !canTour || owner?.edition.status === 'Canceled';
     if (night !== DiveGuide.dark(Juniper, owner?.edition)) $('night').click();
     document.body.dataset.month = owner?.edition.date?.slice(5, 7) || '';
@@ -2158,7 +2156,7 @@
     const base =
       location.protocol === 'https:'
         ? location.origin + location.pathname.replace(/index\.html$/, '')
-        : 'https://xasmodeanx.github.io/diveplanner-beta/beta10/';
+        : 'https://xasmodeanx.github.io/diveplanner-beta/';
     choices.onchange = () => {
       link.value = base + choices.value;
       link.select();
@@ -2458,7 +2456,7 @@
   }
   // Do not make the tour, notes or invitation wait for optional reading.
   async function fieldGuide() {
-    if (typeof createFieldGuide === 'undefined') await script('src/field.js?v=10.4');
+    if (typeof createFieldGuide === 'undefined') await script('src/field.js?v=RC1');
     journal = createFieldGuide(
       $,
       (index) => {
@@ -2477,7 +2475,7 @@
   // a device cannot start WebGL.
   const terrainNames = ['grid', 'terrain', 'geography'];
   const moduleFile = (name) =>
-    location.protocol === 'file:' ? script('src/' + name + '.js') : import('./' + name + '.js?v=10.4');
+    location.protocol === 'file:' ? script('src/' + name + '.js') : import('./' + name + '.js?v=RC1');
   const geography = (
     typeof createScene === 'undefined' ? Promise.all(terrainNames.map(moduleFile)) : Promise.resolve()
   ).then(

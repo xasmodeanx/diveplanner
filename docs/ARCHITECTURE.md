@@ -1,0 +1,75 @@
+# Juniper Breaks architecture · RC1
+
+A browser owns one visit. Static hosting serves the application, terrain and artwork. A guide sends an immutable snapshot through a message. The receiver validates it locally. No application server resolves a token, verifies the sender, syncs edits or restores a lost draft.
+
+```mermaid
+flowchart LR
+  Mail[Message] --> Entry[Entry and link validation]
+  Legacy[Retired preview URL] --> Entry
+  Entry --> Edition[Received snapshot]
+  Edition --> Plan[Guest Plan and codes]
+  Edition --> Cards[Private guide cards]
+  Draft[Private Pro draft] --> Cards
+  Draft --> Preview[Explicit preview]
+  Preview --> Copy[Copy link]
+  Cards --> Group[Group map]
+  Terrain[Site and terrain] --> View[Explore and Adventure]
+  View --> Follow[Buddy computer]
+  View --> Pick[Selected bed depth]
+  Pick -->|Confirm| Draft
+  Draft -->|Explicit selection| Replay[Private replay]
+  Math[Gas and tissue functions] --> Follow
+  Math --> Replay
+```
+
+## Component contracts
+
+Files in this table live in [src](../src). The browser loads classic scripts in the order in [index.html](../index.html). Many numerical and parsing modules also expose CommonJS exports for the Node checks. Preserve both call paths.
+
+| Owner | Inputs and behavior | Outputs, lifetime and failure |
+| --- | --- | --- |
+| app, juniper, session, outing | The shell routes views, selects the site example and validates a fragment before activating a cloned edition. | A received edition or explicit preview can replace the active group. It never populates a new sender’s form. Invalid input clears the active group and identifies the example. |
+| guide, presenter, planner | Render guest sections, the selected briefing and private controls. Keep draft changes separate from group snapshots. | Private prompts and progress live in the tab. A changed script invalidates stale position. Interrupting group view covers the map before private review. |
+| adventure, journey, lens, pixels, crew, sound | Map the guest’s story position, camera pose and motion preference to scene framing, sprite frames and optional sound. | One scene render loop. Exit hands the nearby view back to Explore. Missing graphics permit reading. Sound preferences can persist under `juniper-sound-1`. |
+| scene, world, compass, atlas, field | Orbit, select, measure and project landmarks. The compass reads the camera direction. | Two points produce a straight span, course and reverse. Only confirmed endpoint transfer can write a depth to a draft. Water changes clear stale measurements. |
+| site, geography, grid, basin, terrain | Detailed and outer survey crops, local rotation, water level and route geometry. | Local axes are east, up and south in feet with a 4,800 ft vertical origin. The [registration and source record](TERRAIN.md) distinguishes surveyed and reconstructed geometry. |
+| lake, shore, scenery, wreck, habitat, conditions | Water surface, roads, objects, scene lighting and month-dependent visual samples. | Season and visibility are illustrative. A sample cannot alter a proposal. Missing optional content must leave the guide readable. |
+| instrument | Follow travel fraction, seconds into the stop and display pool elevation. | Rebuild on elevation change. Seek from preceding exposure state. Returns elapsed seconds, depth, remaining gauge pressure, oxygen pressure, projected NDL and vertical rate. |
+| gas, profile, nitrogen, limits | Pure freshwater gas and nitrogen functions. Separate starting history, absolute pressure, gas and gradient inputs. | Expose units and the difference between a number, cap and outside-domain result. Reject invalid inputs at the owning boundary. |
+| legs, itinerary, cove, replay | Build seven legs, sample one clock and map elapsed time to the cove. | Route geometry and time series remain distinct. A timed proposal requires a deliberate apply and inclusion. |
+| team, budget, scenario, estimates, calculators, review | Convert individual cylinders and rates, evaluate gas scenarios, private margins, SAC and starting ballast. | No team entries or estimates in shared URLs. Invalid inputs retire obsolete estimates. |
+| comparison and the separate comparison page | In-app examples and a standalone generated research page serve different purposes. | The standalone page uses only the synthetic output of [compare.cjs](../tools/compare.cjs). No link, user files or current draft feed it. |
+
+## Wire format and trust
+
+[Outing](../src/outing.js) is the format authority. Keep validation before display. Treat all strings as untrusted text. A checksum catches accidental changes and offers no authentication. An invitation carries readable information to anyone with the URL. Never log one for diagnosis.
+
+| Input | Meaning |
+| --- | --- |
+| Empty | Start with the local example. |
+| `#invite=1.…` | Untimed snapshot. The packed sequence holds date, meeting, host, greeting, objective, display system, profile and optional guide identity. |
+| `#invite=2.…` | Adds local meeting time. A missing guide slot is null. Reject ambiguous and missing Denver clock times. |
+| `#invite=3.…` | Adds a timed route after reserved guide and time slots. The itinerary uses seven integer tenths of minutes and three integer micrometre depths. |
+| `#jb1=`, `#jb2=` | Read only reproducible historical encodings. Preserve historical cancellations. |
+| `#first=…` | Complete original writer only. Original depths and pressures use ft and psi even for metric display. No date, inherited Pro mode or map offsets. |
+| `#adventure`, `#place-N`, `#view=…` | Public views with independent validation. No personal plan. |
+| Unrecognized fragment or retired plan query key | Show the failed-link notice and example. No rescue from another sender’s data. |
+
+The app removes consumed fragments from the address bar when history replacement succeeds. Reopen the original message after reload. The hash is absent from HTTP requests, but visible to recipients and browser-side code. Legacy query data may already have reached the original host. Redirect pages drop queries and suppress the referrer. The retired field list must stay aligned with the incoming handler. Recheck every reader before extending the writer.
+
+Copy attempts belong to an immutable preview. A pending write cannot be revoked. The session rejects overlaps and the browser lock coordinates cooperating tabs where supported. Recheck the active preview before showing fallback text. The operating system clipboard remains outside the application’s control.
+
+## Physical and numerical boundaries
+
+Quantities retain entered decimal text and unit. Convert at module boundaries. Model pressure uses absolute bar for the environment, gauge bar for cylinders and ata for displayed oxygen partial pressure. The gas module uses 1.01325 bar per atm and 0.0980665 bar per freshwater metre. Pressure SAC depends on the original cylinder. RMV uses free gas volume per minute. Keep absolute station pressure distinct from geographic elevation.
+
+The Follow example uses an AL80, air, 18 L/min, 0.85 bar and GF High 85. It starts at the first submerged frame with equilibrated tissues and runs for 1,830 seconds including the stop. Pro replay owns different profiles and histories. Preserve all 16 nitrogen compartments, elapsed-time units and ascent assumptions. A GF High no-stop projection, a ceiling comparison and a staged decompression schedule are different outputs. RC1 supplies no operational decompression schedule or dive clearance.
+
+## Decisions and alternatives
+
+- A self-contained fragment meets one-tap sharing without a database. The trade-off is no revocation or sender proof. Do not add a client-side secret or send personal fields in a query.
+- Native scripts and bundled dependencies keep the static site portable. Their order and cache keys are contracts. A bundler would add a production build dependency.
+- Production builds the repository root. Keeping the generated comparison in Git costs about 3 MiB but avoids a separate service or changed Pages source. A byte check prevents divergence from the template. Only the preview package contains redirect pages.
+- The site adapter and numerical functions are reusable. Juniper-specific wire semantics, seven-leg geometry, altitude, contacts, roles, temperatures, views and art are not a general site catalog. Before another site, add explicit identity and a separate data fixture. Old links must still mean Juniper.
+
+See the [maintenance map](SUSTAINMENT.md) and [verification plan](VERIFICATION.md).

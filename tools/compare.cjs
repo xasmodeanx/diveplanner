@@ -201,7 +201,7 @@ function demo() {
 }
 // JB-086. Local reference rendering is separate from the fixed public CLI.
 function render(data, recorded = false) {
-  const page = readFileSync(join(__dirname, '..', 'compare.html'), 'utf8');
+  const page = readFileSync(join(__dirname, 'compare.html'), 'utf8');
   check(page.split("'TRACE_DATA'").length === 2);
   if (recorded)
     check(data.rows.every(([t, , n, g]) => (t >= 10 || n === null) && (g === null || (g >= 2 && g <= 100))));

@@ -1,4 +1,6 @@
-# Juniper Breaks · Outing experience
+# Juniper Breaks · Design record
+
+For RC1 start with the [operating scenarios](CONOPS.md), [active requirements and supersessions](REQUIREMENTS.md), [current architecture](ARCHITECTURE.md) and [acceptance plan](VERIFICATION.md). JB-123 and JB-124 consolidate release delivery. The earlier decisions below retain their original context, including retired layouts, parallel previews and superseded file workflows. The latest numbered section for a subject takes precedence within this history. No historical test report constitutes RC1 acceptance.
 
 ## Beta 9.16 · From the logbook to the briefing
 
@@ -292,7 +294,7 @@ The [water model](../src/conditions.js) takes camera depth in feet and a zero-ba
 
 The [sprite module](../src/pixels.js) owns the waiting poses, glove anchors and current kick frames. It projects the illustrated lamp bezels into the scene and the [lake](../src/lake.js) supplies depth-tested light cones. The guide beams illustrate direction. The guest and the return cue also paint spots in the Adventure terrain shader. The full moon holds a world direction chosen for the return shot. It is scenic art. The compass still uses the actual camera.
 
-## Beta 6 · current operating model
+## Beta 6 · operating model at that milestone
 
 The guest opens the professional’s message, checks the meeting, gets directions, meets the buddies and reads the plan before the outing. The guide edits and rehearses privately, then turns the screen around for a map. An independent visitor opens the original example. This revision supersedes earlier menu and editable guest proposals below. The prior selection, copy, privacy and recovery protections remain.
 
@@ -470,9 +472,9 @@ A guide can ask the group to explain a changed plan and rehearse an early return
 
 **JB-L7 · Find the restroom.** A guest can locate the restroom relative to parking and return to the meeting point even when both places cannot fit on screen. Keep the land stops separate from swim destinations. The west bend is the seventh named place (#place-6). The existing bounds for sharing a custom camera still apply. Only the named place can be shared that far west.
 
-### JB-050 · Open the guide’s message (S1, S6)
+### Historical JB-050 · Superseded by JB-054 (S1, S6)
 
-JB-050 now covers a guest opening a single message. Only the guide needs creation controls. The app removes the fragment on arrival. Reopening after refresh requires the original message. Former file transport retired in Beta 5 along with the independent file portion of JB-018. The guest requested one tap and no file exchange. See JB-054–057.
+This iteration of JB-050 covered a guest opening a single message. Only the guide needs creation controls. The app removes the fragment on arrival. Reopening after refresh requires the original message. Former file transport retired in Beta 5 along with the independent file portion of JB-018. The guest requested one tap and no file exchange. See JB-054–057.
 
 Beta 5 retires invitation files and the readable invitation export. They required an extra handoff and let stale copies travel separately. See JB-G14.
 
@@ -480,7 +482,7 @@ Beta 5 retires invitation files and the readable invitation export. They require
 
 A guide can enlarge the prompts without losing the current card or exposing private work. The reading size belongs to this page only. Testers can give a first-time guest just the first page of the [shore exercise](shore.html) and record the guest’s first interpretation before prompting. Browser layout checks support a physical trial. V51 cannot supply human acceptance.
 
-**JB-050 · Copy visibility.** See JB-056, V27 and JB-G14. A guest must never inherit manual copy selection or organizer feedback.
+**Copy visibility · JB-027 and JB-056.** See JB-056, V27 and JB-G14. A guest must never inherit manual copy selection or organizer feedback.
 
 ### JB-052 · Isolate delivery and rehearse interruption (S1, S6)
 

@@ -2371,7 +2371,7 @@ test('V52 isolated Pages project path, holding page and return', async (t) => {
   assert.equal(stage('--check').status, 0);
 
   const manifest = JSON.parse(readFileSync(join(bundle, 'manifest.json')));
-  const prefix = 'https://lake.invalid/diveplanner-beta/beta10/';
+  const prefix = 'https://lake.invalid/diveplanner-beta/';
   const context = await browser.newContext({
     reducedMotion: 'reduce',
     viewport: { width: 390, height: 844 },
@@ -2443,14 +2443,14 @@ test('V52 isolated Pages project path, holding page and return', async (t) => {
   assert.deepEqual(errors, []);
 });
 
-test('V53 beta identity, retired feedback and cancellation stay separate', async (t) => {
+test('V53 candidate identity, retired feedback and cancellation stay separate', async (t) => {
   for (const canceled of [false, true]) {
     const p = await open(t, {
       phone: true,
       missing: 'webgl',
       url: canceled ? oldLinks.canceled : '',
     });
-    assert.match(await p.innerText('#welcome'), /Beta 10[.]4\b/i);
+    assert.match(await p.innerText('#welcome'), /RC1\b/i);
     assert.doesNotMatch(await p.innerText('#welcome'), /fictional details|truck|feedback/i);
     await p.snap(canceled ? 'beta-canceled' : 'beta-arrival');
     if (canceled) assert.match(await p.innerText('#arrival'), /practice outing is canceled/);
@@ -2458,7 +2458,7 @@ test('V53 beta identity, retired feedback and cancellation stay separate', async
     await switchTo(p, 'brief');
     await p.fill('#before', 'PRIVATE');
     await menu(p, '#help');
-    assert.match(await p.innerText('#title'), /Beta 10[.]4\b/);
+    assert.match(await p.innerText('#title'), /RC1\b/);
     assert.equal(await p.locator('#feedback').count(), 0);
     await p.click('#close');
     assert.equal(await p.inputValue('#before'), 'PRIVATE');

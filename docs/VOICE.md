@@ -10,7 +10,7 @@ Picture a first-time guest opening a link from their instructor on the way home 
 
 ## Give every line a job
 
-- **Arrival.** Let the host speak first. Put the date, status and meeting details where the guest can find them. When a trip is canceled, help the guest acknowledge the news. Read the saved version on its own.
+- **Arrival.** Let the host speak first. Put the date, status and meeting details where the guest can find them. When a trip is canceled, help the guest acknowledge the news. Read a historical notice on its own. Name the parking destination separately from the meeting a guide chose.
 - **Exploration.** Start with something you can point to. “A catfish against dark rock looks a lot like a shadow. Then the shadow grows whiskers.” Let the guest discover a detail without turning every stop into a quiz.
 - **The log.** Bubbles remembers what happened to him. Wink brings his buddy along. A joke can take two beats. Let the reader choose the second. Keep the memory separate from today’s conditions, equipment choices and advice.
 - **Planning.** Use the diver’s units. Say what a check covers where the result matters. Explain what will be replaced, lost or shared before the person acts.

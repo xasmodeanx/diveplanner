@@ -165,7 +165,7 @@ test('V17 static assets and scripts are local and parse independently', () => {
   for (const [, file] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (file.startsWith('#')) assert.ok(html.includes(' id="' + file.slice(1) + '"'));
     else if (file.startsWith('tel:')) assert.ok(['tel:911', 'tel:+19196849111', 'tel:+17195619320'].includes(file));
-    else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=\d+\.\d+$/, '')));
+    else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=RC\d+$/, '')));
   }
   for (const file of [
     'src/app.js',
@@ -843,10 +843,10 @@ test('JB-054 JB-055 accept old links, reject damaged copies, omit workflow and p
   assert.throws(() => O.encode({ ...e, date: '' }));
   assert.throws(() => O.encode({ ...e, message: e.message + 'x' }));
 });
-test('V17 changed beta resources carry the displayed edition through scene imports', () => {
+test('V17 changed release resources carry the displayed edition through scene imports', () => {
   const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   const html = read('index.html');
-  const edition = html.match(/id="edition-label">Beta (\d+\.\d+)</)[1];
+  const edition = html.match(/id="edition-label">(RC\d+)</)[1];
   for (const file of [
     'style.css',
     'assets/buddies.webp',

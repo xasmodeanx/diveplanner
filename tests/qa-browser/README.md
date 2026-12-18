@@ -1,5 +1,9 @@
 # Browser regression plans
 
+**[RC1 · One testing address](rc1/QA_PLAN.md)** · JB-123 and JB-124. Start with the [current verification commands](../../docs/VERIFICATION.md). Earlier plans retain their original build labels and setup for reproduction. Use the testing root for current work.
+
+## Feature coverage by introduction
+
 [10.4 · From the pullout to the return](beta104/QA_PLAN.md) · JB-116–122
 
 [9.16 · From the logbook to the briefing](beta916/QA_PLAN.md) · JB-107, JB-111–115
@@ -40,7 +44,7 @@ See the [Beta 8.2 review](beta82/QA_PLAN.md) for the combined planner, briefing,
 
 Use the [Beta 7 seasonal and companion replay](beta7/QA_PLAN.md) for the water, current artwork and night scenes.
 
-Use the [Beta 6 guest, Pro and Explore replay](beta6/QA_PLAN.md) for the current interface. Preserve the historical fixture suite when updating selectors.
+Use the [Beta 6 guest, Pro and Explore replay](beta6/QA_PLAN.md) for the earlier interface. Preserve the historical fixture suite when updating selectors.
 
 Run from the repository root. Current checks and historical containment answer different questions. Use only synthetic data. Store captures and temporary browser profiles outside the project.
 

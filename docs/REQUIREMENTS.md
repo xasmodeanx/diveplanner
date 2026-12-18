@@ -1,0 +1,28 @@
+# System requirements and acceptance · RC1
+
+These are the release obligations for the [operating scenarios](CONOPS.md). The [design record](DESIGN.md) retains the individual JB requirements, decisions and earlier verification identifiers. This index groups related checks without renumbering them. The supersessions below take precedence over earlier operating assumptions. A planned check is not evidence that it passed.
+
+| Scenario and identifiers | Required outcome | Acceptance observation | Owner and checks |
+| --- | --- | --- | --- |
+| S1 · JB-001, 003–005, 040, 042, 054–057, 122, B6-1, B6-2 | A guest can identify exactly which snapshot opened. | Compare separate messages, undated original, time gap or fold, cancellation and corrupted input. A failure identifies the example. | Outing and session · domain, beta6, beta10, browser |
+| S1/S4 · JB-027, 028, 056, G14 | Only a deliberate share transfers the chosen fields. | Delay and reject a copy, change the preview and open the copied value on a second phone. No stale selection or private fields. | App and session · V27, JB-056, browser |
+| S2 · JB-006–008, 019, 020, 036–037, 039–046, 058–060, G1–G11, L1–L7 | A visitor can discover the site at their own pace. | Find the V, choose a story or landmark, identify both buddies and return. Repeat with missing art, motion reduced, keyboard and narrow screen. | Adventure, field and guide · domain, browser and first visit |
+| S3 · JB-009–011, 025–026, 030–033, 067, 116, 119, B6-4, G15 | A visitor can change perspective without losing the subject. | Exit, zoom out and resume. Compare camera north, two legs, reverse course, shore endpoint and lake-level reset. | World, compass and scene · domain, beta10, browser |
+| S3 · JB-067, 118 | The displayed buddy readings describe one instant of the sample swim. | Seek through the 180 s hold twice. Check time and gas before and after, in both systems. | Instrument · beta10, Follow |
+| S4 · JB-012–014, 024, 047–048, 061–064, 070, 110, 112, 117, G12, G13 | Personal changes preserve the meaning of the received proposal. | Switch units with an unfinished entry, reject then confirm a depth transfer, remove a timed swim and reopen the prior guest link. | Outing, planner and app · domain, workshop, browser |
+| S4 · JB-068–069, 071–072, 074–080, 107–109, 113–115 | An example or private scenario cannot silently become the group plan. | Vary cylinder, reserve, delay, previous exposure and route. Compare equal instants and inspect the outgoing fields. | Profile, budget and replay · beta82, beta9 series, workshop |
+| S5 · JB-015–016, 029, 038, 049, 051, 065–066, 111, 120, B6-3 | A speaker can recover a briefing without exposing private prompts. | Interrupt mid-card and on a group map. Check focus and visible passage. Switch a populated dive to a shore walk. The guest receives no diving limits. | Guide and presenter · workshop, browser and guide trial |
+| S6 · JB-017–018, 020, 024, 028, 121, L5 | Loaded meeting and help details remain readable through an interruption. | Disconnect after loading. Identify parking, phone targets and the access question. Repeat with graphics unavailable. | Index and guide · browser, physical phone |
+| S7 · JB-021–023, 025, 081–106, 109 | Each operational claim requires independent evidence within its intended domain. | Trace survey provenance, reproduce synthetic pressures and limiting tissues, challenge the spoken script and record qualified acceptance or an open decision. | Terrain, nitrogen and comparison · domain, research, field review |
+| S8 · JB-052, 053, 123 | A retired test entry must open its corresponding experience at the single test address. | Test plain, invited, canceled, invalid, original, adventure and comparison visits and inspect the next outbound link. | Redirect and app · V52, V53, RC1 |
+| S8 · JB-124 | The candidate’s published comparison must reproduce the reviewed synthetic example. | Regenerate independently. A different checked-in result must fail staging. Inspect the served clock and reference readings. | Comparison and staging · beta94, RC1 |
+
+## Changes in authority and scope
+
+- JB-123 supersedes JB-073’s parallel trial requirement. One actively maintained preview reduces version confusion. Keep compatibility entry points and the previous Git trees for rollback. Production remains separate.
+- JB-124 closes the difference between a generated staging page and branch-root hosting. The same public comparison must work when a maintainer serves the tracked root.
+- JB-002 and the writer side of JB-003 are retired. Guides handle changes and cancellations in messages. Retain historical notices. JB-050 and V50 are historical. JB-054 governs single-link entry and JB-027 and JB-056 govern copy ownership. JB-L5 supersedes file exchange, downloads, standalone offline packages and that portion of JB-G6. No migration of old local files.
+- For S4, JB-014 and JB-048, personal planning belongs in Pro. Guest Plan is a reference. For S6, JB-122 permits original plans without dates. JB-109 and JB-118 supersede the early JB-074 and JB-B6-5 exclusions for private Pro exposure review and the Follow example. The standalone comparison ships synthetic data. Raw recorded traces and the research lab remain local. No nitrogen calculation sets group limits or clears a diver. JB-021–023 remain open for operational use.
+- V numbers refer to verification cases. G, L and B6 suffixes identify the original guest, lake and group scenarios. Do not assign meaning to gaps in the sequence. Preserve old case names when a successor replaces the UI.
+
+See [architecture](ARCHITECTURE.md) for contracts and [verification](VERIFICATION.md) for acceptance status and reproduction.
