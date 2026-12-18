@@ -26,11 +26,17 @@ python3 tools/stage.py "$out/trial" --preview --check
 
 When intentionally regenerating after an edit, inspect the difference, copy the verified output into the root and rerun the checks. Reject an unexpanded template, symlink, private trace or additional file. The manifest maps paths to SHA-256 digests. Store it with the test record outside the served directory.
 
+## Identify the build under test
+
+The RC1 trial at `966b483` and the later branch are different inputs. The branch changed app, guide, outing and presenter scripts under the same RC1 asset keys. Never use the visible label alone to identify a test result. Record the source revision, package digest, host and observed label. A cache collision is a risk to check on a returning device.
+
+For an exact RC1 replay keep its literal expectations. Before testing a successor for release, reconcile the chosen label and asset keys with `index.html`, the comparison generator, the generated page and the assertions in `tests/qa-browser/rc1.cjs`, `compare.cjs` and `outing.cjs` in that directory. Check the exact expected label and comparison URL on the staged site, including after a warm reload. A generic match for any edition would miss a stale page. Keep the redirect and privacy exercises for every candidate.
+
 ## Test and publish the preview
 
-Run the [current verification steps](VERIFICATION.md) and [RC1 trial](../tests/qa-browser/rc1/QA_PLAN.md). Inspect the exact staged tree, outgoing changes, licenses and private data exclusions. Refresh the preview checkout. Confirm the remote owner and expected parent again. Stop on divergence. Replace only the reviewed tracked site inventory with the contents of `trial/site`, including dotfiles. Exclude the manifest, holding page, test fixtures and tools. Review additions and deletions. Commit the verified tree with the source revision in its message. Push only the intended revision to the preview repository. Never rewrite shared history.
+Run the [current verification steps](VERIFICATION.md) and the [redirect and recovery trial](../tests/qa-browser/rc1/QA_PLAN.md) for the identified build. Inspect the exact staged tree, outgoing changes, licenses and private data exclusions. Refresh the preview checkout. Confirm the remote owner and expected parent again. Stop on divergence. Replace only the reviewed tracked site inventory with the contents of `trial/site`, including dotfiles. Exclude the manifest, holding page, test fixtures and tools. Review additions and deletions. Commit the verified tree with the source revision in its message. Push only the intended revision to the preview repository. Never rewrite shared history.
 
-Wait for a successful Pages build for that exact commit. Compare the served home page, entry documents and every visible asset against the manifest. Recheck production independently. In a fresh browser and a returning tab verify RC1, the guest proposal, an old cancellation, Adventure, Follow, Pro and the synthetic comparison. Retain the old live revision until these checks finish. When a push is interrupted, inspect the remote and build before retrying.
+Wait for a successful Pages build for that exact commit. Compare the served home page, entry documents and every visible asset against the manifest. Recheck production independently. In a fresh browser and a returning tab verify the selected edition, the guest proposal, an old cancellation, Adventure, Follow, Pro and the synthetic comparison. Retain the old live revision until these checks finish. When a push is interrupted, inspect the remote and build before retrying.
 
 ### Retired addresses
 

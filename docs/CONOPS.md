@@ -2,7 +2,7 @@
 
 An instructor finishes an Open Water class and sends everyone the same site address. Someone who has never dived Pueblo follows Wink’s fins into the murk. Someone else goes straight to the map. Either can see what a dive here could feel like before deciding whether to join one.
 
-A professional organizing a particular dive sends a link with the details they choose. The guest reads Plan before arriving. At the lake the guide can spend the briefing reinforcing the plan and checking what has changed.
+A professional organizing a particular dive sends a link with the details they choose. The guest reads Plan before arriving, even if the guide has yet to propose limits. At the lake the guide can spend the briefing reinforcing the plan and checking what has changed.
 
 [Operating constraints](CONSTRAINTS.md) · [Audience](AUDIENCE.md) · [Voice](VOICE.md) · [Requirements](REQUIREMENTS.md) · [Verification](VERIFICATION.md)
 
@@ -12,7 +12,7 @@ A professional organizing a particular dive sends a link with the details they c
 | --- | --- | --- |
 | S1 · Sharing | For a whole class, the instructor shares the ordinary address. For an outing, the professional creates a link, reviews its contents and sends it. If arrangements change they create a fresh link. They tell the group directly about changes or cancellation. | A guest opens the chosen message in one tap. Each copy stands alone, even when an earlier message is reopened. Only the professional can say which arrangements apply. |
 | S2 · First visit and return | A prospective diver opens the class link. An invited guest arrives from a message. Either may skip the story or come back later. | Each can describe a discovery and distinguish an example from an invitation. The invited guest can find the proposed meeting, gear pickup, pass information, parking and toilet. Adventure finishes back at the V. |
-| S3 · Exploring together | In Adventure the guest is the silent third diver with Bubbles and Wink. They stop to inspect a landmark, switch to clear water or join Follow. | The guest can locate the V, distinguish the cliff from the submerged East wall, recover the cove view and resume. They can tell whose depth and gas appear in Follow. |
+| S3 · Exploring together | In Adventure the guest is the silent third diver with Bubbles and Wink. They choose when to advance and whether to listen. They can leave the story to inspect a landmark in clear water, join Follow or steer in Free swim. | The guest can locate the V, distinguish the cliff from the submerged East wall, recover the cove view and resume. They can tell whose depth and gas appear in Follow. In Free swim they can change depth, see where they are and get back to the V. |
 | S4 · Professional preparation | The guide or an independent diver using Pro prepares a private alternative, compares units, checks the selected dive and decides what to include. They can abandon a transfer or change views mid-draft. | The received copy stays intact. The guide can tell what the recipient will see. Private notes, team calculations and unchecked fields stay out of the link. |
 | S5 · Briefing, dive and return | A guide rehearses, pauses for a question or turns the phone toward the group. Conditions may shorten the dive. | The guide can pick up the right line without exposing private prompts, account for the group and lead the debrief. Guests can finish without a debrief form and use their own logs. |
 | S6 · Interruption | Reception drops after loading, graphics fail or the guest opens an incomplete message. | Already loaded details remain readable. Guests can recognize an example, an undated original and a valid invitation with optional details omitted. A new load needs connectivity. |
@@ -23,7 +23,7 @@ A professional organizing a particular dive sends a link with the details they c
 
 **Before arrival.** The ordinary address needs no form, trip date, guest list or personalized greeting. Plan shows the original example. A professional can send a dated outing with some details still open. A missing optional proposal carries no agreed dive limits. People needing tanks or rental gear can find Diventures Colorado Springs separately from lake parking. The professional confirms where the group meets.
 
-**On site.** The guide reviews current conditions and the selected plan. The short talk and the full script serve the same job. A speaker who loses their place needs the entire next sentence, a recognizable action cue and the right group's numbers. A map shown to guests has a different audience. An interruption during the talk calls for recovery. Opening another message is a deliberate action.
+**On site.** The guide reviews current conditions and the selected plan. The short talk and the full script serve the same job. A speaker who loses their place needs the entire next sentence, a recognizable action cue and the right group's numbers. If the dive changes, the guide asks a buddy pair to explain what they will do differently, including who covers the back on an early turn. A map shown to guests has a different audience. An interruption during the talk calls for recovery. Opening another message is a deliberate action.
 
 **In the water.** The illustrated dive starts at the V and follows the submerged wall in low visibility. Lights, buddies and landmarks help guests picture the route. The group may miss the truck or turn early. The illustration returns along the wall to the V. The professional and divers make the actual decisions. There is no guided shore walk or expectation of using a phone underwater.
 
@@ -35,4 +35,4 @@ Pro groups the authoring tools. Anyone with the page can open them. A link canno
 
 The lake illustration has no live instruments. A location on the bed is an estimate. The people on site determine actual location and emergency access. Never place calls during acceptance tests.
 
-For a first visit, ask what the guest noticed and what they would like to see in person. Give them room to say they would rather skip the dive. A completed tour alone cannot measure excitement. Use the [field exercise](shore.html) alongside the [whole visit checks](VERIFICATION.md#whole-visit-checks).
+For a first visit, ask what the guest noticed and what they would like to see in person. Give them room to say they would rather skip the dive. A completed tour alone cannot measure excitement. Follow the [field sequence](VERIFICATION.md#field-sequence) before handing out any worksheet. Check an invited visit separately.

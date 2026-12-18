@@ -1,5 +1,7 @@
 # Beta 10.4 · From the pullout to the return
 
+Historical exercise. Step 5 records what the old writer allowed. New outings are dives only. Preserve the private draft check with a diving objective and the historical walk reader with a frozen example. See [current acceptance](../../../docs/VERIFICATION.md#reading-earlier-tests).
+
 Use invented details. Run the Node tests, stage the site with tools/stage.py and verify the manifest with --check. Use a fresh checkout of the same inputs for the browser runner. Set NODE_PATH to the Playwright installation, CHROME_PATH to Chrome, STAGE to the package site and CAPTURES to a private directory outside the project.
 
 ```sh

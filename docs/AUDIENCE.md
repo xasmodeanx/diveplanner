@@ -8,7 +8,7 @@ Start with the [visit](CONOPS.md). Use [Voice](VOICE.md) for what to put on scre
 
 ### S1 · A guide sends a link
 
-An instructor showing a class what Pueblo is like shares the ordinary address with everyone. No organizer setup or student details are necessary. The original guide and example in Plan describe the site. They do not assign an instructor or set a meeting.
+An instructor showing a class what Pueblo is like shares the ordinary address with everyone. No organizer setup or student details are necessary. During a first visit, keep the facilitator’s prompts out of sight and out of earshot until the student has described the visit. The original guide and example in Plan describe the site. They do not assign an instructor or set a meeting.
 
 For a specific dive, the organizer knows the conversation that led to the invitation. The recipient may have just one forwarded message. Someone named on a buddy code may be neither the sender nor the person opening it.
 
@@ -30,7 +30,7 @@ A prospective diver may be deciding whether to join a future dive. An invited gu
 | Follow | I see a sample buddy’s clock and readings. | My equipment or the group’s actual limits |
 | Free swim | I move the camera and can find my way back to the V. | Moving the example diver or changing a personal plan |
 
-Follow JB-009, JB-039–046, JB-067, JB-118, JB-G15 and JB-L3.
+Follow JB-009, JB-039–043, JB-045–046, JB-067, JB-118, JB-149–150, JB-153–157 and JB-L3.
 
 ## When the phone changes hands
 
@@ -49,6 +49,8 @@ Follow JB-014, JB-048, JB-062–064, JB-077, JB-110 and JB-117.
 | Map closed or rehearsal interrupted | Keep the cover up until screen sharing stops. Check who can hear assistive speech, too. | See no incoming details or private cues during the change. |
 | Back in private | Resume the same passage after a pause. If you deliberately switch copies, identify the new group before you speak. | The previous view grants no access to the next one. |
 
+If the plan changes, listeners become speakers. A buddy pair explains the new plan in their own words. The guide listens for anything the group understood differently (JB-049).
+
 After the dive the guide can use the full return prompts even when the team turned early. Guests hear the discussion and can use their own logs. Follow JB-128–131.
 
 A screen cover protects a transition. A person holding an unlocked phone can still open Pro. Follow JB-038, JB-065–066, JB-111, JB-G13, JB-140 and JB-148.
@@ -65,7 +67,7 @@ Follow JB-017–018, JB-028, JB-121–122 and JB-L5.
 
 A curious guest wants to know what is measured. A maintainer needs reproducible inputs and a named clock. A qualified reviewer judges whether a claim has support for its intended use. A person whose recorded dive informed an investigation is also affected. Keep their trace out of public examples.
 
-Follow JB-021–023, JB-025, JB-083–089, JB-105, JB-133–135, JB-138, JB-141–143 and JB-146.
+Follow JB-021–023, JB-025, JB-083–085, JB-087–089, JB-151–152, JB-105, JB-133–135, JB-138, JB-141–143 and JB-146.
 
 ### S8 · A tester opens an old message
 

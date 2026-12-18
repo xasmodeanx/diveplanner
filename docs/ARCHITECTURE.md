@@ -102,6 +102,18 @@ Opening a message is deliberate. A fragment change is a browser event, never evi
 
 The details heading follows the active snapshot. A cancellation takes precedence over the outing goal. A preview and an undated original each have their own heading. The current reader can distinguish a historical walk from a dive or an undecided visit. New authoring is subject to JB-127. [Outing](../src/outing.js) leaves meeting arrangements out of undated originals. [Review checks](VERIFICATION.md#review-findings) cover the transitions.
 
+## Boundaries to preserve
+
+| Outcome | Implementation and consequence |
+| --- | --- |
+| Changed dive and return · JB-049, JB-120, JB-128–131 | [The shell](../src/app.js) chooses a rehearsal state. [Session](../src/session.js) keeps separate personal and group rehearsal state. Only Personal rehearsal offers Changed. Set the sweep before selecting a return outcome. Preparing and Changed use [the dive script](../src/guide.js) with a change prompt added for Changed. Returned and Ended early use the shell’s own prompts. [The presenter](../src/presenter.js) renders cards. Written prompts remain available without it. Review both paths when a cue changes. A historical message about a change does not exercise the Changed selector. |
+| Pacing and sound · JB-037, JB-149, JB-150 | The reading drawer can time a story. [Adventure](../src/adventure.js) handles a guest’s next action independently of [sound](../src/sound.js). Finishing a cue does not grant permission to advance. |
+| Buddy view and Free swim · JB-153–157 | The buddy camera follows a shared playback position. In Free swim the guest controls the camera. A marker reading the camera position and a command returning to the inlet serve separate purposes. Neither changes a personal dive. |
+| Reuse · JB-113 | The [second route fixture][route-fixture] substitutes positions and landmark labels on seven legs. Equal durations, depths, gas inputs, divers and pressure must yield equal readings. Keep geometry out of the calculations. Changing actual depth or time changes the inputs. |
+| Public comparison · JB-138, JB-151, JB-152 | The public [command](../tools/compare.cjs) generates fixed synthetic examples. Local analysis may render filtered records privately. [Staging](../tools/stage.py) regenerates the public example and rejects a different tracked page. Opening the separate page must leave existing visits intact. Checking the input alone says nothing about the other two boundaries. |
+
+[route-fixture]: ../tests/workshop.test.cjs
+
 ## Decisions and alternatives
 
 - A self-contained fragment meets one-tap sharing without a database. The trade-off is no revocation or sender proof. Do not add a client-side secret or send personal fields in a query.

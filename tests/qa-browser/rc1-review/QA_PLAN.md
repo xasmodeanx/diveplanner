@@ -1,5 +1,7 @@
 # After RC1 · Outing details and interrupted rehearsals
 
+Historical branch replay. A selected message in the same tab is a technical scenario. Rehearse a real question and a deliberate message separately. Use frozen older examples for walk recognition. See [current acceptance](../../../docs/VERIFICATION.md#reading-earlier-tests).
+
 Use a disposable copy of this branch and the [browser setup](../../../docs/VERIFICATION.md#reproduce). Use synthetic messages from [the outing tests](../outing.cjs). Keep captures outside the checkout. The hosted RC1 preview predates these fixes.
 
 ## What to try

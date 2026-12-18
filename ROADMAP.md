@@ -8,9 +8,11 @@
 
 **Decisions.** One ordinary address serves a whole class. Professionals create independent links for outings and communicate changes or cancellations directly. No editing lifecycle, per-student setup or automatic transfer of past plans is required. Guests return at the V, the guide leads the debrief and personal logs stay external. See [the visit](docs/CONOPS.md) and [constraints](docs/CONSTRAINTS.md).
 
+**Acceptance baseline.** Start with the [unaided class visit](docs/VERIFICATION.md#field-sequence). Score the separate invitation and guide exercises independently. [Earlier test names](docs/VERIFICATION.md#reading-earlier-tests) still cover useful behavior, including some obsolete steps. The current checks restore the changed-plan explanation and separate playback, Free swim and comparison outcomes. Human trials remain open.
+
 **Next review.** Compare the original guide script with the complete current rehearsal, including missing numbers, early return, lost place and the written fallback. Preserve useful prompts without assuming an encounter. Review the guide’s ability to speak from the phone before deciding on implementation.
 
-**Pending application work.** Reconcile missing-limit speech and time contradictions (JB-131–132), remove new walk authoring while preserving old meanings (JB-127), and review cue roles and deliberate link selection (JB-065, JB-129). Preserve private draft, map cover, role and clipboard protections. Reconcile obsolete assertions with replacement fault checks. Any implementation and publication require separate decisions.
+**Pending application work.** Reconcile missing-limit speech and time contradictions (JB-131–132), remove new walk authoring while preserving old meanings (JB-127), and review cue roles, the changed-dive prompt on the sent copy and deliberate link selection (JB-049, JB-065, JB-129). Preserve private draft, map cover, role and clipboard protections. Reconcile obsolete assertions with replacement fault checks. Any implementation and publication require separate decisions.
 
 Before replacing the preview, select an identified phone build, update its label and cache keys together under the [release procedure](docs/RELEASE.md) and record results at that revision. Use the [focused plan](tests/qa-browser/rc1-review/QA_PLAN.md) as historical replay alongside the [current exercises](docs/VERIFICATION.md#whole-visit-checks).
 

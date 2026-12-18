@@ -1,5 +1,7 @@
 # RC1 · One testing address
 
+RC1 label and URL expectations apply to that edition. For a successor, follow the [build identity procedure](../../../docs/RELEASE.md#identify-the-build-under-test). Retain the redirect and recovery checks. See [current acceptance](../../../docs/VERIFICATION.md#reading-earlier-tests).
+
 Run the [verification commands](../../../docs/VERIFICATION.md) from the repository root. Use a fresh preview stage and a private capture directory. Run rc1.cjs only against a stage built with --preview. No real invitations, logs, QR credentials or calls.
 
 1. Open the root in a fresh browser at 320 × 568. Confirm the welcome, Site info and comparison agree on RC1. Keep a tab open during a staged version change. Reopen the original link in a second tab and reload the first. Do not promise automatic replacement of an already open tab.

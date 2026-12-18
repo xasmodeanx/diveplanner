@@ -1,6 +1,6 @@
 # Browser regression plans
 
-**[After RC1 · Outing details and interrupted rehearsals](rc1-review/QA_PLAN.md)** · Current branch checks for guests and guides. The hosted RC1 phone trial remains separate.
+**[After RC1 · Outing details and interrupted rehearsals](rc1-review/QA_PLAN.md)** · Historical branch replay. Start current acceptance with the [field sequence](../../docs/VERIFICATION.md#field-sequence) and [current checks behind older names](../../docs/VERIFICATION.md#reading-earlier-tests). Record obsolete assertions and real failures separately. The hosted RC1 phone trial remains separate.
 
 **[RC1 · One testing address](rc1/QA_PLAN.md)** · JB-123 and JB-124. Start with the [current verification commands](../../docs/VERIFICATION.md). Earlier plans retain their original build labels and setup for reproduction. Use the testing root for current work.
 
@@ -141,7 +141,7 @@ The [containment replay](containment/QA_PLAN.md) explicitly reads the HTML from 
 
 - V47 compares private pressure differences on a phone without WebGL and in a received proposal. Use different original units, an unfinished entry, a reversed pair and a tiny positive difference. Check recalculation on reset and on proposal replacement, then inspect the actual proposed fields and briefing for derived values.
 
-For V48–51 use an open tab. Chrome can print [the shore exercise](../../docs/shore.html) to two letter pages. Give a guest only page one. Use fictional copies throughout.
+For V48–51 use an open tab. Chrome can print [the shore exercise](../../docs/shore.html) to two letter pages. Follow the [field sequence](../../docs/VERIFICATION.md#field-sequence). Offer the detached first sheet only after recording the unaided visit. Use fictional copies throughout.
 
 V52 needs Python 3 on PATH and a temporary directory. The intercepted project origin serves only the verified inventory. Clipboard access is disabled. Nothing is uploaded. See [local release rehearsal](../../docs/RELEASE.md).
 
@@ -150,6 +150,8 @@ For Beta 3 run the JB-G checks. Verify desktop and phone views of both routes. O
 For Beta 3, advance quickly through the shore scenes. Inspect both captured catfish frames for a moving fish in the same close-up and both orbit frames for a changed wreck angle. Check the first glimpse before the whiskers, the hand signals and the quiet view around the truck. Read the text alternative at 320 × 568. Send the current wreck view to a fresh browser and confirm the route does not cover it. A matching camera URL alone cannot establish that.
 
 ### JB-G9 character checks
+
+This historical test prefix also covers art. Keep the character and motion checks under JB-L3, JB-153 and JB-G3. Check advancement under JB-149 and sound under JB-150.
 
 At 320 × 568 and 568 × 320, follow Adventure with reduced motion. Compare the unchanged greeting, Bubbles’ OK, the simultaneous down and OK at entry, each buddy leading one check-in, Wink’s Stop, the guest’s OK and pointing hand, then both raised thumbs. Check the dialogue portraits, cuff outline, open OK rings and thumb direction. Compare the separate Explore greeting to the first four frames of the adventure sheet. Check V17, V44 and V52 alongside JB-G9.
 

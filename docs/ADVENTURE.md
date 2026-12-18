@@ -12,7 +12,11 @@ Wink and Bubbles settle opposite one another on the return. The guest sees the d
 
 ## Entry points
 
-Adventure in the header resumes the story. Explore opens the world and Guide opens the reading drawer. Use Follow for the buddy camera and Free swim to steer. The measurement line belongs to the modeled bed. The night scene follows the meeting time when available. Temperature uses the month supplied in the invitation, falling back to the local browser month. The moon is part of the illustration. Pro actions are under Settings. Plan shows a guest reference with the two MySSI choices when a buddy is supplied. Earlier layouts below document prior iterations.
+Adventure in the header resumes the story. Explore opens the world and Guide opens the reading drawer. Use Follow for the buddy camera and Free swim to steer. The measurement line belongs to the modeled bed. The night scene follows the meeting time when available. Temperature uses the month supplied in the invitation, falling back to the local browser month. The moon is part of the illustration. Pro actions are under Settings. Plan shows a guest reference with the two MySSI choices when a buddy is supplied. Adventure pacing and sound have separate checks under JB-149 and JB-150. Free swim uses JB-155 through JB-157. See [earlier test names](VERIFICATION.md#reading-earlier-tests).
+
+## Historical layouts and test names
+
+The following records describe prior iterations. Today a valid copy can omit the host, meeting or proposal. The professional communicates changes directly. Use the [current register](REQUIREMENTS.md) for acceptance.
 
 A dive professional shares one link. A guest opening it on a phone should recognize who invited them, what changed and where to meet. Someone arriving without a link should be able to meet both guides and discover the truck just as easily. This is a preview for human testing. Operational planning remains a separate review.
 

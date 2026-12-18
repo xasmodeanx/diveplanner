@@ -37,6 +37,23 @@ node --test --test-name-pattern='^V01|^V02|^V27 V29|^JB-056 ' tests/qa-browser/o
 | A separate passing V27 case expects a sender’s late status in Help. | Preserve the real clipboard consequence for the sender. Check the guest surface, focus, selection and announcements after the audience changes. |
 | The JB-056 check blocks the second writer in cooperating tabs. | Verify exclusion and retry. This run did not overlap two pending writes on a shared OS clipboard. Where locks are absent, test newer-first completion against a shared synthetic destination. |
 
+## Reading earlier tests
+
+Use this table to find what to keep when a name or requirement changed. A test name locates assertions. Only a dated run on identified inputs supplies a result. Preserve prior failing examples and check each replacement against the original fault and the intended outcome before retiring an assertion.
+
+| Current outcome | What to keep | What the existing check misses |
+| --- | --- | --- |
+| Class and outing · JB-125, JB-126, JB-132 | JB-G14 in [outing.cjs][repo-tests-qa-browser-outing-cjs] opens selected copies. Keep field omissions, deliberate selection and clipboard ownership. | Reusing an edited form is diagnostic. It cannot establish independent creation or first impressions. Matching an hour can miss a contradictory sentence. |
+| Dive only · JB-127 | Keep V42 and JB-120 old-reader meaning, the untouched 51 ft private draft and omission of unshared limits. | Both “the group stays on shore” and “a guide changes a populated draft” positively exercise new walk selection. Historical replay only for those steps. A fixture built with today’s encoder cannot prove compatibility alone. Freeze a synthetic prior-writer link and prove a diving alternative protects the original draft before replacing either assertion. |
+| Changed dive and return · JB-049, JB-120, JB-128, JB-129, JB-131 | V49 in [outing.cjs][repo-tests-qa-browser-outing-cjs] passed at `7439966` with a historical changed message, Preparing with a sweep, an Ended early phrase, no guest log and private notes surviving a cancellation. Keep these protections. | The test never selects Changed, checks the full return cards or asks a listener to explain the change. The missing-presenter JB-065 case samples sweep cues. Test the written return independently, including no numbers and missed sightings. |
+| Personal rehearsal · JB-049, JB-128, JB-129 | At `7439966` V38 switched to Personal rehearsal and visited all five scenarios. It checked headings, private note exclusion and whether displayed lines occurred in the written text. | A matching sentence does not establish role labels, both sweep conditions, usable recovery or listener understanding. Changed is disabled on the group copy. |
+| Adventure · JB-149 and JB-150 from JB-G9 | JB-G9 remains a test name. Check waiting independently of sound. Keep gestures, fins and the pickup circuit under JB-L3, JB-153 and JB-G3. | Audio events do not prove audibility. V37 tests separately paced field stories under JB-037. It cannot establish Adventure pacing. |
+| Buddy view · JB-153 and JB-154 from JB-044 | Keep V44 pose, camera, cursor, keyboard, cancellation and missing-layer cases. | A stable image alone establishes neither recognition in motion nor recovery with a private draft. |
+| Free swim · JB-155, JB-156 and JB-157 from JB-G15 | Keep both JB-G15 cases including recovery with missing layers. | One compares the instrument label. The missing-atlas case taps reset without first moving away or verifying the inlet. Score depth, position and actual recovery separately. |
+| Comparison · JB-151 and JB-152 from JB-086 | [Generator checks][repo-tests-beta94-test-cjs] cover the public command rejecting a file argument and the local renderer rejecting unfiltered records. Filtered local analysis remains separate. Keep the earlier cross-edition procedure. | Rejection alone cannot show an existing draft, outing and storage survived in each edition. |
+
+For earlier splits, use the retired rows to find both current checks. In particular, JB-081 and JB-082 labels in [the numerical tests][repo-tests-beta93-test-cjs] lead to JB-133, JB-141 and JB-134, JB-142 respectively. Never count an old pass twice. Check JB-148 on the private cue and JB-140 on the public map independently.
+
 ## Reproduce
 
 Use Node.js 24 and Python 3. The browser harness was exercised with Playwright 1.62.1 and Chrome 159 on Linux. Use an isolated local installation of Playwright matching the browser. Set NODE_PATH when the module lives outside the checkout and CHROME_PATH to the browser executable. Use synthetic inputs and a disposable copy. Run from the repository root.
@@ -56,7 +73,7 @@ CAPTURES="$out/research" node tests/qa-browser/research.cjs
 CAPTURES="$out/outing" node --test tests/qa-browser/outing.cjs
 ```
 
-The last command selects the full outing suite. For a bounded change record the selected cases explicitly. The [10.4 selection][repo-tests-qa-browser-beta104-qa-plan-md] plus the RC1 checks cover the original test-root migration. If resources run short, partition by test name and confirm that the union of completed cases matches the selection. Keep interrupted and failed runs. A retry cannot explain a failure by itself.
+The last command selects the full outing suite, including the historical and disputed assertions above. Record their results separately. Do not silently skip failures or count an obsolete positive case as acceptance. For a bounded change record the selected cases explicitly. The [10.4 selection][repo-tests-qa-browser-beta104-qa-plan-md] plus the RC1 checks cover the original test-root migration. If resources run short, partition by test name and confirm that the union of completed cases matches the selection. Keep interrupted and failed runs. A retry cannot explain a failure by itself.
 
 ## Evidence boundaries
 
@@ -66,7 +83,7 @@ The last command selects the full outing suite. For a bounded change record the 
 | V52, V53, JB-139, JB-147, JB-123, JB-124 | Root, legacy deep links, no leaked query in second request, valid host, cancellation, unexpanded or stale comparison rejected | Production Pages build, external caches and actual messaging clients |
 | Pro and Follow | Scrub across the stop, switch units, inspect gauges and retry through a reload. A private proposal excluded from the link stays private. | Human comprehension, real gas use and operational limits |
 | Guide and emergency | Visible line and focus after interruption, screen covered on return, correct tel destinations on a loaded disconnected page | Real reception, physical access and response arrangements |
-| Guest acceptance | Use the [shore exercise](shore.html) before hints. Record first interpretation and next action. | Accessibility and outdoor testing on actual supported devices |
+| Guest acceptance | Follow the [field sequence](#field-sequence). Withhold both worksheets until after the unaided visit. | Accessibility and outdoor testing on actual supported devices |
 
 For JB-118 the independent reference at the example pool is 1,821.35 psi remaining at 1,830 seconds. The 180-second hold consumes 94.71 psi. The tests allow 0.01 psi for each. At travel fraction 0.36 the example reports 77 additional whole minutes under its own assumptions. Recheck the calculation independently before changing these anchors. Agreement with one example does not resolve differences from a dive computer.
 
@@ -77,6 +94,17 @@ Keep invitation privacy and history, separation of example and proposal, unit fi
 The old containment suite reads revision `141ddd5`. Restrictions on retired interfaces, earlier artwork and old preview labels apply to those builds. Keep the evidence. Replace a current assertion only after a successor rejects the same fault and accepts the intended behavior. Retain protection against accidental file import, unreviewed operational judgments and unsupported claims.
 
 See the [browser index][repo-tests-qa-browser-readme-md], [earlier verification results](history/VERIFICATION.md) and [promotion checklist](RELEASE.md). Human and qualified review remain open for RC1.
+
+## Field sequence
+
+Use the [two-page rehearsal sheet](shore.html) with the following order. Only the facilitator sees page two. Separate the printed sheets or read the guest prompts aloud. Do not give a participant the combined document on a phone or screen reader. Record the exact build and device for each observation. Use synthetic outings and never place test calls.
+
+1. **Class introduction · S1 and S2.** Start each new visitor on the same ordinary address alone. Record the first interpretation and next action in their words before asking what is arranged. Look for an example with no appointment. Plan pairs “Example dive” with “Meet the group”, a named crew and a pullout. Record which cues matter. A misunderstanding is a risk to investigate, not an observed result. Only then offer page one. Let guests skip the story or decline the dive.
+2. **Invited visit · S1, S2 and S6.** Use a separate session. Use a different first-time visitor if measuring unaided invitation comprehension. Generate two fresh messages, one with a structured hour and proposal, one with only a prose hour and no proposal. Compare A → B → A with the originals. No assumptions about what changed or which is current. A valid omission stays open. A damaged input identifies the example. Compare those with an undated original and a frozen cancellation. Check the loaded page during lost reception. Only the professional communicates a change or cancellation.
+3. **Guide and listeners · S5.** Read the limits aloud from each group copy in turn. Check the source, values and units. For B, listen for an invitation to settle the limits and record any promise to read absent numbers. For each script format, ask a question partway through a sentence and check the next spoken words. Test turning the group map outward separately, keeping the written script private. Check visible and audible cues, including assistive speech. After taking back the phone, stop sharing before resuming. Only then deliberately select a different message in private. Record same-document navigation, new tab and reload separately. A synthetic fragment event is a technical check.
+4. **Changed dive and return · S5.** Using the sent group copy, ask a buddy pair to explain an early turn. Record whether the guide has a usable prompt without borrowing personal numbers. The group copy disables Changed. Separately choose **Rehearse a separate personal dive**, confirm **Personal rehearsal**, then select **Changed**. Practice with and without a sweep in both script formats. Set the sweep while preparing each run, before selecting **Returned** or **Ended early**. Repeat the debrief without a sighting. Listen for the count and questions that let divers describe what actually happened. Compare cards and written prompts. Guests can leave at the V and log elsewhere.
+
+The V51 print case checks layout only. A facilitator who helps before recording the answer marks it prompted. Use a fresh person for a new first impression. Keep guide recovery, guest comprehension and qualified review separate.
 
 ## Whole visit checks
 
@@ -114,7 +142,7 @@ The [focused review plan][repo-tests-qa-browser-rc1-review-qa-plan-md] records h
 | S1 · JB-001, JB-042, JB-B6-1, JB-122 | The first scenario assumed a host and meeting. An early invitation may omit both. An undated plan promises neither. | V42 and the original-link case distinguish missing details and an undated plan. Ask a guest to interpret each forwarded copy without help. |
 | S1 · JB-003, JB-040, JB-042 | [Guest details][repo-src-app-js] used one dive heading for every received snapshot. Headings now follow the active outing and cancellation takes priority. | V42 checks the visible title and dialog name across a walk, an open objective, a dive and a cancellation. A time zone alone looked like a missing hour. Details now distinguish a listed time from an omission. Check actual spoken output separately. |
 | S5 · JB-038, JB-065, JB-066, JB-111 | [Presenter][repo-src-presenter-js] discarded the passage on arrival. A speaker can now keep the private bookmark until choosing to open the latest link. Opening even a damaged link ends the rehearsal. | JB-065 and V38 cover a private card, map, closed map, pause, finish, damaged link and successive arrivals. Rehearse with a group to check privacy and audible cues. |
-| S2/S5 · JB-008, JB-049 | The original V08 combined the return and debrief. The guest finishes at the V. The guide leads the debrief. Personal logging stays external. | JB-G1 checks the guest ending. V49 checks the separate guide path. Try a shortened visit with a guide. |
+| S2/S5 · JB-008, JB-049 | The original V08 combined the return and debrief. The guest finishes at the V. The guide leads the debrief. Personal logging stays external. | JB-G1 checks the guest ending. V49 checks part of the guide path. See [its limits](#reading-earlier-tests). Try a shortened visit with a guide. |
 | S4 · JB-048 | Earlier comparisons sampled a subset of entries. Both copies must preserve their sources. | V48 compares both objectives and all seven original quantities and units through two unit switches. It also exercises personal edits, invalid input and cancellation. |
 | S2/S6 · JB-008, JB-020 | The walkthroughs targeted a button before focus arrived, then controls on other screens or hidden at phone width. Preserve heading focus and exercise the visible controls. | Both corrected V06 V08 walkthroughs passed in Chrome. Check keyboard and touch on actual devices. |
 
@@ -153,7 +181,7 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 | JB-005 | S1/S4 · Design 355 | V05 Put unique markers in private and optional fields. Compare preview, link and recipient. | Outing | Exercise |
 | JB-006 | S2 · Design 356 | V06 Find the wreck and return to shore with touch and keyboard. | Guide | Exercise |
 | JB-007 | S2 · Design 357 | V07 First-visitor interview. Elicit an unprompted discovery and a question. Study guest comprehension before setting a population target. | Guide | Field review open |
-| JB-008 | S2/S5 · Design 358 | V08. Follow arrival through return. Skip a section and revisit it. Check the guest ending at the V in the JB-G1 browser walkthrough and the guide-led debrief under V49. | Tour | [Focused retest](#review-findings) |
+| JB-008 | S2/S5 · Design 358 | V08. Follow arrival through return. Skip a section and revisit it. Check the guest ending at the V in the JB-G1 browser walkthrough and the separate guide debrief under JB-128. | Tour | [Focused retest](#review-findings) |
 | JB-009 | S3 · Design 359 | V09 Compare position and profile cursor before and after inspection. Resume advances from there. | Tour | Exercise |
 | JB-010 | S3 · Design 360 | V10 Locate the objective, route and current point after changing clarity. | Scene | Exercise |
 | JB-011 | S3 · Design 361 | V11 Change light, clarity, camera and layers. Compare plan and briefing. | Editor | Exercise |
@@ -187,7 +215,8 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 | JB-041 | S2/S6 · Design 389 | V41. Load the story, disconnect, remove images and reopen in the same tab. Read both voices through the buoy story by keyboard at phone width. | Guide | Loaded tab only |
 | JB-042 | S1 · Design 390 | V42 Read each heading and details in isolation. Compare an early invitation, a complete dive and a historical notice. Verify missing information without denying supplied details. See JB-132. | Outing | See review findings |
 | JB-043 | S2 · Design 391 | V43 Check the order and visible change of both expressions, still alternative, missing art, enlarged text, replay and interruption. | Guide | Exercise |
-| JB-044 | S2 · Design 392 | V44 Compare the buddies’ gear, poses, shared cursor, alternate camera, interruption and plain fallback. | Scene | Exercise |
+| JB-153 | S2/S3 · Design 392 · split from JB-044 | Follow both buddies through a kick and a turn. Ask who made each gesture and what helped tell them apart. Compare poses and equipment with JB-L3. | Scene | V44 and artwork checks are partial. Recognition open |
+| JB-154 | S2/S3 · Design 392 · split from JB-044 | Pause with distinctive draft values, inspect the pair from another view, interrupt and return. Compare cursor and draft before resuming. Repeat with a missing buddy layer and check the plain fallback. | Scene and session | V44 exercises the shared cursor. Combined check open |
 | JB-045 | S2 · Design 395 | V45 Compare shallow and deep scenes, vary the waterline, then take the separate illustration through twilight to darkness without changing the swim. | Guide | Exercise |
 | JB-046 | S2 · Design 394 | V46 Compare the scenes, discovery choices, quiet and interrupted states and return in both layouts. | Guide | Exercise |
 | JB-047 | S4 · Design 393 | V47 Exercise supported decimals, mixed units, incomplete and invalid inputs, replacement and sharing boundaries. | Editor | Exercise |
@@ -197,7 +226,7 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 | ID | Scenario and origin | Acceptance exercise | Owner | Evidence |
 | --- | --- | --- | --- | --- |
 | JB-048 | S4 · Design 463 | V48. As a guide and an independent diver using Pro, compare both objectives and each of seven original values and units. Include invalid input, replacement and cancellation. Verify neither copy changes until adoption. | Pro planner | See review findings |
-| JB-049 | S5 · Design 467 | V49. Rehearse a change and an early return with and without a sweep. Check that personal notes keep their labels across outings. Confirm the guest ending at the V and check post-dive prompts in guide rehearsal. Keep personal logging external. | Guide and presenter | Exercise |
+| JB-049 | S5 · JB-C3 · Design 467 | Check the group prompt against the sent copy without borrowing draft values. Separately select Changed in Personal rehearsal. With a sweep and again without one, rehearse an early turn. Ask a buddy pair to explain the new plan. Compare their account with the change. Repeat from the written script. Check note labels across outings separately. See JB-128 after surfacing. | Guide and presenter | [V38 and V49](#reading-earlier-tests) are partial. Group prompt, delivery and listener understanding open. |
 | JB-051 | S5 · Design 483 | V51. Enlarge a cue on a phone outdoors. Confirm card, passage and privacy on return. | Guide and presenter | Field review open |
 | JB-147 | S8 · split from JB-052 · Design 489 | V52. Stage in an empty folder. Check nested paths and the holding notice. Add a stale file in a disposable copy and require rejection. | Staging | Exercise |
 | JB-053 | S8 · Design 493 | V53. Inspect test labeling on ordinary and canceled arrivals and after loss of reception. No feedback export. | Staging | Loaded tab only |
@@ -237,10 +266,11 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 | JB-083 | S7 · Design 168 | Repeat the same synthetic dives in the local lab. Compare times and settings. Inspect storage and both hosted inventories for changes. | Research and comparison | [Related tests][repo-tests-beta93-test-cjs] |
 | JB-084 | S7 · Design 150 | Use a known gap, an interpolated point, a cap and a mismatched pair. Confirm the first comparable difference per measure. | Research and comparison | [Related tests][repo-tests-beta94-test-cjs] |
 | JB-085 | S7 · Design 151 | Fix the instant. Vary station, ascent and gradient settings individually. Verify unchanged reference and restore the baseline. | Research and comparison | [Related tests][repo-tests-beta94-test-cjs] |
-| JB-086 | S7 · Design 152 | Inspect the public package for synthetic data only. Compare other editions, draft and storage before and after the comparison. | Research and comparison | [Related tests][repo-tests-beta94-test-cjs] |
+| JB-151 | S7/S8 · Design 152 · split from JB-086 | Compare every public example with the fixed synthetic set. Pass a synthetic log path to the public command. Expect exit status 2 and empty stdout. The usage message on stderr must omit the supplied path. Replace the tracked comparison with a marked test page in a disposable copy. Require staging to reject the mismatch. Check package contents separately under JB-138. | Comparison | [Input checks][repo-tests-beta94-test-cjs]. Served output still needs review |
+| JB-152 | S4/S7/S8 · Design 152 · split from JB-086 | With a private draft and outing in each applicable edition, record storage and selected values. Open and operate the comparison, switch units and return. Compare original state in each tab. | Comparison and session | Cross-edition check open |
 | JB-087 | S7 · Design 136 | Load synthetic records with unequal intervals and known tissue order locally. Reject ambiguous units, duplicates and unsupported records. | Research and comparison | [Related tests][repo-tests-beta95-test-cjs] |
 | JB-088 | S7 · Design 137 | At one timestamp compare all 16 values and ascent outcomes for all three starts. Seek ahead and verify unchanged replay. | Research and comparison | [Related tests][repo-tests-beta95-test-cjs] |
-| JB-089 | S7 · Design 138 | Hide an observation. Inspect source and time at the gap and either side. Check the static package contains only synthetic comparison inputs. | Research and comparison | [Related tests][repo-tests-beta95-test-cjs] |
+| JB-089 | S7 · Design 138 | Hide an observation. Inspect source and time at the gap and either side. See JB-151 for public examples. | Research and comparison | [Related tests][repo-tests-beta95-test-cjs] |
 | JB-090 | S7 · Design 120 | Toggle the fastest tissue and ascent exchange one at a time. Verify a matched initial state and all other settings. | Research and comparison | [Related tests][repo-tests-beta96-test-cjs] |
 | JB-091 | S7 · Design 121 | Find the first failed whole minute independently. Compare displayed time and greatest excess at failure. Repeat without a failure. | Research and comparison | [Related tests][repo-tests-beta96-test-cjs] |
 | JB-092 | S7 · Design 122 | Leave a selected instant for the separate example. Return and compare the cursor and observation count. | Research and comparison | [Related tests][repo-tests-beta96-test-cjs] |
@@ -269,7 +299,7 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 | JB-110 | S1/S4 · Design 29 | Apply the edit, rehearse it and open the sent link separately in both units. Compare timing and verify a previous link stays unchanged. | Planner and outing | [Related tests][repo-tests-workshop-test-cjs] |
 | JB-111 | S5 · Design 7 | Pause mid-passage and return from a group map with and without reflow. Check visible text and focus. Test incoming links separately. | Guide and presenter | See review findings |
 | JB-112 | S2/S4 · Design 8 | Choose units before opening limits. Ask a reader to identify depths and elapsed times in both systems. | Guest Plan and guide | Exercise |
-| JB-113 | S4 · Design 9 | Swap in a synthetic seven-leg route. Compare changed positions and labels against unchanged times, depths and gas. | Profile and replay | [Related tests][repo-tests-workshop-test-cjs] |
+| JB-113 | S4 · Design 9 · reuse | Substitute synthetic positions and labels on the same seven legs. Hold durations, depths, divers, gases and station pressure fixed. Compare every clock, depth and gas result at matching instants. Check unchanged Juniper links separately. | Profile and replay | [Fixture][repo-tests-workshop-test-cjs] JB-113. No other site validated. |
 | JB-114 | S4 · Design 10 | Recreate a logged freshwater interval with a known tank. Compare both rates in equivalent units. Check unchanged proposal. | Profile and replay | [Related tests][repo-tests-workshop-test-cjs] |
 | JB-115 | S4 · Design 11 | Compare suit and weight examples to the table and previous check. Decode the guest link and verify both estimates are absent. | Profile and replay | [Related tests][repo-tests-workshop-test-cjs] |
 | JB-116 | S3 · Design 533 | Compare known vectors, reverse, dry land, zero, keyboard and two successive pairs. Delete one or all. | Scene and map | [Related tests][repo-tests-beta10-test-cjs] |
@@ -294,13 +324,16 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 | JB-G6 | S8 · Adventure 26 | Serve one isolated candidate. JB-L5 retired the offline copy. JB-123 replaces parallel previews with redirects. Verify the published bytes against the reviewed build. | Staging | Exercise |
 | JB-G7 | S2 · Adventure 38 | Open a public link, move the viewpoint, return to the cove and check both entry choices at phone widths. | Guest guide | Exercise |
 | JB-G8 | S1/S3 · Adventure 39 | Reject extra fields and mixed fragments. Hold an invitation copy pending during public sharing, then finish it with success and failure separately. Keep the invitation and private notes intact after a missing script or graphics loss. | View links | Exercise |
-| JB-G9 | S2 · Adventure 40 | Confirm a silent first visit. Listen to the two themes, submersion and return. Interrupt sound with mute, a cancellation, backgrounding and exit. Confirm a visible gesture, moving fins and a circuit of the pickup. Repeat with reduced motion and no graphics. | Guest guide | Exercise |
+| JB-149 | S2/S3 · Adventure 40 · split from JB-G9 | Wait through the end of motion and audio at a check-in. Require the same exchange until the guest advances. Advance once, go back and repeat with keyboard, reduced motion and text only. | Adventure | Waiting pose covered in part. Timing check open |
+| JB-150 | S2 · Adventure 40 · split from JB-G9 | Start with clean settings and expect silence. Enable sound, listen to both themes, submersion and return. Mute mid-cue. Check cancellation, backgrounding and exit. Try stored preferences separately. Repeat without motion or graphics. | Sound | Audio events alone cannot establish what was heard |
 | JB-G10 | S2 · Adventure 41 | Hold the opening composition through the conversation. Check surface reflections, continuous boat travel, the beam from descent to ascent, animal reveals and new finds on the return. Inspect each shot in portrait, landscape and reduced motion. | Guest guide | Exercise |
 | JB-G11 | S2 · Adventure 42 | Check all sixteen headings against geographic north, compare depth and temperature at the surface and underwater, turn toward and away from landmarks, and verify entry, exit and replay in both modes. | Guest guide | Exercise |
 | JB-148 | S5 · split from JB-G12 · [Prior checks](history/VERIFICATION.md) 168, 381 | Compare the group limits cue with a different personal plan. Show the map, interrupt and return privately. Exclude personal alternatives and contacts from the cue and all proposal values from the map. | Guide and presenter | Exercise |
 | JB-G13 | S2/S5 · Design 500 | Change elevation. Verify objective targets on Get our bearings and The turn, spoken Welcome, repeated places, interruption and covered return. | Atlas and presenter | Exercise |
 | JB-G14 | S1/S4 · Design 501 | Open a shared URL as a guest. Decode fields. Delay a failed copy while switching views. Keep manual recovery in the original Pro preview. | Outing and session | Exercise |
-| JB-G15 | S3 · Design 502 | Surface and descend, compare camera position and heading with the marker, pause on the map and recover to the V. | Scene and map | Exercise |
+| JB-155 | S3 · Design 502 · split from JB-G15 | Descend from the surface, rise back through it and descend again using touch and keyboard. Compare depth with the surface crossing. | Free swim | Exercise |
+| JB-156 | S3 · Design 502 · split from JB-G15 | Pause on the map at two positions. Compare the marker with the camera position and direction at both. Check headings separately under JB-G11. | Scene and map | Exercise |
+| JB-157 | S3 · Design 502 · split from JB-G15 | Move away from the entry. Recover to the V and verify the actual inlet view. Repeat without the atlas or visible buddies. | Scene and map | Independent inlet check open |
 
 ## Lake and landmarks
 
@@ -328,10 +361,10 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 
 | ID | Scenario and origin | Acceptance exercise | Owner | Evidence |
 | --- | --- | --- | --- | --- |
-| JB-125 | S1/S2 · JB-C1 · extends JB-057 | Send the bare address to two clean phone contexts. Enter no data. Find the original example and both story and independent exploration. Ask if a meeting has been arranged. | Entry and Plan | Class trial open |
+| JB-125 | S1/S2 · JB-C1 · extends JB-057 | Give two first-time visitors the same ordinary address on clean phones. Record unaided interpretations before questions. Can each find the example and both entry choices without setup and tell that no meeting was arranged? See [field sequence](#field-sequence). | Entry and Plan | Class trial open |
 | JB-126 | S1 · JB-C2 · extends JB-054 | Generate A and B separately with different times, hosts and field sets. Open A, B, A by tapping messages. Compare every field, including omissions and codes, against each source. Repeat with separate tabs and a forwarded copy. | Outing and session | Partial browser evidence, phone trial open |
 | JB-127 | S1/S4 · JB-C4 · clarifies JB-042 | Check the objective list, draft, copied old proposal, preview and rehearsal. No path creates a walk. Open an archived walk separately and check that it retains its historical meaning without stale limits. | Editor and outing | Gap at 7439966 |
-| JB-128 | S5 · JB-C4 · separates the guide role from JB-008 and JB-049 | Rehearse normal and early endings with and without a sighting. Ask the guide to account for the team and invite observations without assuming a find. Check that guests finish at the V. | Briefing | Speaker trial open |
+| JB-128 | S5 · JB-C4 · JB-049 before the dive | Set the sweep during Preparing. Try Returned and Ended early, with and without a sweep or sighting. Check for a count and open questions about what each diver saw. The prompts must work after a missed wreck. Check both cards and written cues under JB-129. Guest completion belongs to JB-008 and JB-130. | Briefing | Speaker trial open |
 | JB-129 | S5 · JB-C3 · extends JB-120 | On a phone interrupt each role, including an optional line and numbers. Compare cards and written fallback. Identify speech by text and color, then without color. Check the public map and accessible output separately. | Guide and presenter | Written cue gap, human trial open |
 | JB-130 | S2/S5 · JB-C4 · from JB-G5 | Finish the story and exit freely. Verify no guest log or required debrief. Find optional external logging codes separately under JB-137. | Adventure and Plan | Focused return check only |
 | JB-131 | S5 · JB-C3 and JB-C6 · extends JB-015 | Read an empty, partial, complete and conflicting proposal aloud, then a separate draft. Compare each cue with its own values. Require no invented limits or promises to read absent numbers. | Guide and presenter | Gap at 7439966 |
@@ -360,6 +393,10 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 | JB-106<br>Retired | S7 · Design 57 | See the original exercise at `7439966`. Follow JB-146 and JB-138 separately. | Research and comparison | Historical |
 | JB-052<br>Retired | S8 · Design 489 | See the original exercise at `7439966`. Follow JB-147 and JB-139 separately. | Staging | Historical |
 | JB-G12<br>Retired | S5 · [Prior checks](history/VERIFICATION.md) 168, 381 | See the original exercise at `7439966`. Follow JB-148 and JB-140 separately. | Guide and presenter | Historical |
+| JB-G9<br>Retired | S2 · Adventure 40 | Retain the exercise at `3cf071f`. Follow JB-149, JB-150 separately. | Guest guide | Historical |
+| JB-086<br>Retired | S7 · Design 152 | Retain the exercise at `3cf071f`. Follow JB-151, JB-152 separately. | Research and comparison | Historical |
+| JB-044<br>Retired | S2 · Design 392 | Retain the exercise at `3cf071f`. Follow JB-153, JB-154 separately. | Scene | Historical |
+| JB-G15<br>Retired | S3 · Design 502 | Retain the exercise at `3cf071f`. Follow JB-155, JB-156, JB-157 separately. | Scene and map | Historical |
 
 [repo-tests-qa-browser-beta104-qa-plan-md]: ../tests/qa-browser/beta104/QA_PLAN.md
 [repo-tests-qa-browser-readme-md]: ../tests/qa-browser/README.md

@@ -30,10 +30,12 @@ Picture a first-time guest opening a link from their instructor on the way home 
 - **Exploration.** Start with something you can point to. “A catfish against dark rock looks a lot like a shadow. Then the shadow grows whiskers.” Let the guest discover a detail without turning every stop into a quiz.
 - **The log.** Bubbles remembers what happened to him. Wink brings his buddy along. A joke can take two beats. Let the reader choose the second. Keep the memory separate from today’s conditions, equipment choices and advice.
 - **Planning.** Use the diver’s units. Say what a check covers where the result matters. Explain what will be replaced, lost or shared before the person acts.
-- **Briefing.** Keep a full sentence ready to read after an interruption. Pair color with a visible role label for speech, action, numbers and optional lines, including the return. Read every line aloud. A guide should be able to ask a real question and get a useful answer. When no limits were sent, “Let’s agree on our limits together” gives the guide a line they can use. Promising to read numbers from a blank card leaves them improvising. Leave room for a changed plan, an early return or a dive where nobody finds the truck.
+- **Briefing.** Keep a full sentence ready to read after an interruption. Pair color with a visible role label for speech, action, numbers and optional lines, including the return. Read every line aloud. A guide should be able to ask a real question and get a useful answer. When no limits were sent, “Let’s agree on our limits together” gives the guide a line they can use. Promising to read numbers from a blank card leaves them improvising. After a change, “Walk me through what we’re doing instead” invites an explanation. “Everyone good?” can get a nod from two buddies who understood different things. Leave room for an early return or a dive where nobody finds the truck.
 - **Sources.** Put survey dates, methods and attribution where a curious reader goes to check them. Keep the distinction between the lakebed and the estimated wreck position. Avoid promising accuracy without a measured tolerance.
 
 ## Review a change
+
+For a class visit, start with the ordinary address alone. “Take a look. What do you make of this?” leaves room for surprise. Calling it an invitation supplies an answer before the guest has had a chance to look. Keep the [field sequence](VERIFICATION.md#field-sequence) handy for the facilitator.
 
 Have a second reader start with the guest’s situation. Let them use the phone view before explaining the design. Ask what they think happens next and which words gave them that impression.
 
