@@ -1,6 +1,6 @@
 # Beta 7.3 · Find a place, meet the group
 
-Use invented details and the [browser setup](../README.md). Keep screenshots outside the project.
+Use invented details and the [browser setup](../../README.md). Keep screenshots outside the project.
 
 ```sh
 node --test-name-pattern='^JB-059|^JB-060|^JB-B6-|^JB-L7 |^JB-G7 a new|^JB-G11 compass |^JB-G15 |^V36 spotter|^V37 keyboard' tests/qa-browser/outing.cjs

@@ -1,19 +1,9 @@
-# Juniper Breaks · Explore 4 review
+# Juniper Breaks · Explore 5 review
 
 `xasmodeanx/diveplanner` · `feature/juniper-breaks-review` · PR #1
 
-Start with [the current phase](ROADMAP.md#where-we-are), [visit](docs/CONOPS.md) and [constraints](docs/CONSTRAINTS.md). The [phone preview](https://xasmodeanx.github.io/diveplanner-beta/) should show Explore 4. The prior preview was Explore 3 from 8404013. The previous RC1 preview was built from 966b483. The [operational review](docs/VERIFICATION.md#operational-review) is earlier evidence.
+Start with [the current phase](ROADMAP.md#where-we-are), [visit](docs/CONOPS.md), [constraints](docs/CONSTRAINTS.md) and [evidence](docs/VERIFICATION.md#explore-5-review). Check the [phone preview](https://xasmodeanx.github.io/diveplanner-beta/) for Explore 5. Explore 4 used source 413fa58 and preview f15530a. Each branch commit needs a [verified preview](docs/RELEASE.md#test-and-publish-the-preview). Production stays at 9f97cca. No promotion or merge.
 
-Read the plan opens the guest view. Keep technical limitations in the engineering record. Restroom follows Picnic Road. Compare seasons, visibility and changing water level in Lake conditions. Use the shared reader for wildlife, history and both buddies. Wreck hunt shows the pickup once. Keep the bookmark for Resume. Explicit links still select a place. Preserve the story, Measure, the guest computer and personal work.
+Review the [phone sequence](tests/qa-browser/explore/QA_PLAN.md) with the owner. Preserve Bubbles’ greeting, the full-map arrival and the separate guest Plan. The About disclaimer is the one exception to the guest copy rule. One editable plan in this tab feeds Pro briefing. An explicit preview creates the guest snapshot. No old link migration, alternate drafts or parallel beta destinations. See JB-183–188.
 
-For each working branch commit, [publish and verify the phone preview](docs/RELEASE.md#test-and-publish-the-preview). Keep production separate.
-
-Next check the welcome wording, guide navigation, sliders and short-screen reading on a phone. See [current checks](tests/qa-browser/explore/QA_PLAN.md). Keep Plan and briefing work separate.
-
-A class can open the ordinary address together. Professionals create fresh, independent outing links and tell people about changes or cancellations themselves. Opening another message is deliberate. A valid outing may omit a proposal. Protect private work and guide recovery. This is a dive, with the guest back at the V, a guide-led debrief and external logs.
-
-Start a class trial with the ordinary address alone. Keep both sheets with the facilitator until the first interpretation is recorded. Follow the [field sequence](docs/VERIFICATION.md#field-sequence) and [test crosswalk](docs/VERIFICATION.md#reading-earlier-tests). JB-149–157 split existing outcomes. Do not credit them from old test names.
-
-When briefing review resumes, compare the full guide script with the original at `9f97cca`. Distinguish the sent copy from Changed in Personal rehearsal (JB-049). Check the group explaining the change, interrupted speech, absent values, a missed wreck, early return and the written fallback. Review JB-125–132 before changing behavior. Current walk creation, contradictory time text and missing-value speech remain unresolved.
-
-See [Explore 4 results](docs/VERIFICATION.md#explore-4-review) for this build. At 7439966, 113 Node and 28 of 34 selected Chrome cases passed. Six assertions remain open. Follow the [replay instructions](docs/VERIFICATION.md#reproduce) with synthetic inputs. Full regression, phone and qualified reviews, production rehearsal and promotion remain open. Preserve the trial and production distinction. Retire this temporary handoff before merge after checking the durable records.
+Next review Plan and the full script against the original at 9f97cca. Check missing numbers, meeting time contradictions, changed dives, a missed wreck, interruptions, debrief and early return. New walk authoring, human phone acceptance, qualified review, full regression and production rehearsal remain open. Retire this working handoff before merge after verifying durable records.

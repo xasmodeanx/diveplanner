@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Explore 5
+
+- Restore Bubbles’ welcome and the artwork proportions. Keep the brand on Plan and put parking directions above Bubbles. Restroom and Picnic Road return to the same list.
+- Switch guest units and theme in Settings. Adjust Lake water visibility during Free swim. Find the author, disclaimer and linked sources in About.
+- Start in guest mode. Enable Pro Mode for one editable plan, briefing and tools. Preview before copying. Remove legacy link readers and older beta destinations. Previous behavior and test selectors remain at `413fa58`.
+
+
 - Read the plan opens the guest plan directly. About explains how the cove was built and lists sources.
 - Use the house to reset the map. View options sit at the upper right of both the map and Free swim. Find Clear water under Water.
 - Compare temperatures by depth under Thermocline in the Cove guide. Try Visibility from 2 to 20 feet and change Lake level beside the shore notes. Find observations with the landmarks they describe.
@@ -19,7 +26,7 @@
 
 ## RC1 · Candidate for phone and guide testing
 
-[Current phone preview](https://xasmodeanx.github.io/diveplanner-beta/) · [Historical RC1 checks](tests/qa-browser/rc1/QA_PLAN.md)
+[Current phone preview](https://xasmodeanx.github.io/diveplanner-beta/) · [Historical RC1 checks](tests/qa-browser/history/rc1/QA_PLAN.md)
 
 The guided Adventure, free exploration, guest Plan, private rehearsal and example calculators come together in one test build. The existing production site stays available during review.
 

@@ -43,32 +43,6 @@ test('JB-118 submerged track, stop, gas, oxygen, seek, caps and unit display', (
   assert.equal(Buddy.screen({ ...s, ndl: { status: 'outside' } }, false)[2], 'NDL Limit exceeded');
   assert.equal(Buddy.screen({ ...s, ndl: { status: 'boundary', minutes: 0 } }, true)[2], 'NDL 0 min');
 });
-test('JB-122 original links are undated, read-only ft and psi values even in metric view', () => {
-  const link =
-    '#first=Ada&last=Lake&email=a%40example.org&id=A123&sweep=Sam&alt=4858&gas=32&depth=45&time=25&start=3000&turn=1500&res=500&pool=20&hdg=-10&units=metric&night=1&pro=1';
-  const e = O.original(link);
-  assert.equal(e.system, 'SI');
-  assert.deepEqual(e.profile.depth, ['45', 'ft']);
-  assert.deepEqual(e.profile.duration, ['25', 'min']);
-  assert.equal(e.date, undefined);
-  assert.equal(e.pro, undefined);
-  assert.equal(e.night, true);
-  assert.match(O.describe(e), /No date/);
-  assert.doesNotMatch(O.describe(e), /example.org|undefined|Invalid Date/);
-  assert.throws(() => O.encode(e));
-  assert.throws(() => O.decode(link));
-  for (const bad of [
-    link + '&depth=12',
-    link + '&',
-    link.replace('last=', '%6cast='),
-    link + '&invite=x',
-    link.replace('500&pool', '9999&pool'),
-    link.replace('hdg=-10', 'hdg=46'),
-    link.replace('A123', '%00'),
-    link.replace('Sam', '%3Cb%3E'),
-    link.replace('time=25', 'time='),
-    link.replace('&sweep=Sam', ''),
-    link.slice(0, -1),
-  ])
-    assert.throws(() => O.original(bad));
+test('JB-188 old plan fragments cannot opt a visitor into Pro', () => {
+  assert.throws(() => O.decode('#first=Ada&pro=1'));
 });

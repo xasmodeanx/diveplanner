@@ -1,6 +1,6 @@
-# Juniper Breaks requirements · Explore 4
+# Juniper Breaks requirements · Explore 5
 
-The guide has **191 current obligations** and **16 retired records**. Search for an ID here to find the rule and its purpose. Use the same ID in [verification](VERIFICATION.md#individual-checks) for the scenario, test and evidence limits. A requirement describes what people need. It does not certify a dive or demonstrate that the software passed a test.
+The guide has **193 current obligations** and **20 retired records**. Search for an ID here to find the rule and its purpose. Use the same ID in [verification](VERIFICATION.md#individual-checks) for the scenario, test and evidence limits. A requirement describes what people need. It does not certify a dive or demonstrate that the software passed a test.
 
 [Invitations and exploration](#invitations-and-exploration) · [Planning and presentation](#planning-and-presentation) · [Examples and comparison](#examples-and-comparison) · [Editing and delivery](#editing-and-delivery) · [Guest experience](#guest-experience) · [Lake and landmarks](#lake-and-landmarks) · [Group visits](#group-visits) · [Operational decisions](#operational-decisions) · [Retired requirements](#retired-requirements)
 
@@ -14,12 +14,13 @@ The guide has **191 current obligations** and **16 retired records**. Search for
 
 The [visit](CONOPS.md) and [constraints](CONSTRAINTS.md) govern the intended outcome. The [operational review](VERIFICATION.md#operational-review) identifies where the implementation differs. An ordinary class visit and a fresh outing link are separate choices. Creating a fresh link carries no obligation to revise an old copy or inherit its values. The professional handles distribution and cancellation outside the application.
 
-The earlier register and exercises remain in Git at `7439966`. JB-014 and JB-048 describe work in Pro. JB-042 preserves old meanings without authorizing new walks. JB-065 protects the same rehearsal. JB-008, JB-128 and JB-130 distinguish guest completion, professional debrief and external logging. JB-125–132 make operating decisions explicit.
+The earlier register and exercises remain in Git at `7439966`. JB-014 and JB-187 describe work in Pro. JB-042 preserves old meanings without authorizing new walks. JB-065 protects the same rehearsal. JB-008, JB-128 and JB-130 distinguish guest completion, professional debrief and external logging. JB-125–132 make operating decisions explicit.
 
-Twelve compound records have been split. Each retired row lists its successors. The corresponding verification rows preserve the earlier exercises. Existing tests and source comments may still use the former ID. Follow each successor and inspect the actual assertions before assigning coverage. No capability or test was removed by splitting an ID. JB-074 also covers prior exposure, JB-151 owns synthetic-only publication and JB-003 preserves old notices.
+Twelve compound records have been split. Each retired row lists its successors. The corresponding verification rows preserve the earlier exercises. Existing tests and source comments may still use the former ID. Follow each successor and inspect the actual assertions before assigning coverage. No capability or test was removed by splitting an ID. JB-074 also covers prior exposure and JB-151 owns synthetic-only publication.
 
 ## Changes in authority and scope
 
+- Explore 5 · Feedback on 413fa58 keeps the approved greeting and revises guest Plan (JB-173) and preview (JB-064). See JB-183–188 and the retirement notes below.
 - Explore 4 · Feedback on 8404013 revises JB-173, JB-175 and JB-177. JB-178–182 refine JB-037, JB-041, JB-043, JB-046, JB-119 and JB-176. Retire the field player, bonus disclosures, sighting prompts and expanding log. Keep manual pacing, camera travel, memory artwork and the light study.
 - Explore 3 · Guest feedback on 9f941ad extends JB-158 with JB-173. JB-174 clarifies JB-170. JB-175 replaces imagined winter readings under JB-L1 and JB-G11. JB-176 groups JB-119 material by place and topic. JB-177 moves Site info from Settings to About.
 - Explore 2 · Guest feedback on 8adbcfd revises JB-159. Keep one guide available on request. JB-171 separates map framing from the JB-046 bookmark. JB-172 applies to views from underwater.
@@ -29,10 +30,10 @@ Twelve compound records have been split. Each retired row lists its successors. 
 - The [check crosswalk](VERIFICATION.md#reading-earlier-tests) separates independent outcomes formerly combined in JB-G9, JB-086, JB-044 and JB-G15. The old wording and exercises remain at `3cf071f`. The split preserves the controls and protections. No result transfers automatically.
 - JB-113 keeps the original calculation invariant. The seven-leg example in `3cf071f` is a design fixture for testing reuse. It creates no second-site workflow.
 
-- JB-123 supersedes JB-073’s parallel trial requirement. One actively maintained preview reduces version confusion. Keep compatibility entry points and the previous Git trees for rollback. Production remains separate.
+- JB-188 replaces JB-003, JB-122 and JB-123. The owner confirmed no earlier links need migration. JB-187 replaces JB-048. JB-019 and JB-177 move the notice into About alone. JB-039 keeps Bubbles present. JB-L7 uses the shared place list. Earlier wording and exercises remain at `413fa58`.
 - JB-124 closes the difference between a generated staging page and branch-root hosting. The same public comparison must work when a maintainer serves the tracked root.
-- JB-002 and the writer side of JB-003 are retired. Guides handle changes and cancellations in messages. Retain historical notices. JB-050 and V50 are historical. JB-054 governs single-link entry and JB-027 and JB-056 govern copy ownership. JB-L5 supersedes file exchange, downloads, standalone offline packages and that portion of JB-G6. No migration of old local files.
-- For S4, JB-014 and JB-048, personal planning belongs in Pro. Guest Plan is a reference. For S6, JB-122 permits original plans without dates. JB-109 and JB-166 supersede the early JB-074 and JB-B6-5 exclusions for private Pro exposure review and the Free swim example. The standalone comparison ships synthetic data. Raw recorded traces and the research lab remain local. No nitrogen calculation sets group limits or clears a diver. JB-021–023 remain open for operational use.
+- JB-002 and JB-003 are retired. Guides handle changes and cancellations in messages. JB-050 and V50 are historical. JB-054 governs single-link entry and JB-027 and JB-056 govern copy ownership. JB-L5 supersedes file exchange, downloads, standalone offline packages and that portion of JB-G6. No migration of old local files.
+- For S4, JB-014 and JB-187, personal planning belongs in Pro. Guest Plan is a reference. JB-109 and JB-166 supersede the early JB-074 and JB-B6-5 exclusions for private Pro exposure review and the Free swim example. The standalone comparison ships synthetic data. Raw recorded traces and the research lab remain local. No nitrogen calculation sets group limits or clears a diver. JB-021–023 remain open for operational use.
 - JB-L5 leaves JB-018, JB-028, JB-041 and JB-053 in effect for the loaded tab. Keep notes, story, interruption handling and test identity. A fresh visit still needs a connection. The old tester export and in-app personal log are retired. JB-130 and JB-137 keep external logging separate from rehearsal.
 - JB-148 keeps the selected group limits on the private cue. Keep personal alternatives and contacts off it. Show the group the map without proposal values or prompts. JB-G13 uses the selected objective on Get our bearings and The turn. Welcome is spoken.
 - JB-078 clarifies the full Pro example in JB-061 and JB-071. JB-079 extends JB-076 to route and gauges. JB-080 preserves JB-072 and JB-077 isolation. The fixed example includes surface transitions and one three-minute stop. JB-108 allows a different hold on an edited route. JB-166 follows the guest. See [architecture](ARCHITECTURE.md#which-clock-is-running).
@@ -43,8 +44,7 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | ID | Requirement | In plain English | Why it matters |
 | --- | --- | --- | --- |
 | JB-001 | The professional shall be able to send an outing link without a proposed dive profile. | The guide can share available arrangements before deciding on numbers. | Valid partial details must remain usable. |
-| JB-003 | A recognized historical cancellation shall remain canceled whenever opened. | An old cancellation still means canceled. New cancellations go by message. | An old link can outlive the trip. |
-| JB-004 | Opening an invitation shall preserve unrelated private work in the loaded page. | A message cannot silently replace a private draft. | A guide may be editing when a guest sends a link. |
+| JB-004 | Opening an invitation shall preserve unrelated private work in the loaded page. | A message cannot silently replace edits. | A guide may be editing when a guest sends a link. |
 | JB-005 | An outing link shall contain only the fields the professional selected for sharing. | Only selected information goes to recipients. | An invitation may be forwarded beyond the group. |
 | JB-006 | A visitor shall be able to discover a landmark without configuring a dive. | Look for the truck without filling in a plan. | Curiosity often comes before commitment. |
 | JB-007 | The visit shall give a first-time visitor a specific discovery they can describe in their own words. | Ask what caught their eye and whether they would like to visit. | Excitement is a human outcome to observe without pressure. |
@@ -54,12 +54,12 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-011 | Presentation preferences shall leave plan values unchanged. | Change the view without changing the proposal. | A brighter scene should have no effect on a briefing. |
 | JB-012 | Unit changes shall preserve the original physical quantity. | Switch units and keep the amount originally entered. | Repeated rounding could move a limit. |
 | JB-013 | Invalid entries shall never silently become a different plan. | Point out a bad entry instead of silently substituting another value. | A plausible replacement can go unnoticed. |
-| JB-014 | A person using Pro shall be able to prepare a private dive proposal independently of any invitation. | A guide or independent diver can start from the original example without a group link. | Guest Plan is a reference for the dive the group will discuss. |
+| JB-014 | A guide or independent diver shall be able to prepare a plan without an invitation. | Start from the example and edit the plan in Pro. | Class introductions need no prior message. |
 | JB-015 | Spoken material shall distinguish proposals from actual outcomes. | Say what the group plans and leave room for a different outcome. | The group might turn early or miss the wreck. |
 | JB-016 | The guide shall be able to capture questions at each stage of the outing. | Keep questions for each part of the briefing separate. | The question matters when the group reaches that topic. |
 | JB-017 | Loss of graphics shall leave the planning tools usable. | Keep preparing the outing if the scene fails to load. | A phone may lack working 3D graphics. |
 | JB-018 | Loaded group details shall remain readable during a connection interruption. | Read details already open when reception drops. | A person at the lake may lose signal before finding the group. |
-| JB-019 | The general notice shall appear once per page load. | Show the general notice once per page load. | Repeated notices distract from specific failures. |
+| JB-019 | The simulation notice shall be available in About alone. | Read the disclaimer when you choose About. | Repeating it interrupts exploration. |
 | JB-020 | Core tasks shall remain usable without dragging or relying on motion. | Complete the main tasks with motion off and without dragging. | Some guests use a keyboard or cannot track movement. |
 | JB-021 | Each spatial claim shall be traceable to independent evidence. | Show how an independent reviewer could check positions and distances. | A detailed picture can make an estimate look surveyed. |
 | JB-022 | Each operational calculation shall have a validated domain. | Establish where each calculation is reliable before operational use. | An example calculation cannot establish safe use in the field. |
@@ -77,10 +77,10 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-036 | A guest shall be able to recognize and discuss subjects even when a picture or the scene fails. | Recognize and talk about a subject when its picture or scene is missing. | Graphics are only one way into the story. |
 | JB-037 | Guests shall control the pace of site stories, including interruptions to inspect the cove. | Set the pace and stop the story to look around. | Different visitors need different amounts of time. |
 | JB-038 | A guide shall be able to present the selected rehearsal without disclosing private work on completion or interruption. | Show the selected rehearsal and keep private work hidden through interruptions and the ending. | The audience may still see the screen after the last line. |
-| JB-039 | Guests shall be able to enjoy a personal recollection or choose a plain tour without losing their place. | Choose a memory or a plain tour and keep your place. | A returning guest may want just the facts. |
+| JB-039 | Guests shall be able to read buddy memories without losing their place. | Keep Bubbles present. Read both voices in the guide. | The buddies give the visit continuity. |
 | JB-040 | Guests shall be able to distinguish a storyteller from their host, the outing status and the professional briefing. | Tell the story buddies apart from the host, trip status and actual briefing. | Fictional dialogue can sound like an instruction from the organizer. |
 | JB-041 | A guest shall be able to discover how a buddy made a new diver feel welcome, even without pictures or a connection in an already loaded guide. | Find the welcome story in the loaded guide even if pictures or reception fail. | The reason the buddy felt welcome should survive losing the artwork. |
-| JB-042 | Each copy shall distinguish supplied arrangements from open decisions. | Read the heading and details together. Keep historical notices distinguishable from current dives. | The recipient may have only one copy. |
+| JB-042 | Each copy shall distinguish supplied arrangements from open decisions. | Read the heading and details together. | The recipient may have only one copy. |
 | JB-043 | A guest shall be able to enjoy two buddies reacting to one another at their own pace and follow the story with motion off or the illustration unavailable. | Enjoy the exchange at your pace, even without movement or a picture. | A reaction carries part of the joke. |
 | JB-153<br>From JB-044 | A guest shall be able to identify both buddies in motion. | Recognize Bubbles and Wink as they swim. | A gesture makes sense only if you know whose it is. |
 | JB-154<br>From JB-044 | Guests shall be able to inspect the buddies with ambient motion paused without changing personal work. | Turn ambient motion off to look closer. | An interruption should cost neither a discovery nor a draft. |
@@ -92,11 +92,10 @@ Twelve compound records have been split. Each retired row lists its successors. 
 
 | ID | Requirement | In plain English | Why it matters |
 | --- | --- | --- | --- |
-| JB-048 | Before adoption, anyone using Pro shall be able to compare the two objectives and all seven entries in Pro without replacing either copy. | Compare both objectives and all seven entries in Pro before adopting anything. Keep both copies intact. | Rounded conversions can conceal a meaningful difference. |
 | JB-049 | The guide shall be able to ask the group to explain a changed dive plan during rehearsal, including an early turn with or without a sweep. | Give the guide words to ask the group what changes if they turn early, whether or not a sweep is assigned. | Hearing the plan back can expose a misunderstanding while the group is together. |
 | JB-051 | A guide shall be able to enlarge the prompts without losing the current card or exposing private work. | Enlarge a private cue on shore while keeping the card and notes private. | A speaker in sunlight may need larger type mid-sentence. |
 | JB-147<br>From JB-052 | A maintainer shall be able to detect stale files against a reproducible application inventory. | Recreate the exact inventory and identify stale files. Service interruptions are covered by JB-139. | An unavailable site says nothing about the outing. |
-| JB-053 | A guest shall be able to distinguish a rehearsal from an actual outing even on cancellation or in an already loaded copy. | Recognize a test even on a cancellation or a copy already open. | A preview message could be mistaken for real plans. |
+| JB-053 | Testers shall be able to identify the beta on arrival and after reload. | Check the version on the welcome screen. | Mixed versions obscure findings. |
 | JB-054 | One tap on a supported link shall open the details it carries after an ordinary release. | Reopen the original message after an update to see its own copy. | People keep messages across releases. |
 | JB-055 | An unreadable invitation shall open a clearly identified example. | When a message cannot open, clearly identify the example. | A plausible default can look like someone’s invitation. |
 | JB-056 | Only the originating preview shall offer manual selection after a failed copy. | Only the original preview may offer manual selection after a failed copy. | A late failure could reveal a private link to the next viewer. |
@@ -106,8 +105,8 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-060 | Guests shall be able to revisit the same meeting, optional stops, proposal and codes without losing their place while the map loads. | Tell the meeting from optional stops and revisit the plan and codes while the map loads, without changing the invitation or losing your place. | The map can arrive after the guest has started reading. |
 | JB-061 | The editor shall show how proposed limits relate to the site. | See how the proposed limits relate to the site while editing. | An old graphic can outlive a changed input. |
 | JB-062 | The private worksheet shall keep each diver’s equipment and rate assumptions together. | Keep each diver’s equipment and breathing rate private and together. | A pressure rate depends on the cylinder it came from. |
-| JB-063 | The briefing shall identify the selected rehearsal source. | Identify which outing the rehearsal will describe. | A private alternative might resemble the group proposal. |
-| JB-064 | The professional shall be able to inspect the exact group copy before sharing. | Inspect the actual snapshot that would open for a guest. | Private fields and later edits do not belong in an earlier message. |
+| JB-063 | The professional shall be able to identify the plan behind the briefing. | Briefing follows the editor. | A sent snapshot can differ from later edits. |
+| JB-064 | The professional shall preview the exact guest copy before the app offers to share it. | Inspect the actual snapshot that would open for a guest. | Private fields and later edits do not belong in an earlier message. |
 | JB-065 | The guide shall be able to recover the private passage after an interruption to the same rehearsal. | Pause and return to your place. Never apply a bookmark to a different script. | The speaker can be interrupted halfway through a thought. |
 | JB-066 | The guide shall be able to show a chosen landmark without exposing the script. | Show the intended landmark without showing the script. | The same place may come up twice during a talk. |
 | JB-067 | Adventure shall depict a three-minute example stop at 15 ft on the return. | Recognize the pause on the way home. | The illustration needs an understandable time change. |
@@ -163,7 +162,7 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-107 | A guide shall be able to compare each cylinder against a chosen reserve during a delay, faster breathing or a shared supply. | Compare every tank with its reserve during a delay, higher demand or sharing. | A team total can hide a shortage in one cylinder. |
 | JB-108 | A guide shall be able to change seven leg durations and the wall, truck and stop depths while following one elapsed swim on the map, trace and gauges. | Edit seven leg times and three depths while the map, trace and gauges stay together. | Mismatched clocks can put a gauge reading at the wrong landmark. |
 | JB-109 | A guide shall be able to compare an edited profile and an optional identical earlier exposure with explicit depth, oxygen and no-stop margins. | Review a changed swim alone or after an identical one with depth, oxygen and no-stop margins visible. | Prior exposure can change the private example. |
-| JB-110 | An explicitly applied timed swim shall retain the same timing across the private proposal, rehearsal and shared guest copy in either unit system. | Apply the edit privately, rehearse it and send that timing in one link readable in either system. | Guests and speaker need the same schedule. |
+| JB-110 | An explicitly applied timed swim shall retain the same timing across the editable plan, rehearsal and shared guest copy in either unit system. | Apply the edit privately, rehearse it and send that timing in one link readable in either system. | Guests and speaker need the same schedule. |
 | JB-111 | A guide returning from a pause or group map shall be able to continue at the same visible passage with keyboard focus in view. | After a pause or map, see the same passage again with keyboard focus visible. | A speaker loses their place if focus returns off screen. |
 | JB-112 | A guest shall be able to choose units before reading the proposed limits and distinguish elapsed swim times from planned depths. | Choose units before reading limits and tell durations from depths. | A bare number can be mistaken for the wrong quantity. |
 | JB-113 | For identical dive inputs, changing only route positions or landmark labels shall preserve the time, depth and gas calculations. | Redrawing a route or renaming a landmark leaves the same dive’s readings intact. | A map edit must not change the arithmetic. |
@@ -174,27 +173,25 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-119 | Guests shall be able to discover stories about objects and terminology without precise tapping. | Learn about objects and terms without hitting a tiny target. | A moving object can be hard to select on a phone. |
 | JB-120 | A guide shall be able to rehearse the full spoken briefing through the return. | Keep the full talk available through the return. Passage recovery follows JB-065 and JB-111. | The return matters even after an interruption. |
 | JB-121 | Guests shall be able to find local emergency resources without opening Pro. | Find local emergency contacts directly from the guest experience. | A guest may never have opened the planning tools. |
-| JB-122 | An original shared plan shall be identifiable as undated. | Recognize an older plan with no date as distinct from a dated invitation. | An old message cannot establish a meeting time. |
-| JB-123 | A retired test entry shall open its corresponding experience at the single test address. | Old test links still open the right experience at one test address. | Parallel test sites made it hard to tell which build people saw. |
 | JB-124 | The candidate’s published comparison shall reproduce the reviewed synthetic example. | The hosted comparison must match the reviewed synthetic example when rebuilt. | Hosting the tracked root could otherwise serve an outdated illustration. |
 
 ## Guest experience
 
 | ID | Requirement | In plain English | Why it matters |
 | --- | --- | --- | --- |
-| JB-G1 | A phone visitor shall see a usable first action without scrolling even when graphics fail, with a historical cancellation taking precedence. | Find a first action on a phone, including without graphics. Show a cancellation first. | A guest may see only the top of the page. |
+| JB-G1 | A phone visitor shall see a usable first action without scrolling even when graphics fail. | Choose a destination from the welcome screen. | A guest may see only the top of the page. |
 | JB-144<br>From JB-G2 | A guest shall be able to distinguish the V, the cliff and the submerged wall when the guide points them out. | Identify the landmark being discussed. Parking is covered by JB-136. | The cliff above the water and the wall below serve different purposes. |
 | JB-G3 | The adventure shall follow both guides through a predominantly underwater visit including a complete circuit of the pickup and recognizable returning terrain. | Spend most of the story underwater with both buddies. Recognize the way back. Pause and resume follow JB-009 and JB-037. | A guest needs time to notice a discovery. |
 | JB-145<br>From JB-G4 | The professional shall be able to preview the optional identity fields that will travel with the outing link. | Check the identity being shared. Test the codes separately under JB-137. | A code or link can carry someone’s identity. |
-| JB-G5 | The simulation, private draft and group rehearsal shall remain distinct throughout a visit. | A practice run stays separate from the group proposal and private work. Logging follows JB-130. | A practice run is no record of an actual dive. |
-| JB-G6 | The single isolated preview shall serve the reviewed candidate bytes. | Compare one trial against the reviewed files. JB-123 covers old addresses. | Testing should leave the public guide alone. |
+| JB-G5 | Guests and professionals shall be able to distinguish the illustrated swim, guest snapshot and editable plan. | Reading the plan never edits it. | The example swim cannot stand in for team agreement. |
+| JB-G6 | The single isolated preview shall serve the reviewed candidate bytes. | Compare one trial against the reviewed files. | Testing should leave the public guide alone. |
 | JB-G7 | A returning guest shall be able to bypass the story and inspect a location. | Go straight to a place without replaying the story. | A returning visitor may know what to look for. |
 | JB-G8 | A shared public view shall exclude private and outing details. | A public view link carries no invitation or private fields. | People may post a view where anyone can open it. |
 | JB-149<br>From JB-G9 | The guest shall control when Adventure advances to the next exchange. | The buddies wait for you to continue. | A guest may want time to read or look around. |
 | JB-150<br>From JB-G9 | The guest shall control whether Adventure plays sound. | Choose whether to listen. | A guest may be reading quietly or sharing a phone. |
 | JB-G10 | Guests shall be able to follow the action without chasing a moving camera. | Let the action be understandable without chasing the viewpoint. | Small-screen readers can lose the speaker during a camera move. |
 | JB-G11 | Guests shall be able to tell which way they are looking, how deep they are and how cold the simulated water is during the swim. | Tell the heading, depth and example temperature during the swim. | Without context a simulated reading can look like a live measurement. |
-| JB-148<br>From JB-G12 | The private group limits cue shall show the selected proposal without alternative drafts or contact details. | Read the group’s numbers from the private cue. Keep them off the public map under JB-140. | The same phone changes hands during the talk. |
+| JB-148<br>From JB-G12 | The private group limits cue shall show the selected proposal without other plans or contact details. | Read the group’s numbers from the private cue. Keep them off the public map under JB-140. | The same phone changes hands during the talk. |
 | JB-G13 | A guide shall be able to show objective-specific places at different lake elevations without transferring private work. | Compare shorelines and show places for this objective without sharing private work. | The speaker and the people looking at the map need different information. |
 | JB-G14 | The professional shall be able to share a single guest URL from Pro without exposing notes, camera course or editable local state. | Create and preview one link in Pro. A failed copy stays with that preview under JB-056. | A recipient may open the message on a shared phone. |
 | JB-155<br>From JB-G15 | A swimmer shall be able to change depth between the surface and submerged views in Free swim. | Surface and descend under your own control. | The surface gives a swimmer a familiar reference. |
@@ -211,13 +208,13 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-L4 | The illustration shall preserve the outing’s day or night setting from arrival through surfacing. | Recognize day or night throughout the outing. | An unexplained change of sky breaks the sense of one trip. |
 | JB-L5 | The visit shall require no file transfer by a guest or guide. | Share an outing by link and show codes on screen. | An extra download could leave a guest with a stale copy. |
 | JB-L6 | Opening the map or returning to overview shall show a continuous registered view of land and water with the road distinct from the shore and the existing landmarks and measurements aligned. | Keep land and water continuous, the road distinct and measurements aligned when entering or resetting the map. | A seam can look like a shoreline. |
-| JB-L7 | The guest shall be able to find the restroom from parking and return to the meeting point even when the land stops cannot fit on one screen. | Find the restroom from parking and get back to the meeting even when they cannot fit together on screen. | A narrow view can hide the way back. |
+| JB-L7 | Guests shall be able to return from either parking or the restroom to the place list. | Find both as separate destinations. Return to the same entry. | Duplicate directions can confuse a first visit. |
 
 ## Group visits
 
 | ID | Requirement | In plain English | Why it matters |
 | --- | --- | --- | --- |
-| JB-B6-1 | Guests shall be able to review the sent information without editing it. | Read what was sent without editing the received copy. | A separate draft may contain different choices. |
+| JB-B6-1 | Guests shall be able to review the sent information without editing it. | Read what was sent without editing the received copy. | The professional may have changed the plan since sending it. |
 | JB-B6-2 | A timed invitation shall preserve one unambiguous local meeting time. | Keep one clear local time through sending and opening. | Clock changes can skip or repeat a time. |
 | JB-B6-3 | A presenter shall be able to show a location without revealing private prompts. | Show the location while keeping prompts hidden. | The phone may face the group. |
 | JB-B6-4 | Guests shall be able to examine the cove at their own pace. | Take time to look around the cove. | A guest may want to linger over one place. |
@@ -239,7 +236,7 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-134<br>From JB-082 | The no-stop comparison shall withhold a time estimate for invalid input. | An invalid example supplies no number. | A numeric result could look usable. |
 | JB-135<br>From JB-104 | Packaging shall reject altered synthetic reference data. | A changed reference stops the build. | A stale reference can conceal a regression. |
 | JB-136<br>From JB-G2 | The guest shall be able to open lake parking directions independently of the proposed meeting point. | Find the parking lot even when the group meets at the shop. | Confusing pickup with parking can send someone to the wrong place. |
-| JB-137<br>From JB-G4 | For an example or an uncanceled outing, guests shall be able to display the site code and any supplied buddy code for external logging. | Show the codes for this copy. Omitted buddy details stay absent. Historical cancellations have no codes. | A different professional’s details can lead to incorrect verification. |
+| JB-137<br>From JB-G4 | For an example or a received outing, guests shall be able to display the site code and any supplied buddy code for external logging. | Show the codes for this copy. Omitted buddy details stay absent. | A different professional’s details can lead to incorrect verification. |
 | JB-138<br>From JB-106 | The public comparison package shall exclude private readings and the local analysis engine. | Only the approved synthetic output travels with the site. | A static example needs neither private data nor the tools that processed it. |
 | JB-139<br>From JB-052 | A service interruption notice shall leave the outing status unchanged. | A service problem says nothing about whether a trip will happen. | Only the professional communicates cancellation. |
 | JB-140<br>From JB-G12 | The group map shall exclude private prompts and proposal values. | Show the route without exposing the speaker’s card or numbers. | The phone may face guests during a briefing. |
@@ -264,21 +261,31 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-170 | Swimmers shall be able to adjust the underwater view through the world controls. | Look for the same View options symbol on the map and underwater. | Scene settings belong with the scene. |
 | JB-171 | Leaving Adventure shall return the guest to the full Explore overview. | Leave the story at any point and see the whole cove with no panel selected. | A close-up of the last scene made the guest lose their bearings. |
 | JB-172 | A submerged guest shall be able to recognize the water surface when looking up in clear and lake water. | Light ripples and reflections change with viewpoint, visibility and time of day. | A featureless background gave no sense of the surface above. |
-| JB-173 | A guest choosing Plan on arrival shall see the active outing or the labeled example. | Read the plan opens the guest view. | Guests need the day’s details without entering the editor. |
+| JB-173 | Plan shall default to guest information until the visitor explicitly enables Pro Mode. | Read the plan opens the guest view. | Guests need the day’s details without entering the editor. |
 | JB-174 | A guest shall find view controls in the same corner on the map and in Free swim. | Use the house to reset the map and View options to change the water. | A control that moves can be hard to find. |
 | JB-175 | Seasonal displays shall use the same depth profile for each season across the guide, swim and replay. | Winter uses 59°F under JB-C8. | A guest comparing depths needs consistent readings. |
 | JB-176 | Each guide subject shall have an illustrated entry with a clear description. | Find observations under places and compare temperatures by depth under Thermocline. | Loose links and unrelated notes obscured the guide. |
-| JB-177 | Guests shall be able to discover how the map was made without encountering model disclaimers anywhere in the app. | About shares the terrain story and sources. | Engineering limitations belong in the project record. |
+| JB-177 | Guests shall be able to find the author, map sources and simulation disclaimer in About. | Read the survey story with links on the relevant words. | Guests can explore without repeated explanations. |
 | JB-178 | Guests shall be able to find the restroom immediately after Picnic Road among the places. | Go straight to the west bend. | An urgent stop deserves its own destination. |
 | JB-179 | A guest shall be able to compare temperature, visibility and shoreline conditions in the same guide. | Read temperatures across seasons, change the sight range and move the shoreline. | Visitors need to picture changing conditions. |
 | JB-180 | Guests shall be able to read the named wildlife and history collections at their own pace. | Keep the chosen title and read straight through. | Playback and extra asides interrupted reading. |
 | JB-181 | Guests shall see the pickup in a single uninterrupted wreck reveal. | Follow the camera to the truck. | A quiz interrupts discovery. |
 | JB-182 | Guests shall be able to meet both buddies in the same reading flow as other collections. | Read Meet Wink and Bubbles and return to the guide. | Opening a story should take the guest to it. |
+| JB-183 | The welcome shall retain Bubbles’ approved greeting and the proportions of the artwork through loading. | The same invitation fits the illustration before and after loading. | Unrelated changes can rewrite the welcome. |
+| JB-184 | Guests shall be able to switch units and appearance without losing the site identity. | Imperial or Metric and Light or Dark are two-way choices. Plan keeps the brand. | Small phones must leave room for the site name. |
+| JB-185 | Swimmers shall be able to change visibility in Lake water during Free swim. | Adjust visibility for one swim and restore seasonal conditions. | The same scene looks different as visibility changes. |
+| JB-186 | A guest’s unit choice shall apply throughout the visit without changing physical quantities. | Read the lake level, scene, computer and guest plan in the chosen system. | Changing labels alone can misstate a depth. |
+| JB-187 | Pro shall have one editable plan per loaded tab. | Edit, rehearse and review the outgoing copy. Later edits stay out of that copy. | Guests need the intended plan. Organizers need control over sharing. |
+| JB-188 | Guests shall be able to open invitations from the current writer at the current site address. | Use the root address and the current message. Unsupported input identifies a failed link. | The owner confirmed no previous URLs need migration. |
 
 ## Retired requirements
 
 | ID | Requirement | In plain English | Why it matters |
 | --- | --- | --- | --- |
+| JB-003<br>Retired | A recognized historical cancellation shall remain canceled whenever opened. | Retired after Explore 4. See JB-188. | No earlier links need migration. |
+| JB-048<br>Retired | Before adoption, anyone using Pro shall be able to compare the two objectives and all seven entries in Pro without replacing either copy. | Retired after Explore 4. See JB-187. | One editor replaced the parallel rehearsal. |
+| JB-122<br>Retired | An original shared plan shall be identifiable as undated. | Retired after Explore 4. See JB-188. | No earlier links need migration. |
+| JB-123<br>Retired | A retired test entry shall open its corresponding experience at the single test address. | Retired after Explore 4. See JB-188. | No earlier links need migration. |
 | JB-118<br>Retired | Follow showed the buddy’s fixed exposure during replay. | Follow playback retired after guest review. | JB-166 uses the guest’s own path instead. |
 | JB-002<br>Retired | Retired in 5.1. Guides handle changes directly. Previous checks distinguished revisions by code, status and issue time. | The app no longer tracks revisions by code or issue time. | The guide sends changes directly. JB-054 and JB-055 handle opening messages. |
 | JB-050<br>Retired | This iteration of JB-050 covered a guest opening a single message. Only the guide needs creation controls. | The file and separate export handoff has ended. One-tap opening continues under JB-054. | A separate copy could become stale. |

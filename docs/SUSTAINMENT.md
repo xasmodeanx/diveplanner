@@ -6,7 +6,7 @@ The maintainer owns build integrity, privacy, regression tests and rollback. A l
 
 | Trigger | Review together | Evidence before closing |
 | --- | --- | --- |
-| New invitation field or sender flow | Outing validation, preview, copy, Plan, cards, legacy readers and redirect query handling | Old and new fixtures, malformed and mixed links, copied bytes, delayed writes, reload and fresh phone |
+| New invitation field or sender flow | Outing validation, preview, copy, Plan, cards, unit selection and Pro access | Current writer variants, malformed and mixed links, copied bytes, delayed writes, reload and fresh phone |
 | Change to a label, voice or camera | Speaker, audience, visible gesture, reduced motion, text fallback and direct entry | First interpretation and next tap on a narrow phone. Include missing imagery and a guest using enlarged text. |
 | New map crop, level or landmark | Registration, imagery alignment, north correction, bed selection, terrain patch, compass and atlas | Recreate the grids, compare shared vertices and repeated control points, inspect all default views and test transfer exclusions. |
 | New environmental observations | Observation date, computer clock, salinity setting, pressure reference, depth and seasonal assumptions | Retain provenance privately. Publish reviewed aggregates only. A temperature profile cannot establish visibility or wreck coordinates. |

@@ -6,7 +6,7 @@ Historical record only. Use the [current release procedure](../RELEASE.md) and [
 
 ## Beta 10.4 · Human trial
 
-**Now** · Freeze additions and collect first impressions from a local guest and guide. Use the [trial](../../tests/qa-browser/beta104/QA_PLAN.md) and [design](../../docs/DESIGN.md). Older restoration tables below preserve the reasons and earlier state. Use this section for current coverage.
+**Now** · Freeze additions and collect first impressions from a local guest and guide. Use the [trial](../../tests/qa-browser/history/beta104/QA_PLAN.md) and [design](../../docs/DESIGN.md). Older restoration tables below preserve the reasons and earlier state. Use this section for current coverage.
 
 - **10.0 · JB-116–117** Compare independent model legs, inspect a point and explicitly propose its bed depth in a private draft.
 - **10.1 · JB-118** Follow a single clock through travel, seeking and the safety stop. This sample remains independent of custom proposals.
@@ -24,9 +24,9 @@ Historical record only. Use the [current release procedure](../RELEASE.md) and [
 - **JB-114** A guide can estimate cylinder-specific SAC and volume rate from one logged freshwater interval without changing a proposal.
 - **JB-115** A guide can compare an initial freshwater AL80 ballast estimate based on body weight and exposure suit with a previous check in that kit. The guest receives neither value.
 
-**Now** · Close the 9 series with [the integrated trial](../../tests/qa-browser/beta916/QA_PLAN.md). Keep 8.2 at the preview root. Earlier entries below record the sequence of decisions. Exact matching of a single computer is retired.
+**Now** · Close the 9 series with [the integrated trial](../../tests/qa-browser/history/beta916/QA_PLAN.md). Keep 8.2 at the preview root. Earlier entries below record the sequence of decisions. Exact matching of a single computer is retired.
 
-**Next** · Collect the [8.2 block review](../../tests/qa-browser/beta82/QA_PLAN.md) and repeat handoff with a guide and guest on real phones, including sun, screen reader and field interruptions. Reconcile actual team turn and reserve policy with qualified reviewers before operational use. No blanket recommendation follows from a successful calculation.
+**Next** · Collect the [8.2 block review](../../tests/qa-browser/history/beta82/QA_PLAN.md) and repeat handoff with a guide and guest on real phones, including sun, screen reader and field interruptions. Reconcile actual team turn and reserve policy with qualified reviewers before operational use. No blanket recommendation follows from a successful calculation.
 
 **Later** · For a second public site specify identity, link compatibility, local time, terrain, landmarks, access and site evidence before publishing. A synthetic second route exercises only the reusable calculations. Keep technical diving behind a separate design and qualification.
 
@@ -52,59 +52,59 @@ JB-107 · A guide can compare each cylinder against a chosen reserve during a de
 
 ## Beta 9.10 · Locate the differences
 
-[Inspect discrepancies by phase and compartment](../../tests/qa-browser/beta910/QA_PLAN.md) with exact reference pairs. Next isolate persistent differences at steady depth with controlled synchronized observations. Keep firmware attribution and operational use behind independent validation and qualified review.
+[Inspect discrepancies by phase and compartment](../../tests/qa-browser/history/beta910/QA_PLAN.md) with exact reference pairs. Next isolate persistent differences at steady depth with controlled synchronized observations. Keep firmware attribution and operational use behind independent validation and qualified review.
 
 ## Beta 9.9 · Ascent assumptions
 
-[Compare travel and no-stop time](../../tests/qa-browser/beta99/QA_PLAN.md) at a shared instant. Next pursue a synchronized display, pressure and log sequence from a single instrument. Keep experimental comparisons separate from operational model selection until independent validation and qualified review.
+[Compare travel and no-stop time](../../tests/qa-browser/history/beta99/QA_PLAN.md) at a shared instant. Next pursue a synchronized display, pressure and log sequence from a single instrument. Keep experimental comparisons separate from operational model selection until independent validation and qualified review.
 
 ## Beta 9.8 · Depth inputs
 
-[Compare three projection depths](../../tests/qa-browser/beta98/QA_PLAN.md) against the same exposure history. Next seek a synchronized record of the same instrument’s screen, pressure and log. Preserve the distinction between depth filtering, calculation cadence and display refresh. Keep operational model selection behind independent qualification.
+[Compare three projection depths](../../tests/qa-browser/history/beta98/QA_PLAN.md) against the same exposure history. Next seek a synchronized record of the same instrument’s screen, pressure and log. Preserve the distinction between depth filtering, calculation cadence and display refresh. Keep operational model selection behind independent qualification.
 
 ## Beta 9.7 · Display timing
 
-[Compare a held reading with the current estimate](../../tests/qa-browser/beta97/QA_PLAN.md). Next compare a synchronized display recording and log against an independent pressure and time reference. Separate depth filtering, sampling and update effects before considering a model change. Keep operational use behind qualified review.
+[Compare a held reading with the current estimate](../../tests/qa-browser/history/beta97/QA_PLAN.md). Next compare a synchronized display recording and log against an independent pressure and time reference. Separate depth filtering, sampling and update effects before considering a model change. Keep operational use behind qualified review.
 
 ## Beta 9.6 · Projection and display
 
-[Compare prediction rules](../../tests/qa-browser/beta96/QA_PLAN.md) at the same depth and time. Next verify update cadence and a known threshold crossing using an independently timed device trace. Keep the original prediction until qualified review. A closer fit to rounded observations alone cannot select a firmware model.
+[Compare prediction rules](../../tests/qa-browser/history/beta96/QA_PLAN.md) at the same depth and time. Next verify update cadence and a known threshold crossing using an independently timed device trace. Keep the original prediction until qualified review. A closer fit to rounded observations alone cannot select a firmware model.
 
 ## Beta 9.5 · Tissue snapshots
 
-[Compare the stored state and two replays](../../tests/qa-browser/beta95/QA_PLAN.md). Next verify clock placement and compartment conventions against a controlled device trace with uncapped paired NDL. Retain the current projection until independently reviewed. Keep personal records out of the public package.
+[Compare the stored state and two replays](../../tests/qa-browser/history/beta95/QA_PLAN.md). Next verify clock placement and compartment conventions against a controlled device trace with uncapped paired NDL. Retain the current projection until independently reviewed. Keep personal records out of the public package.
 
 ## Beta 9.4 · Compare readings
 
-[Inspect the first numerical gap](../../tests/qa-browser/beta94/QA_PLAN.md) while holding time constant across assumptions. Next verify device-specific display cadence, GF field encoding, prior tissue loading and pressure history on a controlled reference. Keep technical profiles, staged decompression and operational planning behind separate design and qualified verification.
+[Inspect the first numerical gap](../../tests/qa-browser/history/beta94/QA_PLAN.md) while holding time constant across assumptions. Next verify device-specific display cadence, GF field encoding, prior tissue loading and pressure history on a controlled reference. Keep technical profiles, staged decompression and operational planning behind separate design and qualified verification.
 
 ## Beta 9.3 · How much carries over?
 
-[Compare synthetic exposures](../../tests/qa-browser/beta93/QA_PLAN.md). Next, reproduce differences on a documented reference trace with known initial loading, pressure, gas, ascent assumptions, rounding and display caps. Separate numerical verification from field evidence. Require independent operational review before using any result for planning. Open work includes full stop scheduling, changing altitude, multigas histories and human review of the research display.
+[Compare synthetic exposures](../../tests/qa-browser/history/beta93/QA_PLAN.md). Next, reproduce differences on a documented reference trace with known initial loading, pressure, gas, ascent assumptions, rounding and display caps. Separate numerical verification from field evidence. Require independent operational review before using any result for planning. Open work includes full stop scheduling, changing altitude, multigas histories and human review of the research display.
 
 ## Beta 9.2 · Time on the route
 
-[Review the cove](../../tests/qa-browser/beta92/QA_PLAN.md). Total runtime includes descent, stops and ascent. The example can use a guide’s draft time and private cylinders. The timing and gas assumptions need field review. Keep the original human trial stable while gathering feedback. Next, verify the research model for nitrogen loading, altitude, successive exposures and gradient factors independently. Reserve and contingency models, editable profiles, a common operational briefing and eventual second-site testing remain open.
+[Review the cove](../../tests/qa-browser/history/beta92/QA_PLAN.md). Total runtime includes descent, stops and ascent. The example can use a guide’s draft time and private cylinders. The timing and gas assumptions need field review. Keep the original human trial stable while gathering feedback. Next, verify the research model for nitrogen loading, altitude, successive exposures and gradient factors independently. Reserve and contingency models, editable profiles, a common operational briefing and eventual second-site testing remain open.
 
 ## Beta 9.1 · One swim, individual gauges
 
-[Compare the team](../../tests/qa-browser/beta91/QA_PLAN.md) on fixed swims. Keep the guest experience stable for both testers. Next, agree whether the proposal duration includes descent, stops and ascent. Specify a time and depth profile independently of maximum depth and total time. Validate model-specific cylinder data, breathing-rate references, reserve and sharing assumptions with qualified reviewers before any operational recommendation.
+[Compare the team](../../tests/qa-browser/history/beta91/QA_PLAN.md) on fixed swims. Keep the guest experience stable for both testers. Next, agree whether the proposal duration includes descent, stops and ascent. Specify a time and depth profile independently of maximum depth and total time. Validate model-specific cylinder data, breathing-rate references, reserve and sharing assumptions with qualified reviewers before any operational recommendation.
 
 ## Beta 9.0 · Timed profile engine
 
-[Try the replay](../../tests/qa-browser/beta9/QA_PLAN.md) independently of the ongoing 8.2 review. The new engine covers linear depth legs, reference-aware rates and cylinders. Multi-dive nitrogen loading stays in research. Next, reconcile the two human reviews and define what proposed duration includes before connecting profiles to drafts. Verify cylinder specifications, gas sharing, local pressure, repetitive exposures and qualified operational limits. Extend the seasonal evidence only where supported. Further thermoclines, second-site acceptance, real logs and custom operational schedules remain open.
+[Try the replay](../../tests/qa-browser/history/beta9/QA_PLAN.md) independently of the ongoing 8.2 review. The new engine covers linear depth legs, reference-aware rates and cylinders. Multi-dive nitrogen loading stays in research. Next, reconcile the two human reviews and define what proposed duration includes before connecting profiles to drafts. Verify cylinder specifications, gas sharing, local pressure, repetitive exposures and qualified operational limits. Extend the seasonal evidence only where supported. Further thermoclines, second-site acceptance, real logs and custom operational schedules remain open.
 
 ## Beta 8.2 · Review together
 
-[Run the block review](../../tests/qa-browser/beta82/QA_PLAN.md) for guest flow, private prep, presenter, ascent and fixed comparisons. Next, settle the meaning of proposed duration with guides before using it in a calculation. Preserve historic links. Check a second site and realistic cylinder specifications, breathing-rate reference conditions, local station pressure, altitude transitions, gas sharing and repetitive exposures. Obtain qualified independent review before recommending a reserve, schedule or time limit. The worked examples do not complete that work.
+[Run the block review](../../tests/qa-browser/history/beta82/QA_PLAN.md) for guest flow, private prep, presenter, ascent and fixed comparisons. Next, settle the meaning of proposed duration with guides before using it in a calculation. Preserve historic links. Check a second site and realistic cylinder specifications, breathing-rate reference conditions, local station pressure, altitude transitions, gas sharing and repetitive exposures. Obtain qualified independent review before recommending a reserve, schedule or time limit. The worked examples do not complete that work.
 
 ## Beta 8.1 · Guide and guest trial
 
-The branch has resumable private guide cards, a map handoff and the shared illustrated stop. [Run the phone trial](../../tests/qa-browser/beta81/QA_PLAN.md) with a guide who gets interrupted and a guest who has never seen the cove. Check the story’s pacing, timer comprehension and readability outdoors. Revisit the card layout if the guide has to hunt for the next spoken thought. Calculation validation remains a separate workstream.
+The branch has resumable private guide cards, a map handoff and the shared illustrated stop. [Run the phone trial](../../tests/qa-browser/history/beta81/QA_PLAN.md) with a guide who gets interrupted and a guest who has never seen the cove. Check the story’s pacing, timer comprehension and readability outdoors. Revisit the card layout if the guide has to hunt for the next spoken thought. Calculation validation remains a separate workstream.
 
 ## Beta 8 · Guide preparation
 
-The development branch brings the example, personal limits, gas, per-diver equipment notes, comparison, rehearsal and one-link preview together in Settings → Pro. See [acceptance checks](../../tests/qa-browser/beta8/QA_PLAN.md). Guest Plan remains a reference. The illustrated swim, water and measurements cannot set a plan limit.
+The development branch brings the example, personal limits, gas, per-diver equipment notes, comparison, rehearsal and one-link preview together in Settings → Pro. See [acceptance checks](../../tests/qa-browser/history/beta8/QA_PLAN.md). Guest Plan remains a reference. The illustrated swim, water and measurements cannot set a plan limit.
 
 1. **Presenter acceptance.** Have a guide rehearse the original long script on a phone. Keep verbatim lines, prompts to think or act, and group material visually distinct with words as well as color. Test interruption, recovery, large text, bright sun and screen handoff.
 2. **Calculation qualification.** Specify the supported profiles, reference conditions, cylinder data and tolerances. Independently check pressure, oxygen, volume, consumption and reserve examples before integrating them. Check Bühlmann assumptions, altitude and repetitive exposure against independent results before offering any time limits. Obtain qualified review across every consumer.

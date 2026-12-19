@@ -15,4 +15,4 @@ Open the HTML in a browser. The last command requires Playwright and Chromium. C
 3. **JB-083** · Switch units and check the clock and bars. Run the timeline, pause, restart and change the example during playback. Check keyboard seeking, large text, a narrow screen and fresh reload. No network request or persistent record should result. Removal of the opening fixture should leave an unavailable message without old readings.
 4. Ask a new reader to explain elapsed time, extra hold, the highlighted tissue and the difference between the two percentages before coaching. Record confusion separately from browser checks. Physical phone and assistive technology reviews remain open.
 
-Compare the complete staged guide with the previous edition. Keep both paths in the [9.2 trial](../beta92/QA_PLAN.md) intact. See [verification](../../../docs/VERIFICATION.md).
+Compare the complete staged guide with the previous edition. Keep both paths in the [9.2 trial](../beta92/QA_PLAN.md) intact. See [verification](../../../../docs/VERIFICATION.md).

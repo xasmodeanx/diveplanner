@@ -1,60 +1,62 @@
 # Browser regression plans
 
-**[Explore 4 · One visit](explore/QA_PLAN.md)** · Local entry, map tools, gesture interruption, computer, gas rules and exits.
+**[Explore 5 · One visit](explore/QA_PLAN.md)** · The current phone sequence covers guest arrival, the cove, Free swim and one Pro plan. Run [delivery](delivery.cjs) against the staged root. Use `413fa58` for the prior draft, old URLs and earlier test selectors.
 
-**[After RC1 · Outing details and interrupted rehearsals](rc1-review/QA_PLAN.md)** · Historical branch replay. Start current acceptance with the [field sequence](../../docs/VERIFICATION.md#field-sequence) and [current checks behind older names](../../docs/VERIFICATION.md#reading-earlier-tests). Record obsolete assertions and real failures separately. Keep earlier RC1 observations separate from Explore 4 results.
+## Historical plans
 
-**[RC1 · One testing address](rc1/QA_PLAN.md)** · JB-123 and JB-124. Start with the [current verification commands](../../docs/VERIFICATION.md). Earlier plans retain their original build labels and setup for reproduction. Use the testing root for current work.
+**[After RC1 · Outing details and interrupted rehearsals](history/rc1-review/QA_PLAN.md)** · Historical branch replay. Start current acceptance with the [field sequence](../../docs/VERIFICATION.md#field-sequence) and [current checks behind older names](../../docs/VERIFICATION.md#reading-earlier-tests). Record obsolete assertions and real failures separately. Keep earlier RC1 observations separate from current results.
+
+**[RC1 · One testing address](history/rc1/QA_PLAN.md)** · JB-123 and JB-124. Start with the [current verification commands](../../docs/VERIFICATION.md). Earlier plans retain their original build labels and setup for reproduction. Use the testing root for current work.
 
 ## Feature coverage by introduction
 
-[10.4 · From the pullout to the return](beta104/QA_PLAN.md) · JB-116–122
+[10.4 · From the pullout to the return](history/beta104/QA_PLAN.md) · JB-116–122
 
-[9.16 · From the logbook to the briefing](beta916/QA_PLAN.md) · JB-107, JB-111–115
+[9.16 · From the logbook to the briefing](history/beta916/QA_PLAN.md) · JB-107, JB-111–115
 
-[9.15 · One proposal from the V and back](beta915/QA_PLAN.md) · JB-110
+[9.15 · One proposal from the V and back](history/beta915/QA_PLAN.md) · JB-110
 
-[9.14 · Review the edited swim](beta914/QA_PLAN.md) · JB-109
+[9.14 · Review the edited swim](history/beta914/QA_PLAN.md) · JB-109
 
-[9.13 · Edit the swim](beta913/QA_PLAN.md) · JB-108
+[9.13 · Edit the swim](history/beta913/QA_PLAN.md) · JB-108
 
-[9.12 · Team gas scenarios](beta912/QA_PLAN.md) · JB-107
+[9.12 · Team gas scenarios](history/beta912/QA_PLAN.md) · JB-107
 
-Use the [9.11 engine trial](beta911/QA_PLAN.md) for the nine fixed comparisons, boundary labels and replay isolation.
+Use the [9.11 engine trial](history/beta911/QA_PLAN.md) for the nine fixed comparisons, boundary labels and replay isolation.
 
-Use the [9.10 comparison trial](beta910/QA_PLAN.md) for phase and tissue counts, exclusions and keyboard focus after jumping to a pair.
+Use the [9.10 comparison trial](history/beta910/QA_PLAN.md) for phase and tissue counts, exclusions and keyboard focus after jumping to a pair.
 
-Use the [9.9 ascent trial](beta99/QA_PLAN.md) for travel times, NDL comparisons, unit changes and isolation.
+Use the [9.9 ascent trial](history/beta99/QA_PLAN.md) for travel times, NDL comparisons, unit changes and isolation.
 
-Use the [9.8 depth trial](beta98/QA_PLAN.md) to check the depth comparison alongside the slower display.
+Use the [9.8 depth trial](history/beta98/QA_PLAN.md) to check the depth comparison alongside the slower display.
 
-Run the [9.7 timing trial](beta97/QA_PLAN.md) for the Pro display experiment.
+Run the [9.7 timing trial](history/beta97/QA_PLAN.md) for the Pro display experiment.
 
-Use the [9.6 prediction trial](beta96/QA_PLAN.md) to compare the effects of T1, ascent and display rounding.
+Use the [9.6 prediction trial](history/beta96/QA_PLAN.md) to compare the effects of T1, ascent and display rounding.
 
-Use the [9.5 tissue trial](beta95/QA_PLAN.md) for the snapshot comparison.
+Use the [9.5 tissue trial](history/beta95/QA_PLAN.md) for the snapshot comparison.
 
-Start with the [Beta 9.4 comparison trial](beta94/QA_PLAN.md) for the synthetic Pro workbench.
+Start with the [Beta 9.4 comparison trial](history/beta94/QA_PLAN.md) for the synthetic Pro workbench.
 
-Use the [Beta 9.3 research trial](beta93/QA_PLAN.md) for the local nitrogen comparison. The hosted trial remains separate.
+Use the [Beta 9.3 research trial](history/beta93/QA_PLAN.md) for the local nitrogen comparison. The hosted trial remains separate.
 
-Start with the [Beta 9.2 cove trial](beta92/QA_PLAN.md). Select Wall explicitly when revisiting the earlier timed replay and team pressure fixtures.
+Start with the [Beta 9.2 cove trial](history/beta92/QA_PLAN.md). Select Wall explicitly when revisiting the earlier timed replay and team pressure fixtures.
 
-Use the [Beta 9.1 team trial](beta91/QA_PLAN.md) to check individual fills and rates, privacy and interruption.
+Use the [Beta 9.1 team trial](history/beta91/QA_PLAN.md) to check individual fills and rates, privacy and interruption.
 
-Use the [Beta 9.0 two-version trial](beta9/QA_PLAN.md) for elapsed profiles, interruption and coexistence with 8.2.
+Use the [Beta 9.0 two-version trial](history/beta9/QA_PLAN.md) for elapsed profiles, interruption and coexistence with 8.2.
 
-See the [Beta 8.2 review](beta82/QA_PLAN.md) for the combined planner, briefing, stop and cylinder trial.
+See the [Beta 8.2 review](history/beta82/QA_PLAN.md) for the combined planner, briefing, stop and cylinder trial.
 
-Use the [Beta 7 seasonal and companion replay](beta7/QA_PLAN.md) for the water, current artwork and night scenes.
+Use the [Beta 7 seasonal and companion replay](history/beta7/QA_PLAN.md) for the water, current artwork and night scenes.
 
-Use the [Beta 6 guest, Pro and Explore replay](beta6/QA_PLAN.md) for the earlier interface. Preserve the historical fixture suite when updating selectors.
+Use the [Beta 6 guest, Pro and Explore replay](history/beta6/QA_PLAN.md) for the earlier interface. Preserve the historical fixture suite when updating selectors.
 
 Run from the repository root. Current checks and historical containment answer different questions. Use only synthetic data. Store captures and temporary browser profiles outside the project.
 
 ## Active suite
 
-Start with the [Beta 8.1 presenter and swim checks](beta81/QA_PLAN.md), [Beta 8 Pro checks](beta8/QA_PLAN.md), [Beta 7.3 guest and cove replay](beta73/QA_PLAN.md), [Beta 7.2 map checks](beta72/QA_PLAN.md) and [Beta 7.1 release checks](beta71/QA_PLAN.md). Older plans describe their own releases. File transfer checks retired in 7.1.
+Start with the [Beta 8.1 presenter and swim checks](history/beta81/QA_PLAN.md), [Beta 8 Pro checks](history/beta8/QA_PLAN.md), [Beta 7.3 guest and cove replay](history/beta73/QA_PLAN.md), [Beta 7.2 map checks](history/beta72/QA_PLAN.md) and [Beta 7.1 release checks](history/beta71/QA_PLAN.md). Older plans describe their own releases. File transfer checks retired in 7.1.
 
 See [Beta 5.1 invitation and animation acceptance](one-link/QA_PLAN.md) for JB-054–058.
 

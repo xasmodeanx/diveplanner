@@ -1,6 +1,6 @@
 # Pro workspace replay
 
-Use the [browser setup](../README.md) with invented values. Run from the project root.
+Use the [browser setup](../../README.md) with invented values. Run from the project root.
 
 ```sh
 node --test --test-isolation=none tests/domain.test.cjs tests/beta6.test.cjs

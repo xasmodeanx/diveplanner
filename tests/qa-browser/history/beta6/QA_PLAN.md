@@ -1,6 +1,6 @@
 # Beta 6 · guest, guide and map
 
-Use synthetic data in Chrome. Use the browser prerequisites in the [test index](../README.md). From the project root, point CAPTURES at an empty temporary directory outside the checkout. No application request should leave the test origin.
+Use synthetic data in Chrome. Use the browser prerequisites in the [test index](../../README.md). From the project root, point CAPTURES at an empty temporary directory outside the checkout. No application request should leave the test origin.
 
     node --test tests/domain.test.cjs tests/beta6.test.cjs
     node --test-name-pattern='^JB-B6-|^JB-G1 G2|^JB-056 |^JB-G8 public|^JB-G11 |^JB-G9 both|^JB-G12 a pressure|^JB-G14 |^JB-G15 |^JB-G7 public|^V52 ' tests/qa-browser/outing.cjs

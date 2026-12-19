@@ -1,47 +1,54 @@
-# Juniper Breaks architecture · Explore 4
+# Juniper Breaks architecture · Explore 5
 
-**Explore 4 · S2–S3 · JB-178–182.** The guide orders place buttons separately from the permanent stop indices used by map links, focus and camera shots. One manual reader owns title, slide position, illustration, Back and Next for wildlife, history and the buddies. This keeps scroll and focus behavior together without adding timed playback. Wreck hunt still uses the camera tour, with one pickup shot replacing the three prompts. The visibility canvas and text share a distance threshold independent of the 3D scene. Lake level still changes the shared elevation. Only the comparison atlas enhances the edge of the current shore.
+## Structure review
 
-**JB-173–177.** The welcome and swim shortcuts share the guest Plan action. The header retains the example or active invitation. Water selection and legacy views use the same scene setter. View options share an inset from the upper right of each scene. The house resets the overview. The conditions module supplies one winter profile across the table, swim and replay, independently of haze. The guide reads depth bands and temperatures from this module. Each entry uses the landmark row. Map discoveries and place pages share one description per object. About owns the reference list and [terrain count](TERRAIN.md).
+- **S2–S3 · JB-183–186.** The fixed-ratio welcome image and choices live in the shell. [Preferences](../src/preferences.js) owns the two switches, Pro state and About. Display changes ask the controller to redraw guest Plan, the guide, lake elevation, map and computer. Keep numeric inputs in their original scales. Explicit editor choices and unfinished entries keep their units. Use the same wet visibility for scene fog, terrain and pickup shaders. The override belongs to one Free swim lens. Clear water and Adventure bypass it.
+- **S1, S4–S6 · JB-187.** One editable plan feeds the briefing. Only a validated organizer preview supplies a meeting clock there. Guest Plan reads an immutable snapshot or the example. Preview validates a fresh copy before enabling Copy. The session keeps the pending writer and suppresses organizer feedback on guest screens. The browser owns the tab lifetime. Disabling Pro hides work and preserves it in this tab.
+- **S8 · JB-188.** The current writer still emits all three invitation variants below. Retire previous readers, saved camera input and staging redirects. The same allowlist builds both packages. The preview repository receives only reviewed site files.
+- **Maintenance findings.** Keep root entry pages and styles, runtime modules in src, generated inputs and build logic in tools, runnable checks in tests and historical phone plans under tests/qa-browser/history. The settings extraction removes duplicated preference handlers. The main controller still spans navigation, invitation and scene lifecycles. Phone rules overlap in the large stylesheet. The browser suite still combines several generations of UI selectors. Extract an invitation controller and group tests by journey when changing those flows, retaining interruption, focus and delayed-copy cases. No new dependency.
 
-**Explore 2 · S2–S3 · JB-159, JB-171.** The app routes a fresh visit, header Explore and Adventure Exit to one immediate overview with the guide closed. Explicit places and saved links retain their target. Adventure owns a separate shot bookmark. Resume alone restores the camera. Missing graphics leave the text guide available.
+
+**Explore 4 · S2–S3 · JB-178–182.** The guide orders place buttons separately from the permanent stop indices used by focus and camera shots. One manual reader owns title, slide position, illustration, Back and Next for wildlife, history and the buddies. This keeps scroll and focus behavior together without adding timed playback. Wreck hunt still uses the camera tour, with one pickup shot replacing the three prompts. The visibility canvas and text share a distance threshold independent of the 3D scene. Lake level still changes the shared elevation. Only the comparison atlas enhances the edge of the current shore.
+
+**JB-173–177.** The welcome and swim shortcuts share the guest Plan action. The header retains the brand. Plan labels its example or active invitation. View options share an inset from the upper right of each scene. The house resets the overview. The conditions module supplies one winter profile across the table, swim and replay, independently of haze. The guide reads depth bands and temperatures from this module. Each entry uses the landmark row. Map discoveries and place pages share one description per object. About owns the inline references and [terrain count](TERRAIN.md).
+
+**Explore 2 · S2–S3 · JB-159, JB-171.** The app routes a fresh visit, header Explore and Adventure Exit to one immediate overview with the guide closed. Explicit places retain their target. Adventure owns a separate shot bookmark. Resume alone restores the camera. Missing graphics leave the text guide available.
 
 **Water from below · JB-172.** The lake renderer reuses the surface plane with a reverse face when the viewing camera is submerged. World-space waves alter the apparent normal. The water-to-air ratio of 1.333 defines the refracted sky window and the transition to internal reflection. Reflected color, sky, ridge and clouds are illustrative shader approximations. Light direction, viewing distance, water tint and seasonal haze shape the result. The torch is independent of night. The plane clears the near clip immediately below the surface. Above water and in cutaway it stays hidden. No survey, depth or exposure calculation consumes this effect.
 
-**Explore 1 · S2–S3.** Replace the separate playback camera with one route in scene, shared with the free lens. Unlike the precomputed buddy replay, the guest can stop or reverse course. Instrument integrates measured camera depth and active time using the existing gas and nitrogen modules. Keep the display and gesture lifetime inside the borrowed lens. The modal needs its own usable navigation because the page behind it is inert. Retain public shortcut readers while retiring the writer.
+**Explore 1 · S2–S3.** Replace the separate playback camera with one route in scene, shared with the free lens. Unlike the precomputed buddy replay, the guest can stop or reverse course. Instrument integrates measured camera depth and active time using the existing gas and nitrogen modules. Keep the display and gesture lifetime inside the borrowed lens. The modal needs its own usable navigation because the page behind it is inert. Explore 5 retains only the Adventure shortcut.
 
 
-A browser owns one visit. Static hosting serves the application, terrain and artwork. A guide sends an immutable snapshot through a message. The receiver validates it locally. No application server resolves a token, verifies the sender, syncs edits or restores a lost draft.
+A browser owns one visit. Static hosting serves the application, terrain and artwork. A guide sends an immutable snapshot through a message. The receiver validates it locally. No application server resolves a token, verifies the sender, syncs edits or restores lost work.
 
 ```mermaid
 flowchart LR
   Mail[Message] --> Entry[Entry and link validation]
-  Legacy[Retired preview URL] --> Entry
   Entry --> Edition[Received snapshot]
   Edition --> Plan[Guest Plan and codes]
-  Edition --> Cards[Private guide cards]
-  Draft[Private Pro draft] --> Cards
-  Draft --> Preview[Explicit preview]
+  Editor[One Pro plan] --> Cards[Guide cards]
+  Editor --> Preview[Explicit preview]
+  Preview --> Plan
   Preview --> Copy[Copy link]
   Cards --> Group[Group map]
   Terrain[Site and terrain] --> View[Explore and Adventure]
   View --> Swim[Guest simulation]
   View --> Pick[Selected bed depth]
-  Pick -->|Confirm| Draft
-  Draft -->|Explicit selection| Replay[Private replay]
+  Pick -->|Confirm| Editor
+  Editor -->|Explicit selection| Replay[Private replay]
   Math[Gas and tissue functions] --> Swim
   Math --> Replay
 ```
 
 ## Two ways in
 
-[Operating constraints](CONSTRAINTS.md) and [scenarios](CONOPS.md) govern the boundaries below. The arrows above show the outing path. The ordinary address enters without a group snapshot. A historical map shortcut can include the displayed lake level. It conveys no group or private draft. Both paths use the same site and scene.
+[Operating constraints](CONSTRAINTS.md) and [scenarios](CONOPS.md) govern the boundaries below. The arrows above show the outing path. The ordinary address enters without a group snapshot.
 
 | Entry | Owner and data | What survives |
 | --- | --- | --- |
 | Ordinary site address · S1, S2, JB-057, JB-125 | The site provides its original example. A whole class can use one address. | No organizer session, per-student identity or scheduled meeting is required. |
 | Outing link · S1, S4, JB-001, JB-005, JB-126 | The professional chooses the contents and sends the link. Each valid message supplies its own snapshot. | Reopening A after B selects A. Omitted fields stay absent. An invalid message clears the group and identifies the example. |
-| Public view · S3, JB-G8 | A location or story shortcut selects a view. | It conveys no outing or private work. An older complete plan is a separate undated format. |
+| Public shortcut · S3, JB-G8 | Open Adventure. | It conveys no outing or editor data. |
 
 The professional sends a fresh link for changed arrangements and communicates cancellations directly. There is no automatic association, replacement, latest-version lookup or transfer of old choices. A registry would require trip identity, a network authority and rules for concurrent edits. None is needed for a guest to open a specific message. A separate class composer would duplicate the ordinary address.
 
@@ -58,7 +65,7 @@ Files in this table live in [src](../src). The browser loads classic scripts in 
 | Owner | Inputs and behavior | Outputs, lifetime and failure |
 | --- | --- | --- |
 | app, juniper, session, outing | The shell routes views, selects the site example and validates a fragment before activating a cloned edition. | A received edition or explicit preview can replace the active group. It never populates a new sender’s form. Invalid input clears the active group and identifies the example. |
-| guide, presenter, planner | Render guest sections, the selected briefing and private controls. Keep draft changes separate from group snapshots. | Private prompts and progress live in the tab. A changed script invalidates stale position. Interrupting group view covers the map before private review. |
+| guide, presenter, planner | Render guest sections, the selected briefing and private controls. Keep edits separate from group snapshots. | Private prompts and progress live in the tab. A changed script invalidates stale position. Interrupting group view covers the map before private review. |
 | adventure, journey, lens, pixels, crew, sound | Map the guest’s story position, camera pose and motion preference to scene framing, sprite frames and optional sound. | One scene render loop. Exit opens the full overview. Resume restores the saved shot. Missing graphics permit reading. Sound preferences can persist under `juniper-sound-1`. |
 | scene, world, compass, atlas, field | Orbit, select, measure and project landmarks. The compass reads the camera direction. | Two points produce a straight span, course and reverse. Only confirmed endpoint transfer can write a depth to a draft. Water changes clear stale measurements. |
 | site, geography, grid, basin, terrain | Detailed and outer survey crops, local rotation, water level and route geometry. | Local axes are east, up and south in feet with a 4,800 ft vertical origin. The [registration and source record](TERRAIN.md) distinguishes surveyed and reconstructed geometry. |
@@ -79,14 +86,12 @@ Files in this table live in [src](../src). The browser loads classic scripts in 
 | `#invite=1.…` | Untimed snapshot. The packed sequence holds date, meeting, host, greeting, objective, display system, profile and optional guide identity. |
 | `#invite=2.…` | Adds local meeting time. A missing guide slot is null. Reject ambiguous and missing Denver clock times. |
 | `#invite=3.…` | Adds a timed route after reserved guide and time slots. The itinerary uses seven integer tenths of minutes and three integer micrometre depths. |
-| `#jb1=`, `#jb2=` | Read only reproducible historical encodings. Preserve historical cancellations. |
-| `#first=…` | Complete original writer only. Original depths and pressures use ft and psi even for metric display. No date, inherited Pro mode or map offsets. |
-| `#adventure`, `#place-N`, `#view=…` | Public views with independent validation. No personal plan. |
+| `#adventure` | Open the story with no invitation data. |
 | Unrecognized fragment or retired plan query key | Show the failed-link notice and example. No rescue from another sender’s data. |
 
-The app removes consumed fragments from the address bar when history replacement succeeds. Reopen the original message after reload. The hash is absent from HTTP requests, but visible to recipients and browser-side code. Legacy query data may already have reached the original host. Redirect pages drop queries and suppress the referrer. The retired field list must stay aligned with the incoming handler. Recheck every reader before extending the writer.
+The app removes consumed fragments from the address bar when history replacement succeeds. Reopen the original message after reload. The hash is absent from HTTP requests, but visible to recipients and browser-side code. Legacy query data may already have reached the original host. There are no redirect pages. The incoming handler rejects retired fields. Recheck every reader before extending the writer.
 
-Historical writers include the original complete fragment at `9f97cca`, status-bearing copies at `21bbb15` and the three invitation generations introduced at `6ea3773`, `9305c6f` and `bb250c3`. These are fixtures for testing meaning. They do not establish distribution or support for every malformed input. The old status reader checks then discards the code and issue time. Two notices on the same date can be indistinguishable. Preserve the canceled meaning. Revisit support against real messages before retiring a reader. Path redirects are a separate contract under JB-123.
+For historical writers and previously accepted formats see `413fa58`. Their absence from the current contract is deliberate.
 
 Copy attempts belong to an immutable preview. A pending write cannot be revoked. The session rejects overlaps and the browser lock coordinates cooperating tabs where supported. Recheck the active preview before showing fallback text. The operating system clipboard remains outside the application’s control.
 
@@ -107,11 +112,11 @@ Free swim uses an AL80 at 3,000 psi on air, 18 L/min ambient ventilation, 0.85 b
 
 ## Who can see the result
 
-The following describes the implementation at `7439966`. Follow the [audience transitions](AUDIENCE.md) and [presentation choices](VOICE.md) alongside the data flow. A private draft and a received snapshot can coexist in one tab. A public view shares a location without an invitation. In a briefing the private cue, group map and cover have different audiences even on the same device. [Presenter](../src/presenter.js) holds one private bookmark in memory. The group map keeps the private reading position even when the group scrolls. A same-document fragment change while cards are open covers both views and retains the most recently selected pending outing or damaged invitation. When the tour is available, the handler ignores a recognized public view shortcut while the cards are open. It does not replace the pending outing. Keeping the passage drops that link and returns to the pause cover. Opening it clears the bookmark before [the app](../src/app.js) reads the link, even when a damaged link leads to the labeled example. Finishing removes the bookmark. The rehearsal bookmark stays in this tab. The clipboard is a separate shared destination.
+The following records earlier findings at `7439966`. The current snapshot and editor contract above supersedes the two-source rehearsal. Follow the [audience transitions](AUDIENCE.md) and [presentation choices](VOICE.md) alongside the data flow. A private draft and a received snapshot can coexist in one tab. A public view shares a location without an invitation. In a briefing the private cue, group map and cover have different audiences even on the same device. [Presenter](../src/presenter.js) holds one private bookmark in memory. The group map keeps the private reading position even when the group scrolls. A same-document fragment change while cards are open covers both views and retains the most recently selected pending outing or damaged invitation. When the tour is available, the handler ignores a recognized public view shortcut while the cards are open. It does not replace the pending outing. Keeping the passage drops that link and returns to the pause cover. Opening it clears the bookmark before [the app](../src/app.js) reads the link, even when a damaged link leads to the labeled example. Finishing removes the bookmark. The rehearsal bookmark stays in this tab. The clipboard is a separate shared destination.
 
 Opening a message is deliberate. A fragment change is a browser event, never evidence of unsolicited delivery or trip currency. The current Keep my place / Open link choice is an implementation detail. Preserve the public cover, the private passage on ordinary pause and the separation of different scripts when evaluating alternatives. Test actual message taps, new tabs, same-document changes and reload separately.
 
-The details heading follows the active snapshot. A cancellation takes precedence over the outing goal. A preview and an undated original each have their own heading. The current reader can distinguish a historical walk from a dive or an undecided visit. New authoring is subject to JB-127. [Outing](../src/outing.js) leaves meeting arrangements out of undated originals. [Review checks](VERIFICATION.md#review-findings) cover the transitions.
+The heading follows the active snapshot. A preview identifies itself. A valid outing can omit a goal. New authoring is subject to JB-127. See [review checks](VERIFICATION.md#review-findings).
 
 ## Boundaries to preserve
 
@@ -129,7 +134,7 @@ The details heading follows the active snapshot. A cancellation takes precedence
 
 - A self-contained fragment meets one-tap sharing without a database. The trade-off is no revocation or sender proof. Do not add a client-side secret or send personal fields in a query.
 - Native scripts and bundled dependencies keep the static site portable. Their order and cache keys are contracts. A bundler would add a production build dependency.
-- Production builds the repository root. Keeping the generated comparison in Git costs about 3 MiB but avoids a separate service or changed Pages source. A byte check prevents divergence from the template. Only the preview package contains redirect pages.
+- Production builds the repository root. Keeping the generated comparison in Git costs about 3 MiB but avoids a separate service or changed Pages source. A byte check prevents divergence from the template.
 - The site adapter and numerical functions are reusable. Juniper-specific wire semantics, seven-leg geometry, altitude, contacts, roles, temperatures, views and art are not a general site catalog. Before another site, add explicit identity and a separate data fixture. Old links must still mean Juniper.
 
 See the [maintenance map](SUSTAINMENT.md) and [verification plan](VERIFICATION.md).

@@ -4,11 +4,13 @@
 
 **Goal · A guest can picture the dive and arrive prepared. The professional can deliver the right briefing under pressure.** The current phase reconciles that journey with the release candidate. Exit requires a class visit without setup, an independently created outing that reads correctly, a guide rehearsal through return and the release checks below.
 
-**Now · Explore 4.** Review Read the plan, the three reading collections, restroom access, the wreck reveal and seasonal displays on the [phone preview](https://xasmodeanx.github.io/diveplanner-beta/). Check both sliders and small-screen reading with the [current checks](tests/qa-browser/explore/QA_PLAN.md). Revisit winter under JB-C8 when local winter observations are available. Review of Plan content and the briefing comparison remain paused.
+**Now · Explore 5.** Phone review of arrival, the guide, Free swim visibility, units and the transition from guest Plan to Pro. Look for Explore 5 on the [phone preview](https://xasmodeanx.github.io/diveplanner-beta/). [Results and open checks](docs/VERIFICATION.md#explore-5-review) distinguish local coverage from acceptance. Next, review the guest Plan and Pro briefing together. Production remains on `9f97cca`.
 
 **Earlier build evidence.** The earlier RC1 trial used source `966b483`. The branch at `7439966` improved headings and same-tab rehearsal recovery. [Operational checks](docs/VERIFICATION.md#operational-review) then found contradictions and six failing browser cases. Documentation through 589ad3c changed no runtime behavior. The [phone preview](https://xasmodeanx.github.io/diveplanner-beta/) went from Explore 1 at `8adbcfd` to Explore 2 at `9f941ad` with full overview entry and a rippled water surface.
 
 **Decisions.** One ordinary address serves a whole class. Professionals create independent links for outings and communicate changes or cancellations directly. No editing lifecycle, per-student setup or automatic transfer of past plans is required. Guests return at the V, the guide leads the debrief and personal logs stay external. See [the visit](docs/CONOPS.md) and [constraints](docs/CONSTRAINTS.md).
+
+**18 December · After Explore 4.** The owner confirmed there are no private drafts or old links to preserve. One editable Pro plan and an explicit preview replace parallel rehearsals. Retire previous readers and beta redirects. Keep the live site separate. This changes S1, S4 and S8 within the same review phase. The briefing review remains open.
 
 **Acceptance baseline.** Start with the [unaided class visit](docs/VERIFICATION.md#field-sequence). Score the separate invitation and guide exercises independently. [Earlier test names](docs/VERIFICATION.md#reading-earlier-tests) still cover useful behavior, including some obsolete steps. The current checks restore the changed-plan explanation and separate the retired buddy playback, guest swim and comparison outcomes. Human trials remain open.
 
@@ -16,7 +18,7 @@
 
 **Pending application work.** Reconcile missing-limit speech and time contradictions (JB-131–132), remove new walk authoring while preserving old meanings (JB-127), and review cue roles, the changed-dive prompt on the sent copy and deliberate link selection (JB-049, JB-065, JB-129). Preserve private draft, map cover, role and clipboard protections. Reconcile obsolete assertions with replacement fault checks. The remaining Plan and briefing changes and any publication require separate decisions.
 
-Before replacing the preview, select an identified phone build, update its label and cache keys together under the [release procedure](docs/RELEASE.md) and record results at that revision. Use the [focused plan](tests/qa-browser/rc1-review/QA_PLAN.md) as historical replay alongside the [current exercises](docs/VERIFICATION.md#whole-visit-checks).
+Before replacing the preview, select an identified phone build, update its label and cache keys together under the [release procedure](docs/RELEASE.md) and record results at that revision. Use the [focused plan](tests/qa-browser/history/rc1-review/QA_PLAN.md) as historical replay alongside the [current exercises](docs/VERIFICATION.md#whole-visit-checks).
 
 | Open gate | Responsible reviewer | Evidence to collect |
 | --- | --- | --- |

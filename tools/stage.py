@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = (
     "index.html", "style.css", "LICENSE",
     *(f"src/{name}.js" for name in (
-        "adventure", "app", "basin", "conditions", "juniper", "guide", "instrument", "world", "atlas", "compass", "lens", "pixels", "sound", "crew", "field", "geography", "grid", "habitat", "journey", "lake",
+        "adventure", "app", "preferences", "basin", "conditions", "juniper", "guide", "instrument", "world", "atlas", "compass", "lens", "pixels", "sound", "crew", "field", "geography", "grid", "habitat", "journey", "lake",
         "estimates", "calculators", "nitrogen", "limits", "review", "itinerary", "legs", "budget", "scenario", "outing", "team", "profile", "cove", "replay", "gas", "comparison", "planner", "presenter", "scene", "scenery", "session", "shore", "site", "terrain",
         "wreck",
     )),
@@ -32,7 +32,7 @@ def inputs():
     return paths
 
 
-def stage(folder, check, preview=False):
+def stage(folder, check):
     """Compare package bytes with this exact checkout, including file names."""
     resolved = folder.resolve()
     folder = Path(os.path.abspath(folder))
@@ -53,16 +53,6 @@ def stage(folder, check, preview=False):
     if files["site/compare.html"] != (ROOT / "compare.html").read_bytes():
         raise ValueError("Invalid comparison trace or stale compare.html. Rebuild with tools/compare.cjs")
     files["site/.nojekyll"] = b""
-    if preview:
-        # JB-123. These entry points belong only to the original test host.
-        redirect = ROOT / "tools" / "redirect.html"
-        if redirect.resolve() != redirect or not redirect.is_file():
-            raise ValueError("Expected a regular redirect template")
-        page = redirect.read_bytes()
-        for prefix in ("beta9", "beta10"):
-            for name in ("index.html", "compare.html"):
-                files[f"site/{prefix}/{name}"] = page
-        files["site/offline.html"] = page
     manifest = {name: sha256(data).hexdigest() for name, data in files.items()}
     files["manifest.json"] = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode()
     if not check:
@@ -94,9 +84,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("folder", type=Path)
     parser.add_argument("--check", action="store_true", help="read-only comparison")
-    parser.add_argument("--preview", action="store_true", help="include retired testing addresses")
+    parser.add_argument("--preview", action="store_true", help="identify a beta build (same reviewed files as release)")
     args = parser.parse_args()
     try:
-        stage(args.folder, args.check, args.preview)
+        stage(args.folder, args.check)
     except (OSError, ValueError) as error:
         parser.error(str(error))

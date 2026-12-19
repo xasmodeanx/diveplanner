@@ -41,7 +41,8 @@ async function test() {
     await main.goto(base);
     await main.click('#enter');
     await main.click('#settings > summary');
-    await main.click('#pro > summary');
+    await main.click('#pro');
+    await main.click('#toolbox');
     const link = main.locator('#compare-readings');
     assert.equal(await link.getAttribute('rel'), 'noopener noreferrer');
     const popup = async () => {
@@ -55,7 +56,7 @@ async function test() {
       if (process.env.CAPTURES)
         await page.screenshot({ path: join(process.env.CAPTURES, name + '.png'), fullPage: true });
     };
-    assert.deepEqual(requests, [[base + 'compare.html?v=Explore4', undefined]]);
+    assert.deepEqual(requests, [[base + 'compare.html?v=Explore5', undefined]]);
     assert.equal(
       await page.evaluate(() => window.opener === null && document.referrer === '' && location.hash === ''),
       true,
@@ -569,15 +570,12 @@ async function test() {
     assert.equal(await local.isVisible('#gaps'), false);
     await local.close();
     await page.close();
-    if (!(await link.isVisible())) {
-      await main.click('#settings > summary');
-      if (!(await link.isVisible())) await main.click('#pro > summary');
-    }
+    if (!(await link.isVisible())) await main.click('#toolbox');
     missing = true;
     const fail = await popup();
     assert.equal(await fail.innerText('body'), 'missing');
     await fail.close();
-    assert.equal(await main.textContent('#edition-label'), 'Explore 4');
+    assert.equal(await main.textContent('#edition-label'), 'Explore 5');
     assert.deepEqual(errors, []);
     console.log(
       'PASS Pro link, isolation, touch/keyboard, GF, pressure, units, caps, missing page, reflow, reload.',

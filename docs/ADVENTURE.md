@@ -1,6 +1,8 @@
 # A guest’s first dive into the cove
 
-## Explore 4 · The guest’s point of view
+## Explore 5 · The guest’s point of view
+
+Bubbles stays part of the welcome and the guide. Use the [approved greeting](VOICE.md). Lake water in Free swim has its own visibility setting. The guide example, Explore water selection and Adventure keep their separate controls.
 
 The guest is the third diver. A guide’s greeting belongs to the invitation, while Bubbles and Wink tell the story. The black glove belongs to the guest. Keep the speaking buddy visible when a gesture could confuse their roles. Free swim gives the guest a separate simulated computer. Check the [guest flow](GUIDE.md), [voice](VOICE.md) and [requirements](REQUIREMENTS.md) before changing a shot.
 
@@ -8,7 +10,7 @@ The guest is the third diver. A guide’s greeting belongs to the invitation, wh
 
 Wink and Bubbles settle opposite one another on the return. The guest sees the depth, the three-minute interval and the time jump before the last OK exchange. Removing characters keeps the stop in the plain tour. Free swim stays under the guest’s control.
 
-[JB-067](../tests/qa-browser/beta81/QA_PLAN.md) uses the [DAN example of a recreational safety stop](https://dan.org/alert-diver/article/boat-collision-and-propeller-safety/). This is a story choice. It cannot set an outing’s ascent plan or determine decompression obligations.
+[JB-067](../tests/qa-browser/history/beta81/QA_PLAN.md) uses the [DAN example of a recreational safety stop](https://dan.org/alert-diver/article/boat-collision-and-propeller-safety/). This is a story choice. It cannot set an outing’s ascent plan or determine decompression obligations.
 
 ## Entry points
 

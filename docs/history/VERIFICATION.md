@@ -6,7 +6,7 @@ Historical record only. Use the [current release procedure](../RELEASE.md) and [
 
 ## Beta 10.4 · Phone trial
 
-[JB-116–122](../../tests/qa-browser/beta104/QA_PLAN.md) covers the map, submerged model, emergency access, script and original links. The Node cases in tests/beta10.test.cjs and the matching browser cases in tests/qa-browser/outing.cjs cover different outcomes. Keep both. Repeat the workshop and comparison page on the exact package.
+[JB-116–122](../../tests/qa-browser/history/beta104/QA_PLAN.md) covers the map, submerged model, emergency access, script and original links. The Node cases in tests/beta10.test.cjs and the matching browser cases in tests/qa-browser/outing.cjs cover different outcomes. Keep both. Repeat the workshop and comparison page on the exact package.
 
 At 15 ft the example three-minute hold uses 94.71 psi on the rated AL80 within 0.01 psi. At reference pool, t = 0.36 gives 77 additional whole minutes in the stated model. At the end, independent numerical integration gives about 1,821.35 psi. These are regression anchors for this example only.
 
@@ -14,25 +14,25 @@ The first phone checks found a covered buddy pair, scrolling of the entire page 
 
 ## Beta 9.16 · From the logbook to the briefing
 
-[Phone and calculator trial](../../tests/qa-browser/beta916/QA_PLAN.md). JB-111–115 and JB-107 run in tests/workshop.test.cjs and tests/qa-browser/workshop.cjs. Check both tab order and the visible scroll position on return. Retain a 9.15 link as a fixed compatibility case. The independent gas sum and known-pressure cases distinguish an almost empty cylinder from actual depletion. Use tests/qa-browser/outing.cjs for damaged and older links, code selection, interrupted rehearsal and optional module failures. Test the real disclosure, example draft and one visible code at a time. An old test assumed a blank draft, two simultaneous codes and a collapsed example that exposed all its contents.
+[Phone and calculator trial](../../tests/qa-browser/history/beta916/QA_PLAN.md). JB-111–115 and JB-107 run in tests/workshop.test.cjs and tests/qa-browser/workshop.cjs. Check both tab order and the visible scroll position on return. Retain a 9.15 link as a fixed compatibility case. The independent gas sum and known-pressure cases distinguish an almost empty cylinder from actual depletion. Use tests/qa-browser/outing.cjs for damaged and older links, code selection, interrupted rehearsal and optional module failures. Test the real disclosure, example draft and one visible code at a time. An old test assumed a blank draft, two simultaneous codes and a collapsed example that exposed all its contents.
 
 These checks do not establish outdoor readability, device equivalence, diver weighting, team acceptance or a second deployable site. Human trials remain separate.
 
 ## Beta 9.15 · One proposal from the V and back
 
-**JB-110** [Browser trial](../../tests/qa-browser/beta915/QA_PLAN.md). Apply a 32.5 minute EAN32 swim, add a synthetic private row and rehearse. Preview the proposal, copy one link and open it as a guest. Read 32:30 at the surface and 50 ft at the truck. Toggle to metres. Compare the spoken card, preview and draft. Change total time. Check that inclusion clears, earlier copies stay fixed and a new copy loses the detached timings. Interrupt a pending copy, test both outcomes and reject malformed inputs.
+**JB-110** [Browser trial](../../tests/qa-browser/history/beta915/QA_PLAN.md). Apply a 32.5 minute EAN32 swim, add a synthetic private row and rehearse. Preview the proposal, copy one link and open it as a guest. Read 32:30 at the surface and 50 ft at the truck. Toggle to metres. Compare the spoken card, preview and draft. Change total time. Check that inclusion clears, earlier copies stay fixed and a new copy loses the detached timings. Interrupt a pending copy, test both outcomes and reject malformed inputs.
 
 ## Beta 9.14 · Review the edited swim
 
-**JB-109** [Browser trial](../../tests/qa-browser/beta914/QA_PLAN.md). Choose Edit swim and enter limits. Try an identical prior swim. Invalid inputs must remove old findings. Compare the 20 m examples with the independent fixtures. At 0.8 bar after two minutes down to 24 m and 18 minutes there on air, GF high 85, a one-minute ascent ends with a negative tissue margin even though a projected 10 m/min ascent still allows a whole minute.
+**JB-109** [Browser trial](../../tests/qa-browser/history/beta914/QA_PLAN.md). Choose Edit swim and enter limits. Try an identical prior swim. Invalid inputs must remove old findings. Compare the 20 m examples with the independent fixtures. At 0.8 bar after two minutes down to 24 m and 18 minutes there on air, GF high 85, a one-minute ascent ends with a negative tissue margin even though a projected 10 m/min ascent still allows a whole minute.
 
 ## Beta 9.13 · Edit the swim
 
-**JB-108** [Browser trial](../../tests/qa-browser/beta913/QA_PLAN.md). Select Edit swim. Set the circuit to 7.5 minutes and truck to 50 ft. Expect 32.5 minutes and 15.24 m. Seek from the truck to the stop and back. A blank duration hides the old gauges. Restore it and verify the same map position.
+**JB-108** [Browser trial](../../tests/qa-browser/history/beta913/QA_PLAN.md). Select Edit swim. Set the circuit to 7.5 minutes and truck to 50 ft. Expect 32.5 minutes and 15.24 m. Seek from the truck to the stop and back. A blank duration hides the old gauges. Restore it and verify the same map position.
 
 ## Beta 9.12 · Team gas scenarios
 
-**JB-107** [Browser trial](../../tests/qa-browser/beta912/QA_PLAN.md). Enter a reserve, change rates and add a delay. Compare a donor with two independent cylinders. Check equality, depletion, missing rates and a late change of units. Clear the marker and verify stale results disappear.
+**JB-107** [Browser trial](../../tests/qa-browser/history/beta912/QA_PLAN.md). Enter a reserve, change rates and add a delay. Compare a donor with two independent cylinders. Check equality, depletion, missing rates and a late change of units. Clear the marker and verify stale results disappear.
 
 ## Beta 9.11 · Independent arithmetic check
 
@@ -42,11 +42,11 @@ These checks do not establish outdoor readability, device equivalence, diver wei
 
 Run node --test tests/beta911.test.cjs. Require exact lead and hold categories and differences below 1e-9 in bar or metres. At depth the maximum required pressure determines the leading tissue before converting to a nonnegative ceiling. The earlier gap groups rank nitrogen excess at projected failure, a different quantity.
 
-**JB-106** Follow the [browser plan](../../tests/qa-browser/beta911/QA_PLAN.md) for isolation, units, navigation and reflow. Keep physical phone, spoken labels, synchronized device readings and qualified operational review open.
+**JB-106** Follow the [browser plan](../../tests/qa-browser/history/beta911/QA_PLAN.md) for isolation, units, navigation and reflow. Keep physical phone, spoken labels, synchronized device readings and qualified operational review open.
 
 ## Beta 9.10 · NDL differences
 
-[Calculation checks](../../tests/beta910.test.cjs) · [Browser checks](../../tests/qa-browser/beta910/QA_PLAN.md)
+[Calculation checks](../../tests/gradient-comparison.test.cjs) · [Browser checks](../../tests/qa-browser/history/beta910/QA_PLAN.md)
 
 - JB-101 reconcile all 481 scheduled samples in each run. The slower model has 108 higher, 188 equal, zero lower, 183 capped and two surface pairs. Check exclusions for each phase. Agreement and no coverage must look different.
 - JB-102 independently group each eligible instant and compare peak times, signs and counts. Verify the selected direct projection. The default T4 group has 102 higher and 158 equal pairs.
@@ -54,7 +54,7 @@ Run node --test tests/beta911.test.cjs. Require exact lead and hold categories a
 
 ## Beta 9.9 · Ascent assumptions
 
-[Calculation checks](../../tests/beta99.test.cjs) · [Phone checks](../../tests/qa-browser/beta99/QA_PLAN.md)
+[Calculation checks](../../tests/ascent-projection.test.cjs) · [Phone checks](../../tests/qa-browser/history/beta99/QA_PLAN.md)
 
 - JB-098 compare the three rules at all synthetic instants, then check fixed expectations from independent numerical integration at descent, level and ascent. Change station and GF high separately without moving time.
 - JB-099 compare the whole-minute tie at 2:10 with the nearest-minute split. Verify separate travel clocks and unit conversions. Check the same values via the generated page and CLI.
@@ -62,7 +62,7 @@ Run node --test tests/beta911.test.cjs. Require exact lead and hold categories a
 
 ## Beta 9.8 · Hold depth versus exposure history
 
-[Calculation tests](../../tests/beta98.test.cjs) · [Staged experience](../../tests/qa-browser/beta98/QA_PLAN.md)
+[Calculation tests](../../tests/smoothing.test.cjs) · [Staged experience](../../tests/qa-browser/history/beta98/QA_PLAN.md)
 
 - JB-095 verify six true samples, order, spacing, weights and missing values. A reversed weighting must fail the asymmetric impulse test.
 - JB-096 compare with independent closed-form leg calculations at 0.85 bar on air and GF high 85, 10 m/min. At 120 seconds the three estimates are 31/34/33 minutes. At 610 seconds they are 27/25/26. Verify the original state and prior demo output remain unchanged.
@@ -70,14 +70,14 @@ Run node --test tests/beta911.test.cjs. Require exact lead and hold categories a
 
 ## Beta 9.7 · Timing evidence
 
-[Clock tests](../../tests/beta97.test.cjs) · [Browser trial](../../tests/qa-browser/beta97/QA_PLAN.md)
+[Clock tests](../../tests/sample-clock.test.cjs) · [Browser trial](../../tests/qa-browser/history/beta97/QA_PLAN.md)
 
 - JB-093 independently advance a counter through each second and phase. Check boundaries, no prediction before the first update, equal values after a refresh, and different compartments across a held interval. A one-tick look-ahead must fail.
 - JB-094 check seeks in both directions, changed assumptions, the two-second reference clock, invalid selection and recovery, unavailable and capped readings, and recorded-page exclusion. Reject a redirected helper during staging. Check the prior synthetic payload unchanged apart from the added schedules. Keep actual display timing open until independently measured.
 
 ## Beta 9.6 · Projection rules
 
-[Unit tests](../../tests/beta96.test.cjs) · [Phone and integration checks](../../tests/qa-browser/beta96/QA_PLAN.md)
+[Unit tests](../../tests/compartment-comparison.test.cjs) · [Phone and integration checks](../../tests/qa-browser/history/beta96/QA_PLAN.md)
 
 - JB-090 checks paired first compartments against independent midpoint integration for a 120-second descent to 30 m from 0.85 bar in air. At 10 m/min and GF high 85, the 12-minute failure margin is about −0.00021616 bar. Check the sign before rounding and T2–16 invariance.
 - JB-091 distinguishes a half-minute change from a crossing. Solve the T1 threshold from both sides of 0.5 minute. Include immediate failure, zero whole minutes, surface, cap and invalid parameters. Reject a mismatched T1 coefficient.
@@ -85,7 +85,7 @@ Run node --test tests/beta911.test.cjs. Require exact lead and hold categories a
 
 ## Beta 9.5 · Tissue evidence
 
-[Unit cases](../../tests/beta95.test.cjs) · [Browser path](../../tests/qa-browser/compare.cjs) · [Trial](../../tests/qa-browser/beta95/QA_PLAN.md).
+[Unit cases](../../tests/log-snapshots.test.cjs) · [Browser path](../../tests/qa-browser/compare.cjs) · [Trial](../../tests/qa-browser/history/beta95/QA_PLAN.md).
 
 - JB-087 checks synthetic binary order, mixed endianness, explicit offset, residual helium and rejection of malformed records. Real clock mapping is a separate field question.
 - JB-088 independently computes all 16 constant-depth tensions. Raising only the stored fourth compartment by 0.100 bar changes a synthetic 28-minute projection to 26 while the replay remains unchanged. Check odd seconds, missing data, initial-state labeling, and stable reference values across pressure and GF changes.
@@ -95,7 +95,7 @@ Preserve explicit origin, timing, provenance, projection isolation and absence o
 
 ## Beta 9.4 · Compare readings
 
-[Tests](../../tests/beta94.test.cjs) · [Pro browser path](../../tests/qa-browser/compare.cjs) · [Acceptance](../../tests/qa-browser/beta94/QA_PLAN.md).
+[Tests](../../tests/nitrogen-integration.test.cjs) · [Pro browser path](../../tests/qa-browser/compare.cjs) · [Acceptance](../../tests/qa-browser/history/beta94/QA_PLAN.md).
 
 - JB-084 pairs explicit reference edits with unchanged modeled tissues. Check 37 seconds into a two-minute linear descent to 30 m against independent integration. Reject time gaps, invalid units or codes and distinguish 99 from an exact number.
 - JB-085 checks separate effects of pressure, GF low, GF high and ascent speed. The two-minute synthetic sample at 20 m and 0.85 bar gives current −48.545418% and instantaneous surface +0.571389%. Seek by touch and keyboard, switch cases and verify fixed time, missing pairs and direction.
@@ -105,7 +105,7 @@ Preserve aligned observations, transparent assumptions and separation from live 
 
 ## Beta 9.3 · Local synthetic research
 
-[Bench tests](../../tests/beta93.test.cjs) · [Browser checks](../../tests/qa-browser/research.cjs) · [Reader trial](../../tests/qa-browser/beta93/QA_PLAN.md).
+[Bench tests](../../tests/repetitive-dives.test.cjs) · [Browser checks](../../tests/qa-browser/research.cjs) · [Reader trial](../../tests/qa-browser/history/beta93/QA_PLAN.md).
 
 - JB-081 checks all 16 tensions against one-second or finer fourth-order Runge–Kutta integration through a dive, air interval and partial EAN32 replay. A disposable reset between dives must break the repeated-history checks. Exercise backward seeking, future changes and equivalent units.
 - JB-082 checks the last passing and first failing margins on a second dive to 1e−9 bar, compartment six, fixed-factor comparison, underflow, zero, immediate violation, cap and station changes. Preserve earlier square fixtures. Numerical agreement under shared assumptions cannot establish computer equivalence.
@@ -115,7 +115,7 @@ Preserve reproducible time, history, units, honest bounds and guest isolation. C
 
 ## Beta 9.2 · Timed cove
 
-[Phone trial](../../tests/qa-browser/beta92/QA_PLAN.md) · [Numerical tests](../../tests/beta92.test.cjs) · [Browser checks](../../tests/qa-browser/outing.cjs).
+[Phone trial](../../tests/qa-browser/history/beta92/QA_PLAN.md) · [Numerical tests](../../tests/cove-profile.test.cjs) · [Browser checks](../../tests/qa-browser/outing.cjs).
 
 - JB-078 checks both surface transitions, the tilted loop, elapsed boundaries and the 15 ft hold. At 0.85 bar and 18 L/min the hold consumes about 69.19 L per diver. Compare unrounded gas to a separate midpoint integration of the original curve. The displayed values follow the sampled model. Near a rounding boundary the two displays may differ by a litre.
 - JB-079 checks repeated map positions with different gas states, pressure during the stationary stop, late map relief, live marker motion, keyboard seek and missing or mismatched helpers. Check visible movement as well as timestamps. Previous 23-minute fixtures explicitly select Wall.
@@ -125,7 +125,7 @@ Preserve total time, one clock, private inputs and historical proposals across f
 
 ## Beta 9.1 · Private equipment
 
-[Phone trial](../../tests/qa-browser/beta91/QA_PLAN.md) · [Numerical checks](../../tests/beta91.test.cjs) · [Browser cases](../../tests/qa-browser/outing.cjs).
+[Phone trial](../../tests/qa-browser/history/beta91/QA_PLAN.md) · [Numerical checks](../../tests/surface-consumption.test.cjs) · [Browser cases](../../tests/qa-browser/outing.cjs).
 
 - JB-075 checks pressure and volume rates, rating assumptions and invalid row provenance. The wall integrates 712.5 ft·min over 23 minutes. For the 15 psi/min example, divide integrated absolute pressure by the rate’s reference pressure before multiplying by the rate. At the same 0.85 bar station, 1 atm and 0.85 bar references give 2,395 and 2,279 psi left from 3,000.
 - JB-076 checks duplicate names, mixed units, changing one fill, all twelve rows, overflow, exact depletion and deficits. Subtracting near-equal volumes can leave machine noise at empty. Snap the signed difference within 16 machine epsilons of initial volume. Test on both sides. Check displayed consumption even when a gauge is empty.
@@ -135,7 +135,7 @@ Keep the unit, provenance, privacy and balance tests permanent. Fixed swims, pre
 
 ## Beta 9.0 · Profiles and repetitive research
 
-[Trial](../../tests/qa-browser/beta9/QA_PLAN.md) · [Numerical fixtures](../../tests/beta9.test.cjs). JB-071 uses a synthetic 23 min freshwater wall dive. The depth integral is 712.5 ft·min. With 0.85 bar absolute station pressure and constant ambient ventilation of 18 L/min, the result is 725.633192687 L at one atmosphere. The 12 L cylinder starting at 200 bar ends at 138.729347293 bar. At minute 12 dry air PO₂ is 0.454938884 ATA. Verify the 19–22 min stop, repeated depths and every elapsed second in equivalent units. Tolerances are 1e-9 in the reported units, 1e-6 for rounded input conversions. Test the source cylinder and station reference independently. Compare all eight earlier examples.
+[Trial](../../tests/qa-browser/history/beta9/QA_PLAN.md) · [Numerical fixtures](../../tests/multilevel-profile.test.cjs). JB-071 uses a synthetic 23 min freshwater wall dive. The depth integral is 712.5 ft·min. With 0.85 bar absolute station pressure and constant ambient ventilation of 18 L/min, the result is 725.633192687 L at one atmosphere. The 12 L cylinder starting at 200 bar ends at 138.729347293 bar. At minute 12 dry air PO₂ is 0.454938884 ATA. Verify the 19–22 min stop, repeated depths and every elapsed second in equivalent units. Tolerances are 1e-9 in the reported units, 1e-6 for rounded input conversions. Test the source cylinder and station reference independently. Compare all eight earlier examples.
 
 JB-074 uses air-equilibrated initial tissues, a fixed station and one nitrogen/oxygen mix per dive. Surface gaps use air. Independent Simpson integration at 256 and 512 subdivisions per minute gives the vectors at minutes 23, 83 and 106. Check all 48 values within 1e-9 bar. See the [nitrogen table and equations](https://wrobell.dcmod.org/decotengu/_modules/decotengu/model.html), [cylinder dependence](https://dan.org/alert-diver/article/estimating-your-air-consumption/) and [altitude](https://dan.org/alert-diver/article/diving-at-altitude/). These numerical comparisons cannot establish personalized NDL, oxygen dose, ascent policy, altitude acclimation or suitability for a real dive.
 
@@ -143,7 +143,7 @@ Regression notes for JB-071 and JB-072. Subtracting nearby timestamps rejected a
 
 ## Beta 8.2 · Pressure and gas examples
 
-[Phone checks](../../tests/qa-browser/beta82/QA_PLAN.md) cover JB-068–070. The editor used to revert a blocked unit choice with the reason below the phone viewport. Each invalid input now describes its own error and a blocked change focuses the first one. Verify pressure order as well as invalid decimals. Inspect selected option text at larger type even when the dialog fits.
+[Phone checks](../../tests/qa-browser/history/beta82/QA_PLAN.md) cover JB-068–070. The editor used to revert a blocked unit choice with the reason below the phone viewport. Each invalid input now describes its own error and a blocked change focuses the first one. Verify pressure order as well as invalid decimals. Inspect selected option text at larger type even when the dialog fits.
 
 For JB-068 use tests/beta82.test.cjs. Absolute pressure in bar is the selected 0.85 or 1.01325 plus depth in metres × 1000 × 9.80665 / 100000. Neither is a local measurement. Multiply by dry oxygen fraction for bar and divide by 1.01325 for ATA. A foot is 0.3048 m, a cubic foot is 28.316846592 L and a psi is about 0.068947573 bar.
 
@@ -155,13 +155,13 @@ For JB-B6-5 and JB-069 the source-only direct ascent has **no stop**. At both pr
 
 ## Beta 8.1 · Presenter and safety stop
 
-[JB-065 through JB-067](../../tests/qa-browser/beta81/QA_PLAN.md) cover private recovery, safe map handoff and the illustrated stop. The prior handoff rebuilt the atlas at a default place. The old ascent shot used a fixed elevation, which at low water put the eye above the intended stop. Test the model crossing across every hundredth of a foot in the supported range. Test arrival during playback separately from a jump. Applying the movement cap to the clock made the hold run long on slow devices. Check sparse frames against elapsed time and keep movement bounded on exit. Keep the guest OK, thumbs-up, moving fins, night ascent, hand signals and lighting checks as story positions change.
+[JB-065 through JB-067](../../tests/qa-browser/history/beta81/QA_PLAN.md) cover private recovery, safe map handoff and the illustrated stop. The prior handoff rebuilt the atlas at a default place. The old ascent shot used a fixed elevation, which at low water put the eye above the intended stop. Test the model crossing across every hundredth of a foot in the supported range. Test arrival during playback separately from a jump. Applying the movement cap to the clock made the hold run long on slow devices. Check sparse frames against elapsed time and keep movement bounded on exit. Keep the guest OK, thumbs-up, moving fins, night ascent, hand signals and lighting checks as story positions change.
 
 A browser capture cannot validate physical screen sharing, an assistive speech queue, a guide’s confidence in front of people or a dive plan. Rehearse these with the people who will use the app.
 
 ## Beta 8 · Pro workspace
 
-See [JB-061 through JB-064](../../tests/qa-browser/beta8/QA_PLAN.md). The earlier editor could rebuild a place tour when geography arrived, losing the current stop. Repaint the selected tour in place. A rehearsal shortcut must explicitly select its source, even after returning from a different one. Test both directions repeatedly.
+See [JB-061 through JB-064](../../tests/qa-browser/history/beta8/QA_PLAN.md). The earlier editor could rebuild a place tour when geography arrived, losing the current stop. Repaint the selected tour in place. A rehearsal shortcut must explicitly select its source, even after returning from a different one. Test both directions repeatedly.
 
 The first rate field captured a cylinder on every edit. Even a trailing space could silently reassign an existing pressure rate. The regression changes the cylinder, edits whitespace, checks the original label, then clears and re-enters a rate. Check actual field width after conversion as well as numeric equality. Keep the optional planner and both artwork URLs in the edition checks.
 
@@ -171,23 +171,23 @@ Passing these checks establishes a rehearsal workflow. It leaves gas sufficiency
 
 ## Beta 7.3 · Explore and guest Plan
 
-[JB-059 and JB-060](../../tests/qa-browser/beta73/QA_PLAN.md) protect the return path, measurement geometry, guest context, destinations, late terrain and current buddy selection. A closed drawer previously left keyboard focus on a hidden item. A full Plan redraw after graphics startup could also replace a guest’s chosen units. Preserve these outcomes as the layout evolves. Retain JB-G7 for camera sharing, JB-G11 for landscape exit, JB-B6 for proposals and historical conflicts, and JB-L7 for parking and restroom access. Static captures cannot establish motion, QR recognition or human interpretation.
+[JB-059 and JB-060](../../tests/qa-browser/history/beta73/QA_PLAN.md) protect the return path, measurement geometry, guest context, destinations, late terrain and current buddy selection. A closed drawer previously left keyboard focus on a hidden item. A full Plan redraw after graphics startup could also replace a guest’s chosen units. Preserve these outcomes as the layout evolves. Retain JB-G7 for camera sharing, JB-G11 for landscape exit, JB-B6 for proposals and historical conflicts, and JB-L7 for parking and restroom access. Static captures cannot establish motion, QR recognition or human interpretation.
 
 ## Beta 7.2 · Around Picnic Road
 
-[JB-L6 and JB-L7](../../tests/qa-browser/beta72/QA_PLAN.md) cover automatic map framing, terrain continuity, visible road texture, the west bend and the return to parking. The browser fallback check now compares a rejected legacy depth against the default example and opens the private notes via Pro. Earlier versions expected an empty depth and a top-level briefing tab. Continue testing the single-link workflow below.
+[JB-L6 and JB-L7](../../tests/qa-browser/history/beta72/QA_PLAN.md) cover automatic map framing, terrain continuity, visible road texture, the west bend and the return to parking. The browser fallback check now compares a rejected legacy depth against the default example and opens the private notes via Pro. Earlier versions expected an empty depth and a top-level briefing tab. Continue testing the single-link workflow below.
 
 ## Beta 7.1 · One link
 
-[JB-L5](../../tests/qa-browser/beta71/QA_PLAN.md) replaces file transfer and standalone requirements in JB-018 and JB-028. Earlier results below document their own versions. Keep late startup, interruption, in-tab separation, pressure and rehearsal coverage. A successful open tab test says nothing about loading a new page without reception.
+[JB-L5](../../tests/qa-browser/history/beta71/QA_PLAN.md) replaces file transfer and standalone requirements in JB-018 and JB-028. Earlier results below document their own versions. Keep late startup, interruption, in-tab separation, pressure and rehearsal coverage. A successful open tab test says nothing about loading a new page without reception.
 
 ## Beta 7 evidence boundaries
 
-Use the [Beta 7 replay](../../tests/qa-browser/beta7/QA_PLAN.md) alongside the guest and Pro protections. Check the exact release package, record browser versions and distinguish rendered results from source checks. A still cannot show two complete circles. Profile fit on the observations used for a seasonal curve cannot establish predictive accuracy. Compare independent days before drawing field conclusions. No device calibration, GPS fix or operational approval follows from a release check.
+Use the [Beta 7 replay](../../tests/qa-browser/history/beta7/QA_PLAN.md) alongside the guest and Pro protections. Check the exact release package, record browser versions and distinguish rendered results from source checks. A still cannot show two complete circles. Profile fit on the observations used for a seasonal curve cannot establish predictive accuracy. Compare independent days before drawing field conclusions. No device calibration, GPS fix or operational approval follows from a release check.
 
 ## Beta 6 evidence boundaries
 
-The [targeted checks](../../tests/qa-browser/beta6/QA_PLAN.md) describe the Beta 6 guest workflow. Historical results below belong to their earlier candidates. Recheck older journeys before any production rollout. Guest directions use [Diventures Colorado Springs](https://www.diventures.com/locations/colorado-springs/) and [Lake Pueblo State Park](https://cpw.state.co.us/state-parks/lake-pueblo-state-park). Consult [Colorado water rules](https://cpw.state.co.us/activities/water-activities) and [group use guidance](https://cpw.state.co.us/state-parks/lake-pueblo-state-park/lake-pueblo-state-park-activities-trails) for each outing. Neither the shop link nor the guide reserves equipment or admission.
+The [targeted checks](../../tests/qa-browser/history/beta6/QA_PLAN.md) describe the Beta 6 guest workflow. Historical results below belong to their earlier candidates. Recheck older journeys before any production rollout. Guest directions use [Diventures Colorado Springs](https://www.diventures.com/locations/colorado-springs/) and [Lake Pueblo State Park](https://cpw.state.co.us/state-parks/lake-pueblo-state-park). Consult [Colorado water rules](https://cpw.state.co.us/activities/water-activities) and [group use guidance](https://cpw.state.co.us/state-parks/lake-pueblo-state-park/lake-pueblo-state-park-activities-trails) for each outing. Neither the shop link nor the guide reserves equipment or admission.
 
 The source-only tools/pressure.cjs experiment uses the [ZH-L16C nitrogen table](https://wrobell.dcmod.org/decotengu/_modules/decotengu/model.html#ZH_L16C_GF), 4-minute first tissue and constant 85% gradient factor. Fixed synthetic descent and ascent rates are 15 and 9 m/min. Tests use 0.85 bar station pressure, air equilibrium, water vapour 0.0627 bar and freshwater density 1000 kg/m³. Exact linear loading is checked against independent numerical integration at adjacent whole hold minutes. This tests model arithmetic. Prior dives, altitude transitions, oxygen exposure, reserve sufficiency, ascent schedules, individual computer behavior and site conditions have no operational sign-off. Neither package calls the experiment.
 
@@ -313,7 +313,7 @@ The first graphics pass caught a missing shader line break. The corrected progra
 
 | Scenarios and checks | Implementation | Evidence and limits |
 | --- | --- | --- |
-| S1 · V01–05, V54–57 | [Link encoding and validation](../../src/outing.js), [arrival and draft separation](../../src/session.js), [preview, copy and guest view](../../src/app.js) | Open two messages with different meeting times. Each must retain its own details. Check optional fields, clipboard fallback, damaged links, the public example and an independent draft. Read historical cancellations using [saved fixtures](../../tests/beta5-links.json). The guide communicates changes and cancellations directly. |
+| S1 · V01–05, V54–57 | [Link encoding and validation](../../src/outing.js), [arrival and draft separation](../../src/session.js), [preview, copy and guest view](../../src/app.js) | Open two messages with different meeting times. Each must retain its own details. Check optional fields, clipboard fallback, damaged links, the public example and an independent draft. Read historical cancellations using [saved fixtures](../../tests/retired-links.json). The guide communicates changes and cancellations directly. |
 | S2 · V06–07, V19–20 | [Guide](../../index.html), [content](../../src/site.js), [styles](../../style.css) | Desktop, touch emulation, keyboard and reduced motion exercised. Physical phone, large text, sunlight, assistive technology and first-visitor interviews remain open. |
 | S3 · V08–11 | [One rehearsal timeline](../../src/site.js), [renderer](../../src/scene.js), player in [app](../../src/app.js) | Pause, inspect, jump, return and resume in Chrome. Firefox smoke replay. 1,001 cursor samples against the model floor and a horizontal wreck exclusion radius. This does not check real clearances, actual contact, a complete swept volume, buddy placement or navigation. |
 | S4 · V12–14 | [Profile and units](../../src/outing.js), personal editor in [app](../../src/app.js) | Metric round trip, zero, adjacent pressures, conflicting pressures, malformed and unsupported links. Unit conversion and input consistency only. |

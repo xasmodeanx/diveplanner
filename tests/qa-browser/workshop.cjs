@@ -33,6 +33,13 @@ const base = 'https://example.invalid/diveplanner-beta/';
       };
     await p.goto(base);
     await tap('#enter');
+    async function tools() {
+      if (await p.getAttribute('#pro', 'aria-pressed') === 'false') {
+        await tap('#settings > summary');
+        await tap('#pro');
+      }
+      if (!await p.isVisible('#dive-tools')) await tap('#toolbox');
+    }
     // JB-114/115. Private tools use one dialog. Never touch draft, URL or storage.
     const privateState = () =>
       p.evaluate(() =>
@@ -46,8 +53,7 @@ const base = 'https://example.invalid/diveplanner-beta/';
       );
     const baseline = await privateState();
     async function quick() {
-      await tap('#settings > summary');
-      await tap('#pro > summary');
+      await tools();
       await tap('#quick-tools');
     }
     await p.setViewportSize({ width: 320, height: 568 });
@@ -111,7 +117,7 @@ const base = 'https://example.invalid/diveplanner-beta/';
     assert.equal(await privateState(), baseline);
     await p.keyboard.press('Escape');
     await p.waitForSelector('.quick', { state: 'detached' });
-    assert.ok(await p.locator('#settings > summary').evaluate((n) => n === document.activeElement));
+    assert.ok(await p.locator('#quick-tools').evaluate((n) => n === document.activeElement));
     await quick();
     assert.equal(await p.inputValue('#sac-start'), '');
     assert.equal(await p.inputValue('#weight-body'), '');
@@ -128,8 +134,7 @@ const base = 'https://example.invalid/diveplanner-beta/';
     await p.waitForSelector('.quick', { state: 'detached' });
     await p.setViewportSize(options.viewport);
 
-    await tap('#settings > summary');
-    await tap('#pro > summary');
+    await tools();
     await tap('#dive-replay');
     // JB-107
     await tap('#gas-scenario > summary');
@@ -265,8 +270,7 @@ const base = 'https://example.invalid/diveplanner-beta/';
     await p.setViewportSize(options.viewport);
 
     async function pro(sel) {
-      await tap('#settings > summary');
-      if (!(await p.isVisible(sel))) await tap('#pro > summary');
+      if (!(await p.isVisible(sel))) await tools();
       await tap(sel);
     }
     await pro('#share');
@@ -283,7 +287,7 @@ const base = 'https://example.invalid/diveplanner-beta/';
     assert.deepEqual(decoded.swim, [20, 80, 75, 80, 20, 30, 20, 9144000, 15240000, 4572000]);
     assert.ok(!JSON.stringify(decoded).includes('PRIVATE-DRILL'));
     await tap('#close');
-    await pro('#pro [data-tab=brief]');
+    await pro('#pro-actions [data-tab=brief]');
     assert.match(await text('#brief-source'), /Group/i);
     assert.match(await text('.written-cues'), /32:30 · Surface/);
     assert.match(await text('.written-cues'), /Depth limit · 50 ft/);
@@ -341,7 +345,7 @@ const base = 'https://example.invalid/diveplanner-beta/';
     assert.equal(await stale.locator('.swim-card').count(), 0);
     assert.doesNotMatch(await stale.innerText('body'), /Example cove/);
     await guest.close();
-    await pro('#pro [data-tab=plan]');
+    await pro('#pro-actions [data-tab=plan]');
     await p.fill('#duration', '35');
     assert.match(await text('#draft-swim'), /Timing removed/);
     await tap('#create-link');
@@ -373,7 +377,7 @@ const base = 'https://example.invalid/diveplanner-beta/';
     }
     await other.close();
     await tap('#close');
-    await pro('#pro [data-tab=plan]');
+    await pro('#pro-actions [data-tab=plan]');
     const gear = (k) => p.locator('[data-gear=' + k + ']').first();
     if (!(await gear('kind').isVisible())) await tap('#tank-notes summary');
     await gear('kind').selectOption('Other');

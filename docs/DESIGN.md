@@ -66,7 +66,7 @@ A dive professional looking at a synthetic profile wants to know where the model
 - **JB-102** · A guide shall be able to associate the same comparisons with the model compartment furthest over its limit at the first failing whole minute.
 - **JB-103** · A guide shall be able to inspect the earliest largest absolute difference in a selected group, with both readings at their original time.
 
-[Generator](../tools/compare.cjs) · [Pro view](../compare.html) · [Browser plan](../tests/qa-browser/beta910/QA_PLAN.md)
+[Generator](../tools/compare.cjs) · [Pro view](../compare.html) · [Browser plan](../tests/qa-browser/history/beta910/QA_PLAN.md)
 
 The existing comparison passes numeric pairs to an optional visitor in chronological order. Only demo() builds gaps, keeping recorded traces and planner outputs unchanged. Each run groups the pairs twice. Leg keys are inclusive start seconds 0, 120, 600 and 720 on the fixed profile. The last period includes the 5 m stop, final ascent and surface. Tissue keys are one-based model compartment numbers from the matching direct ascent and four-minute T1 matrix row. They can differ from the current gradient leader. Reading pairs can cluster in a group because of exposure duration.
 
@@ -92,7 +92,7 @@ A guide investigating a surprising no-stop reading wants to see whether depth ch
 - **JB-096** · The guide shall be able to isolate the change in predicted no-stop time caused by changing the projection depth while preserving the instant, tissue loading, pressure setting, gas and gradient factors.
 - **JB-097** · The guide shall be able to distinguish a numeric comparison from a missing sample, incomplete history, surface or limited result.
 
-[Depth trials](../tools/smoothing.cjs) · [Demo builder](../tools/compare.cjs) · [Pro comparison](../compare.html) · [Phone trial](../tests/qa-browser/beta98/QA_PLAN.md)
+[Depth trials](../tools/smoothing.cjs) · [Demo builder](../tools/compare.cjs) · [Pro comparison](../compare.html) · [Phone trial](../tests/qa-browser/history/beta98/QA_PLAN.md)
 
 At each two-second sample from second ten onward, take the latest depth and the preceding five. Use unrounded pressure-equivalent freshwater metres. Equal weights divide the sum by six. Linear weights run from 1 to 6 in chronological order and divide by 21. On a constant slope the effective lags are five and ten thirds of a second. Using interpolated seconds as extra observations would conceal the actual sample spacing. No trial runs between samples. A true surface endpoint suppresses both averaged predictions even when the average is positive.
 
@@ -107,7 +107,7 @@ During a descent, a guide wants to know how much a previous no-stop reading coul
 - **JB-093** · A guide shall be able to identify the age, no-stop time and limiting compartment of the last displayed estimate alongside the current estimate at a chosen point in a synthetic dive.
 - **JB-094** · Changing the assumed refresh interval shall preserve the selected dive instant, model settings and reference evidence, including absent and capped readings.
 
-[Clock](../tools/timing.cjs) · [Synthetic demo](../tools/compare.cjs) · [Comparison](../compare.html) · [Acceptance](../tests/qa-browser/beta97/QA_PLAN.md)
+[Clock](../tools/timing.cjs) · [Synthetic demo](../tools/compare.cjs) · [Comparison](../compare.html) · [Acceptance](../tests/qa-browser/history/beta97/QA_PLAN.md)
 
 A timer tied to page activity would give different answers after a seek or a background pause. Instead the demo builder computes the most recent scheduled second on an absolute elapsed clock. For an integer second t, period p from 1 to 12 s, and integer phase k from 0 to p−1, the last update is k + p × floor((t−k)/p). Before k there is no value. The public schedules start at zero. They store only indices into the existing one-second runs. Invalid parameters throw. The page clears a missing selection.
 
@@ -121,7 +121,7 @@ A guide comparing readings wants to identify which modeling choices can change t
 - **JB-091** · A guide shall be able to distinguish a displayed time from the first additional whole minute over the limit and identify the compartment furthest beyond that limit when one exists.
 - **JB-092** · A guide shall be able to distinguish the selected instant on the synthetic trace from a separate example without losing their place or creating an observation.
 
-[Pressure model](../tools/pressure.cjs) · [Scenario comparison](../tools/matrix.cjs) · [Demo builder](../tools/compare.cjs) · [Pro display](../compare.html) · [Acceptance](../tests/qa-browser/beta96/QA_PLAN.md)
+[Pressure model](../tools/pressure.cjs) · [Scenario comparison](../tools/matrix.cjs) · [Demo builder](../tools/compare.cjs) · [Pro display](../compare.html) · [Acceptance](../tests/qa-browser/history/beta96/QA_PLAN.md)
 
 Keep the default four-minute model. Changing only T1 at the cursor would mix models. Instead use one nitrogen parameter set throughout descent, history, hold and projection. Replace only T1, using the [paired constants in table 5.6](https://www.engan.se/files/torrt_om_kvave.pdf#page=45). The four-minute set uses a = 1.2599 bar and b = 0.5050. The five-minute set uses 1.1696 bar and 0.5578. Both retain T2–T16, gas and water physics. This experiment is separate from the historical-only snapshot trial.
 
@@ -277,7 +277,7 @@ The app owns the editable profile and uses Outing for source quantities, compari
 
 Equipment rows live only in the current document. Each captures its own unit and cylinder label. A different cylinder triggers a review message for pressure rates. Free text supplies no capacity, working pressure or gas budget. JB-075 adds explicit model examples for private replay. These rows never enter Outing or the presenter. The session owns the active outing and rehearsal source. Explicit rehearsal actions select a source before opening the script. Preview selects a new group copy. A later change to the proposal or meeting clears inclusion. Editing private notes leaves that choice alone.
 
-The existing place tour returns a repaint function. Retaining it across terrain arrival keeps the selected stop and focus. Changes to objective rebuild the tour. See the [Pro checks](../tests/qa-browser/beta8/QA_PLAN.md).
+The existing place tour returns a repaint function. Retaining it across terrain arrival keeps the selected stop and focus. Changes to objective rebuild the tour. See the [Pro checks](../tests/qa-browser/history/beta8/QA_PLAN.md).
 
 ## Beta 7 · Discoveries in changing water
 
@@ -312,7 +312,7 @@ One validated edition feeds guest displays. This avoids copying untrusted fields
 
 Juniper supplies local data and route copy. DiveGuide renders the itinerary and the spoken script. The personal worksheet owns notes. Group projection uses selected route copy and atlas only. The static example includes the public guide code. Guest links with omitted values keep those fields open. The pressure conflict check runs before presenting limits. Map controls work independently of a proposal. DiveWorld uses camera rays, local feet and the selected bed layer. The direct 3D segment ignores intervening obstacles. The camera and buddy track use separate headings and depth sources. Scene time uses approximate solar elevation and a stylized full moon, without a lunar ephemeris.
 
-A second location needs its own site identity, clock, goals, terrain, access and art. Current links are Juniper-only. Before any shared routing, reject site mismatches and prove a second fixture against the hosted site. Prefer a new wire version over reinterpreting old links. [Replay checks](../tests/qa-browser/beta6/QA_PLAN.md).
+A second location needs its own site identity, clock, goals, terrain, access and art. Current links are Juniper-only. Before any shared routing, reject site mismatches and prove a second fixture against the hosted site. Prefer a new wire version over reinterpreting old links. [Replay checks](../tests/qa-browser/history/beta6/QA_PLAN.md).
 
 Development design · 14 December 2026. Public product material only. No operational or release approval.
 
@@ -466,7 +466,7 @@ Before adopting a group proposal, a guest can compare objectives and all seven e
 
 A guide can ask the group to explain a changed plan and rehearse an early return with or without a sweep. Cards and script share prompts. Personal notes stay labeled across outings. Use an external logbook for individual records. The guest adventure ends back at the V. Only the guide rehearsal includes optional return and post-dive questions.
 
-**JB-L5 · One link.** Guests and guides complete the whole visit without transferring files. The only shareable outing is the existing invitation link. MySSI codes stay on screen. Beta 7.1 retires standalone HTML, draft import and export, and text downloads. It introduces no replacement storage or server. See [acceptance](../tests/qa-browser/beta71/QA_PLAN.md).
+**JB-L5 · One link.** Guests and guides complete the whole visit without transferring files. The only shareable outing is the existing invitation link. MySSI codes stay on screen. Beta 7.1 retires standalone HTML, draft import and export, and text downloads. It introduces no replacement storage or server. See [acceptance](../tests/qa-browser/history/beta71/QA_PLAN.md).
 
 **JB-L6 · Continuous scenery.** A guest opening the map or returning to an overview sees continuous land and water across the frame and can distinguish the road from the shore. Keep the cove, landmarks and dive measurements registered. The surrounding terrain uses the same survey at lower resolution. See [geometry and imagery](TERRAIN.md).
 
@@ -510,12 +510,12 @@ See [the guided visit](ADVENTURE.md) for the next guest experience and acceptanc
 | JB-056 | S1, S4 | Only the originating preview may offer a failed copy for manual selection. | Session, Pro preview | V56 and V27. Delay grant, success and failure. Switch audiences, attempt a second copy and retry. |
 | JB-057 | S2, S4 | The original example is available independently of group and personal proposals. | Plan, Briefing and codes | V57. Check seven fields against 9f97cca, then open a link without identity. No example values or buddy may transfer. |
 | JB-058 | S2 | Bubbles keeps both thigh pockets throughout the kick. | [Pixel animation](../src/pixels.js) | V58. Check both sides across all eight frames and the seam. Compare motion and stills in Adventure and Free Swim. |
-| JB-059 | S2 | A guest can inspect a place or story and return to the list and item they chose. Changing the view or taking another measurement keeps the subject and result intelligible. | Explore, field guide, scene and ruler | [Cove guide replay](../tests/qa-browser/beta73/QA_PLAN.md) |
-| JB-060 | S1, S2 | A guest can distinguish the meeting from optional stops, revisit the proposed dive and find the current codes without changing the invitation or losing their place while the map loads. | Guest Plan and pocket atlas | [Guest replay](../tests/qa-browser/beta73/QA_PLAN.md) |
+| JB-059 | S2 | A guest can inspect a place or story and return to the list and item they chose. Changing the view or taking another measurement keeps the subject and result intelligible. | Explore, field guide, scene and ruler | [Cove guide replay](../tests/qa-browser/history/beta73/QA_PLAN.md) |
+| JB-060 | S1, S2 | A guest can distinguish the meeting from optional stops, revisit the proposed dive and find the current codes without changing the invitation or losing their place while the map loads. | Guest Plan and pocket atlas | [Guest replay](../tests/qa-browser/history/beta73/QA_PLAN.md) |
 
 The fragment begins with `#invite=1.`, then an unpadded Base64URL encoding of a UTF-8 JSON tuple, a period and a base-36 FNV-1a checksum of the encoded body. The tuple stores date, meeting, host, welcome, objective, unit system, profile and optionally [first name, last name, member ID, email]. Compression here means omitting repeated field names. A 4,800-character limit bounds input. Checksum, canonical re-encoding and field validation catch corruption. The link offers neither secrecy nor proof of sender. A client key would be public and rotating it on deployment would break working links.
 
-A fragment avoids sending the payload to the static host. A missing fragment looks like an ordinary visit. Label the original public example wherever it is shown. Require explicit confirmation to bring a proposal into the private draft. The illustrative route, elevation control and contact consent never derive from the example on invited visits. Retain the five original-format fixtures generated with 21bbb15 in [tests](../tests/beta5-links.json).
+A fragment avoids sending the payload to the static host. A missing fragment looks like an ordinary visit. Label the original public example wherever it is shown. Require explicit confirmation to bring a proposal into the private draft. The illustrative route, elevation control and contact consent never derive from the example on invited visits. Retain the five original-format fixtures generated with 21bbb15 in [tests](../tests/retired-links.json).
 
 
 ## Beta 7.3 · Reading the site and the plan

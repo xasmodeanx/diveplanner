@@ -1,8 +1,8 @@
 # After RC1 · Outing details and interrupted rehearsals
 
-Historical branch replay. A selected message in the same tab is a technical scenario. Rehearse a real question and a deliberate message separately. Use frozen older examples for walk recognition. See [current acceptance](../../../docs/VERIFICATION.md#reading-earlier-tests).
+Historical branch replay. A selected message in the same tab is a technical scenario. Rehearse a real question and a deliberate message separately. Use frozen older examples for walk recognition. See [current acceptance](../../../../docs/VERIFICATION.md#reading-earlier-tests).
 
-Use a disposable copy of this branch and the [browser setup](../../../docs/VERIFICATION.md#reproduce). Use synthetic messages from [the outing tests](../outing.cjs). Keep captures outside the checkout. The hosted RC1 preview predates these fixes.
+Use a disposable copy of this branch and the [browser setup](../../../../docs/VERIFICATION.md#reproduce). Use synthetic messages from [the outing tests](../../outing.cjs). Keep captures outside the checkout. The hosted RC1 preview predates these fixes.
 
 ## What to try
 
@@ -20,6 +20,6 @@ From the repository root with Playwright and Chrome configured, run the followin
 CAPTURES="$(mktemp -d)" node --test --test-name-pattern='^V06 V08|^V38 |^V42 |^V48 |^V49 |^JB-G1 G2 G3 |^JB-G13 personal|^JB-G14 a single|^JB-B6-1 |^JB-060 missing|^JB-063 |^JB-065 |^JB-119 JB-120' tests/qa-browser/outing.cjs
 ```
 
-For the compatibility check, use another disposable copy with only index.html restored from `966b483`. Run the same command with the pattern `^JB-065 keep|^JB-065 a finished`. Run the staged workshop and old-link checks in [verification](../../../docs/VERIFICATION.md#reproduce) on the current branch files. Keep the [original failures](../../../docs/VERIFICATION.md#walkthrough-results-on-rc1) separate from retests.
+For the compatibility check, use another disposable copy with only index.html restored from `966b483`. Run the same command with the pattern `^JB-065 keep|^JB-065 a finished`. Run the staged workshop and old-link checks in [verification](../../../../docs/VERIFICATION.md#reproduce) on the current branch files. Keep the [original failures](../../../../docs/VERIFICATION.md#walkthrough-results-on-rc1) separate from retests.
 
 The browser exercises focus and accessible names. Listen on a real phone and repeat the handoff with a guide before accepting spoken output or group privacy in the field.

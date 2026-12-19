@@ -5,7 +5,7 @@ const vm = require('node:vm');
 const path = require('node:path');
 const O = require('../src/outing.js');
 const Site = require('../src/site.js');
-const old = require('./beta5-links.json');
+const old = require('./retired-links.json');
 const sample = {
   date: '2027-05-15',
   host: 'Example guest leader',
@@ -24,13 +24,9 @@ test('V01 V02 V05 dated, bounded and explicit fields only', () => {
   assert.match(O.describe(got), /2027-05-15/);
   assert.doesNotMatch(O.describe(got), /Depth limit/);
 });
-test('V03 cancellation purges both narrative and numerical instructions', () => {
-  const e = O.decode(old.canceled);
-  assert.equal(e.host, 'Guide A');
-  assert.equal(e.message, '');
-  assert.equal(e.meet, '');
-  assert.deepEqual(e.profile, {});
-  assert.doesNotMatch(O.describe(e), /Meet in place A|Objective|Proposed/);
+test('JB-188 retired notices and original query fragments fail closed', () => {
+  for (const fixture of Object.values(old)) assert.throws(() => O.decode(fixture));
+  assert.throws(() => O.decode('#first=Ada&pro=1'));
 });
 test('V12 conversions retain entered metric, original precision and zero', () => {
   const p = O.decode(O.encode(sample)).profile;
@@ -165,7 +161,7 @@ test('V17 static assets and scripts are local and parse independently', () => {
   for (const [, file] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (file.startsWith('#')) assert.ok(html.includes(' id="' + file.slice(1) + '"'));
     else if (file.startsWith('tel:')) assert.ok(['tel:911', 'tel:+19196849111', 'tel:+17195619320'].includes(file));
-    else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=Explore4$/, '')));
+    else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=Explore5$/, '')));
   }
   for (const file of [
     'src/app.js',
@@ -399,7 +395,7 @@ test('V27 V29 a pending write belongs to one immutable edition', async () => {
   let calls = 0;
   assert.equal(await session.copy(b, () => calls++), 'blocked');
   assert.equal(calls, 0);
-  assert.equal(session.briefing.outcome, 'Canceled');
+  assert.equal(session.briefing.outcome, 'Preparing');
   release();
   assert.equal(await first, 'copied');
   assert.equal(await session.copy(a, () => calls++), 'blocked');
@@ -618,19 +614,14 @@ test('V47 exact hundredths and decimal ties agree across both systems', () => {
   }
 });
 
-test('V48 keep distinct sources even when a conversion looks identical', () => {
-  const group = O.edition({ ...sample, profile: { start: ['1', 'bar'], altitude: ['0', 'ft'] } });
-  const mine = { start: ['14.503774', 'psi'] };
-  const snapshot = structuredClone({ group, mine });
-  const rows = O.proposals(group, O.goals[0], mine, 'US');
-  assert.equal(rows.length, 8);
-  assert.deepEqual(rows[1], ['Elevation', '0 ft', 'Blank']);
-  assert.deepEqual(rows[5], ['Start', '1 bar\n≈ 14.503774 psi', '14.503774 psi']);
-  assert.deepEqual({ group, mine }, snapshot);
-  for (const missing of [null, { ...group, status: 'Canceled' }, { ...group, profile: {}, goal: O.goals[0] }])
-    assert.deepEqual(O.proposals(missing, O.goals[0], mine, 'SI'), []);
+test('JB-187 replacing an invitation never replaces the plan briefing', () => {
+  const session = require('../src/session.js')();
+  session.briefing.team = 'With sweep';
+  session.activate(sample, 'Your preview');
+  session.activate({ ...sample, meet: 'Other meeting' }, 'Received');
+  assert.equal(session.briefing.team, 'With sweep');
+  assert.equal(session.switchSource, undefined);
 });
-
 test('JB-G3 one complete orbit and an exact retrace at every lake level', () => {
   for (const pool of [Site.level.min, Site.level.reference, Site.level.max]) {
     let previous = 0,
@@ -653,7 +644,7 @@ test('JB-G3 one complete orbit and an exact retrace at every lake level', () => 
   }
 });
 
-test('JB-G4 old links stay canonical, QR fields are deliberate and drop on cancellation', () => {
+test('JB-G4 QR fields are deliberate and reject retired formats', () => {
   const leader = { id: 'TEST111', first: 'River', last: 'Lake', email: 'test@example.invalid' };
   const e = O.edition({ ...sample, leader });
   assert.deepEqual(O.decode(O.encode(e)).leader, leader);
@@ -664,7 +655,7 @@ test('JB-G4 old links stay canonical, QR fields are deliberate and drop on cance
     'buddy;TEST111;firstName:River;lastName:Lake;email:test@example.invalid',
   );
   assert.throws(() => O.encode({ ...e, status: 'Canceled' }));
-  assert.deepEqual(O.decode(old.buddy).leader, leader);
+  assert.throws(() => O.decode(old.buddy));
   assert.throws(() => O.decode(old.buddy.replace('#jb2=', '#jb1=')));
   for (const invalid of [{ first: 'Fake;email:' }, { email: 'no' }, { id: 'a b' }, { last: 'x\ny' }])
     assert.throws(() => O.edition({ ...sample, leader: { ...leader, ...invalid } }));
@@ -687,10 +678,10 @@ test('JB-G7 public fragments reject extra fields, bounds and legacy edits', () =
     O.encode(sample),
   ])
     assert.equal(parse(value), null);
-  assert.equal(parse('#place-4').place, 4);
-  assert.equal(parse('#view=-44.1,4,50,-90,17,34,4857.83,0,0@4').place, 4);
+  assert.equal(parse('#place-4'), null);
+  assert.equal(parse('#view=-44.1,4,50,-90,17,34,4857.83,0,0@4'), null);
   assert.equal(parse('#adventure').adventure, true);
-  assert.equal(parse('#view=-44.1,4,50,-90,17,34,4857.83,0,0').values.length, 9);
+  assert.equal(parse('#view=-44.1,4,50,-90,17,34,4857.83,0,0'), null);
 });
 
 test('JB-G9 diver sheet is one lossless image without metadata', () => {
@@ -814,23 +805,20 @@ test('JB-G11 marker bearings cross north and respect projection, pitch and actua
   assert.ok(Math.abs(delta(-1, 0, 10) - (2 * Math.atan(0.1) * 8) / Math.PI) < 1e-6);
 });
 
-test('JB-G12 mixed units preserve historical invitations and compare private drafts exactly', () => {
+test('JB-187 mixed units preserve exact pressure ordering', () => {
   const small = { start: ['2948.280706', 'psi'], turn: ['203.276799', 'bar'], reserve: ['100', 'bar'] };
   const inverted = { start: ['70.580689', 'bar'], turn: ['1023.686346', 'psi'], reserve: ['600', 'psi'] };
   assert.equal(O.issue(small), '');
   assert.equal(O.comparePressures(small, 'SI').rows[0].gap, '< 0.01');
   assert.deepEqual(O.decode(O.encode({ ...sample, profile: small })).profile, small);
   assert.throws(() => O.encode({ ...sample, profile: inverted }));
-  const edition = O.decode(old.conflict);
-  assert.deepEqual(edition.profile, inverted);
-  assert.match(O.details(edition), /Check the pressures/);
+  assert.throws(() => O.decode(old.conflict));
   assert.equal(O.comparePressures(inverted, 'SI').invalid, true);
   assert.deepEqual(O.comparePressures(inverted, 'SI').rows, []);
 });
-test('JB-054 JB-055 accept old links, reject damaged copies, omit workflow and private fields', () => {
-  assert.throws(() => O.edition(O.decode(old.canceled)));
-  assert.equal(O.decode(old.invite).meet, 'Bay A');
-  assert.equal(O.decode(old.changed).meet, 'Bay B');
+test('JB-054 JB-188 reject retired and damaged copies, omit workflow and private fields', () => {
+  assert.throws(() => O.decode(old.invite));
+  assert.throws(() => O.decode(old.changed));
   const oversized = JSON.parse(Buffer.from(old.invite.slice(5), 'base64url'));
   // Isolated surrogates serialize as six ASCII characters each.
   for (const [key, length] of [
@@ -872,16 +860,17 @@ test('JB-054 JB-055 accept old links, reject damaged copies, omit workflow and p
 test('V17 changed release resources carry the displayed edition through scene imports', () => {
   const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   const html = read('index.html');
-  assert.match(html, /id="edition-label">Explore 4</);
-  const edition = 'Explore4';
-  assert.ok(html.includes('compare.html?v=Explore4'));
-  assert.ok(read('compare.html').includes('class="gold">Explore 4<'));
+  assert.match(html, /id="edition-label">Explore 5</);
+  const edition = 'Explore5';
+  assert.ok(html.includes('compare.html?v=Explore5'));
+  assert.ok(read('compare.html').includes('class="gold">Explore 5<'));
   for (const file of [
     'style.css',
     'assets/buddies.webp',
     'assets/divers.webp',
     'src/pixels.js',
     'src/instrument.js',
+    'src/preferences.js',
     'src/planner.js',
     'src/gas.js',
     'src/profile.js',
@@ -1024,7 +1013,7 @@ test('JB-L7 the west bend is a dry, named destination outside the inner map', ()
     fs.readFileSync(path.join(__dirname, '../src/adventure.js'), 'utf8') + ';CoveLink.parse',
     { Site },
   );
-  assert.equal(parse('#place-6').place, 6);
+  assert.equal(parse('#place-6'), null);
   assert.equal(parse('#place-6?host=test'), null);
   for (const name of ['North Picnic Road', 'Access road', 'Access shoulders']) {
     const mesh = scene.getObjectByName(name);

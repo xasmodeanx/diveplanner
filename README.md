@@ -1,8 +1,8 @@
 # Juniper Breaks · Lake Pueblo
 
-[**Open the phone preview**](https://xasmodeanx.github.io/diveplanner-beta/) · [Start the adventure](https://xasmodeanx.github.io/diveplanner-beta/#adventure) · [Preview link checks](tests/qa-browser/rc1/QA_PLAN.md) · [Current branch checks](docs/VERIFICATION.md#explore-3-review)
+[**Open the phone preview**](https://xasmodeanx.github.io/diveplanner-beta/) · [Start the adventure](https://xasmodeanx.github.io/diveplanner-beta/#adventure) · [Preview link checks](tests/qa-browser/history/rc1/QA_PLAN.md) · [Current branch checks](docs/VERIFICATION.md#explore-3-review)
 
-Look for **Explore 4** on the welcome screen. See the [branch review](ROADMAP.md) and [Explore checks](tests/qa-browser/explore/QA_PLAN.md).
+Look for **Explore 5** on the welcome screen. See the [branch review](ROADMAP.md) and [Explore checks](tests/qa-browser/explore/QA_PLAN.md).
 
 Meet Bubbles and Wink at the pullout, follow those red and white fins into the cove, then take the controls and look around for yourself. Sharing the cove with an Open Water class? Send everyone the same site address. Plan shows an example. For a particular outing, open the link your guide sent to review the details they included.
 
@@ -11,7 +11,7 @@ Meet Bubbles and Wink at the pullout, follow those red and white fins into the c
 | Adventure | Join as the third diver. Exit to the whole map and resume at the same moment. |
 | Explore | Start with the whole map. Open the Cove guide, measure a route or swim alongside Bubbles and Wink. In Free swim the computer follows you. |
 | Plan | Check the meeting, gear pickup, park access and proposal. Find emergency contacts and MySSI codes. |
-| Settings → Pro | Prepare a private draft, replay a swim, rehearse the briefing and preview the exact link you’ll send. |
+| Settings → Enable Pro Mode | Edit one plan in this tab. Rehearse, use Tools or preview an invitation before copying its link. |
 
 The original [public site](https://xasmodeanx.github.io/diveplanner/) stays on its existing version pending review. The target for earlier test links is the same candidate at the testing root. The model illustrates the site and sample dives. Field accuracy, operational calculations and briefing content still require qualified review.
 
@@ -33,7 +33,7 @@ python3 tools/stage.py "$out/build" --check
 python3 -m http.server 8000 --bind 127.0.0.1 --directory "$out/build/site"
 ```
 
-Open [the staged site](http://127.0.0.1:8000/). Keep the server bound to loopback. Serve the staged folder so the browser can load the scene without exposing your checkout. For the old test links use the [preview procedure](docs/RELEASE.md). Browser tests additionally require Playwright and Chrome.
+Open [the staged site](http://127.0.0.1:8000/). Keep the server bound to loopback. Serve the staged folder so the browser can load the scene without exposing your checkout. For beta use the [preview procedure](docs/RELEASE.md). Browser tests additionally require Playwright and Chrome.
 
 ## Engineering guide
 

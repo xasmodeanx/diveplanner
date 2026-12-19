@@ -1,6 +1,6 @@
 # Presenter and stop replay
 
-Use the [browser setup](../README.md) and invented details. From the repository root run the following checks.
+Use the [browser setup](../../README.md) and invented details. From the repository root run the following checks.
 
 ```sh
 node --test --test-isolation=none tests/domain.test.cjs tests/beta6.test.cjs
