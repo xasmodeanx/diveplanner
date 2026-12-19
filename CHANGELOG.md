@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Plan 2
+
+- Enlarge the site QR from the welcome screen. Keep the dive flag visible on direct Plan entry.
+- Find the snorkel and SMB in the kit and seasonal items under exposure protection. Open lake parking from Meet the group.
+- Switch units on the proposal, read shorter conversions and tap dive types for details.
+- Check site and diver IDs in MySSI QR codes. Open Emergency Information on the final card.
+
 ### Plan 1
 
 - Read the packing list and park entry guidance before the meeting. Open shop and parking directions separately. Find MySSI on return and emergency contacts in the final card. Removed the guest shortcut row.

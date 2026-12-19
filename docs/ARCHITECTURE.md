@@ -1,6 +1,6 @@
-# Juniper Breaks architecture · Plan 1
+# Juniper Breaks architecture · Plan 2
 
-**Plan 1 · JB-060, JB-121, JB-136–137, JB-189.** The guest renderer builds one ordered set of cards. The gear card uses the site adapter’s shop and maps destinations. The park card owns the lake pin. The meeting reads the selected snapshot. One MySSI button on the return card invokes the shell’s current outing handler directly. A static emergency article follows the rebuilt itinerary, including the shore path. Each card contains its positioning context so the hidden units announcement cannot create a second page scroll beneath the phone header. No new dependencies or changes to Pro navigation.
+**Plan 2 · JB-060, JB-112, JB-121, JB-136–137, JB-189–191.** The shell uses one QR renderer for the welcome site shortcut and return dialog. Only the built-in example appends the author’s professional field. Invitation format and explicit preview stay unchanged. The guest renderer places lake directions in the meeting card and uses the plan’s light condition for the Night tag. Its units switch reuses the Settings control and preference. Outing formats converted guest values to about two significant digits or whole units, whichever retains more precision. It adds pressure digits when needed to preserve order. The timed schedule uses the same label at maximum depth. The static final card opens emergency actions in the shell dialog, including on shore visits. Plan 1 at be7cd06 kept the parking link with passes and displayed contacts inline.
 
 ## Structure review
 

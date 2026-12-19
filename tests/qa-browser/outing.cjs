@@ -2571,7 +2571,7 @@ test('JB-B6-1 guest receives the Pro proposal, independent of personal edits and
   await dismiss(p);
   await p.click('[data-tab=dossier]');
   assert.match(await p.innerText('#itinerary'), /Meet at the shop/);
-  assert.match(await p.innerText('#itinerary'), /13.716 m/);
+  assert.match(await p.innerText('#itinerary'), /14 m/);
   assert.equal(await p.locator('#itinerary input').count(), 0);
   assert.equal(await p.locator('#itinerary a[href*="google.com/maps"][target="_blank"]').count(), 2);
   await p.snap('b6-plan');
@@ -2589,7 +2589,7 @@ test('JB-B6-1 guest receives the Pro proposal, independent of personal edits and
   await switchTo(p, 'plan');
   await p.fill('#depth', '22');
   await p.click('[data-tab=dossier]');
-  assert.match(await p.innerText('#itinerary'), /13.716 m/);
+  assert.match(await p.innerText('#itinerary'), /14 m/);
   await p.evaluate((h) => (location.hash = h), '#invite=2.bad.xx');
   await p.waitForSelector('body:not(.moonlit)');
   assert.match(await p.innerText('#itinerary'), /Example dive/i);
@@ -3169,17 +3169,17 @@ test('JB-060 read a night invitation while the scene is late', async (t) => {
   assert.match(await p.getAttribute('.plan-cover img', 'src'), /#moon/);
   const stops = p.locator('#itinerary article');
   assert.match(await stops.nth(2).innerText(), /North gate/);
-  assert.equal(await stops.nth(2).locator('a').count(), 0);
+  assert.equal(await stops.nth(2).locator('a').count(), 1);
   assert.match(decodeURIComponent(await stops.first().locator('a[href*="google.com"]').getAttribute('href')),
     /Diventures Colorado Springs, 4940 Rusina/);
-  assert.match(await stops.nth(1).locator('a[href*="google.com"]').getAttribute('href'), /38.2714019%2C-104.758087/);
+  assert.match(await stops.nth(2).locator('a[href*="google.com"]').getAttribute('href'), /38.2714019%2C-104.758087/);
   const toggle = p.locator('#guest-units');
   await toggle.click();
-  assert.match(await p.innerText('#itinerary dl'), /≈ 13.716 m/);
+  assert.match(await p.innerText('#itinerary dl'), /≈ 14 m/);
   p.release();
   await p.waitForSelector('body.ready');
   assert.ok(await p.isVisible('#guest-units:focus'));
-  assert.match(await p.innerText('#itinerary dl'), /≈ 13.716 m/);
+  assert.match(await p.innerText('#itinerary dl'), /≈ 14 m/);
   await toggle.click();
   assert.match(await p.innerText('#itinerary dl'), /45 ft/);
   await stops.nth(2).scrollIntoViewIfNeeded();
@@ -3227,7 +3227,7 @@ test('JB-060 a late survey repaints the same landmark without WebGL', async (t) 
   await p.waitForSelector('#itinerary .atlas canvas');
   assert.equal(await p.innerText('#itinerary .atlas-title'), step);
   assert.ok(await p.isVisible(next + ':focus'));
-  assert.match(await p.innerText('#itinerary dl'), /13.716 m/);
+  assert.match(await p.innerText('#itinerary dl'), /14 m/);
   await p.snap('atlas-restored');
 });
 
@@ -4205,7 +4205,7 @@ test('JB-120 a guide changes a populated draft to a shore invitation', async (t)
   assert.doesNotMatch(await guest.innerText('#itinerary'), /Our dive|51 ft|tanks|Proposed dive/);
 });
 
-test('Plan 1 JB-158–162 and JB-170 one choice, tools and exits', async (t) => {
+test('Plan 2 JB-158–162 and JB-170 one choice, tools and exits', async (t) => {
   const p = await open(t, { phone: true });
   p.setDefaultTimeout(45000);
   await p.setViewportSize({ width: 320, height: 568 });
@@ -4257,7 +4257,7 @@ test('Plan 1 JB-158–162 and JB-170 one choice, tools and exits', async (t) => 
   assert.ok(await p.isHidden('#cinema'));
 });
 
-test('Plan 1 JB-163 JB-164 real touch steering, release, cancellation and keyboard', async (t) => {
+test('Plan 2 JB-163 JB-164 real touch steering, release, cancellation and keyboard', async (t) => {
   const p = await open(t, { phone: true });
   p.setDefaultTimeout(45000);
   await dismiss(p);
@@ -4300,7 +4300,7 @@ test('Plan 1 JB-163 JB-164 real touch steering, release, cancellation and keyboa
 });
 
 for (const units of ['US', 'SI']) {
-  test('Plan 1 JB-166–169 changing time only drives warning, return and reentry in ' + units, async (t) => {
+  test('Plan 2 JB-166–169 changing time only drives warning, return and reentry in ' + units, async (t) => {
     const metric = units === 'SI';
     const p = await open(t, { phone: true, missing: metric ? 'src/compass.js' : '' });
     p.setDefaultTimeout(45000);
@@ -4352,7 +4352,7 @@ for (const units of ['US', 'SI']) {
   });
 }
 
-test('Plan 1 JB-166 missing instrument keeps other destinations available', async (t) => {
+test('Plan 2 JB-166 missing instrument keeps other destinations available', async (t) => {
   const p = await open(t, { phone: true, missing: 'src/instrument.js' });
   await dismiss(p);
   await p.waitForSelector('body.ready');
@@ -4363,7 +4363,7 @@ test('Plan 1 JB-166 missing instrument keeps other destinations available', asyn
   await p.waitForSelector('#advance');
 });
 
-test('Plan 1 JB-165 the pair keeps swimming across map, Free swim and map', async (t) => {
+test('Plan 2 JB-165 the pair keeps swimming across map, Free swim and map', async (t) => {
   const p = await open(t, { phone: true, hold: 'src/scene.js' });
   p.setDefaultTimeout(60000);
   await p.setViewportSize({ width: 320, height: 568 });
@@ -4403,7 +4403,7 @@ test('Plan 1 JB-165 the pair keeps swimming across map, Free swim and map', asyn
   assert.ok(map.at(-1) <= swim[0] && swim.at(-1) <= back[0]);
 });
 
-test('Plan 1 JB-171 Exit clears the landmark and camera while Resume keeps the story', async (t) => {
+test('Plan 2 JB-171 Exit clears the landmark and camera while Resume keeps the story', async (t) => {
   const p = await open(t, { phone: true });
   p.setDefaultTimeout(50000);
   await dismiss(p);
@@ -4434,7 +4434,7 @@ test('Plan 1 JB-171 Exit clears the landmark and camera while Resume keeps the s
   }
 });
 
-test('Plan 1 JB-172 looking up through clear and seasonal water by day and night', async (t) => {
+test('Plan 2 JB-172 looking up through clear and seasonal water by day and night', async (t) => {
   const p = await open(t, { phone: true });
   p.setDefaultTimeout(60000);
   await dismiss(p);
@@ -4516,7 +4516,7 @@ test('Plan 1 JB-172 looking up through clear and seasonal water by day and night
   }
 });
 
-test('Plan 1 JB-173 direct guest Plan with and without graphics', async (t) => {
+test('Plan 2 JB-173 direct guest Plan with and without graphics', async (t) => {
   for (const missing of [undefined, 'webgl']) {
     const p = await open(t, { phone: true, missing });
     await p.setViewportSize({ width: 320, height: 568 });
@@ -4543,7 +4543,7 @@ test('Plan 1 JB-173 direct guest Plan with and without graphics', async (t) => {
   assert.ok(await guest.isHidden('#plan'));
 });
 
-test('Plan 1 JB-174–177 map, guide, About and winter computer', async (t) => {
+test('Plan 2 JB-174–177 map, guide, About and winter computer', async (t) => {
   const p = await open(t, { phone: true, localDate: '2027-01-10T12:00:00Z' });
   p.setDefaultTimeout(45000);
   await p.setViewportSize({ width: 390, height: 844 });
@@ -4612,7 +4612,7 @@ test('Plan 1 JB-174–177 map, guide, About and winter computer', async (t) => {
   await p.tap('#leave-swim');
 });
 
-test('Plan 1 JB-178–182 ordered places, buddy reader, visibility and temperature by depth', async (t) => {
+test('Plan 2 JB-178–182 ordered places, buddy reader, visibility and temperature by depth', async (t) => {
   const p = await open(t, { phone: true });
   p.setDefaultTimeout(40000);
   await p.setViewportSize({ width: 320, height: 568 });
@@ -4674,7 +4674,7 @@ test('Plan 1 JB-178–182 ordered places, buddy reader, visibility and temperatu
   assert.ok(await p.isVisible('#dive-log:focus'));
 });
 
-test('Plan 1 JB-179 missing water module keeps the guide usable', async (t) => {
+test('Plan 2 JB-179 missing water module keeps the guide usable', async (t) => {
   const p = await open(t, { missing: 'src/conditions.js', phone: true });
   await dismiss(p);
   await openSection(p, 'extras');
@@ -4684,7 +4684,7 @@ test('Plan 1 JB-179 missing water module keeps the guide usable', async (t) => {
   assert.equal(await p.innerText('#guide-heading'), 'Cove history');
 });
 
-test('Plan 1 JB-183 JB-184 greeting, artwork and guest header', async (t) => {
+test('Plan 2 JB-183 JB-184 greeting, artwork and guest header', async (t) => {
   const p = await open(t, { phone: true, hold: 'src/app.js' });
   await p.setViewportSize({ width: 320, height: 568 });
   const art = p.locator('#welcome .panorama');
@@ -4701,7 +4701,7 @@ test('Plan 1 JB-183 JB-184 greeting, artwork and guest header', async (t) => {
   assert.ok(Math.abs(after.width / after.height - 880 / 344) < .02);
   await p.tap('#enter');
   await p.tap('#help');
-  assert.match(await p.innerText('#content'), /Created by Jason Barnett/);
+  assert.ok((await p.innerText('#content')).includes('Created by Jason Barnett · SSI Pro ' + await p.evaluate(() => Juniper.authorProId)));
   assert.match(await p.innerText('#content'), /dive simulation/);
   assert.equal(await p.locator('#content p a').count(), 10);
   await p.snap('about5');
@@ -4722,7 +4722,7 @@ test('Plan 1 JB-183 JB-184 greeting, artwork and guest header', async (t) => {
   assert.equal(await p.getAttribute('html', 'data-theme'), 'night');
 });
 
-test('Plan 1 JB-186 metric units change display and preserve lake elevation', async (t) => {
+test('Plan 2 JB-186 metric units change display and preserve lake elevation', async (t) => {
   const p = await open(t, { phone: true });
   await dismiss(p);
   await menu(p, '#display-units');
@@ -4742,13 +4742,13 @@ test('Plan 1 JB-186 metric units change display and preserve lake elevation', as
   assert.doesNotMatch(await p.innerText('#journal'), /feet|\bft\b/);
   await p.click('#fold');
   await p.click('nav [data-tab=dossier]');
-  assert.match(await p.innerText('#guest-units'), /ft/);
+  assert.equal(await p.getAttribute('#guest-units', 'aria-checked'), 'true');
   await p.click('#guest-units');
   assert.equal(await p.getAttribute('#display-units', 'value'), 'US');
   assert.equal(await p.inputValue('#pool'), selected);
 });
 
-test('Plan 1 JB-185 Lake water visibility changes the same view in Free swim', async (t) => {
+test('Plan 2 JB-185 Lake water visibility changes the same view in Free swim', async (t) => {
   const p = await open(t, { phone: true });
   p.setDefaultTimeout(60000);
   await dismiss(p);
@@ -4784,7 +4784,7 @@ test('Plan 1 JB-185 Lake water visibility changes the same view in Free swim', a
   assert.ok(await p.isHidden('#swim-range'));
 });
 
-test('Plan 1 JB-187 one editable plan, briefing, preview and guest return', async (t) => {
+test('Plan 2 JB-187 one editable plan, briefing, preview and guest return', async (t) => {
   const p = await open(t, { phone: true, missing: 'webgl' });
   await p.setViewportSize({ width: 320, height: 568 });
   await dismiss(p);
@@ -4823,7 +4823,7 @@ test('Plan 1 JB-187 one editable plan, briefing, preview and guest return', asyn
 });
 
 for (const failure of [false, true]) {
-  test('Plan 1 JB-187 delayed copy stays out of guest Plan ' + failure, async (t) => {
+  test('Plan 2 JB-187 delayed copy stays out of guest Plan ' + failure, async (t) => {
     const p = await open(t, { phone: true, missing: 'webgl' });
     await dismiss(p);
     await p.evaluate(() => {
@@ -4847,7 +4847,7 @@ for (const failure of [false, true]) {
   });
 }
 
-test('Plan 1 JB-189 JB-136 packing, park and meeting are distinct in reading order', async (t) => {
+test('Plan 2 JB-189 JB-136 packing, park and meeting are distinct in reading order', async (t) => {
   for (const [width, url] of [[320, ''], [390, O.encode({...received, meet: 'Meet at the shop'})]]) {
     const p = await open(t, {phone: true, missing: 'webgl', url});
     await p.setViewportSize({width, height: width === 320 ? 568 : 844});
@@ -4857,9 +4857,11 @@ test('Plan 1 JB-189 JB-136 packing, park and meeting are distinct in reading ord
     assert.equal(await p.locator('#plan-jumps').count(), 0);
     assert.equal(await kit.locator('h2').textContent(), 'Need gear or tanks?');
     const gear = await kit.innerText();
-    for (const item of ['mask','fins','boots','regulators','BCD','weights','tank','7 mm','5 mm',
+    for (const item of ['mask','snorkel','surface marker buoy (SMB)','fins','boots','regulators','BCD','weights','tank','7 mm','5 mm',
       'drysuit','torch','fishing line','hood','gloves','winter','spring','midsummer'])
       assert.ok(gear.toLowerCase().includes(item.toLowerCase()), item);
+    assert.equal(await kit.locator('li').count(), 3);
+    assert.match(await kit.locator('li').last().innerText(), /Exposure protection.*hood and gloves/s);
     assert.doesNotMatch(gear, /Rusina|719-|4940/);
     assert.equal(await kit.locator('a[href^="tel:"]').count(), 0);
     const shop = kit.locator('p a');
@@ -4867,9 +4869,10 @@ test('Plan 1 JB-189 JB-136 packing, park and meeting are distinct in reading ord
     assert.equal(await shop.evaluate(a => getComputedStyle(a).display), 'inline');
     assert.equal(await park.locator('h2').textContent(), 'Passes & parking');
     assert.match(await park.innerText(), /Keep Colorado Wild Pass.*registration.*day pass/s);
-    assert.match(await park.locator('a[href*="google.com"]').getAttribute('href'), /38.2714019%2C-104.758087/);
+    assert.equal(await park.locator('a[href*="google.com"]').count(), 0);
+    assert.match(await meet.locator('a[href*="google.com"]').getAttribute('href'), /38.2714019%2C-104.758087/);
     assert.match(await meet.innerText(), url ? /Meet at the shop/ : /Picnic Road pullout/);
-    assert.equal(await meet.locator('a').count(), 0);
+    assert.equal(await meet.locator('a').count(), 1);
     await p.snap('plan-' + width);
     for (const [i, card] of [kit, park].entries()) {
       await card.evaluate(e => e.scrollIntoView({block:'start'}));
@@ -4879,7 +4882,7 @@ test('Plan 1 JB-189 JB-136 packing, park and meeting are distinct in reading ord
   }
 });
 
-test('Plan 1 JB-121 JB-137 emergency card is last and visible offline with current codes', async (t) => {
+test('Plan 2 JB-121 JB-137 emergency card is last and visible offline with current codes', async (t) => {
   for (const url of ['', '#invite=bad', O.encode({...received, goal:'Shore orientation', profile:{}})]) {
     const p = await open(t, {phone:true, missing:'webgl', url});
     await p.tap('#visit');
@@ -4890,22 +4893,109 @@ test('Plan 1 JB-121 JB-137 emergency card is last and visible offline with curre
     await p.waitForSelector('.code-tabs');
     await p.tap('#close');
     const emergency = p.locator('#dossier > article.stop-card:last-child');
-    assert.equal(await emergency.locator('h2').innerText(), 'Emergency contacts');
-    assert.equal(await emergency.locator('details,summary').count(), 0);
-    assert.match(await emergency.innerText(), /Picnic Road parking.*38\.271402/s);
-    const calls = emergency.locator('a[href^="tel:"]');
-    assert.deepEqual(await calls.evaluateAll(items => items.map(e => e.getAttribute('href'))),
-      ['tel:911', 'tel:+19196849111', 'tel:+17195619320']);
+    assert.match(await emergency.innerText(), /In case of emergency/i);
+    assert.equal(await emergency.locator('a, details').count(), 0);
+    assert.equal(await p.textContent('#emergency-info'), 'Emergency Information');
     await p.focus('#codes');
     await p.keyboard.press('Tab');
-    assert.ok(await calls.first().evaluate(e => e === document.activeElement));
-    const header = await p.locator('header').boundingBox();
+    assert.ok(await p.isVisible('#emergency-info:focus'));
+    await p.keyboard.press('Enter');
+    const calls = p.locator('#modal[open] .emergency-calls a');
+    assert.deepEqual(await calls.evaluateAll(items => items.map(e => e.getAttribute('href'))),
+      ['tel:911', 'tel:+19196849111', 'tel:+17195619320']);
+    assert.match(await p.innerText('#content'), /911.*DAN.*Park office/s);
     const call = await calls.first().boundingBox();
-    assert.ok(call.y >= header.y + header.height && call.y + call.height <= p.viewportSize().height);
-    assert.equal(await p.evaluate(() => document.scrollingElement.scrollTop), 0);
-    await emergency.evaluate(e => e.scrollIntoView({block:'start'}));
-    assert.ok((await calls.first().boundingBox()).y >= header.y + header.height);
+    assert.ok(call.y >= 0 && call.y + call.height <= p.viewportSize().height);
     await p.snap('emergency-' + (!url ? 'example' : url === '#invite=bad' ? 'bad-link' : 'shore'));
+    await p.keyboard.press('Escape');
+    assert.ok(await p.isVisible('#emergency-info:focus'));
     assert.ok(await p.evaluate(() => document.querySelector('main').scrollWidth <= innerWidth));
   }
+});
+
+test('Plan 2 JB-190 JB-137 JB-184 welcome site, Plan flag and distinct buddy IDs', async (t) => {
+  const leader = { id: 'TEST111', first: 'River', last: 'Lake', email: 'test@example.invalid' };
+  for (const url of ['', O.encode({...received, leader})]) {
+    const p = await open(t, {phone:true, missing:'webgl', url});
+    await p.setViewportSize({width:320, height:568});
+    const capture = async (selector, name) => {
+      if (process.env.CAPTURES)
+        await p.locator(selector).screenshot({path:join(process.env.CAPTURES, name + '.png')});
+    };
+    await p.waitForSelector('#visit');
+    await p.snap(url ? 'welcome-invite' : 'welcome320');
+    if (!url) assert.ok(await p.locator('#visit').evaluate(e =>
+      e.getBoundingClientRect().bottom <= document.querySelector('#welcome').getBoundingClientRect().bottom));
+    await capture('#site-qr canvas', 'mini');
+    await p.tap('#site-qr');
+    assert.match(await p.innerText('#content'), /Site ID 916052/);
+    assert.equal(await p.locator('#content .code-tabs').count(), 0);
+    await capture('#content canvas', 'site');
+    await p.tap('#close');
+    await p.tap('#visit');
+    assert.ok(await p.isVisible('.brand img'));
+    assert.ok(await p.locator('.brand img').evaluate(e => e.naturalWidth > 0));
+    await p.snap(url ? 'guest-invite' : 'guest-example');
+    assert.equal(await p.textContent('#codes'), 'MySSI QR codes');
+    await p.tap('#codes');
+    assert.match(await p.innerText('#content'), /Site ID 916052/);
+    await p.tap('.code-tabs button:last-child');
+    const text = await p.innerText('#content');
+    assert.doesNotMatch(text, /email|includes/i);
+    const [diver, pro] = await p.evaluate(() => [Juniper.standard.leader.id, Juniper.authorProId]);
+    if (url) {
+      assert.match(text, /Diver ID TEST111/);
+      assert.ok(!text.includes(diver) && !text.includes(pro));
+    } else {
+      assert.ok(text.includes('Diver ID ' + diver) && text.includes('SSI Pro ' + pro));
+    }
+    if (url) await capture('#content canvas', 'synthetic');
+  }
+});
+
+test('Plan 2 JB-190 no QR vendor still allows Plan', async (t) => {
+  const p = await open(t, {phone:true, missing:'vendor/qrcode.js'});
+  await p.tap('#visit');
+  assert.equal(await p.locator('#site-qr canvas').count(), 0);
+  assert.ok(await p.isVisible('#itinerary'));
+});
+
+test('Plan 2 JB-191 JB-112 dive types and units follow the guest proposal', async (t) => {
+  for (const url of ['', O.encode({...received, time:'22:15', profile:{...received.profile, altitude:['1481','m']}})]) {
+    const p = await open(t, {phone:true, missing:'webgl', url});
+    await p.setViewportSize({width:320, height:568});
+    await p.tap('#visit');
+    const tags = p.locator('#itinerary .dive-types button');
+    assert.deepEqual(await tags.allTextContents(), ['Altitude','Limited Vis','Freshwater','Wreck', ...(url ? ['Night'] : [])]);
+    for (const tag of await tags.all()) {
+      await tag.tap();
+      assert.ok((await p.innerText('#definition[open] #meaning')).length > 15);
+      await p.tap('#definition button');
+    }
+    const toggle = p.locator('#guest-units');
+    assert.equal(await toggle.getAttribute('role'), 'switch');
+    await toggle.tap();
+    assert.equal(await toggle.getAttribute('aria-checked'), await p.getAttribute('#display-units','aria-checked'));
+    assert.match(await p.innerText('#itinerary dl'), url ? /≈ 47 ft/ : /≈ 14 m/);
+    await toggle.evaluate(e => e.parentElement.scrollIntoView({block:'start'}));
+    await p.snap(url ? 'types-night' : 'types-day');
+    await toggle.tap();
+    assert.match(await p.innerText('#itinerary dl'), url ? /14.2 m/ : /45 ft/);
+  }
+});
+
+test('Plan 2 JB-112 timed stages agree with the supplied metric maximum', async (t) => {
+  const swim = require('../../src/itinerary.js').sample;
+  const profile = {depth:['13.716','m'], duration:['30','min'], oxygen:['21','%']};
+  const url = O.encode({...received, profile, swim});
+  const p = await open(t, {phone:true, missing:'webgl', url});
+  await p.tap('#visit');
+  for (const label of ['13.716 m', '≈ 45 ft', '13.716 m']) {
+    assert.ok((await p.innerText('#itinerary dl')).includes(label));
+    assert.ok((await p.innerText('.swim-card')).includes(label));
+    assert.match(await p.innerText('.swim-card'), /30:00 · Surface/);
+    if (label.endsWith(' m')) assert.match(await p.innerText('.swim-card'), /4\.6 m for 3 min/);
+    await p.tap('#guest-units');
+  }
+  assert.equal(p.url(), base);
 });

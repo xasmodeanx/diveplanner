@@ -1,10 +1,10 @@
-# Plan 1 · One visit
+# Plan 2 · One visit
 
 Use the [local setup](../../../docs/VERIFICATION.md#reproduce) with a disposable checkout, synthetic links and a new captures folder. Use Chrome with WebGL. Run one browser suite at a time on software graphics. No live sharing, calls or real profiles.
 
 ```sh
 node --test tests/free-swim.test.cjs
-node --test --test-name-pattern='^Plan 1 |^JB-060 |^JB-L7|^V17 interrupted core|^V17 V20 scripts off|^JB-G13 lake|^V37 JB|^V46 JB' tests/qa-browser/outing.cjs
+node --test --test-name-pattern='^Plan 2 |^JB-060 |^JB-L7|^V17 interrupted core|^V17 V20 scripts off|^JB-G13 lake|^V37 JB|^V46 JB' tests/qa-browser/outing.cjs
 ```
 
 - JB-158–161. Start with the ordinary address. Try all three destinations, one action each. Expect the whole map when exploring. Confirm three separate idle actions. Open the guide, find a place, return to the item and use a dotted term by keyboard. Verify Measure still works and open About beside Settings.
@@ -27,5 +27,7 @@ node --test --test-name-pattern='^Plan 1 |^JB-060 |^JB-L7|^V17 interrupted core|
 - JB-187. Enter Pro from Settings, edit, rehearse, preview and edit again. Check a late meeting. Disable Pro during both successful and failed pending writes. Confirm the guest copy stays fixed and the organizer can return to the edit.
 - JB-188. Run delivery.cjs against the stage with synthetic links. Exercise missing graphics and damaged input. Check warm reload and both hosts before announcing a beta. Prior selectors and old reader expectations are historical at 413fa58.
 
-- JB-060, JB-136, JB-189. Follow a guest from packing to rental pickup, vehicle pass and lake parking. Confirm the actual meeting below them. Check the gear and pass links and directions. Use a shop meeting and a delayed scene. The page should keep its place.
-- JB-121 and JB-137. Open the current MySSI code on return, then tab to the emergency card. Check visibility below the header and inspect phone targets without calling. Repeat with a disconnected loaded tab, missing graphics, a damaged link and a shore visit.
+- JB-060, JB-136, JB-189. Read kit, rentals and passes. Confirm the meeting and its separately labeled lake pin. Try a shop meeting and delayed graphics. Verify the snorkel, SMB and seasonal exposure advice.
+- JB-121 and JB-137. Open MySSI QR codes, inspect both IDs and close. Tab to Emergency Information. Open it, inspect all three phone targets without calling and press Escape. Repeat on disconnected, damaged and shore visits.
+- JB-190 and JB-184. Enlarge the site QR, close and read Plan. Verify the flag. Decode privately and compare a synthetic buddy with the example. Keep captures out of both repositories.
+- JB-112 and JB-191. Read day and night proposals, open each type and change units twice. Compare the timed truck depth to the limit and verify elapsed times remain unchanged.

@@ -1,6 +1,6 @@
-# Visiting Juniper Breaks · Plan 1
+# Visiting Juniper Breaks · Plan 2
 
-Look for Plan 1 on the [phone preview](https://xasmodeanx.github.io/diveplanner-beta/).
+Look for Plan 2 on the [phone preview](https://xasmodeanx.github.io/diveplanner-beta/).
 
 ## Show your class the cove
 
@@ -15,7 +15,7 @@ Start with your guide’s latest message. Check the host, date and meeting if su
 Choose **Adventure with Bubbles** or open [the adventure](https://xasmodeanx.github.io/diveplanner-beta/#adventure) to meet Wink. Advance at your own pace. Back revisits the previous scene. Exit opens the whole map. Choose Adventure again to pick up where you left off. On the return, stay with Wink and Bubbles for the safety stop. Advance three minutes with one tap. On a first visit sound starts off. The browser can remember that choice, and you can adjust music and effects in Settings. Reduced motion uses still views.
 
 - **Season** under View options → Water or View options in Free swim previews a different time of year. Try summer and late fall in Lake water. Look for the temperature change as you descend. Auto uses the outing date or the month when you opened the guide.
-- **Read the plan** opens the example or the details your guide supplied. Scroll through the cards in order. The unit button changes only your view.
+- **Read the plan** opens the example or the details your guide supplied. Scroll through the cards in order. Tap a dive type to learn what it means. Switch between Imperial and Metric under **Proposed dive**. This changes your view and leaves the shared plan intact.
 - **Explore on my own** opens the whole map. Choose **Cove guide** for a closer look. Pick a place, meet Wink and Bubbles, try the wreck hunt or look through the wildlife and stories. Close the guide with the X to see the full map. Find **Restroom** just below **Picnic Road**. Tap a car, flag or tree or find it under a nearby landmark. Choose **Thermocline** to compare seasons at seven depths. Move the **Visibility** slider to see when the wheel comes into view. Try **High** and **Low** in **Lake level** to follow the shoreline. The house icon restores the overview. Open **View options → Water** to choose Clear water, Lake water or Cutaway. Hold a spot on the lake bed to inspect its depth.
 - **About Juniper Breaks** beside Settings credits Jason Barnett and explains the simulation and survey. Under **Settings** switch between Imperial and Metric or Light and Dark. A tool with its own input units keeps the scale you choose there.
 
@@ -29,11 +29,11 @@ Use **View options** in the upper right to check your position, return to the V,
 
 ## Read the plan
 
-Start with the packing list and the Diventures link for rentals. Check the pass for your vehicle and use the lake parking link for Picnic Road. **Meet the group** gives the meeting your guide chose. It may be somewhere else. Continue to the route, proposed limits and team checks.
+Start with the packing list and the Diventures link for rentals. Check the pass for your vehicle. **Meet the group** gives the meeting your guide chose and a separate link to Picnic Road parking. Continue to the route, proposed limits and team checks.
 
-- **Plan → MySSI codes** shows the site and any included buddy. On an ordinary visit, Plan shows Jason and Rick’s original example and the codes panel offers the original public guide’s QR. A damaged link opens this example with a notice. A valid invitation can omit the proposal. Confirm any open limits with your guide. A valid outing without a buddy shows the site code alone. Recognition in MySSI needs physical testing. Log dives in your own app.
+- Tap the small QR beside **Juniper Breaks** to enlarge the dive site code. **Plan → MySSI QR codes** shows the site and any supplied buddy with their IDs. The example includes Jason’s professional code. An invitation without a buddy shows the site alone. A damaged link opens the example with a notice. Confirm any open limits with your guide. Recognition in MySSI needs physical testing. Log dives in your own app.
 
-**Emergency contacts** is the last card in Plan. It shows call links, parking coordinates and directions without an extra tap. Confirm the actual access point with your group. During testing, inspect the links without placing calls.
+Under **In case of emergency** at the end of Plan, open **Emergency Information**. Call 911 first, then DAN. The park office is listed last. During testing, inspect links without placing calls.
 
 ## Prepare as a guide
 

@@ -1,6 +1,6 @@
 # Who is looking at Juniper Breaks?
 
-**Plan 1 · S2, S6.** A guest packing at home needs gear and rental details. A driver needs park access and a lake parking pin. Both need the organizer’s actual meeting separately. Someone borrowing a loaded phone can reach emergency contacts at the end without opening Pro or expanding a section.
+**Plan 2 · S2, S6.** A driver needs the lake pin even when meeting the group at the shop. A diver comparing limits with a buddy needs readable units and consistent depths. A guest showing someone the site code can do that without opening a buddy’s details. Anyone borrowing a loaded phone should find Emergency Information at the end of Plan.
 
 **S2–S3 · Explore 5.** Read the plan takes a guest to the same Plan they would see from the header. Keep the example and received invitation distinguishable. Guests arrive to picture the dive and understand the plan. They can find the restroom before reaching the water, compare conditions and read one story at a time. About tells them how the map was made. People reviewing model limits and gaps in the evidence use [operating constraints](CONSTRAINTS.md) outside the app. A guest choosing Explore gets the whole cove first. A returning storyteller can resume without preserving the last landmark on the map. The person at the controls owns the dive computer. Bubbles and Wink are visible companions. Their route and the professional’s proposal supply no readings. A guest can find an exit without knowing what the position chart does.
 

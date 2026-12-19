@@ -1,6 +1,6 @@
-# Juniper Breaks requirements · Plan 1
+# Juniper Breaks requirements · Plan 2
 
-The guide has **194 current obligations** and **20 retired records**. Search for an ID here to find the rule and its purpose. Use the same ID in [verification](VERIFICATION.md#individual-checks) for the scenario, test and evidence limits. A requirement describes what people need. It does not certify a dive or demonstrate that the software passed a test.
+The guide has **196 current obligations** and **20 retired records**. Search for an ID here to find the rule and its purpose. Use the same ID in [verification](VERIFICATION.md#individual-checks) for the scenario, test and evidence limits. A requirement describes what people need. It does not certify a dive or demonstrate that the software passed a test.
 
 [Invitations and exploration](#invitations-and-exploration) · [Planning and presentation](#planning-and-presentation) · [Examples and comparison](#examples-and-comparison) · [Editing and delivery](#editing-and-delivery) · [Guest experience](#guest-experience) · [Lake and landmarks](#lake-and-landmarks) · [Group visits](#group-visits) · [Operational decisions](#operational-decisions) · [Retired requirements](#retired-requirements)
 
@@ -19,6 +19,8 @@ The earlier register and exercises remain in Git at `7439966`. JB-014 and JB-187
 Twelve compound records have been split. Each retired row lists its successors. The corresponding verification rows preserve the earlier exercises. Existing tests and source comments may still use the former ID. Follow each successor and inspect the actual assertions before assigning coverage. No capability or test was removed by splitting an ID. JB-074 also covers prior exposure and JB-151 owns synthetic-only publication.
 
 ## Changes in authority and scope
+
+- Plan 2 · Feedback on be7cd06 adds JB-190–191. JB-121 now calls for emergency information on request. JB-112, JB-136–137 and JB-189 refine guest readability, location and identity. Keep the earlier decisions with Plan 1.
 
 - Plan 1 · Feedback on c7c0033 adds JB-189 and revises JB-121. Reading order replaces the sticky shortcuts. JB-060 still covers interrupted reading, JB-136 preserves lake directions and JB-137 retains codes at the return.
 
@@ -166,7 +168,7 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-109 | A guide shall be able to compare an edited profile and an optional identical earlier exposure with explicit depth, oxygen and no-stop margins. | Review a changed swim alone or after an identical one with depth, oxygen and no-stop margins visible. | Prior exposure can change the private example. |
 | JB-110 | An explicitly applied timed swim shall retain the same timing across the editable plan, rehearsal and shared guest copy in either unit system. | Apply the edit privately, rehearse it and send that timing in one link readable in either system. | Guests and speaker need the same schedule. |
 | JB-111 | A guide returning from a pause or group map shall be able to continue at the same visible passage with keyboard focus in view. | After a pause or map, see the same passage again with keyboard focus visible. | A speaker loses their place if focus returns off screen. |
-| JB-112 | A guest shall be able to choose units before reading the proposed limits and distinguish elapsed swim times from planned depths. | Choose units before reading limits and tell durations from depths. | A bare number can be mistaken for the wrong quantity. |
+| JB-112 | A guest shall be able to choose units before reading limits, distinguish nearby pressures and recognize the same depth in the proposal and timed swim. | Read converted limits and distinguish elapsed time from depth. | An apparent change in a limit can mislead a reader. |
 | JB-113 | For identical dive inputs, changing only route positions or landmark labels shall preserve the time, depth and gas calculations. | Redrawing a route or renaming a landmark leaves the same dive’s readings intact. | A map edit must not change the arithmetic. |
 | JB-114 | A guide shall be able to estimate cylinder-specific SAC and volume rate from one logged freshwater interval without changing a proposal. | Estimate a tank-specific surface pressure rate and a volume rate from one freshwater log interval without changing the proposal. | The original tank matters when interpreting the pressure drop. |
 | JB-115 | A guide shall be able to compare a private freshwater AL80 starting ballast estimate based on body weight and exposure suit with a previous check in that kit. | Privately compare a first freshwater AL80 weight estimate for a body weight and suit with a previous check in that kit. Send neither. | An initial estimate and an actual check carry different weight. |
@@ -174,7 +176,7 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-117 | Only an explicit choice shall transfer a measured depth to the private limit. | Choose whether to use the measured depth as a personal limit. | Looking at the bottom must not edit a draft. |
 | JB-119 | Guests shall be able to discover stories about objects and terminology without precise tapping. | Learn about objects and terms without hitting a tiny target. | A moving object can be hard to select on a phone. |
 | JB-120 | A guide shall be able to rehearse the full spoken briefing through the return. | Keep the full talk available through the return. Passage recovery follows JB-065 and JB-111. | The return matters even after an interruption. |
-| JB-121 | Guests shall be able to read emergency contacts at the end of Plan without opening Pro or expanding a control. | Scroll to the final card to see call and location details. | A person looking for help may have a loaded phone without mobile data. |
+| JB-121 | Guests shall be able to open emergency information from the end of a loaded Plan without Pro or another download. | Reach 911 first, then DAN and the park office. | A person looking for help may have a loaded phone without mobile data. |
 | JB-124 | The candidate’s published comparison shall reproduce the reviewed synthetic example. | The hosted comparison must match the reviewed synthetic example when rebuilt. | Hosting the tracked root could otherwise serve an outdated illustration. |
 
 ## Guest experience
@@ -237,8 +239,8 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-133<br>From JB-081 | The nitrogen model shall carry residual loading through an explicit air interval. | An earlier exposure still affects the next example after time at the surface. | Starting from equilibrium would discard the previous dive. |
 | JB-134<br>From JB-082 | The no-stop comparison shall withhold a time estimate for invalid input. | An invalid example supplies no number. | A numeric result could look usable. |
 | JB-135<br>From JB-104 | Packaging shall reject altered synthetic reference data. | A changed reference stops the build. | A stale reference can conceal a regression. |
-| JB-136<br>From JB-G2 | The guest shall be able to open lake parking directions independently of the proposed meeting point. | Find the parking lot even when the group meets at the shop. | Confusing pickup with parking can send someone to the wrong place. |
-| JB-137<br>From JB-G4 | For an example or a received outing, guests shall be able to display the site code and any supplied buddy code for external logging. | Show the codes for this copy. Omitted buddy details stay absent. | A different professional’s details can lead to incorrect verification. |
+| JB-136<br>From JB-G2 | The guest shall be able to open lake parking directions independently of the proposed meeting point. | Find parking alongside the meeting details even when the group meets at the shop. | Confusing pickup with parking can send someone to the wrong place. |
+| JB-137<br>From JB-G4 | For an example or a received outing, guests shall be able to display the site code and any supplied buddy code for external logging. | Identify the site and diver by name and ID for this copy. Omitted buddy details stay absent. | A different professional’s details can lead to incorrect verification. |
 | JB-138<br>From JB-106 | The public comparison package shall exclude private readings and the local analysis engine. | Only the approved synthetic output travels with the site. | A static example needs neither private data nor the tools that processed it. |
 | JB-139<br>From JB-052 | A service interruption notice shall leave the outing status unchanged. | A service problem says nothing about whether a trip will happen. | Only the professional communicates cancellation. |
 | JB-140<br>From JB-G12 | The group map shall exclude private prompts and proposal values. | Show the route without exposing the speaker’s card or numbers. | The phone may face guests during a briefing. |
@@ -284,7 +286,9 @@ Twelve compound records have been split. Each retired row lists its successors. 
 
 | ID | Requirement | In plain English | Why it matters |
 | --- | --- | --- | --- |
-| JB-189 | Guests shall be able to review diving equipment, rental pickup and park access in order before the meeting details. | Read the packing and pass guidance on the way to the meeting. | The guest may need to collect a tank or obtain a pass first. |
+| JB-189 | Guests shall be able to review diving equipment, rental pickup and park access in order before the meeting details. | Find the snorkel and marker buoy in the kit and seasonal gear under exposure protection. | The guest may need to collect a tank or obtain a pass first. |
+| JB-190 | Visitors shall be able to show the dive site code from the welcome screen independently of any buddy or meeting. | Enlarge the site code and return to the same choices. | A diver may only need the site for a log. |
+| JB-191 | Guests shall be able to identify and look up the dive types on the proposal, including Night for a night dive. | Learn what each type means for this cove. | A guest may be unfamiliar with local diving conditions. |
 
 ## Retired requirements
 

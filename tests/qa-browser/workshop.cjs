@@ -304,7 +304,7 @@ const base = 'https://example.invalid/diveplanner-beta/';
     assert.doesNotMatch(await g.innerText('body'), /PRIVATE-DRILL/);
     // JB-112. Switch before reading, identify the change, retain focus.
     await g.setViewportSize({ width: 320, height: 568 });
-    const toggle = g.locator('#itinerary button').filter({ hasText: 'Show ' }).first();
+    const toggle = g.locator('#guest-units');
     assert.ok(await toggle.evaluate((n) => n.nextElementSibling.nextElementSibling.tagName === 'DL'));
     assert.equal(
       await g
@@ -316,13 +316,13 @@ const base = 'https://example.invalid/diveplanner-beta/';
     await toggle.press('Enter');
     assert.equal(await toggle.evaluate((n) => n === document.activeElement), true);
     assert.match(await g.innerText('.unit-status'), /metres/);
-    assert.match(await g.innerText('.swim-card'), /4\.572 m for 3 min/);
+    assert.match(await g.innerText('.swim-card'), /4\.6 m for 3 min/);
     assert.ok(await g.locator('.swim-card').evaluate((n) => n.scrollWidth <= n.clientWidth));
     await toggle.press('Enter');
     assert.match(await g.innerText('.unit-status'), /feet/);
     assert.match(await g.innerText('.swim-card'), /17:30 · Turn for home/);
-    await g.getByRole('button', { name: 'Show m / bar', exact: true }).click();
-    assert.match(await g.innerText('.swim-card'), /15.24 m/);
+    await g.getByRole('switch', { name: 'Metric units', exact: true }).click();
+    assert.match(await g.innerText('.swim-card'), /15 m/);
     await g.setViewportSize({ width: 390, height: 980 });
     await g.locator('.swim-card').evaluate((n) => n.scrollIntoView({ block: 'center' }));
     if (process.env.CAPTURES)

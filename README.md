@@ -2,7 +2,7 @@
 
 [**Open the phone preview**](https://xasmodeanx.github.io/diveplanner-beta/) · [Start the adventure](https://xasmodeanx.github.io/diveplanner-beta/#adventure) · [Preview link checks](tests/qa-browser/history/rc1/QA_PLAN.md) · [Current branch checks](docs/VERIFICATION.md#explore-3-review)
 
-Look for **Plan 1** on the welcome screen. See [the current review](ROADMAP.md) and [phone checks](tests/qa-browser/explore/QA_PLAN.md).
+Look for **Plan 2** on the welcome screen. See [the current review](ROADMAP.md) and [phone checks](tests/qa-browser/explore/QA_PLAN.md).
 
 Meet Bubbles and Wink at the pullout, follow those red and white fins into the cove, then take the controls and look around for yourself. Sharing the cove with an Open Water class? Send everyone the same site address. Plan shows an example. For a particular outing, open the link your guide sent to review the details they included.
 
@@ -10,7 +10,7 @@ Meet Bubbles and Wink at the pullout, follow those red and white fins into the c
 | --- | --- |
 | Adventure | Join as the third diver. Exit to the whole map and resume at the same moment. |
 | Explore | Start with the whole map. Open the Cove guide, measure a route or swim alongside Bubbles and Wink. In Free swim the computer follows you. |
-| Plan | Pack for the dive, check park entry and parking, then review the meeting and dive. Find MySSI codes on return and emergency contacts at the end. |
+| Plan | Pack for the dive, check park entry and parking, then review the meeting and dive. Open MySSI QR codes on return and Emergency Information at the end. |
 | Settings → Enable Pro Mode | Edit one plan in this tab. Rehearse, use Tools or preview an invitation before copying its link. |
 
 The original [public site](https://xasmodeanx.github.io/diveplanner/) stays on its existing version pending review. The target for earlier test links is the same candidate at the testing root. The model illustrates the site and sample dives. Field accuracy, operational calculations and briefing content still require qualified review.

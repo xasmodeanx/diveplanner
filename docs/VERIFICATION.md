@@ -1,8 +1,17 @@
-# Plan 1 verification strategy
+# Plan 2 verification strategy
 
 Start with [the scenarios](CONOPS.md) and [requirements](REQUIREMENTS.md). For each change record the revision, package digest, test name, platform, expected observation, actual result and remaining gaps. Match an isolated candidate to the final diff before carrying evidence forward. A package match establishes delivery only.
 
 [Individual checks](#individual-checks) · [Review findings](#review-findings) · [Evidence boundaries](#evidence-boundaries)
+
+## Plan 2 review
+
+19 December 2026 · Candidate after be7cd06. Linux, Node 24, Chromium 159. Preview manifest SHA-256 1ac0bab75f7fb75ffa07b8a0d51cab0b3f5c0e704edd5c733a544cfbbbd020d8.
+
+- Run the [phone sequence][explore-plan] with the outing filter `^JB-060 |^Plan 2 JB-1(89|21|73|83|86|87|90|91|37|12)`. The narrow splash originally clipped the last choice and the 46 px code failed to decode. Check all three choices with the 58 px code. A timed maximum once differed from the supplied metric depth. Compare both labels after switching twice.
+- 119 Node checks and all 15 focused browser cases passed on the final candidate. At 320 px the flag, welcome choices and enlarged code were visible. A local decoder read the miniature and enlarged site code, matched the example buddy to both supplied professional codes and verified a separate synthetic buddy. No screenshots or personal payloads are part of the test fixtures.
+- Staged delivery and comparison passed. An earlier delivery run lost its temporary stage during replacement. The complete rerun used the final package. Open emergency contacts offline and inspect targets without dialing.
+- Physical MySSI recognition, human phone review, assistive technology, real navigation, operational review and full regression remain open. No calls during testing.
 
 ## Plan 1 review
 
@@ -136,7 +145,7 @@ CAPTURES="$out/links" node tests/qa-browser/delivery.cjs
 CAPTURES="$out/workshop" node tests/qa-browser/workshop.cjs
 CAPTURES="$out/comparison" node tests/qa-browser/compare.cjs
 CAPTURES="$out/research" node tests/qa-browser/research.cjs
-CAPTURES="$out/outing" node --test --test-name-pattern='^Plan 1 |^JB-060 |^JB-L7|^V17 interrupted core|^V17 V20 scripts off|^JB-G13 lake|^V37 JB|^V46 JB' tests/qa-browser/outing.cjs
+CAPTURES="$out/outing" node --test --test-name-pattern='^Plan 2 |^JB-060 |^JB-L7|^V17 interrupted core|^V17 V20 scripts off|^JB-G13 lake|^V37 JB|^V46 JB' tests/qa-browser/outing.cjs
 ```
 
 The last command selects the full outing suite, including the historical and disputed assertions above. Record their results separately. Do not silently skip failures or count an obsolete positive case as acceptance. For a bounded change record the selected cases explicitly. The [10.4 selection][repo-tests-qa-browser-beta104-qa-plan-md] plus the RC1 checks cover the original test-root migration. If resources run short, partition by test name and confirm that the union of completed cases matches the selection. Keep interrupted and failed runs. A retry cannot explain a failure by itself.
@@ -362,7 +371,7 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 | JB-109 | S4/S7 · Design 35 | Toggle the earlier identical exposure. Check depth, oxygen, actual route and direct ascent separately, including between checkpoints. | Profile and replay | [Related tests][repo-tests-workshop-test-cjs] |
 | JB-110 | S1/S4 · Design 29 | Apply the edit, rehearse it and open the sent link separately in both units. Compare timing and verify a previous link stays unchanged. | Planner and outing | [Related tests][repo-tests-workshop-test-cjs] |
 | JB-111 | S5 · Design 7 | Pause mid-passage and return from a group map with and without reflow. Check visible text and focus. Test incoming links separately. | Guide and presenter | See review findings |
-| JB-112 | S2/S4 · Design 8 | Choose units before opening limits. Ask a reader to identify depths and elapsed times in both systems. | Guest Plan and guide | Exercise |
+| JB-112 | S2/S4 · Plan 2 | Switch units twice before reading limits. Compare close pressures, a 45 ft conversion, supplied 13.716 m maximum, timed stop and elapsed times. Check focus and unchanged source values. | Outing and guest Plan | [Review](#plan-2-review) |
 | JB-113 | S4 · Design 9 · reuse | Substitute synthetic positions and labels on the same seven legs. Hold durations, depths, divers, gases and station pressure fixed. Compare every clock, depth and gas result at matching instants. Check unchanged Juniper links separately. | Profile and replay | [Fixture][repo-tests-workshop-test-cjs] JB-113. No other site validated. |
 | JB-114 | S4 · Design 10 | Recreate a logged freshwater interval with a known tank. Compare both rates in equivalent units. Check unchanged proposal. | Profile and replay | [Related tests][repo-tests-workshop-test-cjs] |
 | JB-115 | S4 · Design 11 | Compare suit and weight examples to the table and previous check. Decode the guest link and verify both estimates are absent. | Profile and replay | [Related tests][repo-tests-workshop-test-cjs] |
@@ -370,7 +379,7 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 | JB-117 | S4 · Design 534 | Cancel, accept, check timing removal and unchanged received values. | Pro planner | Exercise |
 | JB-119 | S3 · Design 536 | Try touch, keyboard, hidden layer and fallback. | Scene and map | Exercise |
 | JB-120 | S5 · Design 537 | Read the complete dive script through a normal return and an early finish. Check sweep changes, cover, role labels and written fallback. See JB-128 and JB-129. | Guide and presenter | Exercise |
-| JB-121 | S6 · Plan 1 | Disconnect after loading. On ordinary, damaged and shore entries check the last card, visible 911 action below the header, keyboard access and all three phone targets without calling. | Guest Plan | Physical access open |
+| JB-121 | S6 · Plan 2 | Disconnect after loading. On example, damaged and shore entries tab to Emergency Information. Open, inspect 911, DAN and park office links without calling. Close and check focus. | Guest Plan | [Review](#plan-2-review) |
 | JB-124 | S7/S8 · RC1 index | Regenerate independently. A different checked-in result must fail staging. Inspect the served clock and reference readings. | Staging | Exercise |
 
 ## Guest experience
@@ -433,8 +442,8 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 | JB-133 | S7 · split from JB-081 | Compare all 16 values at the end of a known exposure and after an independently calculated interval. Contrast a fresh start. | Numerical model | Qualified review open |
 | JB-134 | S7 · split from JB-082 | Reject nonfinite or unsupported inputs and verify that no previous time survives. Compare with a valid zero and a bounded search. | Numerical model | Qualified review open |
 | JB-135 | S7/S8 · split from JB-104 | In an isolated copy change one reference and require rejection for that reason. Restore it and repeat successfully. | Comparison and packaging | Exercise |
-| JB-136 | S2 · split from JB-G2 | Compare the splash pin and park card on the ordinary address and a shop meeting. Inspect both destination URLs and the meeting text independently. | Arrival and Plan | Physical directions check open |
-| JB-137 | S2/S5 · split from JB-G4 | Decode synthetic site and buddy values independently. Repeat after changing links, with no buddy, with the ordinary example and after damage. Verify actual MySSI behavior separately. | Plan and codes | Device scans open |
+| JB-136 | S2 · Plan 2 | Compare the welcome pin and the pin under Meet the group. Inspect both URLs, a shop meeting and the absence of parking directions under passes. | Guest guide | [Review](#plan-2-review) |
+| JB-137 | S2/S5 · Plan 2 | Decode the site, example professional and synthetic buddy independently. Check names and IDs, changed invitations, no buddy, damaged links and isolation. Check MySSI separately on a phone. | Outing and shell | [Review](#plan-2-review) |
 | JB-138 | S7/S8 · split from JB-106 | Inspect the shipped inventory and rendered comparison for raw records, engine files and local paths. Compare with the approved synthetic output. | Packaging | Exercise |
 | JB-139 | S8 · split from JB-052 | Open the holding page in isolation. Check that downtime makes no claim about the trip. | Staging | Exercise |
 | JB-140 | S5 · split from JB-G12 | Load a distinctive private note and proposal. Check visible and accessible map content during handoff and interruption. Recover the original private passage. | Presenter | Human handoff open |
@@ -470,7 +479,7 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 | JB-181 | S2/S3 · Phone review | Advance through eight stops. See one reveal at stop six without answering a question. Test both directions and exit. | Guest guide | Exercise |
 | JB-182 | S2/S3 · Phone review | Read all four slides, operate the light study and return to the original button. Check missing art, reduced motion and a narrow screen. | Guest guide | Exercise |
 | JB-183 | S2 · Explore 5 | Compare both lines with Voice. Hold startup and release it at 320 × 568. Check the image ratio before and after. | index.html and style.css | [Review](#explore-5-review) |
-| JB-184 | S2 · Explore 5 | Toggle each setting twice. Enter Plan from Explore and check the brand and example at phone width. | preferences and style | [Review](#explore-5-review) |
+| JB-184 | S2 · Plan 2 | Toggle settings twice. Enter Plan from the splash and Explore. Check flag, heading, author credit, date or example label on narrow screens. | Preferences and style | [Review](#plan-2-review) |
 | JB-185 | S3 · Explore 5 | Compare the same pickup at 2 and 20 ft. Restore seasonal visibility. Check Clear water, reentry and Adventure. | lens, lake and wreck | [Review](#explore-5-review) |
 | JB-186 | S2/S3 · Explore 5 | Switch both ways. Check the same lake elevation, guide, map, guest plan and swim readings. Preserve unfinished editor entries. | preferences, atlas, guide and app | [Review](#explore-5-review) |
 | JB-187 | S1/S4/S5 · Explore 5 | From a fresh tab enable Pro, open Tools, edit and rehearse. Preview, edit, disable Pro and re-enable. Resolve and reject delayed copy after leaving Pro. Check isolation and a fresh arrival. | app, session and outing | [Review](#explore-5-review) |
@@ -480,7 +489,9 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 
 | ID | Scenario and origin | Acceptance exercise | Owner | Evidence |
 | --- | --- | --- | --- | --- |
-| JB-189 | S2 · Plan 1 | At 320 and 390 px check kit, seasonal guidance, rental and pass links, and both destinations before the meeting. Try a shop meeting. Check the absence of section shortcuts and shop phone or street text. | Guest guide | [Review](#plan-1-review) |
+| JB-189 | S2 · Plan 2 | At 320 and 390 px check kit including snorkel and SMB, grouped exposure protection, shop and pass links before meeting. Check absence of section shortcuts and shop phone or street text. | Guest guide | [Review](#plan-2-review) |
+| JB-190 | S2 · Plan 2 | Decode both sizes of the site QR. Try a dated message and missing QR library. Close the enlarged view and choose Plan. Check all choices at 320 px. | Welcome and shell | [Review](#plan-2-review) |
+| JB-191 | S2 · Plan 2 | Open each dive type on day and night proposals. Verify the Night tag agrees with the heading and never depends on screen theme. Check a shore visit separately. | Guest guide | [Review](#plan-2-review) |
 
 ## Retired requirements
 

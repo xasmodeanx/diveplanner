@@ -161,7 +161,7 @@ test('V17 static assets and scripts are local and parse independently', () => {
   for (const [, file] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (file.startsWith('#')) assert.ok(html.includes(' id="' + file.slice(1) + '"'));
     else if (file.startsWith('tel:')) assert.ok(['tel:911', 'tel:+19196849111', 'tel:+17195619320'].includes(file));
-    else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=Plan1$/, '')));
+    else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=Plan2$/, '')));
   }
   for (const file of [
     'src/app.js',
@@ -860,10 +860,10 @@ test('JB-054 JB-188 reject retired and damaged copies, omit workflow and private
 test('V17 changed release resources carry the displayed edition through scene imports', () => {
   const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   const html = read('index.html');
-  assert.match(html, /id="edition-label">Plan 1</);
-  const edition = 'Plan1';
-  assert.ok(html.includes('compare.html?v=Plan1'));
-  assert.ok(read('compare.html').includes('class="gold">Plan 1<'));
+  assert.match(html, /id="edition-label">Plan 2</);
+  const edition = 'Plan2';
+  assert.ok(html.includes('compare.html?v=Plan2'));
+  assert.ok(read('compare.html').includes('class="gold">Plan 2<'));
   for (const file of [
     'style.css',
     'assets/buddies.webp',
@@ -871,6 +871,8 @@ test('V17 changed release resources carry the displayed edition through scene im
     'src/pixels.js',
     'src/instrument.js',
     'src/preferences.js',
+    'src/outing.js',
+    'src/itinerary.js',
     'src/guide.js',
     'src/juniper.js',
     'src/planner.js',
@@ -1076,4 +1078,17 @@ test('JB-175 winter is two degrees cooler than late fall with independent visibi
     assert.deepEqual(CoveWater.thermoclines(month), []);
   }
   assert.deepEqual([5, 25, 35, 65].map(ft => CoveWater.temperature(ft, 6)), [76, 74, 69, 64]);
+});
+
+test('JB-112 round only guest conversions and keep adjacent pressure limits distinct', () => {
+  const profile = {depth:['45','ft'], altitude:['4858','ft'], start:['3000','psi'], turn:['1500','psi'], reserve:['500','psi']};
+  const before = JSON.stringify(profile);
+  assert.deepEqual(O.guestValues(profile, 'SI'), {
+    depth:'≈ 14 m', altitude:'≈ 1481 m', start:'≈ 207 bar', turn:'≈ 103 bar', reserve:'≈ 34 bar',
+  });
+  assert.equal(O.guestValues(profile, 'US').depth, '45 ft');
+  assert.equal(JSON.stringify(profile), before);
+  assert.equal(O.guestValues({depth:['0.000001','ft']}, 'SI').depth, '≈ 0.0000003 m');
+  const labels = O.guestValues({...profile, turn:['2999','psi']}, 'SI');
+  assert.notEqual(labels.start, labels.turn);
 });
