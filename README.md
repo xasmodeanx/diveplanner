@@ -2,7 +2,7 @@
 
 [**Open the phone preview**](https://xasmodeanx.github.io/diveplanner-beta/) · [Start the adventure](https://xasmodeanx.github.io/diveplanner-beta/#adventure) · [Preview link checks](tests/qa-browser/rc1/QA_PLAN.md) · [Current branch checks](docs/VERIFICATION.md#explore-3-review)
 
-Look for **Explore 3** on the welcome screen. See the [branch review](ROADMAP.md) and [Explore checks](tests/qa-browser/explore/QA_PLAN.md).
+Look for **Explore 4** on the welcome screen. See the [branch review](ROADMAP.md) and [Explore checks](tests/qa-browser/explore/QA_PLAN.md).
 
 Meet Bubbles and Wink at the pullout, follow those red and white fins into the cove, then take the controls and look around for yourself. Sharing the cove with an Open Water class? Send everyone the same site address. Plan shows an example. For a particular outing, open the link your guide sent to review the details they included.
 

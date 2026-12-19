@@ -87,7 +87,7 @@ test('JB-085 four controlled examples with different agreement and coverage', ()
   assert.equal(strict.frames[120].surface, same.frames[120].surface);
   assert.notEqual(strict.frames[120].gf, strict.frames[120].surface);
   assert.equal(strict.gf.matches, 481);
-  assert.match(render(d), /Synthetic/);
+  assert.match(render(d), /Example dive/);
 });
 test('JB-086 public CLI has no path or trace input', () => {
   const r = spawnSync(process.execPath, [require.resolve('../tools/compare.cjs'), 'log.csv'], {

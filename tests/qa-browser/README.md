@@ -1,8 +1,8 @@
 # Browser regression plans
 
-**[Explore 3 · One visit](explore/QA_PLAN.md)** · Local entry, map tools, gesture interruption, computer, gas rules and exits.
+**[Explore 4 · One visit](explore/QA_PLAN.md)** · Local entry, map tools, gesture interruption, computer, gas rules and exits.
 
-**[After RC1 · Outing details and interrupted rehearsals](rc1-review/QA_PLAN.md)** · Historical branch replay. Start current acceptance with the [field sequence](../../docs/VERIFICATION.md#field-sequence) and [current checks behind older names](../../docs/VERIFICATION.md#reading-earlier-tests). Record obsolete assertions and real failures separately. Keep earlier RC1 observations separate from Explore 3 results.
+**[After RC1 · Outing details and interrupted rehearsals](rc1-review/QA_PLAN.md)** · Historical branch replay. Start current acceptance with the [field sequence](../../docs/VERIFICATION.md#field-sequence) and [current checks behind older names](../../docs/VERIFICATION.md#reading-earlier-tests). Record obsolete assertions and real failures separately. Keep earlier RC1 observations separate from Explore 4 results.
 
 **[RC1 · One testing address](rc1/QA_PLAN.md)** · JB-123 and JB-124. Start with the [current verification commands](../../docs/VERIFICATION.md). Earlier plans retain their original build labels and setup for reproduction. Use the testing root for current work.
 

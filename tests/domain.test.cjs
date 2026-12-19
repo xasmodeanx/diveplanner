@@ -165,7 +165,7 @@ test('V17 static assets and scripts are local and parse independently', () => {
   for (const [, file] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (file.startsWith('#')) assert.ok(html.includes(' id="' + file.slice(1) + '"'));
     else if (file.startsWith('tel:')) assert.ok(['tel:911', 'tel:+19196849111', 'tel:+17195619320'].includes(file));
-    else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=Explore3$/, '')));
+    else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=Explore4$/, '')));
   }
   for (const file of [
     'src/app.js',
@@ -439,12 +439,14 @@ test('V36 guide names the expected cameras, seven plates and five optional disco
   const { spots, stories } = require('../src/field.js');
   const stops = (pages) => pages.map((entry) => Site.stops[entry.stop][3]);
   assert.deepEqual(stops(spots), ['wreck', 'rocks', 'rocks', 'rocks', 'inlet', 'parking', 'inlet']);
-  assert.deepEqual(stops(stories), ['bluff', 'inlet', 'bluff', 'wreck', 'inlet', 'parking']);
+  assert.deepEqual(stops(stories), ['bluff', 'inlet', 'bluff', 'wreck']);
   assert.deepEqual(
     spots.map((entry) => entry.art),
     [0, 1, 2, 3, 4, 5, 6],
   );
-  assert.equal(spots.filter((entry) => entry.clue && entry.reveal).length, 5);
+  assert.ok(spots.every((entry) => !entry.clue && !entry.reveal));
+  assert.ok(stories.every((entry) => !entry.source || entry.text.includes(entry.source[0])));
+  assert.match(stories.at(-1).text, /when.*how/i);
   for (const entry of [...spots, ...stories]) {
     assert.ok(entry.title && entry.text && spots[entry.art]);
     if (entry.source)
@@ -552,9 +554,8 @@ test('V46 scenic lenses and glides clear sampled terrain over changing water', (
       assert.ok(y > terrain.surface(x, z) + 0.25);
     }
     for (const [i, shot] of shots.entries()) {
-      if (i === 6) for (const frame of shot) above(frame[0]);
-      else above(shot[0]);
-      if (![1, 2, 3, 5].includes(i)) continue;
+      above(shot[0]);
+      if (![1, 2, 3].includes(i)) continue;
       const from = shots[i - 1][0];
       for (let j = 0; j <= 200; j++) above(from.map((v, k) => v + ((shot[0][k] - v) * j) / 200));
     }
@@ -759,7 +760,7 @@ test('JB-G11 camera headings use true north and seasonal readings follow the sel
   assert.equal(view(0, -1).feet, 0);
   assert.equal(view(0, 4.7).feet, 5);
   const profiles = [
-    [61, 61, 61, 61],
+    [59, 59, 59, 59],
     [59, 57, 55, 52],
     [76, 74, 68, 64],
     [66, 66, 66, 66],
@@ -871,10 +872,10 @@ test('JB-054 JB-055 accept old links, reject damaged copies, omit workflow and p
 test('V17 changed release resources carry the displayed edition through scene imports', () => {
   const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   const html = read('index.html');
-  assert.match(html, /id="edition-label">Explore 3</);
-  const edition = 'Explore3';
-  assert.ok(html.includes('compare.html?v=Explore3'));
-  assert.ok(read('compare.html').includes('class="gold">Explore 3<'));
+  assert.match(html, /id="edition-label">Explore 4</);
+  const edition = 'Explore4';
+  assert.ok(html.includes('compare.html?v=Explore4'));
+  assert.ok(read('compare.html').includes('class="gold">Explore 4<'));
   for (const file of [
     'style.css',
     'assets/buddies.webp',
@@ -1073,12 +1074,12 @@ test('JB-067 slow rendering does not extend the stop clock or jump the camera', 
   assert.equal(Site.advanceSwim(0, 0, 10, null).t, 0.18 / 55);
 });
 
-test('JB-175 winter borrows late fall at every depth without borrowing its visibility', () => {
+test('JB-175 winter is two degrees cooler than late fall with independent visibility', () => {
   for (const month of [11, 0, 1]) {
     for (const depth of [0, 5, 15, 25, 30, 35, 45, 55, 65, 80]) {
-      assert.equal(CoveWater.temperature(depth, month), 61);
-      assert.equal(CoveWater.temperature(depth, month, true), 16);
-      assert.equal(CoveWater.temperature(depth, month), CoveWater.temperature(depth, 10));
+      assert.equal(CoveWater.temperature(depth, month), 59);
+      assert.equal(CoveWater.temperature(depth, month, true), 15);
+      assert.equal(CoveWater.temperature(depth, month), CoveWater.temperature(depth, 10) - 2);
     }
     assert.notEqual(CoveWater.sample(20, month).haze, CoveWater.sample(20, 10).haze);
     assert.deepEqual(CoveWater.thermoclines(month), []);

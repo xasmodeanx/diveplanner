@@ -1,6 +1,6 @@
 # Who is looking at Juniper Breaks?
 
-**S2–S3 · Explore 3.** Plan my visit takes a guest to the same Plan they would see from the header. Keep the example and received invitation distinguishable. Visitors can use About to check sources. A guest choosing Explore gets the whole cove first. A returning storyteller can resume without preserving the last landmark on the map. The person at the controls owns the simulated computer. Bubbles and Wink are visible companions. Their route and the professional’s proposal supply no readings. A guest can find an exit without knowing what the position chart does.
+**S2–S3 · Explore 4.** Read the plan takes a guest to the same Plan they would see from the header. Keep the example and received invitation distinguishable. Guests arrive to picture the dive and understand the plan. They can find the restroom before reaching the water, compare conditions and read one story at a time. About tells them how the map was made. People reviewing model limits and gaps in the evidence use [operating constraints](CONSTRAINTS.md) outside the app. A guest choosing Explore gets the whole cove first. A returning storyteller can resume without preserving the last landmark on the map. The person at the controls owns the dive computer. Bubbles and Wink are visible companions. Their route and the professional’s proposal supply no readings. A guest can find an exit without knowing what the position chart does.
 
 
 A guide rehearses a sentence, turns the phone toward the group and takes it back to read a private cue. The phone and link stay the same. The audience changes twice.
@@ -31,7 +31,7 @@ A prospective diver may be deciding whether to join a future dive. An invited gu
 | Adventure | I am the quiet third buddy. The black glove is mine. Bubbles and Wink speak. | The host addressing me about this outing |
 | Log or plain tour | I can read a buddy’s memory or inspect a place without the story. | A promise about conditions today |
 | Explore map | The divers on the map swim independently. The map shows their depth. | My own simulated swim |
-| Free swim | I steer, read my own simulated computer and can get back to the V. | The other divers’ readings or a real plan |
+| Free swim | I steer, read my own computer and can get back to the V. | The other divers’ readings or a real plan |
 
 Follow JB-009, JB-039–043, JB-045–046, JB-067, JB-149–150, JB-153–172 and JB-L3.
 

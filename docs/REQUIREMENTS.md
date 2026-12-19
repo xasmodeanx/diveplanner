@@ -1,6 +1,6 @@
-# Juniper Breaks requirements · Explore 2
+# Juniper Breaks requirements · Explore 4
 
-The guide has **179 current obligations** and **16 retired records**. Search for an ID here to find the rule and its purpose. Use the same ID in [verification](VERIFICATION.md#individual-checks) for the scenario, test and evidence limits. A requirement describes what people need. It does not certify a dive or demonstrate that the software passed a test.
+The guide has **191 current obligations** and **16 retired records**. Search for an ID here to find the rule and its purpose. Use the same ID in [verification](VERIFICATION.md#individual-checks) for the scenario, test and evidence limits. A requirement describes what people need. It does not certify a dive or demonstrate that the software passed a test.
 
 [Invitations and exploration](#invitations-and-exploration) · [Planning and presentation](#planning-and-presentation) · [Examples and comparison](#examples-and-comparison) · [Editing and delivery](#editing-and-delivery) · [Guest experience](#guest-experience) · [Lake and landmarks](#lake-and-landmarks) · [Group visits](#group-visits) · [Operational decisions](#operational-decisions) · [Retired requirements](#retired-requirements)
 
@@ -20,6 +20,7 @@ Twelve compound records have been split. Each retired row lists its successors. 
 
 ## Changes in authority and scope
 
+- Explore 4 · Feedback on 8404013 revises JB-173, JB-175 and JB-177. JB-178–182 refine JB-037, JB-041, JB-043, JB-046, JB-119 and JB-176. Retire the field player, bonus disclosures, sighting prompts and expanding log. Keep manual pacing, camera travel, memory artwork and the light study.
 - Explore 3 · Guest feedback on 9f941ad extends JB-158 with JB-173. JB-174 clarifies JB-170. JB-175 replaces imagined winter readings under JB-L1 and JB-G11. JB-176 groups JB-119 material by place and topic. JB-177 moves Site info from Settings to About.
 - Explore 2 · Guest feedback on 8adbcfd revises JB-159. Keep one guide available on request. JB-171 separates map framing from the JB-046 bookmark. JB-172 applies to views from underwater.
 - Explore 1 · JB-158–170 follow the guest review at the RC1 boundary. One guide replaces three overlapping lists. Keep direct readers under JB-G7–8. New public view creation and the buddy player, scrubber and depth graph are retired. JB-067 keeps the Adventure stop. JB-154 keeps still inspection using ambient motion. JB-074 governs successive Pro examples, while JB-169 starts a separate guest simulation. Retain the prior wording and replay at 589ad3c.
@@ -84,7 +85,7 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-153<br>From JB-044 | A guest shall be able to identify both buddies in motion. | Recognize Bubbles and Wink as they swim. | A gesture makes sense only if you know whose it is. |
 | JB-154<br>From JB-044 | Guests shall be able to inspect the buddies with ambient motion paused without changing personal work. | Turn ambient motion off to look closer. | An interruption should cost neither a discovery nor a draft. |
 | JB-045 | Guests shall be able to experience a diver’s recollection of fading light, recover a clear view and distinguish that memory from the route and today’s conditions. | Experience the fading light, get a clear view back and recognize a memory as a memory. | One diver’s experience cannot describe today’s conditions. |
-| JB-046 | A guest shall be able to explore arrival, wildlife and the return at their own pace with or without a wreck sighting, then resume their original view. | Explore arrival, wildlife and return with or without finding the truck, then get the old view back. | A missed wreck can still make a good story. |
+| JB-046 | A guest shall be able to follow the wreck hunt at their own pace through the return to their original view. | See the pickup along the way. | Visitors can enjoy the trip without confirming a sighting. |
 | JB-047 | A diver shall be able to compare their own pressure entries in either display unit without sharing derived results or implying gas adequacy. | Compare personal pressure entries in either unit. Keep the result private and separate from gas adequacy. | A pressure difference alone cannot settle a dive decision. |
 
 ## Planning and presentation
@@ -263,11 +264,16 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-170 | Swimmers shall be able to adjust the underwater view through the world controls. | Look for the same View options symbol on the map and underwater. | Scene settings belong with the scene. |
 | JB-171 | Leaving Adventure shall return the guest to the full Explore overview. | Leave the story at any point and see the whole cove with no panel selected. | A close-up of the last scene made the guest lose their bearings. |
 | JB-172 | A submerged guest shall be able to recognize the water surface when looking up in clear and lake water. | Light ripples and reflections change with viewpoint, visibility and time of day. | A featureless background gave no sense of the surface above. |
-| JB-173 | A guest choosing Plan on arrival shall see the active outing or the labeled example. | Plan my visit opens the guest view. | Guests need the day’s details without entering the editor. |
+| JB-173 | A guest choosing Plan on arrival shall see the active outing or the labeled example. | Read the plan opens the guest view. | Guests need the day’s details without entering the editor. |
 | JB-174 | A guest shall find view controls in the same corner on the map and in Free swim. | Use the house to reset the map and View options to change the water. | A control that moves can be hard to find. |
-| JB-175 | Seasonal temperature estimates shall use locally supported profiles, with late fall standing in for winter until winter readings exist. | Winter uses November readings. | The earlier cold curve lacked local evidence. |
+| JB-175 | Seasonal displays shall use the same depth profile for each season across the guide, swim and replay. | Winter uses 59°F under JB-C8. | A guest comparing depths needs consistent readings. |
 | JB-176 | Each guide subject shall have an illustrated entry with a clear description. | Find observations under places and compare temperatures by depth under Thermocline. | Loose links and unrelated notes obscured the guide. |
-| JB-177 | A guest shall be able to find map sources and model limits separately from the swim readings. | Open About next to Settings. | Source notes interrupted the dive and crowded the guide. |
+| JB-177 | Guests shall be able to discover how the map was made without encountering model disclaimers anywhere in the app. | About shares the terrain story and sources. | Engineering limitations belong in the project record. |
+| JB-178 | Guests shall be able to find the restroom immediately after Picnic Road among the places. | Go straight to the west bend. | An urgent stop deserves its own destination. |
+| JB-179 | A guest shall be able to compare temperature, visibility and shoreline conditions in the same guide. | Read temperatures across seasons, change the sight range and move the shoreline. | Visitors need to picture changing conditions. |
+| JB-180 | Guests shall be able to read the named wildlife and history collections at their own pace. | Keep the chosen title and read straight through. | Playback and extra asides interrupted reading. |
+| JB-181 | Guests shall see the pickup in a single uninterrupted wreck reveal. | Follow the camera to the truck. | A quiz interrupts discovery. |
+| JB-182 | Guests shall be able to meet both buddies in the same reading flow as other collections. | Read Meet Wink and Bubbles and return to the guide. | Opening a story should take the guest to it. |
 
 ## Retired requirements
 

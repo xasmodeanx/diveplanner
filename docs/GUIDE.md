@@ -1,6 +1,6 @@
-# Visiting Juniper Breaks · Explore 3
+# Visiting Juniper Breaks · Explore 4
 
-Look for Explore 3 on the [phone preview](https://xasmodeanx.github.io/diveplanner-beta/).
+Look for Explore 4 on the [phone preview](https://xasmodeanx.github.io/diveplanner-beta/).
 
 ## Show your class the cove
 
@@ -14,22 +14,22 @@ Start with your guide’s latest message. Check the host, date and meeting if su
 
 Choose **Adventure with Bubbles** or open [the adventure](https://xasmodeanx.github.io/diveplanner-beta/#adventure) to meet Wink. Advance at your own pace. Back revisits the previous scene. Exit opens the whole map. Choose Adventure again to pick up where you left off. On the return, stay with Wink and Bubbles for the safety stop. Advance three minutes with one tap. On a first visit sound starts off. The browser can remember that choice, and you can adjust music and effects in Settings. Reduced motion uses still views.
 
-- **Season** under View options → Water or View options in Free swim previews a different time of year. Try summer and late fall in Lake water. Look for the temperature change as you descend. Auto uses the outing date or the month when you opened the guide. Winter uses November temperatures until we have winter readings.
-- **Plan my visit** opens Plan. It shows the example or the details your guide supplied. Jump to **Gear & park** for the rental shop, directions and pass information or **Dive** for the route, proposal, landmarks and team checks. The unit button changes only your view.
-- **Explore on my own** opens the whole map. Choose **Cove guide** for a closer look. Pick a place, meet Wink, try the wreck hunt or look through the wildlife and stories. Close the guide with the X to see the full map. Try Picnic Road and **Show restroom**. Tap a car, flag or tree or find it under a nearby landmark. Choose **Thermocline** to compare water temperatures by depth. The house icon restores the overview. Open **View options → Water** to choose Clear water, Lake water or Cutaway. Hold a spot on the lake bed to inspect its depth.
+- **Season** under View options → Water or View options in Free swim previews a different time of year. Try summer and late fall in Lake water. Look for the temperature change as you descend. Auto uses the outing date or the month when you opened the guide.
+- **Read the plan** opens Plan. It shows the example or the details your guide supplied. Jump to **Gear & park** for the rental shop, directions and pass information or **Dive** for the route, proposal, landmarks and team checks. The unit button changes only your view.
+- **Explore on my own** opens the whole map. Choose **Cove guide** for a closer look. Pick a place, meet Wink, try the wreck hunt or look through the wildlife and stories. Close the guide with the X to see the full map. Find **Restroom** just below **Picnic Road**. Tap a car, flag or tree or find it under a nearby landmark. Choose **Thermocline** to compare seasons at seven depths. Move the **Visibility** slider to see when the wheel comes into view. Try **High** and **Low** in **Lake level** to follow the shoreline. The house icon restores the overview. Open **View options → Water** to choose Clear water, Lake water or Cutaway. Hold a spot on the lake bed to inspect its depth.
 - **About Juniper Breaks** beside Settings explains the map, dive computer and sources. Tap a word with a dotted underline to find out what it means. Existing links to a view or landmark still open.
 
 In Measure, each pair makes a leg. Use Legs to compare a course and its reverse or adjust your kick calibration. A long press or right-click inspects one point. A leg is a straight line between endpoints. Its endpoint depth tells you nothing about the deepest place in between.
 
 In **Free swim**, hold the water to swim and drag to steer. Aim up or down to change depth. Release to stop moving. With a keyboard use the arrows to steer and W to swim. Look up to see light ripple through the surface. Bubbles and Wink follow their route. You can swim after them or go your own way.
 
-The computer follows your depth under **My dive**. Time and gas use continue at rest. Free swim prompts you to ascend at 500 psi and returns you to the overhead map if you are underwater at 200 psi. These thresholds belong only to the simulation. Every entry starts fresh.
+The computer follows your depth under **My dive**. Time and gas use continue at rest. Free swim prompts you to ascend at 500 psi and returns you to the overhead map if you are underwater at 200 psi. These thresholds apply only in Free swim. Every entry starts fresh.
 
-Use **View options** in the upper right to check your position, return to the V, change season, switch water clarity or use the light. The simulation pauses there. **Explore** leaves Free swim for the overhead map. **Adventure** and **Plan** take you straight to those destinations.
+Use **View options** in the upper right to check your position, return to the V, change season, switch water clarity or use the light. Your swim pauses there. **Explore** leaves Free swim for the overhead map. **Adventure** and **Plan** take you straight to those destinations.
 
 ## Read the plan
 
-**Plan my visit** opens Plan. It shows the shared outing or the undated example. Check the pickup address, access, objective, proposal and buddy details.
+**Read the plan** opens Plan. It shows the shared outing or the undated example. Check the pickup address, access, objective, proposal and buddy details.
 
 - **Plan → MySSI codes** shows the site and any included buddy. On an ordinary visit, Plan and Briefing show Jason and Rick’s original example and the codes panel offers the original public guide’s QR. A damaged link opens this example with a notice. A valid invitation can omit the proposal. Confirm any open limits with your guide. A valid outing without a buddy shows the site code alone. A historical cancellation shows neither code. Recognition in MySSI needs physical testing. Log dives in your own app.
 

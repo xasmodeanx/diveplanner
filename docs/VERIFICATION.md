@@ -1,12 +1,24 @@
-# Explore 3 verification strategy
+# Explore 4 verification strategy
 
 Start with [the scenarios](CONOPS.md) and [requirements](REQUIREMENTS.md). For each change record the revision, package digest, test name, platform, expected observation, actual result and remaining gaps. Match an isolated candidate to the final diff before carrying evidence forward. A package match establishes delivery only.
 
 [Individual checks](#individual-checks) · [Review findings](#review-findings) · [Evidence boundaries](#evidence-boundaries)
 
+## Explore 4 review
+
+Start with the [phone checks][explore-plan]. At 8404013 the welcome implied creating a plan, temperature notes explained missing observations and the field player competed with reading. Replay superseded controls at that revision. Check manual reading, a single pickup reveal, the buddy story and condition controls here. Keep the older V39, V41 and V43 exercises that rely on closed disclosures with the earlier build.
+
+### Local Explore 4 results · 2026-12-18
+
+The preview manifest SHA-256 starts with 845bbef76d42893a. Linux checks during development included 118 Node passes and targeted Chromium 159 checks at phone widths down to 320 px. The comparison test expected “99 min” for a capped value. It now checks “99+ min” and passed on replay. The guide review exposed an optional water module call without a guard, limited space for reading on short screens and explanatory copy in nested Pro panels. The guide now checks availability, expands the reader and keeps calculation assumptions in [constraints](CONSTRAINTS.md).
+
+Twenty distinct outing cases passed across development runs. The 15-case run had two timeouts during concurrent work, one at Explore entry for JB-172 and one at page load for JB-173. Both passed in isolation without changing the timeouts. Four focused cases on the final guide covered manual reading without WebGL, one wreck reveal, temperature and visibility, the restroom, all four buddy slides and loss of the water module. The settled buoy image and the short phone layout were also checked visually. The comparison replay preceded the final removal of one Pro helper sentence outside the comparison.
+
+Browser checks do not establish unaided comprehension, real device performance or field accuracy. Full regression, physical phone review, qualified review and the earlier operational findings remain open.
+
 ## Explore 3 review
 
-Use the [current replay][explore-plan] for Explore 3. The 9f941ad build had two welcome destinations, loose guide links, Site info inside Settings and an unsupported winter temperature curve. Keep those inputs for comparison.
+Replay Explore 3 at 8404013. The 9f941ad build had two welcome destinations, loose guide links, Site info inside Settings and an unsupported winter temperature curve. Keep those inputs for comparison.
 
 ### Local Explore 3 results · 2026-12-18
 
@@ -242,17 +254,17 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 | JB-032 | S3 · Design 382 | V32 Check occupied space and scale in world feet, compare shore and rock garden with the previous preview and ask guests to locate the landmarks. | Scene | Exercise |
 | JB-033 | S3 · Design 383 | V33 Check submerged and above-water boundaries, suppressed and enabled motion, and return to the same clear wreck view on a narrow screen. | Scene | Exercise |
 | JB-036 | S2 · Design 384 | V36 Check seven subjects, five discoveries, legible alternatives, framing at two paused positions and return to the unchanged swim. | Guide | Exercise |
-| JB-037 | S2 · Design 385 | V37 Check manual reading, opt-in pacing, interruption, restart, end and keyboard return. | Guide | Exercise |
+| JB-037 | S2 · Design 385 | V37 Check manual reading, stable titles, interruption, end and keyboard return. | Guide | Exercise |
 | JB-038 | S5 · Design 386 | V38 Compare both sources, five scenarios, end, cancellation and incoming changes. Keep incoming details private until deliberate return. | Brief | Exercise |
 | JB-039 | S2 · Design 387 | V39 Check all seven stops, optional story, art loss, keyboard controls, motion and legibility. | Guide | Exercise |
 | JB-040 | S1 · Design 388 | V40 Open a dated invitation and interrupt an active story with a cancellation. Repeat without styling and during startup. | Guide | Exercise |
 | JB-041 | S2/S6 · Design 389 | V41. Load the story, disconnect, remove images and reopen in the same tab. Read both voices through the buoy story by keyboard at phone width. | Guide | Loaded tab only |
 | JB-042 | S1 · Design 390 | V42 Read each heading and details in isolation. Compare an early invitation, a complete dive and a historical notice. Verify missing information without denying supplied details. See JB-132. | Outing | See review findings |
-| JB-043 | S2 · Design 391 | V43 Check the order and visible change of both expressions, still alternative, missing art, enlarged text, replay and interruption. | Guide | Exercise |
+| JB-043 | S2 · Design 391 | V43 Check the order and visible change of both expressions, still alternative, missing art, enlarged text, manual navigation and interruption. | Guide | Exercise |
 | JB-153 | S2/S3 · Design 392 · split from JB-044 | Follow both buddies through a kick and a turn. Ask who made each gesture and what helped tell them apart. Compare poses and equipment with JB-L3. | Scene | V44 and artwork checks are partial. Recognition open |
 | JB-154 | S3 · Explore review | Turn ambient motion off on the map and inspect the same pair. Restore motion from that position. Check the draft. | Scene | Exercise |
 | JB-045 | S2 · Design 395 | V45 Compare shallow and deep scenes, vary the waterline, then take the separate illustration through twilight to darkness without changing the swim. | Guide | Exercise |
-| JB-046 | S2 · Design 394 | V46 Compare the scenes, discovery choices, quiet and interrupted states and return in both layouts. | Guide | Exercise |
+| JB-046 | S2 · Design 394 | V46 Compare the scenes, pickup reveal, quiet and interrupted states and return in both layouts. | Guide | Exercise |
 | JB-047 | S4 · Design 393 | V47 Exercise supported decimals, mixed units, incomplete and invalid inputs, replacement and sharing boundaries. | Editor | Exercise |
 
 ## Planning and presentation
@@ -431,11 +443,16 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 | JB-170 | S2/S3 · Explore review | Find light, water and season without opening application Settings. Toggle each option and compare the visible scene with the indicated state. Locate About beside Settings and verify the position chart and V return. | Guest experience | Exercise |
 | JB-171 | S2/S3 · Phone review | Exit at the pullout, underwater and on completion. Compare framing with a fresh overview and check tools. Repeat with Escape. Resume a paused shot and compare speech and view. Preserve directed links. | Guest experience | Exercise |
 | JB-172 | S2/S3 · Phone review | Look straight up and obliquely through clear and seasonal water. Compare day, night and the lamp, motion and stillness. Cross the surface at several pool levels. Check cutaway separately and inspect depth readings. | Scene | Exercise |
-| JB-173 | S2 · Phone review | Choose Plan my visit on a fresh visit, then with a dated message. Compare Plan in the header. Check missing graphics, direct links and cancellation separately. | Guest experience | Exercise |
+| JB-173 | S2 · Phone review | Choose Read the plan on a fresh visit, then with a dated message. Compare Plan in the header. Check missing graphics, direct links and cancellation separately. | Guest experience | Exercise |
 | JB-174 | S3 · Phone review | Check the house after focusing a place. Compare the right and top offsets from each scene. Try Clear water, Lake water and Cutaway under View options. | Scene and map | Exercise |
-| JB-175 | S3 · Phone review | Compare December, January and February with November at all band centers in both units. Check summer cooling separately. Confirm source notes and different winter haze. | Guest guide | Exercise |
+| JB-175 | S3 · Phone review | Compare December through February with 59°F or 15°C at all band centers. Check late fall at 61°F and summer cooling separately. Compare the guide, swim and replay. | Guest guide | Exercise |
 | JB-176 | S3 · Phone review | Check every guide entry for an icon, description and working destination. Find boat traffic at the V, a crayfish in Rock garden and summer temperatures under Thermocline. Repeat by keyboard. | Guest guide | Exercise |
-| JB-177 | S2/S3 · Phone review | Open About next to Settings. Recount survey positions from both crops excluding overlap. Check resources, limits and the My dive display. | Guest guide | Exercise |
+| JB-177 | S2/S3 · Phone review | Check the survey count, sources and land attribution in About. Read welcome, guide, help, computer, Plan and Pro with the voice rules. Check operational alerts and example labels remain clear. | Guest guide | Exercise |
+| JB-178 | S2/S3 · Phone review | Choose the second place. Verify Restroom, its map location and focus on return. Check old stop links separately. | Guest guide | Exercise |
+| JB-179 | S2/S3 · Phone review | Read seven depths across five profiles. Check 2–20 ft, object order and text with touch and keys. Check metric equivalents. Verify the level control beside its notes at 320 px and reset the shore. | Guest guide | Exercise |
+| JB-180 | S2/S3 · Phone review | Check titles on every slide, no play button or bonus, inline history links and the truck mystery. Find boat traffic at the V. Repeat without WebGL. | Guest guide | Exercise |
+| JB-181 | S2/S3 · Phone review | Advance through eight stops. See one reveal at stop six without answering a question. Test both directions and exit. | Guest guide | Exercise |
+| JB-182 | S2/S3 · Phone review | Read all four slides, operate the light study and return to the original button. Check missing art, reduced motion and a narrow screen. | Guest guide | Exercise |
 
 ## Retired requirements
 

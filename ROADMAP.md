@@ -4,7 +4,7 @@
 
 **Goal · A guest can picture the dive and arrive prepared. The professional can deliver the right briefing under pressure.** The current phase reconciles that journey with the release candidate. Exit requires a class visit without setup, an independently created outing that reads correctly, a guide rehearsal through return and the release checks below.
 
-**Now · Explore 3.** Check Plan my visit, the illustrated Cove guide, About, water controls and seasonal temperature estimates on the [phone preview](https://xasmodeanx.github.io/diveplanner-beta/). Verify the winter fallback and summer comparison with the [current checks](tests/qa-browser/explore/QA_PLAN.md). Retain November readings for winter until representative local data are available. Review of Plan content and the briefing comparison remain paused.
+**Now · Explore 4.** Review Read the plan, the three reading collections, restroom access, the wreck reveal and seasonal displays on the [phone preview](https://xasmodeanx.github.io/diveplanner-beta/). Check both sliders and small-screen reading with the [current checks](tests/qa-browser/explore/QA_PLAN.md). Revisit winter under JB-C8 when local winter observations are available. Review of Plan content and the briefing comparison remain paused.
 
 **Earlier build evidence.** The earlier RC1 trial used source `966b483`. The branch at `7439966` improved headings and same-tab rehearsal recovery. [Operational checks](docs/VERIFICATION.md#operational-review) then found contradictions and six failing browser cases. Documentation through 589ad3c changed no runtime behavior. The [phone preview](https://xasmodeanx.github.io/diveplanner-beta/) went from Explore 1 at `8adbcfd` to Explore 2 at `9f941ad` with full overview entry and a rippled water surface.
 

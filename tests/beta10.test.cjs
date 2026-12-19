@@ -40,7 +40,7 @@ test('JB-118 submerged track, stop, gas, oxygen, seek, caps and unit display', (
   assert.ok(Math.abs(reference.sample(1).remainingBar / 0.06894757293168 - 1821.35) < 0.01);
   const s = reference.sample(0.36);
   assert.equal(s.ndl.minutes, 77);
-  assert.equal(Buddy.screen({ ...s, ndl: { status: 'outside' } }, false)[2], 'NDL Outside model');
+  assert.equal(Buddy.screen({ ...s, ndl: { status: 'outside' } }, false)[2], 'NDL Limit exceeded');
   assert.equal(Buddy.screen({ ...s, ndl: { status: 'boundary', minutes: 0 } }, true)[2], 'NDL 0 min');
 });
 test('JB-122 original links are undated, read-only ft and psi values even in metric view', () => {

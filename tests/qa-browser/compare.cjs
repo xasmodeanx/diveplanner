@@ -55,12 +55,15 @@ async function test() {
       if (process.env.CAPTURES)
         await page.screenshot({ path: join(process.env.CAPTURES, name + '.png'), fullPage: true });
     };
-    assert.deepEqual(requests, [[base + 'compare.html?v=Explore3', undefined]]);
+    assert.deepEqual(requests, [[base + 'compare.html?v=Explore4', undefined]]);
     assert.equal(
       await page.evaluate(() => window.opener === null && document.referrer === '' && location.hash === ''),
       true,
     );
-    assert.match(await text('badge'), /Synthetic/);
+    assert.match(await text('badge'), /Example dive/);
+    assert.doesNotMatch(await page.locator('body').innerText(), /simulation|research only/i);
+    assert.doesNotMatch(await page.locator('details').allTextContents().then(items => items.join(' ')),
+      /No stop schedule|Keep these experiments|model limit/i);
     assert.equal(await text('clock'), '1:30');
     assert.equal(await text('left'), '62 min');
     assert.equal(await text('right'), '63 min');
@@ -259,7 +262,7 @@ async function test() {
     await toSecond(74);
     assert.deepEqual(await estimates(), ['NDL 98 min', 'NDL 99+ min', 'NDL 96 min']);
     await rise.locator('summary').press('Enter');
-    assert.match(await text('rise-effect'), /99 min/);
+    assert.match(await text('rise-effect'), /99\+ min/);
     await rise.locator('summary').press('Enter');
     assert.equal((await readings())[1], '98 min');
     assert.equal((await readings())[3], '99+ min');
@@ -574,7 +577,7 @@ async function test() {
     const fail = await popup();
     assert.equal(await fail.innerText('body'), 'missing');
     await fail.close();
-    assert.equal(await main.textContent('#edition-label'), 'Explore 3');
+    assert.equal(await main.textContent('#edition-label'), 'Explore 4');
     assert.deepEqual(errors, []);
     console.log(
       'PASS Pro link, isolation, touch/keyboard, GF, pressure, units, caps, missing page, reflow, reload.',
