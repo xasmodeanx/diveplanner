@@ -1,6 +1,6 @@
-# Visiting Juniper Breaks · Plan 3
+# Visiting Juniper Breaks · Plan 4
 
-Look for Plan 3 on the [phone preview](https://xasmodeanx.github.io/diveplanner-beta/).
+Look for Plan 4 on the [phone preview](https://xasmodeanx.github.io/diveplanner-beta/).
 
 ## Show your class the cove
 
@@ -37,21 +37,15 @@ Under **In case of emergency** at the end of Plan, open **Emergency Information*
 
 ## Prepare as a guide
 
-Use fictional details for tests. Get permission before including a buddy’s name, member ID and email. Anyone with a forwarded link can read those details.
+**Settings → Enable Pro Mode** opens Create Plan. Closing or reloading clears the editable plan. Use fictional details for tests.
 
-- **Settings → Enable Pro Mode** opens **Edit plan**. There’s one plan in this tab. **Briefing** follows your edits. **Tools** opens the calculators and replay. **Disable Pro Mode** returns to guest Plan. Re-enable it here to continue. Reloading ends the session.
-- **My prep** keeps equipment, starting pressure and a surface rate for each diver in this tab. Choose units before entering a value. Pressure SAC requires the original cylinder and absolute reference pressure. Volume RMV uses litres or cubic feet per minute. Clear the rate to change units or attach it to another cylinder. These notes stay out of links and guide cards.
-- **Briefing** uses the current plan. Guide cards are private and include proposed values. Read **SAY** (green) aloud. **THINK / DO** (blue) is your private cue. **CHECK TOGETHER** (gold) holds the proposed values or points still to agree on. If numbers are missing, ask the team to agree on them. The current script can still offer to read numbers even when none were sent. Skip that promise. **OPTIONAL · SAY** (pink) is yours to use or skip. More scrolls the current card. Pause & close keeps your place for this rehearsal in this tab. A different invitation or script starts fresh. Tap Show group on a map card to display only the map and route. End group view covers the screen. Take the phone back and stop screen sharing before returning to the private view.
+1. **Meet the group.** Set the date, Mountain time and meeting place. Add a name and welcome if needed. Changing the meeting clears sharing permissions.
+2. **Route.** Choose a dive objective. You can bring in a received proposal and check the values again.
+3. **Proposed dive.** Set maximum depth, total minutes from descent to surfacing, breathing gas and start, turn and reserve pressures. Add each diver’s cylinder, fill and surface rate. Enter the fill in its original units. For a pressure rate, select its reference pressure and use the cylinder it came from. Clear a rate before changing its units. An ordinary plan budgets all minutes at maximum depth and turns halfway. For a timed swim, check the equipment first and apply the route. An accepted measured depth or edit to duration, depth, gas or route removes attached timing.
+4. **MySSI QR codes.** Site information is automatic. With permission, include a buddy’s name, diver ID, email and optional Pro ID. Enter details by hand or choose a photo on this device. Check that the decoded information belongs to the right person.
 
-**Take the phone back and stop screen sharing before opening another message.** A new tab can show details immediately. On the review branch, selecting another outing within the same loaded page while the cards are open brings up a cover. **Keep my place** puts you back on the pause screen. Return to your private briefing and resume. You can open the link later from the original message. **Open link** ends this rehearsal and opens the last pending outing link. A recognized public view shortcut does not replace that pending outing while the tour is available. Even a damaged link ends the rehearsal if you open it. Check which outing is showing before you speak.
+A red star marks each empty required field. **Guest view** shows the current section. **Back** lets you revise earlier work. **Tools** opens separate calculators and replay. **Review** displays the complete guest itinerary. Select **Share link** only after proofreading. Anyone with the link can read and forward the shared fields. For changes, send a fresh link and communicate directly. Old messages do not update.
 
-- Start with **Meet the group**. Set the date, meeting and optional welcome. Choose a route and fill out **Proposed dive**. Go to **Back on shore** to include an optional MySSI buddy. With permission, choose a QR screenshot or enter first and last name, diver ID, email and optional SSI Pro ID. Check the entries. A matching code means the app could reproduce its contents. If a replacement fails, retry, correct the fields or turn off buddy sharing before previewing.
-- Choose **Review** and select **Include the route and proposed dive** if you want those shared. Changing meeting details resets sharing choices. Editing limits requires including them again. Choose **Preview as guest** to proofread the whole page. Use **Edit plan** for corrections. When ready choose **Share link → Copy link**. Later edits stay here until you preview again. Anyone with a link can read, modify or forward it. Send a fresh link after changes.
+Choose **Briefing** for the original example or your checked dive. Keep the phone with you. Pre-Dive ends with the in-water checks. Post-Dive covers the actual return. Closing a deck saves your place in this tab until you edit. Before entry, confirm the emergency action plan and working oxygen in the vehicle at the pullout.
 
-A measured point transfers only if you confirm the new plan limit. This detaches a timed swim. Recheck your proposal and choose whether to share it again.
-
-For the talk, match the rehearsal to the copy you sent. For a changed dive, ask a pair to describe what they’ll do differently. Keep the group’s numbers in front of you. **Changed** is a practice scenario in **Personal rehearsal** only. Choose **Rehearse a separate personal dive** to practice it. Use **Return to group briefing** to get back to the sent copy. Check who brings up the rear if the team turns early. At the V, lead the debrief yourself. In the written return prompts, separate your own actions, such as counting names, from questions for the group. Some bullets lack role labels. Ask what people actually saw, especially if the team turned early. Each diver can log the dive separately.
-
-Use **SAC & weights** for an estimate from a logged interval or a starting ballast range. In **Replay a dive**, try the seven-leg editor and compare a delay or a gas-sharing example. Compare readings opens a separate page with fixed synthetic data. These exercises have no access to your dive computer.
-
-Open the link while connected. Keep the tab open if reception drops. Tap the brand to return to the welcome screen on a clean guest visit. After a browser reload, reopen the original message. There is no downloadable offline guide. External resources need connectivity.
+Use **About** for the calculator, the comparison with logged data, the original disclaimer, authorship and license.

@@ -12,7 +12,7 @@ FILES = (
     "index.html", "style.css", "LICENSE",
     *(f"src/{name}.js" for name in (
         "adventure", "app", "buddy", "preferences", "basin", "conditions", "juniper", "guide", "instrument", "world", "atlas", "compass", "lens", "pixels", "sound", "crew", "field", "geography", "grid", "habitat", "journey", "lake",
-        "estimates", "calculators", "nitrogen", "limits", "review", "itinerary", "legs", "budget", "scenario", "outing", "team", "profile", "cove", "replay", "gas", "comparison", "planner", "presenter", "scene", "scenery", "session", "shore", "site", "terrain",
+        "estimates", "calculators", "nitrogen", "limits", "review", "itinerary", "legs", "budget", "scenario", "outing", "team", "profile", "cove", "replay", "gas", "comparison", "planner", "clearance", "presenter", "scene", "scenery", "session", "shore", "site", "terrain",
         "wreck",
     )),
     "assets/divers.webp", "assets/buddies.webp", "assets/bubbles.webp", "assets/field.svg",

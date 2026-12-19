@@ -43,11 +43,10 @@ async function test() {
     await main.click('#settings > summary');
     await main.click('#pro');
     await main.click('#toolbox');
-    const link = main.locator('#compare-readings');
-    assert.equal(await link.getAttribute('rel'), 'noopener noreferrer');
+    assert.equal(await main.locator('#compare-readings').count(), 0);
     const popup = async () => {
-      const [p] = await Promise.all([ctx.waitForEvent('page'), link.click()]);
-      await p.waitForLoadState('load');
+      const p = await ctx.newPage();
+      await p.goto(base + 'compare.html?v=Plan4');
       return p;
     };
     const page = await popup();
@@ -56,7 +55,7 @@ async function test() {
       if (process.env.CAPTURES)
         await page.screenshot({ path: join(process.env.CAPTURES, name + '.png'), fullPage: true });
     };
-    assert.deepEqual(requests, [[base + 'compare.html?v=Plan3', undefined]]);
+    assert.deepEqual(requests, [[base + 'compare.html?v=Plan4', undefined]]);
     assert.equal(
       await page.evaluate(() => window.opener === null && document.referrer === '' && location.hash === ''),
       true,
@@ -570,15 +569,14 @@ async function test() {
     assert.equal(await local.isVisible('#gaps'), false);
     await local.close();
     await page.close();
-    if (!(await link.isVisible())) await main.click('#toolbox');
     missing = true;
     const fail = await popup();
     assert.equal(await fail.innerText('body'), 'missing');
     await fail.close();
-    assert.equal(await main.textContent('#edition-label'), 'Plan 3');
+    assert.equal(await main.textContent('#edition-label'), 'Plan 4');
     assert.deepEqual(errors, []);
     console.log(
-      'PASS Pro link, isolation, touch/keyboard, GF, pressure, units, caps, missing page, reflow, reload.',
+      'PASS standalone comparison, isolation, touch/keyboard, GF, pressure, units, caps, missing page, reflow, reload.',
     );
   } finally {
     await browser.close();

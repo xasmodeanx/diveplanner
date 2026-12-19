@@ -1,4 +1,8 @@
-# Juniper Breaks architecture · Plan 3
+# Juniper Breaks architecture · Plan 4
+
+**JB-196–204.** [The controller](../src/app.js) keeps one step cursor. Section previews reuse the guest renderer with a temporary owner, preventing access to a previous buddy. Only Review freezes a complete encode/decode snapshot. Share checks the owner, current fields and link bytes again. The invitation session owns clipboard state. [Private cards](../src/presenter.js) own the two reading positions and reset on edits. Only aggregate provenance enters [About](../src/preferences.js).
+
+[PlanLimits](../src/clearance.js) checks the source quantities before display rounding. Equipment stays local. For the ordinary envelope, load all 16 nitrogen compartments at maximum depth for the whole elapsed time, budget gas at that depth and turn halfway. This bounds demand at the cost of rejecting some viable shaped profiles. For an explicit swim, inspect every leg for tissue pressure violations, project direct ascent at knots and 15-second intervals and integrate gas to the scheduled turn and surface. Compare pressures before rounding. A successful pressure-order check alone once allowed a diver to consume reserve. Compare 10 and 12 L at 140/85/50 bar in [the regression](../tests/clearance.test.cjs). Settings cannot change source limits. Equipment and lab scenarios never enter the link.
 
 **Plan 2 · JB-060, JB-112, JB-121, JB-136–137, JB-189–191.** The shell uses one QR renderer for the welcome site shortcut and return dialog. Only the built-in example uses the author’s professional field. See the Plan 3 extension below. The guest renderer places lake directions in the meeting card and uses the plan’s light condition for the Night tag. Its units switch reuses the Settings control and preference. Outing formats converted guest values to about two significant digits or whole units, whichever retains more precision. It adds pressure digits when needed to preserve order. The timed schedule uses the same label at maximum depth. The static final card opens emergency actions in the shell dialog, including on shore visits. Plan 1 at be7cd06 kept the parking link with passes and displayed contacts inline.
 
@@ -36,7 +40,7 @@ flowchart LR
   Editor --> Preview[Explicit preview]
   Preview --> Plan
   Preview --> Copy[Copy link]
-  Cards --> Group[Group map]
+  Editor --> Check[PlanLimits and private team]
   Terrain[Site and terrain] --> View[Explore and Adventure]
   View --> Swim[Guest simulation]
   View --> Pick[Selected bed depth]
@@ -58,11 +62,11 @@ flowchart LR
 
 The professional sends a fresh link for changed arrangements and communicates cancellations directly. There is no automatic association, replacement, latest-version lookup or transfer of old choices. A registry would require trip identity, a network authority and rules for concurrent edits. None is needed for a guest to open a specific message. A separate class composer would duplicate the ordinary address.
 
-### Where the current implementation diverges
+### Editor and reader boundaries
 
-- **Objectives · JB-127.** The current objectives list feeds both the authoring controls and validation. The branch can still create and rehearse a shore walk. A future correction should separate what a guide may create from what a historical reader recognizes. Check proposal adoption, indexed suggestions, map stops, rehearsal, preview and guest Plan together. Dropping a value from the decoder alone could turn an old non-dive into an example dive.
-- **Plan to speech · JB-129, JB-131, JB-132.** The form clears sharing choices after a date, meeting or time edit. Preview selects the resulting group copy. That observation does not imply a requirement to persist opt-ins. The guest view and speaker must derive facts from the chosen source. An empty proposal cannot supply numbers. Missing structured time cannot disprove an hour written in meeting details. Preserve the literal message. Separate cue roles belong to both script views.
-- **Evidence.** See [operational review](VERIFICATION.md#operational-review). Correcting these boundaries is pending application work.
+- **Objectives · JB-127.** The editor offers three actual dive routes. The reader can recognize a shore walk or a partial payload. Only the checked controller can issue a guest link.
+- **Plan to speech · JB-129, JB-131, JB-132.** Revalidate the selected plan on every entry. Changing meeting details clears optional identity and welcome consent. Never read a guest message aloud automatically.
+- **Evidence.** See [Plan 4 verification](VERIFICATION.md#plan-4-review).
 
 ## Component contracts
 

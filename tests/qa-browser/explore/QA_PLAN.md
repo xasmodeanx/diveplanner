@@ -1,10 +1,10 @@
-# Plan 3 · One visit
+# Plan 4 · One visit
 
 Use the [local setup](../../../docs/VERIFICATION.md#reproduce) with a disposable checkout, synthetic links and a new captures folder. Use Chrome with WebGL. Run one browser suite at a time on software graphics. No live sharing, calls or real profiles.
 
 ```sh
 node --test tests/free-swim.test.cjs
-node --test --test-name-pattern='^Plan 3 |^JB-060 |^JB-L7|^V17 interrupted core|^V17 V20 scripts off|^JB-G13 lake|^V37 JB|^V46 JB' tests/qa-browser/outing.cjs
+node --test --test-name-pattern='^Plan 4 |^JB-060 |^V17 interrupted core|^V17 V20 scripts off' tests/qa-browser/outing.cjs
 ```
 
 - JB-158–161. Start with the ordinary address. Try all three destinations, one action each. Expect the whole map when exploring. Confirm three separate idle actions. Open the guide, find a place, return to the item and use a dotted term by keyboard. Verify Measure still works and open About beside Settings.
@@ -24,7 +24,6 @@ node --test --test-name-pattern='^Plan 3 |^JB-060 |^JB-L7|^V17 interrupted core|
 - JB-180–182. Read each book by keyboard and touch. Verify titles, inline history links, the pickup mystery and no extra commentary or autoplay. Advance through one wreck reveal without a question. In Meet Wink and Bubbles read four slides and adjust twilight, then return to the entry. Repeat with graphics unavailable. Check About, the computer, help and comparison copy against the [voice guide](../../../docs/VOICE.md).
 - JB-183–184. Hold app startup, compare image proportions on release, check the exact greeting and exercise Settings and Plan at 320 × 568. Expect both the brand and plan identity.
 - JB-185–186. Hold the camera still over the pickup. Compare visibility at 2 and 20 ft. Restore seasonal visibility, switch to Clear water and reenter. Switch guest units and check elevation, guide, gauge and guest plan without changing coordinates or inputs.
-- JB-187. Enter Pro from Settings, edit, rehearse, preview and edit again. Check a late meeting. Disable Pro during both successful and failed pending writes. Confirm the guest copy stays fixed and the organizer can return to the edit.
 - JB-188. Run delivery.cjs against the stage with synthetic links. Exercise missing graphics and damaged input. Check warm reload and both hosts before announcing a beta. Prior selectors and old reader expectations are historical at 413fa58.
 
 - JB-060, JB-136, JB-189. Read kit, rentals and passes. Confirm the meeting and its separately labeled lake pin. Try a shop meeting and delayed graphics. Verify the snorkel, SMB and seasonal exposure advice.
@@ -34,4 +33,7 @@ node --test --test-name-pattern='^Plan 3 |^JB-060 |^JB-L7|^V17 interrupted core|
 
 - JB-162, JB-184, JB-190, JB-195. Compare the header and site QR across the map, guest and Pro Plan and Free swim. Test all three exits. Check View options, compass, a bright daytime surface, refracted light below and a night swim.
 - JB-064, JB-192. Prepare a meeting, route, dive and welcome. Review inclusion and proofread the actual Plan. Compare a new guest tab to that proof, then change one limit. Check inclusion again. Keep late copy feedback away from guest dialogs.
-- JB-193–194. Test a synthetic photo, manual identity, a site code, a failed replacement and out-of-order completions. Open the guest code and verify every field. Check recognition with MySSI separately and privately with permission.
+
+- JB-187, JB-192–194, JB-196–201. At 320 × 568 enter Pro. Compare Edit and Guest view for each step. Change a meeting, try a pending or rejected replacement photo and check consent. Try missing time and pressures, both sides of 60 ft, a no-stop failure, too little gas at the turn and a second diver short of reserve. Confirm Review, Briefing and copy cannot bypass corrections. Compare the corrected guest copy in another tab. Interrupt copy and disable Pro.
+- JB-201–203. Try the untouched example. Open Post-Dive first. Identify grading cues by label and read only spoken lines aloud. Rehearse Pre-Dive through the in-water reminder. Pause mid-card with enlarged text. Confirm the vehicle kit, actual turn and surface limits, roles and critical scoring rules. Verify with a guide and instructor.
+- JB-204. Open About in each theme. Check the warning against production, confirm the two comparison populations, open source credits and license. Inspect the public manifest for private material.

@@ -43,22 +43,31 @@ const message = encode({
       await p.goto(host + 'index.html' + path, { waitUntil: 'commit' });
       await p.waitForURL(host + 'index.html', { waitUntil: 'domcontentloaded' });
       await p.waitForSelector(selector);
-      assert.equal(await p.textContent('#edition-label'), 'Plan 3');
+      assert.equal(await p.textContent('#edition-label'), 'Plan 4');
       assert.equal(await p.evaluate(() => document.referrer), '');
     }
     async function share() {
       await p.click('#enter');
       await p.click('#settings > summary');
       await p.click('#pro');
-      await p.click('#share');
+      await p.fill('#time','11:00');
       await p.fill('#date', '2027-07-08');
       await p.fill('#meet', 'Next meeting');
-      await p.click('#preview');
+      await p.click('#step-next');
+      await p.click('#step-next');
+      await p.selectOption('[data-gear=kind]', 'AL80');
+      await p.fill('[data-gear=start]', '3000');
+      await p.fill('[data-gear=amount]', '18');
+      await p.click('#step-next');
+      await p.click('#step-next');
       await p.click('#send-proof');
       await p.click('#copyLink');
       assert.equal(await p.inputValue('#url'), host + encode({
         date: '2027-07-08', meet: 'Next meeting', host: '', message: '',
-        goal: 'To discuss', system: 'US', profile: {},
+        time: '11:00', goal: 'Truck & trailer', system: 'US', profile: {
+          altitude:['4858','ft'],depth:['45','ft'],duration:['20','min'],oxygen:['21','%'],
+          start:['3000','psi'],turn:['1500','psi'],reserve:['500','psi'],
+        },
       }));
     }
     await p.goto(host + 'index.html');
@@ -84,14 +93,14 @@ const message = encode({
     await visit('#adventure', '#enter:enabled');
     await p.click('#enter');
     await p.waitForSelector('#cinema[open]');
-    await p.goto(host + 'compare.html?v=Plan3');
-    assert.match(await p.innerText('header'), /Plan 3/);
+    await p.goto(host + 'compare.html?v=Plan4');
+    assert.match(await p.innerText('header'), /Plan 4/);
     await p.waitForSelector('#badge:has-text("Example dive")', { state: 'attached' });
     assert.match(await p.textContent('#source'), /same equations/);
     assert.equal(await p.innerText('#clock'), '1:30');
     assert.deepEqual(leaks, []);
     assert.deepEqual(errors, []);
-    console.log('PASS Plan 3 invitation, privacy, retired links, adventure and comparison');
+    console.log('PASS Plan 4 invitation, privacy, retired links, adventure and comparison');
   } finally {
     await browser.close();
   }

@@ -1,6 +1,8 @@
-# Juniper Breaks requirements · Plan 3
+# Juniper Breaks requirements · Plan 4
 
-The guide has **200 current obligations** and **20 retired records**. Search for an ID here to find the rule and its purpose. Use the same ID in [verification](VERIFICATION.md#individual-checks) for the scenario, test and evidence limits. A requirement describes what people need. It does not certify a dive or demonstrate that the software passed a test.
+**Plan 4 decision.** JB-196–204 replace partial publishing (JB-001) and outward rehearsal (JB-029, JB-038, JB-049, JB-066, JB-G13, JB-B6-3 and JB-140). Retire notes (JB-016). JB-111, JB-127, JB-128 and JB-148 now concern one specific dive and private cards. Earlier changes below describe their respective builds.
+
+The guide has **200 current obligations** and **29 retired records**. Search for an ID here to find the rule and its purpose. Use the same ID in [verification](VERIFICATION.md#individual-checks) for the scenario, test and evidence limits. A requirement describes what people need. It does not certify a dive or demonstrate that the software passed a test.
 
 [Invitations and exploration](#invitations-and-exploration) · [Planning and presentation](#planning-and-presentation) · [Examples and comparison](#examples-and-comparison) · [Editing and delivery](#editing-and-delivery) · [Guest experience](#guest-experience) · [Lake and landmarks](#lake-and-landmarks) · [Group visits](#group-visits) · [Operational decisions](#operational-decisions) · [Retired requirements](#retired-requirements)
 
@@ -49,7 +51,6 @@ Twelve compound records have been split. Each retired row lists its successors. 
 
 | ID | Requirement | In plain English | Why it matters |
 | --- | --- | --- | --- |
-| JB-001 | The professional shall be able to send an outing link without a proposed dive profile. | The guide can share available arrangements before deciding on numbers. | Valid partial details must remain usable. |
 | JB-004 | Opening an invitation shall preserve unrelated private work in the loaded page. | A message cannot silently replace edits. | A guide may be editing when a guest sends a link. |
 | JB-005 | An outing link shall contain only the fields the professional selected for sharing. | Only selected information goes to recipients. | An invitation may be forwarded beyond the group. |
 | JB-006 | A visitor shall be able to discover a landmark without configuring a dive. | Look for the truck without filling in a plan. | Curiosity often comes before commitment. |
@@ -62,7 +63,6 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-013 | Invalid entries shall never silently become a different plan. | Point out a bad entry instead of silently substituting another value. | A plausible replacement can go unnoticed. |
 | JB-014 | A guide or independent diver shall be able to prepare a plan without an invitation. | Start from the example and edit the plan in Pro. | Class introductions need no prior message. |
 | JB-015 | Spoken material shall distinguish proposals from actual outcomes. | Say what the group plans and leave room for a different outcome. | The group might turn early or miss the wreck. |
-| JB-016 | The guide shall be able to capture questions at each stage of the outing. | Keep questions for each part of the briefing separate. | The question matters when the group reaches that topic. |
 | JB-017 | Loss of graphics shall leave the planning tools usable. | Keep preparing the outing if the scene fails to load. | A phone may lack working 3D graphics. |
 | JB-018 | Loaded group details shall remain readable during a connection interruption. | Read details already open when reception drops. | A person at the lake may lose signal before finding the group. |
 | JB-019 | The simulation notice shall be available in About alone. | Read the disclaimer when you choose About. | Repeating it interrupts exploration. |
@@ -75,14 +75,12 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-026 | A visitor shall be able to choose a legible page palette independently of the depicted conditions. | Choose a readable page theme separately from the light in the scene. | A guest may study a night visit in bright sunlight. |
 | JB-027 | Every outgoing action shall belong to the preview the sender chose. | Keep each share tied to the preview chosen at the time. | A later edit must not change what was sent. |
 | JB-028 | The page shall preserve unfinished work through delayed startup and changes of view within the same tab. | Keep unfinished work in the open tab while tools load or views change. | Delayed startup could erase something already typed. |
-| JB-029 | Guests shall be able to distinguish a group briefing from a private rehearsal. | Make clear whether the speaker is using the group plan or practicing privately. | A rehearsal can describe a different outing. |
 | JB-030 | Guests shall be able to recognize the fixed approach landmarks relative to the changing inlet. | Show how the fixed approach relates to a changing shoreline. | The water can move while the road stays put. |
 | JB-031 | A visitor shall be able to tell which way north lies and recover a north-up overview without losing their place. | Find north and return to a north-up view without losing your place. | A rotated map can make the way back hard to recognize. |
 | JB-032 | Visitors shall be able to recognize the approach and underwater landmarks amid the illustrated scenery. | Pick out the approach and underwater landmarks in context. | Scenery can hide the features people came to see. |
 | JB-033 | Visitors shall be able to inspect the site goal and profile without distracting water effects or motion. | Inspect the objective and profile in a clear, still view. | Movement and water effects can obscure details. |
 | JB-036 | A guest shall be able to recognize and discuss subjects even when a picture or the scene fails. | Recognize and talk about a subject when its picture or scene is missing. | Graphics are only one way into the story. |
 | JB-037 | Guests shall control the pace of site stories, including interruptions to inspect the cove. | Set the pace and stop the story to look around. | Different visitors need different amounts of time. |
-| JB-038 | A guide shall be able to present the selected rehearsal without disclosing private work on completion or interruption. | Show the selected rehearsal and keep private work hidden through interruptions and the ending. | The audience may still see the screen after the last line. |
 | JB-039 | Guests shall be able to read buddy memories without losing their place. | Keep Bubbles present. Read both voices in the guide. | The buddies give the visit continuity. |
 | JB-040 | Guests shall be able to distinguish a storyteller from their host, the outing status and the professional briefing. | Tell the story buddies apart from the host, trip status and actual briefing. | Fictional dialogue can sound like an instruction from the organizer. |
 | JB-041 | A guest shall be able to discover how a buddy made a new diver feel welcome, even without pictures or a connection in an already loaded guide. | Find the welcome story in the loaded guide even if pictures or reception fail. | The reason the buddy felt welcome should survive losing the artwork. |
@@ -98,7 +96,6 @@ Twelve compound records have been split. Each retired row lists its successors. 
 
 | ID | Requirement | In plain English | Why it matters |
 | --- | --- | --- | --- |
-| JB-049 | The guide shall be able to ask the group to explain a changed dive plan during rehearsal, including an early turn with or without a sweep. | Give the guide words to ask the group what changes if they turn early, whether or not a sweep is assigned. | Hearing the plan back can expose a misunderstanding while the group is together. |
 | JB-051 | A guide shall be able to enlarge the prompts without losing the current card or exposing private work. | Enlarge a private cue on shore while keeping the card and notes private. | A speaker in sunlight may need larger type mid-sentence. |
 | JB-147<br>From JB-052 | A maintainer shall be able to detect stale files against a reproducible application inventory. | Recreate the exact inventory and identify stale files. Service interruptions are covered by JB-139. | An unavailable site says nothing about the outing. |
 | JB-053 | Testers shall be able to identify the beta on arrival and after reload. | Check the version on the welcome screen. | Mixed versions obscure findings. |
@@ -114,7 +111,6 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-063 | The professional shall be able to identify the plan behind the briefing. | Briefing follows the editor. | A sent snapshot can differ from later edits. |
 | JB-064 | The professional shall preview the exact guest copy before the app offers to share it. | Proofread the entire Plan a guest would open, including fixed site guidance. | Private fields and later edits do not belong in an earlier message. |
 | JB-065 | The guide shall be able to recover the private passage after an interruption to the same rehearsal. | Pause and return to your place. Never apply a bookmark to a different script. | The speaker can be interrupted halfway through a thought. |
-| JB-066 | The guide shall be able to show a chosen landmark without exposing the script. | Show the intended landmark without showing the script. | The same place may come up twice during a talk. |
 | JB-067 | Adventure shall depict a three-minute example stop at 15 ft on the return. | Recognize the pause on the way home. | The illustration needs an understandable time change. |
 | JB-068 | The example shall relate gas use and gauge pressure to the same elapsed time. | Relate elapsed time, gas used and gauge pressure on one example. | The same volume used can look different on two gauges. |
 | JB-069 | Worked examples shall remain distinguishable from the group proposal. | Keep worked examples separate from the group proposal. | An exercise could be mistaken for agreed limits. |
@@ -169,7 +165,7 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-108 | A guide shall be able to change seven leg durations and the wall, truck and stop depths while following one elapsed swim on the map, trace and gauges. | Edit seven leg times and three depths while the map, trace and gauges stay together. | Mismatched clocks can put a gauge reading at the wrong landmark. |
 | JB-109 | A guide shall be able to compare an edited profile and an optional identical earlier exposure with explicit depth, oxygen and no-stop margins. | Review a changed swim alone or after an identical one with depth, oxygen and no-stop margins visible. | Prior exposure can change the private example. |
 | JB-110 | An explicitly applied timed swim shall retain the same timing across the editable plan, rehearsal and shared guest copy in either unit system. | Apply the edit privately, rehearse it and send that timing in one link readable in either system. | Guests and speaker need the same schedule. |
-| JB-111 | A guide returning from a pause or group map shall be able to continue at the same visible passage with keyboard focus in view. | After a pause or map, see the same passage again with keyboard focus visible. | A speaker loses their place if focus returns off screen. |
+| JB-111 | The guide shall be able to resume a paused private card at the same passage with focus in view. | Continue after a question. | The guide may lose their place. |
 | JB-112 | A guest shall be able to choose units before reading limits, distinguish nearby pressures and recognize the same depth in the proposal and timed swim. | Read converted limits and distinguish elapsed time from depth. | An apparent change in a limit can mislead a reader. |
 | JB-113 | For identical dive inputs, changing only route positions or landmark labels shall preserve the time, depth and gas calculations. | Redrawing a route or renaming a landmark leaves the same dive’s readings intact. | A map edit must not change the arithmetic. |
 | JB-114 | A guide shall be able to estimate cylinder-specific SAC and volume rate from one logged freshwater interval without changing a proposal. | Estimate a tank-specific surface pressure rate and a volume rate from one freshwater log interval without changing the proposal. | The original tank matters when interpreting the pressure drop. |
@@ -197,8 +193,7 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-150<br>From JB-G9 | The guest shall control whether Adventure plays sound. | Choose whether to listen. | A guest may be reading quietly or sharing a phone. |
 | JB-G10 | Guests shall be able to follow the action without chasing a moving camera. | Let the action be understandable without chasing the viewpoint. | Small-screen readers can lose the speaker during a camera move. |
 | JB-G11 | Guests shall be able to tell which way they are looking, how deep they are and how cold the simulated water is during the swim. | Tell the heading, depth and example temperature during the swim. | Without context a simulated reading can look like a live measurement. |
-| JB-148<br>From JB-G12 | The private group limits cue shall show the selected proposal without other plans or contact details. | Read the group’s numbers from the private cue. Keep them off the public map under JB-140. | The same phone changes hands during the talk. |
-| JB-G13 | A guide shall be able to show objective-specific places at different lake elevations without transferring private work. | Compare shorelines and show places for this objective without sharing private work. | The speaker and the people looking at the map need different information. |
+| JB-148<br>From JB-G12 | The private limits cue shall contain only the selected dive’s limits. | Use the current time and pressures. | Another outing’s limits could mislead the guide. |
 | JB-G14 | The professional shall be able to share a single guest URL from Pro without exposing notes, camera course or editable local state. | Create and preview one link in Pro. A failed copy stays with that preview under JB-056. | A recipient may open the message on a shared phone. |
 | JB-155<br>From JB-G15 | A swimmer shall be able to change depth between the surface and submerged views in Free swim. | Surface and descend under your own control. | The surface gives a swimmer a familiar reference. |
 | JB-156<br>From JB-G15 | A swimmer shall be able to locate their Free swim position on the map. | See where you are in the cove. | A close view can hide the shoreline. |
@@ -222,7 +217,6 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | --- | --- | --- | --- |
 | JB-B6-1 | Guests shall be able to review the sent information without editing it. | Read what was sent without editing the received copy. | The professional may have changed the plan since sending it. |
 | JB-B6-2 | A timed invitation shall preserve one unambiguous local meeting time. | Keep one clear local time through sending and opening. | Clock changes can skip or repeat a time. |
-| JB-B6-3 | A presenter shall be able to show a location without revealing private prompts. | Show the location while keeping prompts hidden. | The phone may face the group. |
 | JB-B6-4 | Guests shall be able to examine the cove at their own pace. | Take time to look around the cove. | A guest may want to linger over one place. |
 | JB-B6-5 | The hosted guides shall exclude local research material and operational judgments outside the scoped illustrative examples in JB-109, JB-166 and the synthetic comparison. | Limit demonstrations to the agreed examples and private reviews. Keep the research lab local and give no operational verdict. | A worked example cannot clear a person to dive. |
 
@@ -232,8 +226,8 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | --- | --- | --- | --- |
 | JB-125 | An instructor shall be able to introduce the site to a whole class with the ordinary address alone. | Everyone can open the same example without an invitation, date or personalization. | Students may be deciding whether to dive here. |
 | JB-126 | Each valid outing link the guest chooses shall resolve to its own supplied details independently of other messages. | Opening B after A shows B. Reopening A still shows A. | The professional communicates changes outside the app. |
-| JB-127 | New outing objectives shall be limited to diving, including a dive whose objective is undecided. | A guide cannot create a guided shore walk. | Directions on land support a dive. |
-| JB-128 | The guide shall have debrief prompts for the actual return, including an early finish. | The guide can lead the discussion even if the team missed the wreck. | The return deserves the same speaking support as the start. |
+| JB-127 | New plans shall identify a dive route. | Choose the wreck, East wall or wildlife. | The guide needs a specific route for the briefing. |
+| JB-128 | The guide shall have debrief prompts for the actual return. | Ask what happened. | Outcomes can differ from the plan. |
 | JB-129 | The guide shall be able to distinguish speech from private actions at the point of delivery throughout the briefing and debrief. | A guide can tell at a glance what to read and what to do, including after a pause. | The speaker may need to read verbatim under pressure. |
 | JB-130 | Guests shall be able to finish the visit without recording a dive in the application. | Use a personal log elsewhere or simply finish at the V. | A site preview cannot record the actual dive. |
 | JB-131 | Spoken limits shall reflect only the values available in the selected, valid rehearsal source. | Read supplied numbers. Ask about missing ones without promising to read them. | A blank or disputed value can leave the guide improvising. |
@@ -245,7 +239,6 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-137<br>From JB-G4 | For an example or a received outing, guests shall be able to display the site code and any supplied buddy code for external logging. | Identify the site and diver by name and ID for this copy. Omitted buddy details stay absent. | A different professional’s details can lead to incorrect verification. |
 | JB-138<br>From JB-106 | The public comparison package shall exclude private readings and the local analysis engine. | Only the approved synthetic output travels with the site. | A static example needs neither private data nor the tools that processed it. |
 | JB-139<br>From JB-052 | A service interruption notice shall leave the outing status unchanged. | A service problem says nothing about whether a trip will happen. | Only the professional communicates cancellation. |
-| JB-140<br>From JB-G12 | The group map shall exclude private prompts and proposal values. | Show the route without exposing the speaker’s card or numbers. | The phone may face guests during a briefing. |
 
 
 ## Explore and Free swim
@@ -295,11 +288,29 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-193 | A professional shall be able to fill optional buddy details from a local MySSI image without sending the image elsewhere. | Read a photo or enter details manually. | A transcription error can identify the wrong diver. |
 | JB-194 | An imported buddy code shall retain its exact supported payload when reproduced for the guest. | Check the regenerated code before accepting a match, including an optional professional ID. | A visually plausible code can contain the wrong fields. |
 | JB-195 | A visitor shall be able to see a bright, mostly clear sky and sun on a daytime visit to the 3D lake. | Surface in sunshine and see the light through the water below. | A flat background breaks the sense of being at the lake. |
+| JB-196 | The professional shall be able to work on one guest section at a time in either editable or guest form. | Switch views without exposing another step. | One guide proofs one section. |
+| JB-197 | A new dive shall require a complete meeting and dive limits at every approval point. | Supply date, Mountain time, location, route, depth, total time, oxygen and start, turn and reserve pressures. | An omitted limit cannot be checked. |
+| JB-198 | The professional shall be unable to approve a dive deeper than 60 ft. | Check the original quantity before conversion. | 18.3 m can look like 60 ft. |
+| JB-199 | The professional shall be unable to approve a dive exceeding the calculated no-decompression limit. | Check the complete exposure and projected ascent. | A passing endpoint can conceal an earlier failure. |
+| JB-200 | Normal gas demand shall leave every entered diver at or above the selected turn and surface pressure thresholds. | Budget to the turn and surface with reserve intact. | Order alone cannot establish adequacy. |
+| JB-201 | A guide shall be able to brief only the current validated dive or the unchanged original example. | Choose Pre-Dive or Post-Dive in private. | A stale talk can refer to a different group. |
+| JB-202 | The guide shall be able to identify the full-credit and failure criteria for briefing and guiding. | Read scoring separately from what to say. | The two evaluations have different totals. |
+| JB-203 | Pre-Dive shall end with one reminder of the planned limits and in-water guiding checks. | Check the group and gas during the dive. | The guide needs a short final prompt. |
+| JB-204 | A visitor shall be able to inspect the authorship, modeling methods, comparison evidence, disclaimer and software license in About. | Understand the origin of the guide and its numbers. | Calculator agreement and logged measurements answer different questions. |
 
 ## Retired requirements
 
 | ID | Requirement | In plain English | Why it matters |
 | --- | --- | --- | --- |
+| JB-001<br>Retired | The professional shall be able to send an outing link without a proposed dive profile. | Plan 4 · Complete dive required under JB-197. | Previous version at 913d9be. |
+| JB-016<br>Retired | The guide shall be able to capture questions at each stage of the outing. | Plan 4 · Guide no longer takes notes. | Previous version at 913d9be. |
+| JB-029<br>Retired | Guests shall be able to distinguish a group briefing from a private rehearsal. | Plan 4 · Private cards replace screen handoffs under JB-201. | Previous version at 913d9be. |
+| JB-038<br>Retired | A guide shall be able to present the selected rehearsal without disclosing private work on completion or interruption. | Plan 4 · Private cards replace screen handoffs under JB-201. | Previous version at 913d9be. |
+| JB-049<br>Retired | The guide shall be able to ask the group to explain a changed dive plan during rehearsal, including an early turn with or without a sweep. | Plan 4 · Special cases remain with the trained guide. | Previous version at 913d9be. |
+| JB-066<br>Retired | The guide shall be able to show a chosen landmark without exposing the script. | Plan 4 · Private cards replace screen handoffs under JB-201. | Previous version at 913d9be. |
+| JB-G13<br>Retired | A guide shall be able to show objective-specific places at different lake elevations without transferring private work. | Plan 4 · Private cards replace screen handoffs under JB-201. | Previous version at 913d9be. |
+| JB-B6-3<br>Retired | A presenter shall be able to show a location without revealing private prompts. | Plan 4 · Private cards replace screen handoffs under JB-201. | Previous version at 913d9be. |
+| JB-140<br>Retired | The group map shall exclude private prompts and proposal values. | Plan 4 · Private cards replace screen handoffs under JB-201. | Previous version at 913d9be. |
 | JB-003<br>Retired | A recognized historical cancellation shall remain canceled whenever opened. | Retired after Explore 4. See JB-188. | No earlier links need migration. |
 | JB-048<br>Retired | Before adoption, anyone using Pro shall be able to compare the two objectives and all seven entries in Pro without replacing either copy. | Retired after Explore 4. See JB-187. | One editor replaced the parallel rehearsal. |
 | JB-122<br>Retired | An original shared plan shall be identifiable as undated. | Retired after Explore 4. See JB-188. | No earlier links need migration. |

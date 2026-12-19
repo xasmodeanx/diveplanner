@@ -47,7 +47,6 @@ const base = 'https://example.invalid/diveplanner-beta/';
           location.href,
           localStorage,
           sessionStorage,
-          document.getElementById('include').checked,
           ...['depth', 'duration', 'blend'].map((k) => document.getElementById(k).value),
         ]),
       );
@@ -136,6 +135,18 @@ const base = 'https://example.invalid/diveplanner-beta/';
 
     await tools();
     await tap('#dive-replay');
+    assert.ok(!await p.isVisible('#apply-swim'));
+    await tap('#close');
+    await tap('[data-tab=plan]');
+    await p.fill('#date','2027-07-07');
+    await p.fill('#time','09:00');
+    await p.fill('#meet','Example cove');
+    await tap('#step-next');
+    await tap('#step-next');
+    await p.selectOption('[data-gear=kind]', 'AL80');
+    await p.fill('[data-gear=start]', '3000');
+    await p.fill('[data-gear=amount]', '15');
+    await tap('#build-swim');
     // JB-107
     await tap('#gas-scenario > summary');
     // JB-107. Exercise the actual 12 L gauge in the team setup below.
@@ -152,7 +163,7 @@ const base = 'https://example.invalid/diveplanner-beta/';
     assert.match(await text('#gas-scenario'), /0.0 bar · reserve shortfall includes unmet demand/);
     await shot('gas', '#gas-scenario .trial-result');
     await tap('#gas-scenario details > summary');
-    assert.match(await text('#gas-scenario'), /15:00–38:00 · Turn for home incl. 20 min delay/);
+    assert.match(await text('#gas-scenario'), /15:00–43:00 · Turn for home incl. 20 min delay/);
     await p.selectOption('#replay-units', 'US');
     await p.fill('#case-marker', '');
     assert.doesNotMatch(await text('#gas-scenario'), /Cylinder offline/);
@@ -233,54 +244,37 @@ const base = 'https://example.invalid/diveplanner-beta/';
     await tap('#build-swim');
     assert.equal(await p.inputValue('#leg-2'), '7.5');
     await tap('#close');
-    await tap('#tank-notes summary');
     await p.locator('.tank-row input').first().fill('PRIVATE-DRILL');
-    await tap('#rehearse-draft');
-    assert.match(await text('.written-cues'), /32:30 · Surface/);
-    // JB-111. Rehearse from the phone, including the return from showing a public map.
+    await tap('#step-next');
     await p.setViewportSize({ width: 320, height: 568 });
-    await tap('#present');
-    await tap('#size-cards');
-    await tap('#cue-next');
-    const article = p.locator('#cards article');
-    const enter = (sel) => p.press(sel, 'Enter');
-    const passage = async () => {
-      assert.equal(await article.evaluate((n) => document.activeElement === n), true);
-      assert.equal(await article.evaluate((n) => n.scrollTop), 175);
-      assert.ok(await article.evaluate((n) => n.clientWidth >= n.scrollWidth - 1));
-    };
-    await article.evaluate((n) => (n.scrollTop = 175));
-    await enter('#show-group');
-    assert.doesNotMatch(await text('#cards'), /PRIVATE-DRILL|THINK|SAY/);
-    await p.keyboard.press('Escape');
-    assert.equal(await text('#cue-heading'), 'Group view closed');
-    await enter('#return-private');
-    await passage();
-    await enter('#end-cards');
-    await enter('#return-private');
-    await enter('#resume-cards');
-    await passage();
-    await shot('resume', '#cards');
-    await enter('#cue-next');
-    await enter('#cue-next');
-    assert.match(await text('#cue-lines .script-plan'), /32:30 · Surface/);
-    assert.match(await text('#cue-lines .script-think'), /turn pressure and reserve/);
-    await enter('#end-cards');
-    await enter('#return-private');
-    await p.setViewportSize(options.viewport);
-
-    async function pro(sel) {
-      if (!(await p.isVisible(sel))) await tools();
-      await tap(sel);
+    const pro = tap;
+    await pro('[data-tab=brief]');
+    await tap('#pre-dive');
+    async function nextCard() {
+      for(let i=0;i<20 && await p.isVisible('#cue-more');i++) await tap('#cue-more');
+      await tap('#cue-next');
     }
+    await tap('#size-cards');
+    await nextCard();
+    const article = p.locator('#cards article');
+    await article.evaluate((n) => (n.scrollTop = 175));
+    await p.press('#end-cards','Enter');
+    await tap('#pre-dive');
+    assert.equal(await article.evaluate(n => document.activeElement === n && n.scrollTop === 175), true);
+    assert.ok(await article.evaluate(n => n.clientWidth >= n.scrollWidth - 1));
+    await shot('resume','#cards');
+    await tap('#end-cards');
+    await p.setViewportSize({width:568,height:320});
+    await tap('#pre-dive');
+    assert.ok(await article.evaluate(n => document.activeElement === n &&
+      n.querySelector('.script-say').getBoundingClientRect().bottom > n.getBoundingClientRect().top));
+    await p.setViewportSize({width:320,height:568});
+    for(let i=0;i<3;i++) await nextCard();
+    assert.match(await text('#cue-lines'), /32:30 · Surface/);
+    assert.doesNotMatch(await text('#cards'), /PRIVATE-DRILL/);
+    await tap('#end-cards');
+    await p.setViewportSize(options.viewport);
     await pro('#share');
-    await p.fill('#date', '2027-07-07');
-    await p.fill('#time', '09:00');
-    await p.fill('#meet', 'Example cove');
-    await p.check('#include');
-    await tap('#outgoing summary');
-    assert.match(await text('#outgoing-proposal'), /32:30 · Surface/);
-    await tap('#preview');
     await tap('#send-proof');
     await tap('#copyLink');
     await p.waitForFunction(() => window.sent);
@@ -291,9 +285,10 @@ const base = 'https://example.invalid/diveplanner-beta/';
     await tap('#close');
     await tap('#edit-proof');
     await pro('#pro-actions [data-tab=brief]');
-    assert.match(await text('#brief-source'), /Pro Mode · Current plan/i);
-    assert.match(await text('.written-cues'), /32:30 · Surface/);
-    assert.match(await text('.written-cues'), /Depth limit · 50 ft/);
+    assert.match(await text('#brief-source'), /Truck & trailer/i);
+    await tap('#pre-dive');
+    assert.match(await text('#cue-lines'), /32:30 · Surface/);
+    await tap('#end-cards');
     const guest = await browser.newContext(options);
     await guest.route('**/*', intercept);
     const g = await guest.newPage();
@@ -349,12 +344,11 @@ const base = 'https://example.invalid/diveplanner-beta/';
     assert.doesNotMatch(await stale.innerText('body'), /Example cove/);
     await guest.close();
     await pro('#pro-actions [data-tab=plan]');
+    await tap('#step-back');
     await p.fill('#duration', '35');
     assert.match(await text('#draft-swim'), /Timing removed/);
-    await p.locator('#review-panel').scrollIntoViewIfNeeded();
-    assert.ok(!(await p.isChecked('#include')));
-    await p.check('#include');
-    await tap('#preview');
+    await tap('#step-next');
+    await tap('#share');
     await tap('#send-proof');
     assert.doesNotMatch(await text('#edition-text'), /32:30/);
 
@@ -384,7 +378,8 @@ const base = 'https://example.invalid/diveplanner-beta/';
     await tap('#edit-proof');
     await pro('#pro-actions [data-tab=plan]');
     const gear = (k) => p.locator('[data-gear=' + k + ']').first();
-    if (!(await gear('kind').isVisible())) await tap('#tank-notes summary');
+    await tap('#step-back');
+    await gear('start').fill('');
     await gear('kind').selectOption('Other');
     await gear('label').fill('Trial');
     await gear('water').fill('12');

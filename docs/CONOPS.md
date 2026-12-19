@@ -1,6 +1,6 @@
 # Diving Juniper Breaks
 
-**S2–S5 · Plan 3.** A diver shows the site code from the header and can switch modes from the water. During a daytime swim the diver can surface under a clear Colorado sky. The guide edits the meeting, route, proposed dive and optional logbook identity in the order guests encounter them. With permission the guide can read a buddy code from a local photo or enter it by hand. After choosing what to include, the guide reads the full guest Plan, corrects it and shares a link. Fixed site guidance appears in that preview. The briefing and personal prep stay separate.
+**S2–S5 · Plan 3.** A diver shows the site code from the header and can switch modes from the water. During a daytime swim the diver can surface under a clear Colorado sky. The guide edits the meeting, route, proposed dive and optional logbook identity in the order guests encounter them. With permission the guide can read a buddy code from a local photo or enter it by hand. After checking the dive and any optional identity details, the guide reads the full guest Plan, corrects it and shares a link. Fixed site guidance appears in that preview. The briefing and personal prep stay separate.
 
 **S2, S6 · Guest Plan.** A diver can show the site code on arrival without opening an outing. A guest reading Plan checks gear, rentals and park entry, then finds the lake parking pin beside the group’s actual meeting. Those can be different places. The guest looks up unfamiliar dive types, checks limits and elapsed times in familiar units, then opens MySSI QR codes on return. Someone seeking help opens Emergency Information from the final card. The numbers remain available in a loaded tab without graphics or data service.
 
@@ -11,7 +11,7 @@ Start in guest mode. Switch units or theme without leaving the current visit. Th
 
 An instructor finishes an Open Water class and sends everyone the same site address. Someone who has never dived Pueblo follows Wink’s fins into the murk. Someone else goes straight to the map. Either can see what a dive here could feel like before deciding whether to join one.
 
-A professional organizing a particular dive sends a link with the details they choose. The guest reads Plan before arriving, even if the guide has yet to propose limits. At the lake the guide can spend the briefing reinforcing the plan and checking what has changed.
+A professional chooses a date, meeting time and place, then a route, a complete proposed dive and optional buddy information. Each step can show the corresponding guest section. The guide reviews the full guest copy before sharing.
 
 [Operating constraints](CONSTRAINTS.md) · [Audience](AUDIENCE.md) · [Voice](VOICE.md) · [Requirements](REQUIREMENTS.md) · [Verification](VERIFICATION.md)
 
@@ -22,17 +22,17 @@ A professional organizing a particular dive sends a link with the details they c
 | S1 · Sharing | For a whole class, the instructor shares the ordinary address. For an outing, the professional creates a link, reviews its contents and sends it. If arrangements change they create a fresh link. They tell the group directly about changes or cancellation. | A guest opens the chosen message in one tap. Each copy stands alone, even when an earlier message is reopened. Only the professional can say which arrangements apply. |
 | S2 · First visit and return | A prospective diver opens the class link. An invited guest arrives from a message. Either may skip the story or come back later. | Each can describe a discovery and distinguish an example from an invitation. The invited guest can find the proposed meeting, gear pickup, pass information, parking and toilet. Adventure finishes back at the V. |
 | S3 · Exploring together | The silent third diver in Adventure can pause, inspect a place or come back to the story. In Explore the buddies follow their route while the guest steers independently. | Guests distinguish the V, cliff and East wall. They can compare water temperatures by depth, look up how the map was built in About. They can find their position, change depth, read their dive computer and leave the swim for any of the three destinations without reloading. |
-| S4 · Professional preparation | Choose Enable Pro Mode, edit the plan, check Tools and rehearse. Choose what to include and preview the invitation before copying. Change a value or disable Pro while a copy is pending. | The briefing follows the editable plan. A guest reads only the example, received details or explicit preview. Later edits leave that snapshot intact. Copy feedback and notes stay in Pro. Enabling Pro again restores the same plan in the tab. |
-| S5 · Briefing, dive and return | A guide rehearses, pauses for a question or turns the phone toward the group. Conditions may shorten the dive. | The guide can pick up the right line without exposing private prompts, account for the group and lead the debrief. Guests can finish without a debrief form and use their own logs. |
+| S4 · Professional preparation | Work through Create Plan, switch to Tools or go back and correct a value. | Required entries, calculated limits and per-diver gas are checked before advancing. Review matches the link. The guide can inspect the model and evidence in About. |
+| S5 · Briefing, dive and return | Choose Pre-Dive or Post-Dive, pause for a question and resume privately. | The guide speaks from the current checked plan or the original example and reads scoring prompts silently. Pre-Dive ends with one underwater reminder. Post-Dive uses actual observations. |
 | S6 · Interruption | Reception drops after loading, graphics fail or the guest opens an incomplete message. | Already loaded details remain readable. Guests can recognize an example, a failed link and a valid invitation with optional details omitted. A new load needs connectivity. |
 | S7 · Challenged observation | A diver questions a wreck depth, the visibility or an instrument reading. | A reviewer can trace evidence and reproduce the example. Unknowns remain visible for qualified review. |
 | S8 · Changing builds | A tester opens the beta root or reloads an existing beta tab. | The welcome and comparison show the same reviewed version. Only current entry points are supported. Production stays on the approved release. |
 
 ## The dive day
 
-**Before arrival.** The ordinary address needs no form, trip date, guest list or personalized greeting. Plan shows the original example. A professional can send a dated outing with some details still open. A missing optional proposal carries no agreed dive limits. People needing tanks or rental gear can find Diventures Colorado Springs separately from lake parking. The professional confirms where the group meets.
+**Before arrival.** The ordinary address needs no form, trip date, guest list or personalized greeting. Plan shows the original example. A shared dive includes a meeting time, route, total dive time and pressure limits. People needing tanks or rental gear can find Diventures Colorado Springs separately from lake parking. The professional confirms where the group meets.
 
-**On site.** The guide reviews current conditions and the selected plan. The short talk and the full script serve the same job. A speaker who loses their place needs the entire next sentence, a recognizable action cue and the right group's numbers. If the dive changes, the guide asks a buddy pair to explain what they will do differently, including who covers the back on an early turn. A map shown to guests has a different audience. An interruption during the talk calls for recovery. Opening another message is a deliberate action.
+**On site.** Recheck conditions and roles. The emergency action plan and working oxygen must be in the vehicle at the pullout before diving. The professional keeps the phone and the evaluation cues private. Special cases stay with the trained guide.
 
 **In the water.** The illustrated dive starts at the V and follows the submerged wall in low visibility. Lights, buddies and landmarks help guests picture the route. The group may miss the truck or turn early. The illustration returns along the wall to the V. The professional and divers make the actual decisions. There is no guided shore walk or expectation of using a phone underwater.
 
@@ -40,7 +40,7 @@ A professional organizing a particular dive sends a link with the details they c
 
 ## Boundaries
 
-Pro groups the authoring tools. Anyone with the page can open them. A link cannot authenticate a sender, report live status or revoke another copy. A lost tab can lose private work. The current same-tab cover and link handling are described in [architecture](ARCHITECTURE.md#who-can-see-the-result).
+Pro groups the authoring tools. Anyone with the page can open them. A link cannot authenticate a sender, report live status or revoke another copy. A lost tab can lose private work. The current same-tab editor and link handling are described in [architecture](ARCHITECTURE.md#who-can-see-the-result).
 
 The lake illustration has no live instruments. A location on the bed is an estimate. The people on site determine actual location and emergency access. Never place calls during acceptance tests.
 

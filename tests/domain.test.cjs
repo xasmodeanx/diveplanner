@@ -161,7 +161,7 @@ test('V17 static assets and scripts are local and parse independently', () => {
   for (const [, file] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (file.startsWith('#')) assert.ok(html.includes(' id="' + file.slice(1) + '"'));
     else if (file.startsWith('tel:')) assert.ok(['tel:911', 'tel:+19196849111', 'tel:+17195619320'].includes(file));
-    else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=Plan3$/, '')));
+    else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=Plan4$/, '')));
   }
   for (const file of [
     'src/app.js',
@@ -396,7 +396,6 @@ test('V27 V29 a pending write belongs to one immutable edition', async () => {
   let calls = 0;
   assert.equal(await session.copy(b, () => calls++), 'blocked');
   assert.equal(calls, 0);
-  assert.equal(session.briefing.outcome, 'Preparing');
   release();
   assert.equal(await first, 'copied');
   assert.equal(await session.copy(a, () => calls++), 'blocked');
@@ -615,12 +614,11 @@ test('V47 exact hundredths and decimal ties agree across both systems', () => {
   }
 });
 
-test('JB-187 replacing an invitation never replaces the plan briefing', () => {
+test('JB-187 the invitation session owns no briefing or scenario switches', () => {
   const session = require('../src/session.js')();
-  session.briefing.team = 'With sweep';
   session.activate(sample, 'Your preview');
   session.activate({ ...sample, meet: 'Other meeting' }, 'Received');
-  assert.equal(session.briefing.team, 'With sweep');
+  assert.equal(session.briefing, undefined);
   assert.equal(session.switchSource, undefined);
 });
 test('JB-G3 one complete orbit and an exact retrace at every lake level', () => {
@@ -861,10 +859,10 @@ test('JB-054 JB-188 reject retired and damaged copies, omit workflow and private
 test('V17 changed release resources carry the displayed edition through scene imports', () => {
   const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   const html = read('index.html');
-  assert.match(html, /id="edition-label">Plan 3</);
-  const edition = 'Plan3';
-  assert.ok(html.includes('compare.html?v=Plan3'));
-  assert.ok(read('compare.html').includes('class="gold">Plan 3<'));
+  assert.match(html, /id="edition-label">Plan 4</);
+  const edition = 'Plan4';
+  assert.ok(!html.includes('compare-readings'));
+  assert.ok(read('compare.html').includes('class="gold">Plan 4<'));
   for (const file of [
     'style.css',
     'assets/buddies.webp',
@@ -885,6 +883,7 @@ test('V17 changed release resources carry the displayed edition through scene im
     'src/replay.js',
     'src/conditions.js',
     'src/comparison.js',
+    'src/clearance.js',
     'src/presenter.js',
     'src/world.js',
     'src/site.js',

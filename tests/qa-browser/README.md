@@ -1,6 +1,8 @@
 # Browser regression plans
 
-**[Plan 3 · One visit](explore/QA_PLAN.md)** · The current phone sequence covers packing, park entry, emergency contacts, guest arrival, the cove, Free swim and one Pro plan. Run [delivery](delivery.cjs) against the staged root. Use `413fa58` for the prior draft, old URLs and earlier test selectors.
+Use the Plan 4 exercise for current Pro behavior. Previous partial invitations, speaker handoffs, question notes and scenario selectors below belong to historical checks. Use the current staged workshop and standalone comparison scripts.
+
+**[Plan 4 · One visit](explore/QA_PLAN.md)** · The current phone sequence covers packing, park entry, emergency contacts, guest arrival, the cove, Free swim and one Pro plan. Run [delivery](delivery.cjs) against the staged root. Use `413fa58` for the prior draft, old URLs and earlier test selectors.
 
 ## Historical plans
 

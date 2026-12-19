@@ -1,5 +1,9 @@
 # Juniper Breaks release notes
 
+## Plan 4 · 19 December 2026
+
+Create a dive one section at a time. Preview each section and review the full guest copy before sharing. Check the actual depth, NDL, turn and reserve with private equipment inputs. Tools stands alone. Two private SSI briefing decks replace note taking, alternate scenarios and showing the group a map. About credits the software, restores the original disclaimer and distinguishes model agreement from the logged instrument readings.
+
 ## Unreleased
 
 ### Plan 3

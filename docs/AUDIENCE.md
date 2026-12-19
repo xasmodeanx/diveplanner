@@ -7,7 +7,7 @@
 **S2–S3 · Explore 5.** Read the plan takes a guest to the same Plan they would see from the header. Keep the example and received invitation distinguishable. Guests arrive to picture the dive and understand the plan. They can find the restroom before reaching the water, compare conditions and read one story at a time. About tells them how the map was made. People reviewing model limits and gaps in the evidence use [operating constraints](CONSTRAINTS.md) outside the app. A guest choosing Explore gets the whole cove first. A returning storyteller can resume without preserving the last landmark on the map. The person at the controls owns the dive computer. Bubbles and Wink are visible companions. Their route and the professional’s proposal supply no readings. A guest can find an exit without knowing what the position chart does.
 
 
-A guide rehearses a sentence, turns the phone toward the group and takes it back to read a private cue. The phone and link stay the same. The audience changes twice.
+A guide reads the current dive privately, pauses for questions and resumes. Only the guide sees the grading criteria. Anyone may read the methods and comparison in About.
 
 Start with the [visit](CONOPS.md). Use [Voice](VOICE.md) for what to put on screen or say aloud and [verification](VERIFICATION.md#review-findings) for the cases that still need a decision.
 
@@ -19,7 +19,7 @@ An instructor showing a class what Pueblo is like shares the ordinary address wi
 
 For a specific dive, the organizer knows the conversation that led to the invitation. The recipient may have just one forwarded message. Someone named on a buddy code may be neither the sender nor the person opening it.
 
-- **Organizer in Pro.** Checks the preview and decides whether to include identity, contact and proposal fields. Team entries, rehearsal notes and unchecked values stay on this side. A delayed clipboard result still belongs to the original preview.
+- **Organizer in Pro.** Checks the preview and decides whether to include a welcome and buddy details with the required dive plan. Team entries, grading cues and unchecked values stay on this side. A delayed clipboard result still belongs to the original preview.
 - **Invited or returning guest.** Needs the status and what this particular copy says, including what remains open. A fresh link carries its own details. The professional tells people which to use and communicates cancellations outside the app.
 - **Forwarded recipient.** May have no idea who sent the first message. A name in the link is a supplied label. It cannot authenticate the sender. Anyone with the link can read its included details. A public view of the cove has no invitation.
 - **Person named in the link.** May never open the site. Their selected buddy details can travel with every forward. Check what the organizer sees before copying and what a stranger could see afterward.
@@ -43,7 +43,7 @@ Follow JB-009, JB-039–043, JB-045–046, JB-067, JB-149–150, JB-153–172 an
 
 ### S4 · A professional edits the plan
 
-Guest Plan shows an example or the active snapshot. Anyone can choose Enable Pro Mode. The professional or independent diver has one editable plan for this visit. The briefing follows the editor. An explicit preview freezes the proposed contents for the guest. Keep notes, tools and delayed copy messages with the organizer.
+Guest Plan shows the example or the active snapshot. Anyone can enable Pro. One editable plan feeds private cards. Review freezes a guest copy. Only the organizer sees equipment inputs and delayed copy feedback.
 
 Follow JB-014, JB-187, JB-062–064, JB-077, JB-110 and JB-117.
 
@@ -52,19 +52,19 @@ Follow JB-014, JB-187, JB-062–064, JB-077, JB-110 and JB-117.
 | Moment | Guide | Group and anyone within earshot |
 | --- | --- | --- |
 | Private rehearsal | Identify the source. Read the group proposal on its limits cue without personal alternatives or contacts. | Hear only the lines the speaker chooses to say. |
-| Phone facing outward | Show the chosen landmark, even when it occurs twice. | See the map without prompts, contact details or proposal values. |
-| Map closed or rehearsal interrupted | Keep the cover up until screen sharing stops. Check who can hear assistive speech, too. | See no incoming details or private cues during the change. |
-| Back in private | Resume the same passage after a pause. If you deliberately switch copies, identify the new group before you speak. | The previous view grants no access to the next one. |
+| Pre-Dive | Read conditions, plan and emergency actions. Check the final in-water reminder. | Hear spoken directions and demonstrate understanding. |
+| Pause | Close the cards and reopen the same deck. | Ask questions. |
+| Post-Dive | Check everyone is back and verify logs. | Describe the actual dive. |
 
-If the plan changes, listeners become speakers. A buddy pair explains the new plan in their own words. The guide listens for anything the group understood differently (JB-049).
+Use JB-196–203. No screen handoff or note taking is expected.
 
 After the dive the guide can use the full return prompts even when the team turned early. Guests hear the discussion and can use their own logs. Follow JB-128–131.
 
-A screen cover protects a transition. A person holding an unlocked phone can still open Pro. Follow JB-038, JB-065–066, JB-111, JB-G13, JB-140 and JB-148.
+Private describes the audience. Enabling Pro requires no credentials.
 
 ### S6 · Someone loses reception
 
-The person carrying the phone may be a guest looking for parking, a guide recovering a note or a bystander looking for help. Distinguish details that already loaded from a fresh visit. An undated plan supplies no appointment. A contact listing cannot establish the caller’s location or confirm a call.
+The person carrying the phone may be a guest looking for parking, a guide resuming a card or a bystander looking for help. Distinguish details that already loaded from a fresh visit. An undated plan supplies no appointment. A contact listing cannot establish the caller’s location or confirm a call.
 
 Follow JB-017–018, JB-028, JB-121 and JB-L5.
 

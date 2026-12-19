@@ -1,6 +1,6 @@
 # Voice and experience at Juniper Breaks
 
-**Plan 3 · S3–S5.** Use the guest’s section names for the corresponding edits. Label a meeting-only invitation before a guide sends it. A QR match checks the data in two codes. Never describe a match as professional verification. Use Juniper Breaks over Lake Pueblo, CO wherever the workspace header appears.
+**Plan 3 · S3–S5.** Use the guest’s section names for the corresponding edits. Always include the meeting time, total duration and pressure limits. A QR match checks the data in two codes. Never describe a match as professional verification. Use Juniper Breaks over Lake Pueblo, CO wherever the workspace header appears.
 
 **Plan 2 · S2, S6.** Group gear by purpose. Link the rental shop and pass in the sentence. Label directions by destination and keep the organizer’s meeting in their words. Give each dive type a short explanation on request. A wreck in the cove need not be on today’s route. Put IDs beside the names they identify. Keep sharing details in the organizer’s preview. Lead emergency actions with Call 911.
 
@@ -20,7 +20,7 @@ Use [Audience](AUDIENCE.md) to identify everyone who can see, hear or receive th
 | S1 · A class or an invited group | On the ordinary address invite curiosity. In an outing, lead with the guide’s supplied details and leave open decisions open. | Read the heading by itself. Can a student tell whether anyone has arranged a dive? Can a guest distinguish lake parking from the meeting? |
 | S2–S3 · A guest explores | Let the gesture point to the discovery. When a visible reaction answers the guest’s gesture, keep that buddy in frame. Identify an off-screen speaker by name. In text, give the observation before the reveal. Identify whose gauge appears before the first number. | Switch from Adventure to the map and Free swim. Ask whose hand, position and gas the visitor sees. Repeat without sound, motion or images. |
 | S4 · The plan changes | Name the source and consequence beside the control. Keep units beside the value. Make the selected fields visible before sharing. | During a delayed copy, switch to a guest screen. Check visible and announced feedback. The new audience has no use for the previous sender’s copy prompt. |
-| S5 · A screen turns outward | Use distinct visual treatments for lines to say, private directions and the group map. Describe what each choice keeps or ends. Keep incoming details off the cover. | Read through a pause with enlarged type. Face the phone outward, interrupt, then turn it back. Check focus, spoken labels and the next visible passage. |
+| S5 · A guide reads privately | Pair the colors with words for speech, checks, scoring and critical criteria. | The group hears the guide’s chosen words. |
 | S6 · Reception fails | Say what is still available. Keep the destination and call action explicit. | Read the loaded details without the map. Do not promise a reload or place a test call. |
 | S7 · A number is questioned | Identify units and sources. Give reviewers the method and limits in the engineering record. | Take a reading out of context. Can someone still tell a sample from a measurement? |
 | S8 · Testing the beta | Show the edition on arrival and on the comparison page. |
@@ -41,7 +41,7 @@ Picture a first-time guest opening a link from their instructor on the way home 
 - **Exploration.** Start with something you can point to. “A catfish against dark rock looks a lot like a shadow. Then the shadow grows whiskers.” Let the guest discover a detail without turning every stop into a quiz.
 - **The log.** Bubbles remembers what happened to him. Wink brings his buddy along. A joke can take two beats. Let the reader choose the second. Keep the memory separate from today’s conditions, equipment choices and advice.
 - **Planning.** Use the diver’s units. Say what a check covers where the result matters. Explain what will be replaced, lost or shared before the person acts.
-- **Briefing.** Keep a full sentence ready to read after an interruption. Pair color with a visible role label for speech, action, numbers and optional lines, including the return. Read every line aloud. A guide should be able to ask a real question and get a useful answer. When no limits were sent, “Let’s agree on our limits together” gives the guide a line they can use. Promising to read numbers from a blank card leaves them improvising. After a change, “Walk me through what we’re doing instead” invites an explanation. “Everyone good?” can get a nod from two buddies who understood different things. Leave room for an early return or a dive where nobody finds the truck.
+- **Briefing.** Write a sentence the guide can say aloud and short action prompts. Give the actual limits. Separate full credit from automatic failure. Use an open question after the dive. Keep class scoring out of speech and guest Plan.
 - **Sources.** Put survey dates, methods and attribution where a curious reader goes to check them. Keep the distinction between the lakebed and the estimated wreck position. Avoid promising accuracy without a measured tolerance.
 
 ## Review a change

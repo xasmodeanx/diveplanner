@@ -28,9 +28,9 @@ When intentionally regenerating after an edit, inspect the difference, copy the 
 
 ## Identify the build under test
 
-The phone preview uses *Plan 3* and asset key *Plan3*. Previous preview Plan 2 used source `90ba1fc` and beta `481e78f`.
+The phone preview uses *Plan 4* and asset key *Plan4*. Previous preview Plan 3 used source `913d9be` and beta `278de18`.
 
-For an exact RC1 replay keep its literal expectations. Before testing a successor for release, reconcile the chosen label and asset keys with `index.html`, the comparison generator, the generated page and the assertions in `tests/qa-browser/delivery.cjs`, `compare.cjs` and `outing.cjs` in that directory. Check the exact expected label and comparison URL on the staged site, including after a warm reload. A generic match for any edition would miss a stale page. Keep the current-link and privacy exercises for every candidate.
+For an exact RC1 replay keep its literal expectations. Before testing a successor for release, reconcile the chosen label and asset keys with `index.html`, the comparison generator, the generated page and the assertions in `tests/qa-browser/delivery.cjs`, `compare.cjs` and `outing.cjs` in that directory. Check the exact expected label and standalone comparison URL on the staged site, including after a warm reload. A generic match for any edition would miss a stale page. Keep the current-link and privacy exercises for every candidate.
 
 ## Test and publish the preview
 
