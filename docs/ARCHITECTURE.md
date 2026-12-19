@@ -1,4 +1,7 @@
-# Juniper Breaks architecture · RC1
+# Juniper Breaks architecture · Explore 1
+
+**Explore 1 · S2–S3.** Replace the separate playback camera with one route in scene, shared with the free lens. Unlike the precomputed buddy replay, the guest can stop or reverse course. Instrument integrates measured camera depth and active time using the existing gas and nitrogen modules. Keep the display and gesture lifetime inside the borrowed lens. The modal needs its own usable navigation because the page behind it is inert. Retain public shortcut readers while retiring the writer.
+
 
 A browser owns one visit. Static hosting serves the application, terrain and artwork. A guide sends an immutable snapshot through a message. The receiver validates it locally. No application server resolves a token, verifies the sender, syncs edits or restores a lost draft.
 
@@ -14,17 +17,17 @@ flowchart LR
   Preview --> Copy[Copy link]
   Cards --> Group[Group map]
   Terrain[Site and terrain] --> View[Explore and Adventure]
-  View --> Follow[Buddy computer]
+  View --> Swim[Guest simulation]
   View --> Pick[Selected bed depth]
   Pick -->|Confirm| Draft
   Draft -->|Explicit selection| Replay[Private replay]
-  Math[Gas and tissue functions] --> Follow
+  Math[Gas and tissue functions] --> Swim
   Math --> Replay
 ```
 
 ## Two ways in
 
-[Operating constraints](CONSTRAINTS.md) and [scenarios](CONOPS.md) govern the boundaries below. The arrows above show the outing path. The ordinary address enters without a group snapshot. Sharing the current map view can include the displayed lake level. It conveys no group or private draft. Both paths use the same site and scene.
+[Operating constraints](CONSTRAINTS.md) and [scenarios](CONOPS.md) govern the boundaries below. The arrows above show the outing path. The ordinary address enters without a group snapshot. A historical map shortcut can include the displayed lake level. It conveys no group or private draft. Both paths use the same site and scene.
 
 | Entry | Owner and data | What survives |
 | --- | --- | --- |
@@ -52,7 +55,7 @@ Files in this table live in [src](../src). The browser loads classic scripts in 
 | scene, world, compass, atlas, field | Orbit, select, measure and project landmarks. The compass reads the camera direction. | Two points produce a straight span, course and reverse. Only confirmed endpoint transfer can write a depth to a draft. Water changes clear stale measurements. |
 | site, geography, grid, basin, terrain | Detailed and outer survey crops, local rotation, water level and route geometry. | Local axes are east, up and south in feet with a 4,800 ft vertical origin. The [registration and source record](TERRAIN.md) distinguishes surveyed and reconstructed geometry. |
 | lake, shore, scenery, wreck, habitat, conditions | Water surface, roads, objects, scene lighting and month-dependent visual samples. | Season and visibility are illustrative. A sample cannot alter a proposal. Missing optional content must leave the guide readable. |
-| instrument | Follow travel fraction, seconds into the stop and display pool elevation. | Rebuild on elevation change. Seek from preceding exposure state. Returns elapsed seconds, depth, remaining gauge pressure, oxygen pressure, projected NDL and vertical rate. |
+| instrument | Free swim supplies camera depth in metres and active seconds. An instantaneous relocation preserves tissue loading and gas. | One simulation per entry. Calculate gas and tissue changes over linear segments. Project NDL once per displayed second. Reject depth outside 0–40 m. The older fixed-track functions remain for historical tests. |
 | gas, profile, nitrogen, limits | Pure freshwater gas and nitrogen functions. Separate starting history, absolute pressure, gas and gradient inputs. | Expose units and the difference between a number, cap and outside-domain result. Reject invalid inputs at the owning boundary. |
 | legs, itinerary, cove, replay | Build seven legs, sample one clock and map elapsed time to the cove. | Route geometry and time series remain distinct. A timed proposal requires a deliberate apply and inclusion. |
 | team, budget, scenario, estimates, calculators, review | Convert individual cylinders and rates, evaluate gas scenarios, private margins, SAC and starting ballast. | No team entries or estimates in shared URLs. Invalid inputs retire obsolete estimates. |
@@ -83,7 +86,7 @@ Copy attempts belong to an immutable preview. A pending write cannot be revoked.
 
 Quantities retain entered decimal text and unit. Convert at module boundaries. Model pressure uses absolute bar for the environment, gauge bar for cylinders and ata for displayed oxygen partial pressure. The gas module uses 1.01325 bar per atm and 0.0980665 bar per freshwater metre. Pressure SAC depends on the original cylinder. RMV uses free gas volume per minute. Keep absolute station pressure distinct from geographic elevation.
 
-The Follow example uses an AL80, air, 18 L/min, 0.85 bar and GF High 85. It starts at the first submerged frame with equilibrated tissues and runs for 1,830 seconds including the stop. Pro replay owns different profiles and histories. Preserve all 16 nitrogen compartments, elapsed-time units and ascent assumptions. A GF High no-stop projection, a ceiling comparison and a staged decompression schedule are different outputs. RC1 supplies no operational decompression schedule or dive clearance.
+Free swim uses an AL80 at 3,000 psi on air, 18 L/min ambient ventilation, 0.85 bar surface pressure, GF high 85 and a 9 m/min direct ascent projection. Convert camera feet by 0.3048. Start each entry at equilibrium. Hidden tabs, the chart and definition dialogs pause the simulation. Use unrounded remaining gauge pressure for alerts in either display system, ignoring roundoff within 10⁻⁸ psi. At or below 200 psi only a submerged swimmer is returned. Missing instrument support leaves other views available. Pro replay retains its own profiles and prior exposure.
 
 ## Which clock is running
 
@@ -91,7 +94,7 @@ The Follow example uses an AL80, air, 18 L/min, 0.85 bar and GF High 85. It star
 | --- | --- | --- |
 | Full Pro cove example · JB-078–079 | From the surface back to the surface, including one three-minute stop | Position can repeat while time and gas continue. |
 | Edited route · JB-108–110 | Seven chosen durations including the edited hold | Only an explicitly applied and included proposal travels. |
-| Follow · JB-118 | The sample track starts submerged and includes time stationary at the stop | Its clock and readings belong to the example buddy. |
+| Free swim · JB-166–169 | Active elapsed seconds, even without movement | No dependency on the 90-second ambient route, Adventure time jumps or Pro history. |
 | Investigation · original JB-081–106 and their [successors](REQUIREMENTS.md#retired-requirements) | A selected instant, projection or comparison under stated assumptions | Local records stay outside the public synthetic page. |
 
 ## Who can see the result
@@ -108,7 +111,7 @@ The details heading follows the active snapshot. A cancellation takes precedence
 | --- | --- |
 | Changed dive and return · JB-049, JB-120, JB-128–131 | [The shell](../src/app.js) chooses a rehearsal state. [Session](../src/session.js) keeps separate personal and group rehearsal state. Only Personal rehearsal offers Changed. Set the sweep before selecting a return outcome. Preparing and Changed use [the dive script](../src/guide.js) with a change prompt added for Changed. Returned and Ended early use the shell’s own prompts. [The presenter](../src/presenter.js) renders cards. Written prompts remain available without it. Review both paths when a cue changes. A historical message about a change does not exercise the Changed selector. |
 | Pacing and sound · JB-037, JB-149, JB-150 | The reading drawer can time a story. [Adventure](../src/adventure.js) handles a guest’s next action independently of [sound](../src/sound.js). Finishing a cue does not grant permission to advance. |
-| Buddy view and Free swim · JB-153–157 | The buddy camera follows a shared playback position. In Free swim the guest controls the camera. A marker reading the camera position and a command returning to the inlet serve separate purposes. Neither changes a personal dive. |
+| Buddy view and Free swim · JB-153–157 | The map and Free swim share one ambient route. The guest steers independently. A marker reading the camera position and a command returning to the inlet serve separate purposes. Neither changes a personal dive. |
 | Reuse · JB-113 | The [second route fixture][route-fixture] substitutes positions and landmark labels on seven legs. Equal durations, depths, gas inputs, divers and pressure must yield equal readings. Keep geometry out of the calculations. Changing actual depth or time changes the inputs. |
 | Public comparison · JB-138, JB-151, JB-152 | The public [command](../tools/compare.cjs) generates fixed synthetic examples. Local analysis may render filtered records privately. [Staging](../tools/stage.py) regenerates the public example and rejects a different tracked page. Opening the separate page must leave existing visits intact. Checking the input alone says nothing about the other two boundaries. |
 

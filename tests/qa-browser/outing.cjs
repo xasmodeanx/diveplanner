@@ -117,16 +117,10 @@ async function open(
   return p;
 }
 async function guideHome(p) {
-  for (const id of ['#shelf', '#back', '#guide-up']) if (await p.isVisible(id)) await p.click(id);
+  for (const id of ['#shelf', '#back']) if (await p.isVisible(id)) await p.click(id);
 }
 async function menu(p, button) {
   if (button === '#codes') await p.click('nav [data-tab=dossier]');
-  if (['#send-view', '#help'].includes(button) && !(await p.isVisible(button))) {
-    if (!(await p.isVisible('#explore')) && !(await p.isVisible('#book'))) await p.click('#open-world');
-    if (await p.isVisible('#own')) await p.click('#own');
-    if (await p.isVisible('#book')) await p.click('#book');
-    await guideHome(p);
-  }
   if (!(await p.isVisible(button))) {
     if (!(await p.locator('#settings').evaluate((e) => e.open))) await p.click('#settings > summary');
     if (
@@ -150,7 +144,6 @@ async function seekAt(p, n) {
   await p.click('#profile-toggle summary');
 }
 async function openSection(p, box) {
-  if (['extras', 'places', 'field'].includes(box) && (await p.isVisible('#own'))) await p.click('#own');
   if (
     ['extras', 'places', 'field'].includes(box) &&
     (await p.isVisible('#book')) &&
@@ -159,6 +152,7 @@ async function openSection(p, box) {
     await p.click('#book');
   const sel = '#' + box;
   if (['extras', 'places', 'field'].includes(box) && !(await p.isVisible(sel))) await guideHome(p);
+  if (['extras', 'places', 'field'].includes(box)) return p.waitForSelector(sel);
   if (!(await p.locator(sel).evaluate((e) => e.open))) await p.click(sel + ' > summary');
 }
 async function switchTo(p, name) {
@@ -265,13 +259,13 @@ test('V06 V08–11 V17 V20 pause, inspect, change views, resume and lose context
   await contrast(p, '#limits');
   await p.snap('welcome');
   // V20. Let screen readers start at the heading. Neither Tab should activate the parking link.
-  for (const id of ['welcome-title', 'meet-pin', 'enter']) {
+  for (const id of ['welcome-title', 'meet-pin', 'walk', 'enter']) {
     if (id !== 'welcome-title') await p.keyboard.press('Tab');
     assert.equal(await p.evaluate(() => document.activeElement.id), id);
   }
   await p.keyboard.press('Enter');
   await p.waitForSelector('#welcome', { state: 'hidden' });
-  await p.click('#own');
+  await p.click('#fold');
   await p.snap('overview');
   await p.setViewportSize({ width: 1280, height: 720 });
   await p.click('#overview');
@@ -299,20 +293,14 @@ test('V06 V08–11 V17 V20 pause, inspect, change views, resume and lose context
   await openSection(p, 'places');
   await p.click('#stops button:nth-child(5)');
   assert.match(await p.innerText('#place'), /There she is/);
-  await p.click('#jump');
-  await p.waitForTimeout(450);
-  await p.snap('diver');
-  assert.equal(await p.inputValue('#progress'), '535');
-  await p.click('#perspective');
-
+  await p.click('#fold');
   await p.click('#water');
   await p.click('#night');
-  // Map closes the player. Reopen the same paused swim through the guide.
-  await starter(p);
-  assert.equal(await p.inputValue('#progress'), '535');
-  await p.click('#play');
-  await p.waitForFunction(() => Number(document.getElementById('progress').value) > 535);
-  await p.click('#play');
+  await p.click('#dive');
+  await p.waitForSelector('#computer');
+  await p.snap('diver');
+  await p.click('#leave-swim');
+  assert.equal(await p.getAttribute('#book', 'aria-expanded'), 'false');
   await switchTo(p, 'plan');
   assert.equal(await p.inputValue('#depth'), '45');
   await p.locator('#map canvas').evaluate((e) => e.dispatchEvent(new Event('webglcontextlost')));
@@ -329,7 +317,7 @@ test('V06 V08 V20 phone walkthrough and briefing at narrow widths', async (t) =>
   const p = await open(t, { phone: true });
   await p.waitForSelector('body.ready');
   await p.tap('#enter');
-  await p.tap('#own');
+  await p.tap('#fold');
   await p.waitForTimeout(400);
   assert.ok(await p.isVisible('#pins button:nth-child(5)'), 'wreck pin in portrait');
   await orderedLandmarks(p);
@@ -343,10 +331,11 @@ test('V06 V08 V20 phone walkthrough and briefing at narrow widths', async (t) =>
   await p.tap('#layers');
   await openSection(p, 'places');
   await p.tap('#stops button:nth-child(5)');
-  await p.tap('#jump');
-  await p.waitForTimeout(400);
+  await p.tap('#fold');
+  await p.tap('#dive');
+  await p.waitForSelector('#computer');
   await p.snap('phone-diver');
-  await p.tap('#overview');
+  await p.tap('#leave-swim');
   await p.tap('#adventure-tab');
   assert.ok(await p.isVisible('#cinema'));
   await p.tap('#exit-beat');
@@ -597,7 +586,7 @@ test('V20 short landscape controls remain reachable', async (t) => {
   const p = await open(t);
   await dismiss(p);
   await p.waitForSelector('body.ready');
-  await p.click('#own');
+  await p.click('#fold');
   for (const [width, height] of [
     [844, 390],
     [915, 412],
@@ -1222,7 +1211,7 @@ test('V37 keyboard stories work without 3D and pause on interaction, interruptio
 test('V36 missing field script leaves tour and rehearsal available', async (t) => {
   const p = await open(t, { missing: 'src/field.js', hold: true });
   await dismiss(p);
-  await p.click('#walk');
+  await p.click('#adventure-tab');
   assert.match(await p.innerText('#talker'), /Wink/);
   await p.click('#advance');
   assert.match(await p.innerText('#speech'), /love diving Pueblo/);
@@ -1406,7 +1395,7 @@ test('V36 missing artwork leaves the camera story and clues readable', async (t)
   assert.match(await p.innerText('#caption'), /wheels/);
   assert.match(await p.innerText('#bonus p'), /shelf/);
   await p.click('#shelf');
-  await p.click('#walk');
+  await p.click('#adventure-tab');
   assert.match(await p.innerText('#talker'), /Wink/);
   await p.click('#advance');
   assert.match(await p.innerText('#speech'), /love diving Pueblo/);
@@ -1466,7 +1455,7 @@ test('V39 Bubbles on a phone, first-person account, artwork and neutral return',
   await p.snap('bubbles-log');
   await openSection(p, 'extras');
   await p.tap('#dive-log');
-  await p.tap('#walk');
+  await p.tap('#adventure-tab');
   for (let i = 0; i < 6; i++) {
     await onScreen(p, '#advance');
     assert.ok(await p.isVisible('#talker'));
@@ -1486,8 +1475,8 @@ test('V39 Bubbles on a phone, first-person account, artwork and neutral return',
   await p.snap('bubbles-clue');
   await p.tap('#shelf');
   await menu(p, '#settings .storyteller-switch');
-  assert.equal(await p.innerText('#tour-label'), 'Resume adventure');
-  await p.tap('#walk');
+  assert.equal(await p.getAttribute('#adventure-tab', 'aria-label'), 'Resume adventure');
+  await p.tap('#adventure-tab');
   assert.equal(await p.innerText('#talker'), '');
   assert.match(await p.innerText('#speech'), /V/);
   await p.tap('#exit-beat');
@@ -1517,7 +1506,7 @@ test('V39 keyboard, both palettes, missing art and small screen text', async (t)
   await p.click('#settings > summary');
   await p.locator('#settings .storyteller-switch').press('Enter');
   assert.ok(!(await p.isVisible('#memory')));
-  await p.click('#walk');
+  await p.click('#adventure-tab');
   assert.match(await p.innerText('#lines'), /Wink/);
 });
 
@@ -1566,7 +1555,7 @@ test('V40 cancellation wins on initial load, during a story and on return', asyn
   await openSection(p, 'extras');
   assert.ok(await p.isVisible('#dive-log'));
   assert.ok(!(await p.isVisible('#memory')));
-  await p.click('#walk');
+  await p.click('#adventure-tab');
   await replace(cancel);
   assert.ok(await p.isHidden('#cinema'));
   await switchTo(p, 'brief');
@@ -1715,7 +1704,7 @@ test('V42 an early invitation leaves the meeting open and shows the proposal onc
   for (const phrase of [received.message, '14.2 m']) assert.equal(text.split(phrase).length, 2);
   assert.doesNotMatch(text, /Bubbles|Wink|wetsuit/);
   await dismiss(p);
-  await p.click('#walk');
+  await p.click('#adventure-tab');
   await p.click('#exit-beat');
   await menu(p, '#settings .storyteller-switch');
   assert.doesNotMatch(await p.innerText('#storytext'), /invitation has the meeting/);
@@ -2198,7 +2187,7 @@ test('V46 inspect Wink at a fixed lens and return to a zoomed map after a short 
   await dismiss(p);
   await p.waitForSelector('body.ready');
   await p.setViewportSize({ width: 320, height: 568 });
-  await p.tap('#own');
+  await p.tap('#fold');
   await p.locator('#map canvas').scrollIntoViewIfNeeded();
   const initial = await sampleFrame(p);
   await p.locator('#map canvas').dispatchEvent('wheel', { deltaY: -140, cancelable: true });
@@ -2624,7 +2613,7 @@ test('V53 candidate identity, retired feedback and cancellation stay separate', 
       missing: 'webgl',
       url: canceled ? oldLinks.canceled : '',
     });
-    assert.match(await p.innerText('#welcome'), /RC1\b/i);
+    assert.match(await p.innerText('#welcome'), /Explore 1\b/i);
     assert.doesNotMatch(await p.innerText('#welcome'), /fictional details|truck|feedback/i);
     await p.snap(canceled ? 'beta-canceled' : 'beta-arrival');
     if (canceled) assert.match(await p.innerText('#arrival'), /practice outing is canceled/);
@@ -2632,7 +2621,7 @@ test('V53 candidate identity, retired feedback and cancellation stay separate', 
     await switchTo(p, 'brief');
     await p.fill('#before', 'PRIVATE');
     await menu(p, '#help');
-    assert.match(await p.innerText('#title'), /RC1\b/);
+    assert.match(await p.innerText('#title'), /Explore 1\b/);
     assert.equal(await p.locator('#feedback').count(), 0);
     await p.click('#close');
     assert.equal(await p.inputValue('#before'), 'PRIVATE');
@@ -2673,10 +2662,10 @@ async function checkPhase(p, i) {
 test('JB-G1 G2 G3 adventure, reveal and exact reduced-motion detour on a phone', async (t) => {
   const p = await open(t, { phone: true, localDate: '2027-03-01T02:00:00Z' });
   await p.setViewportSize({ width: 360, height: 700 });
-  await dismiss(p);
+  await p.waitForSelector('#walk');
   await onScreen(p, '#walk');
-  await onScreen(p, '#own');
-  for (const x of ['#player', '#extras', '#field', '#places', '#share']) assert.ok(await p.isHidden(x), x);
+  await onScreen(p, '#enter');
+  assert.equal(await p.locator('#player, #own').count(), 0);
   await p.tap('#walk');
   assert.equal(await p.innerText('#talker'), 'Wink');
   assert.equal(await p.innerText('#audio-toggle'), 'Sound off');
@@ -2733,11 +2722,13 @@ test('JB-G1 G2 G3 adventure, reveal and exact reduced-motion detour on a phone',
     await p.tap('#advance');
   }
   assert.ok(await p.isHidden('#cinema'));
-  assert.match(await p.innerText('#tour-label'), /Replay/);
+  assert.match(await p.getAttribute('#adventure-tab', 'aria-label'), /Replay/);
   await openSection(p, 'places');
   await p.tap('#stops button:first-child');
   assert.match(await p.getAttribute('#directions', 'href'), /destination=38\.2714019,-104\.7580870$/);
 });
+// Copied from the public map writer at 589ad3c on a 390 × 844 viewport.
+const legacyWreck = '#view=54.65,22.5,75.01,-2.5,10,37.5,4857.83,0,0@4';
 test('JB-G7 public entry links, cancellation and free movement', async (t) => {
   const p = await open(t, { phone: true, url: '#adventure' });
   await dismiss(p);
@@ -2746,7 +2737,7 @@ test('JB-G7 public entry links, cancellation and free movement', async (t) => {
   await p.click('#prev-beat');
   assert.match(await p.innerText('#speech'), /Who/);
   await p.keyboard.press('Escape');
-  await p.tap('#overview');
+  if (await p.isVisible('#fold')) await p.tap('#fold');
   await p.tap('#dive');
   assert.ok(await p.isHidden('#dive-phase'));
   const view = p.locator('#vista canvas');
@@ -2755,28 +2746,27 @@ test('JB-G7 public entry links, cancellation and free movement', async (t) => {
   await p.waitForTimeout(650);
   await p.keyboard.up('w');
   assert.ok((await changedPixels(p, first, await view.screenshot())) > 1000);
-  await p.click('#wet');
+  async function toggle(button) {
+    await p.tap('#pocket');
+    await p.tap(button);
+    await p.tap('#resume-swim');
+  }
+  await toggle('#wet');
   // The two controls change hover colour. Compare only water above the deck.
   const frame = await view.boundingBox();
   const deck = await p.locator('#deck').boundingBox();
   const water = () => p.screenshot({ clip: { ...frame, height: deck.y - frame.y } });
-  assert.equal(await p.innerText('#lamp'), 'Light on');
-  await p.click('#lamp');
+  assert.equal(await p.getAttribute('#lamp', 'aria-pressed'), 'true');
+  await toggle('#lamp');
   const unlit = await water();
-  await p.click('#lamp');
+  await toggle('#lamp');
   assert.ok((await changedPixels(p, unlit, await water())) > 1000);
-  await p.click('#lamp');
+  await toggle('#lamp');
   assert.equal(await changedPixels(p, unlit, await water()), 0);
   await p.click('#leave-swim');
-  await menu(p, '#send-view');
-  const input = p.locator('#content input');
-  assert.equal(await input.inputValue(), base + '#adventure');
-  await p.selectOption('#content select', { label: 'Current map view' });
-  const link = await input.inputValue();
-  assert.match(link, /#view=/);
-  await p.click('#close');
-  await p.goto(link);
-  await p.waitForSelector('body.unlocked');
+  assert.equal(await p.locator('#send-view').count(), 0);
+  await p.goto(base + legacyWreck);
+  await p.waitForSelector('#story');
   await p.click('#adventure-tab');
   await p.click('#audio-toggle');
   p.once('dialog', (d) => d.accept());
@@ -2789,14 +2779,10 @@ test('JB-G7 public entry links, cancellation and free movement', async (t) => {
 test('JB-G7 a new guest gets the wreck close-up without the overview swim path', async (t) => {
   const p = await open(t, { phone: true });
   await dismiss(p);
-  await p.tap('#own');
+  await p.tap('#fold');
   await p.tap('#pins button:nth-child(5)');
   const before = await sampleFrame(p);
-  await menu(p, '#send-view');
-  await p.selectOption('#content select', { label: 'Current map view' });
-  const hash = new URL(await p.inputValue('#content input')).hash;
-  assert.match(hash, /@4$/);
-  const q = await open(t, { phone: true, url: hash });
+  const q = await open(t, { phone: true, url: legacyWreck });
   await dismiss(q);
   await q.waitForSelector('#story');
   assert.equal(await q.innerText('#step'), 'THE WRECK');
@@ -2842,7 +2828,7 @@ test('JB-G4 pro shares one URL with optional codes, rechecks consent on change',
   assert.equal(O.decode(new URL(await p.inputValue('#url')).hash).leader, undefined);
 });
 
-test('JB-G8 public links are unavailable until a private copy settles', async (t) => {
+test('JB-G8 no public writer appears during or after a pending private copy', async (t) => {
   const p = await open(t, { missing: 'webgl', url: hash });
   await dismiss(p);
   const clip = await delayedClipboard(p);
@@ -2857,12 +2843,10 @@ test('JB-G8 public links are unavailable until a private copy settles', async (t
     await clip.write(idx);
     await p.click('#close');
     await p.click('#open-world');
-    assert.ok(await p.isDisabled('#send-view'));
-    assert.equal(await p.textContent('#send-view'), 'Share a view');
+    assert.equal(await p.locator('#send-view').count(), 0);
     await clip.finish(idx, ok);
-    await p.click('#send-view');
-    assert.equal(await p.inputValue('#content input'), base + '#adventure');
-    await p.click('#close');
+    assert.equal(await p.locator('#send-view').count(), 0);
+    assert.ok(await p.isHidden('#manual'));
   }
 });
 test('JB-G8 missing adventure leaves invitation, worksheet and map usable', async (t) => {
@@ -2870,7 +2854,7 @@ test('JB-G8 missing adventure leaves invitation, worksheet and map usable', asyn
   await dismiss(p);
   assert.ok(await p.isVisible('#received'));
   assert.ok(await p.isHidden('#walk'));
-  await p.click('#own');
+  await p.click('#fold');
   await openSection(p, 'places');
   await switchTo(p, 'plan');
   await p.fill('#depth', '32');
@@ -2878,10 +2862,10 @@ test('JB-G8 missing adventure leaves invitation, worksheet and map usable', asyn
 test('JB-G8 interrupted lens leaves reading, preferences and briefing usable', async (t) => {
   const p = await open(t, { missing: 'src/journey.js' });
   await dismiss(p);
-  await p.click('#own');
+  await p.click('#fold');
   await p.click('#night');
   await p.click('#water');
-  await p.click('#walk');
+  await p.click('#adventure-tab');
   await p.waitForSelector('#vista canvas');
   await p.evaluate(() => {
     const canvas = document.querySelector('#vista canvas');
@@ -3360,7 +3344,7 @@ test('JB-G9 hiding the guides keeps the guest’s light and removes buddy cues',
   const p = await open(t, { phone: true });
   await dismiss(p);
   await menu(p, '#settings .storyteller-switch');
-  await p.tap('#walk');
+  await p.tap('#adventure-tab');
   await p.waitForSelector('#vista canvas');
   const visit = async (text) =>
     p.evaluate((phrase) => {
@@ -3537,14 +3521,15 @@ test('JB-G11 compass stays with the camera, through Back, Free Swim, rotation an
   assert.match(await read(), /View SE, about 5 ft deep, water 76°F/);
   const picture = () => p.locator('#bearings').screenshot();
   const initial = await picture();
-  await p.mouse.move(280, 20);
+  await p.mouse.move(90, 158);
   await p.mouse.down();
-  await p.mouse.move(70, 20);
+  await p.mouse.move(300, 158);
   await p.mouse.up();
   await p.waitForFunction(() => document.querySelector('#instruments').ariaLabel.startsWith('View SSW,'));
   assert.notDeepEqual(initial, await picture());
-  await p.locator('[data-fin="down"]').press('Enter');
-  await p.waitForFunction(() => document.querySelector('#view-depth').textContent === '≈6 ft');
+  await p.keyboard.down('q');
+  await p.waitForFunction(() => parseInt(document.querySelector('#view-depth').textContent.slice(1)) >= 6);
+  await p.keyboard.up('q');
   await p.snap('compass-free');
   await p.click('#leave-swim');
   assert.equal(await read(), null);
@@ -3791,7 +3776,7 @@ test('JB-G13 personal walkthrough and group cards follow their own objectives, e
 test('JB-G13 lake level comparison is reversible and changes real shore pixels', async (t) => {
   const p = await open(t, { phone: true });
   await dismiss(p);
-  await p.tap('#own');
+  await p.tap('#fold');
   await openSection(p, 'extras');
   await p.click('#levels');
   const c = p.locator('#content canvas');
@@ -3876,11 +3861,11 @@ test('JB-G14 a single message link opens the outing for a fresh guest without a 
     assert.match(await guest.innerText('#arrival'), /Picnic Road at 9 AM MT/);
   }
 });
-test('JB-G15 pause to find the V, surface, swim with friends and jump to different finds', async (t) => {
+test('JB-G15 find the V, surface, descend and jump to different finds', async (t) => {
   const p = await open(t, { phone: true, localDate: '2026-02-15T19:00:00Z' });
   await p.setViewportSize({ width: 320, height: 568 });
   await dismiss(p);
-  await p.tap('#own');
+  await p.tap('#fold');
   await p.tap('#dive');
   const reading = () => p.getAttribute('#instruments', 'aria-label');
   await p.waitForSelector('#instruments');
@@ -3889,33 +3874,25 @@ test('JB-G15 pause to find the V, surface, swim with friends and jump to differe
   await p.waitForSelector('#pocket-chart');
   assert.match(await p.getAttribute('#pocket-chart', 'aria-label'), /points SE/);
   await p.snap('pocket');
-  const overlay = () => p.locator('#foreground').evaluate((c) => c.toDataURL());
-  const empty = await overlay();
-  await p.check('#swim-pair');
-  await p.tap('#resume-swim');
-  await p.waitForFunction((old) => document.querySelector('#foreground').toDataURL() !== old, empty);
-  assert.equal(await p.innerText('#lamp'), 'Light on');
-  await p.waitForTimeout(320);
-  await p.snap('pair-swim');
-  await p.tap('#pocket');
-  await p.uncheck('#swim-pair');
-  await p.keyboard.press('Escape');
-  await p.waitForSelector('#cinema[open]');
+  assert.equal(await p.getAttribute('#lamp', 'aria-pressed'), 'true');
   await p.tap('#lamp');
-  for (let i = 0; i < 5; i++) await p.locator('[data-fin="up"]').press('Enter');
-  await p.waitForSelector('#lamp:disabled');
+  await p.tap('#resume-swim');
+  await p.keyboard.down('e');
+  await p.waitForFunction(() => document.querySelector('#lamp').disabled);
+  await p.keyboard.up('e');
   assert.match(await reading(), /0 ft/);
   await p.snap('surface');
-  for (let i = 0; i < 3; i++) await p.locator('[data-fin="down"]').press('Enter');
-  await p.waitForSelector('#lamp:enabled');
-  assert.doesNotMatch(await reading(), /about 0 ft/);
+  await p.keyboard.down('q');
+  await p.waitForFunction(() => !document.querySelector('#lamp').disabled &&
+    !document.querySelector('#instruments').ariaLabel.includes('about 0 ft'));
+  await p.keyboard.up('q');
   const seen = new Set();
   for (let i = 0; i < 5; i++) {
     await p.tap('#pocket');
     const previous = await reading();
     await p.tap('#find');
     await p.waitForFunction((old) => document.querySelector('#instruments').ariaLabel !== old, previous);
-    await p.waitForSelector('#lamp:enabled');
+    await p.waitForSelector('#lamp:enabled', { state: 'attached' });
     await p.snap('find-' + i);
     seen.add(await reading());
   }
@@ -3993,12 +3970,12 @@ test('JB-056 two tabs never race a newer clipboard write against a delayed one',
 test('JB-G15 a swimmer can recover without the atlas or visible buddies', async (t) => {
   const p = await open(t, { phone: true, missing: 'src/atlas.js' });
   await dismiss(p);
-  await p.tap('#own');
+  await p.tap('#fold');
   await menu(p, '#settings .storyteller-switch');
   await p.tap('#dive');
   await p.tap('#pocket');
   assert.ok(await p.isHidden('#pocket-chart'));
-  assert.ok(await p.isHidden('#with-buddies'));
+  assert.equal(await p.locator('#swim-pair').count(), 0);
   assert.match(await p.innerText('#pocket-reading'), /Map unavailable/);
   await p.tap('#reset-v');
   await p.tap('#leave-swim');
@@ -4120,10 +4097,10 @@ test('JB-B6-3 historical conflicts, cancellation and private handoff', async (t)
   assert.ok(await p.isHidden('#meet-pin'));
   assert.ok(await p.isDisabled('#adventure-tab'));
 });
-test('JB-B6-4 hosted scene, units, two bed taps, Follow and Pro-free QR', async (t) => {
+test('JB-B6-4 hosted scene, units, two bed taps, Free swim and Pro-free QR', async (t) => {
   const p = await open(t, { phone: true });
   await dismiss(p);
-  await p.click('#own');
+  await p.click('#fold');
   await p.waitForSelector('#gauge');
   assert.match(await p.innerText('#gauge'), /ft.*°F/);
   await p.click('#settings>summary');
@@ -4136,11 +4113,12 @@ test('JB-B6-4 hosted scene, units, two bed taps, Follow and Pro-free QR', async 
   assert.match(await p.textContent('#gauge'), /Straight line ≈ [1-9]\d* m/);
   await p.snap('b6-range');
   await p.click('#measure');
-  await p.click('#follow');
-  await p.waitForFunction(() => +document.querySelector('#progress').value > 2);
-  await p.click('#play');
-  await p.snap('b6-follow');
-  await p.click('#perspective');
+  await p.click('#dive');
+  await p.waitForSelector('#gas-left:not(:empty)');
+  assert.match(await p.innerText('#gas-left'), /bar/);
+  assert.match(await p.innerText('#view-depth'), / m/);
+  await p.snap('b6-personal');
+  await p.click('#leave-swim');
   await p.click('[data-tab=dossier]');
   await p.click('#codes');
   await p.click('.code-tabs button:last-child');
@@ -4152,7 +4130,7 @@ test('JB-L1 seasonal water changes in place, keeps the invitation and resets on 
   const p = await open(t, { phone: true, url: hash, localDate: '2026-12-01T12:00:00Z' });
   await p.setViewportSize({ width: 320, height: 568 });
   await dismiss(p);
-  await p.click('#open-world');
+  await p.click('#fold');
   const gauge = (value) =>
     p.waitForFunction((s) => document.querySelector('#gauge').textContent.includes(s), value);
   await gauge('76°F');
@@ -4167,8 +4145,8 @@ test('JB-L1 seasonal water changes in place, keeps the invitation and resets on 
   await p.click('#dive');
   await p.waitForSelector('#instruments');
   assert.equal(await p.innerText('#water-temp'), '61°F');
-  await p.click('#wet');
   await p.click('#pocket');
+  await p.click('#wet');
   assert.match(await p.innerText('#swim-band'), /No distinct thermocline/);
   await p.selectOption('#swim-season', '1');
   await p.click('#resume-swim');
@@ -4374,7 +4352,7 @@ test('JB-L2 the moving light crosses a fixed beam and draws two visible circles'
 test('JB-L3 current log and actual map textures use the approved cels through Follow', async (t) => {
   const p = await open(t, { phone: true });
   await dismiss(p);
-  await p.click('#own');
+  await p.click('#fold');
   await p.waitForSelector('#follow');
   await p.evaluate(() => {
     const proto = THREE.Scene.prototype,
@@ -4441,7 +4419,7 @@ test('JB-L3 current log and actual map textures use the approved cels through Fo
 test('JB-L1 local month and metric layer values survive changes of preview', async (t) => {
   const p = await open(t, { phone: true, localDate: '2026-07-31T12:00:00Z' });
   await dismiss(p);
-  await p.click('#own');
+  await p.click('#fold');
   await p.waitForSelector('#gauge');
   await p.click('#settings > summary');
   await p.selectOption('#display-units', 'SI');
@@ -4564,7 +4542,7 @@ test('JB-L6 automatic views cover the frame and pavement texture contributes vis
   }
   assert.ok(await p.isVisible('#own'));
   await check('arrival');
-  await p.click('#own');
+  await p.click('#fold');
   await check('explore');
   await p.locator('#pins button').first().click();
   const road = await pixels(true);
@@ -4634,8 +4612,7 @@ test('JB-059 return from a field page and a hidden landmark, then measure with k
   await p.click('#spot');
   await p.click('#shelf');
   assert.ok(await p.isVisible('#spot:focus'));
-  await p.click('#guide-up');
-  assert.ok(await p.isVisible('#extras summary:focus'));
+  assert.ok(await p.isVisible('#stops'));
   await p.click('#fold');
   await p.click('#layers');
   await p.click('#map-tab');
@@ -4960,7 +4937,7 @@ test('JB-067 pause with the pair, stay at fifteen and continue the same swim', a
   p.setDefaultTimeout(60000);
   await p.setViewportSize({ width: 320, height: 568 });
   await dismiss(p);
-  await p.click('#own');
+  await p.click('#fold');
   await p.waitForSelector('#gauge');
   await p.click('#follow');
   await p.click('#profile-toggle summary');
@@ -5779,12 +5756,12 @@ test('JB-079 update interrupted before profile or route helpers refresh', async 
   }
 });
 
-test('JB-116 JB-117 JB-118 phone ruler, Pro handoff and buddy exposure', async (t) => {
+test('JB-116 JB-117 JB-166 phone ruler, Pro handoff and guest exposure', async (t) => {
   const p = await open(t, { phone: true });
   p.setDefaultTimeout(40000);
   await p.setViewportSize({ width: 320, height: 568 });
   await dismiss(p);
-  await p.click('#own');
+  await p.click('#fold');
   await p.waitForSelector('#gauge');
   await p.snap('a');
   await p.click('#measure');
@@ -5803,20 +5780,14 @@ test('JB-116 JB-117 JB-118 phone ruler, Pro handoff and buddy exposure', async (
   assert.doesNotMatch(await p.innerText('#content'), /Leg 1/);
   await p.click('#close');
   await p.click('#measure');
-  await p.click('#follow');
-  await p.waitForSelector('#buddy-watch');
-  await p.click('#play');
-  await p.click('#profile-toggle summary');
-  await p.click('#seek-stop');
-  await p.click('#profile-toggle summary');
+  await p.click('#dive');
+  await p.waitForSelector('#no-stop:not(:empty)');
   await p.snap('d');
-  const watch = await p.innerText('#buddy-data');
-  assert.match(watch, /psi.*NDL/);
-  await p.click('#buddy-watch');
-  assert.match(await p.innerText('#content'), /GF 85/);
-  await p.click('#close');
-  assert.equal(await p.innerText('#buddy-data'), watch);
-  await p.click('#perspective');
+  assert.match(await p.innerText('#computer'), /psi.*NDL/s);
+  await p.click('#computer .term');
+  assert.match(await p.innerText('#definition'), /gradient factor of 85/);
+  await p.click('#definition button');
+  await p.click('#leave-swim');
   await switchTo(p, 'plan');
   await p.snap('e');
   const limit = p.locator('#bed-limit');
@@ -5845,11 +5816,9 @@ test('JB-119 JB-120 JB-121 JB-122 original link, notes, script and help on a nar
   assert.equal(await p.innerText('#title'), 'Original plan');
   assert.doesNotMatch(await p.innerText('#edition-text'), /Meeting details to come/);
   await p.click('#close');
-  await p.click('#own');
-  await p.click('#book');
-  await p.click('#field summary');
-  await p.locator('#finds summary').first().click();
-  assert.match(await p.innerText('#finds'), /fins/);
+  await p.locator('#finds button').first().click();
+  assert.match(await p.innerText('#content'), /fins/);
+  await p.click('#close');
   await p.click('[data-tab=dossier]');
   assert.match(await p.innerText('#itinerary'), /13.716 m/);
   await p.context().setOffline(true);
@@ -5902,7 +5871,7 @@ test('JB-117 JB-119 a boat tap, hidden boat, interrupted hold and discarded pick
   const p = await open(t, { phone: true });
   p.setDefaultTimeout(25000);
   await dismiss(p);
-  await p.click('#own');
+  await p.click('#fold');
   await p.waitForSelector('#gauge');
   await p.click('#layers');
   await p.click('#map-tab');
@@ -5971,4 +5940,199 @@ test('JB-120 a guide changes a populated draft to a shore invitation', async (t)
   await guest.snap('shore');
   assert.match(await guest.innerText('#itinerary'), /walk/i);
   assert.doesNotMatch(await guest.innerText('#itinerary'), /Our dive|51 ft|tanks|Proposed dive/);
+});
+
+test('Explore 1 JB-158–162 and JB-170 one choice, tools and exits', async (t) => {
+  const p = await open(t, { phone: true });
+  p.setDefaultTimeout(45000);
+  await p.setViewportSize({ width: 320, height: 568 });
+  await p.waitForSelector('#walk');
+  for (const id of ['#walk', '#enter']) await onScreen(p, id);
+  await p.snap('entry');
+  await p.tap('#enter');
+  await p.waitForSelector('#fold');
+  assert.equal(await p.getAttribute('#book', 'aria-expanded'), 'true');
+  assert.equal(await p.locator('#follow,#terms,#send-view,#player,#own,#swim-pair').count(), 0);
+  await p.snap('guide-list');
+  await p.locator('#field .term').press('Enter');
+  assert.match(await p.innerText('#meaning'), /temperature/);
+  await p.keyboard.press('Escape');
+  assert.ok(await p.isVisible('#field .term:focus'));
+  await p.tap('#fold');
+  assert.equal(await p.getAttribute('#book', 'aria-expanded'), 'false');
+  assert.equal(await p.locator('.dock [aria-pressed=true]').count(), 0);
+  const fills = await p.locator('#book,#dive,#measure').evaluateAll((nodes) =>
+    nodes.map((node) => getComputedStyle(node).backgroundColor));
+  assert.equal(fills.length, 3);
+  assert.equal(new Set(fills).size, 1);
+  await p.snap('idle-map');
+  await menu(p, '#help');
+  assert.match(await p.innerText('#title'), /Site info/);
+  await p.tap('#close');
+  await p.tap('#dive');
+  await p.waitForSelector('#gas-left:not(:empty)');
+  await p.snap('swim-controls');
+  await p.tap('#pocket');
+  for (const [id, initial] of [['#wet', false], ['#lamp', true]]) {
+    assert.equal(await p.getAttribute(id, 'aria-pressed'), String(initial));
+    await p.tap(id);
+    assert.equal(await p.getAttribute(id, 'aria-pressed'), String(!initial));
+  }
+  await p.snap('options-active');
+  await p.tap('#resume-swim');
+  await p.tap('#swim-plan');
+  await p.waitForSelector('#dossier');
+  await p.tap('#open-world');
+  await p.tap('#fold');
+  await p.tap('#dive');
+  await p.tap('#swim-adventure');
+  await p.waitForSelector('#advance');
+  await p.tap('#exit-beat');
+  assert.ok(await p.isHidden('#cinema'));
+});
+
+test('Explore 1 JB-163 JB-164 real touch steering, release, cancellation and keyboard', async (t) => {
+  const p = await open(t, { phone: true });
+  p.setDefaultTimeout(45000);
+  await dismiss(p);
+  await p.tap('#fold');
+  await p.tap('#dive');
+  await p.waitForSelector('#instruments');
+  const cdp = await p.context().newCDPSession(p);
+  const touch = (type, y) => cdp.send('Input.dispatchTouchEvent', {
+    type, touchPoints: y ? [{ x: 190, y }] : [],
+  });
+  const depth = () => p.innerText('#view-depth');
+  const initial = await depth();
+  await touch('touchStart', 240);
+  await touch('touchMove', 552);
+  await p.waitForFunction((old) => document.querySelector('#view-depth').textContent !== old, initial);
+  const moving = await depth();
+  await p.waitForFunction((old) => document.querySelector('#view-depth').textContent !== old, moving);
+  await touch('touchEnd');
+  async function stationary() {
+    await p.waitForTimeout(250);
+    const resting = await depth();
+    const time = await p.textContent('#elapsed');
+    await p.waitForFunction((old) => document.querySelector('#elapsed').textContent !== old, time);
+    assert.equal(await depth(), resting);
+  }
+  await stationary();
+  await touch('touchStart', 560);
+  await touch('touchMove', 163);
+  await p.waitForFunction(() => document.querySelector('#lamp').disabled);
+  await touch('touchCancel');
+  await stationary();
+  await p.keyboard.down('q');
+  await p.waitForFunction(() => !document.querySelector('#lamp').disabled);
+  await p.keyboard.down('Shift');
+  await p.keyboard.up('q');
+  await p.keyboard.up('Shift');
+  await stationary();
+  await p.tap('#leave-swim');
+  await p.waitForSelector('#book');
+});
+
+for (const units of ['US', 'SI']) {
+  test('Explore 1 JB-166–169 changing time only drives warning, return and reentry in ' + units, async (t) => {
+    const metric = units === 'SI';
+    const p = await open(t, { phone: true, missing: metric ? 'src/compass.js' : '' });
+    p.setDefaultTimeout(45000);
+    // Supply elapsed time to the real lens. No changes to positions, model or gas.
+    await p.evaluate(() => {
+      const request = window.requestAnimationFrame.bind(window);
+      window.extra = 0;
+      window.requestAnimationFrame = (fn) => request((ms) => fn(ms + window.extra));
+    });
+    await dismiss(p);
+    await p.tap('#fold');
+    if (metric) {
+      await p.tap('#settings>summary');
+      await p.selectOption('#display-units', 'SI');
+      await p.tap('#settings>summary');
+    }
+    await p.tap('#dive');
+    await p.waitForSelector('#gas-left:not(:empty)');
+    assert.match(await p.innerText('#view-depth'), metric ? / m$/ : / ft$/);
+    assert.match(await p.innerText('#water-temp'), metric ? /°C$/ : /°F$/);
+    assert.match(await p.innerText('#gas-left'), metric ? / bar$/ : / psi$/);
+    assert.ok(parseFloat(await p.innerText('#gas-left')) >= (metric ? 206.6 : 2998));
+    const advance = (ms) => p.evaluate((delta) => {
+      window.extra += delta;
+      return new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done())));
+    }, ms);
+    await p.tap('#pocket');
+    const before = await p.innerText('#gas-left');
+    await advance(600000);
+    await p.tap('#resume-swim');
+    assert.ok(Math.abs(parseInt(before) - parseInt(await p.innerText('#gas-left'))) < 3);
+    // At the inlet a five-minute step consumes less than the gap between alerts.
+    for (let i = 0; i < 32 && !(await p.isVisible('#swim-warning')); i++) await advance(300000);
+    assert.match(await p.innerText('#swim-warning'), /Ascend/);
+    assert.ok(parseFloat(await p.innerText('#gas-left')) <= (metric ? 34.5 : 500));
+    await p.snap('ascend');
+    for (let i = 0; i < 6 && await p.isVisible('#cinema'); i++) await advance(300000);
+    await p.waitForSelector('#status');
+    assert.match(await p.innerText('#status'), /low gas/);
+    assert.equal(await p.getAttribute('#book', 'aria-expanded'), 'false');
+    await p.tap('#dive');
+    await p.waitForSelector('#gas-left:not(:empty)');
+    assert.match(await p.innerText('#view-depth'), metric ? / m$/ : / ft$/);
+    assert.match(await p.innerText('#water-temp'), metric ? /°C$/ : /°F$/);
+    assert.match(await p.innerText('#gas-left'), metric ? / bar$/ : / psi$/);
+    assert.ok(parseFloat(await p.innerText('#gas-left')) >= (metric ? 206.6 : 2998));
+    assert.ok(await p.isHidden('#swim-warning'));
+    assert.match(await p.innerText('#no-stop'), /99 min/);
+  });
+}
+
+test('Explore 1 JB-166 missing instrument keeps other destinations available', async (t) => {
+  const p = await open(t, { phone: true, missing: 'src/instrument.js' });
+  await dismiss(p);
+  await p.waitForSelector('body.ready');
+  await p.tap('#fold');
+  assert.ok(await p.isHidden('#dive'));
+  assert.ok(await p.isVisible('#measure'));
+  await p.tap('#adventure-tab');
+  await p.waitForSelector('#advance');
+});
+
+test('Explore 1 JB-165 the pair keeps swimming across map, Free swim and map', async (t) => {
+  const p = await open(t, { phone: true, hold: 'src/scene.js' });
+  p.setDefaultTimeout(60000);
+  await p.setViewportSize({ width: 320, height: 568 });
+  await p.emulateMedia({ reducedMotion: 'no-preference' });
+  await p.reload({ waitUntil: 'domcontentloaded' });
+  await p.waitForFunction(() => typeof createSwimPair === 'function');
+  // Observe actual pair placements without supplying positions or a test clock.
+  await p.evaluate(() => {
+    const create = window.createSwimPair;
+    window.samples = [];
+    window.createSwimPair = (...args) => {
+      const pair = create(...args);
+      const place = pair.place;
+      pair.place = (position, ...rest) => {
+        window.samples.push(position);
+        return place(position, ...rest);
+      };
+      return pair;
+    };
+  });
+  p.release();
+  await dismiss(p);
+  await p.tap('#fold');
+  const observe = async () => {
+    const count = await p.evaluate(() => window.samples.length);
+    await p.waitForFunction((n) => window.samples.length >= n + 4, count);
+    const values = await p.evaluate((n) => window.samples.slice(n), count);
+    assert.ok(values.at(-1) > values[0]);
+    return values;
+  };
+  const map = await observe();
+  await p.tap('#dive');
+  await p.waitForSelector('#gas-left:not(:empty)');
+  const swim = await observe();
+  await p.tap('#leave-swim');
+  const back = await observe();
+  assert.ok(map.at(-1) <= swim[0] && swim.at(-1) <= back[0]);
 });

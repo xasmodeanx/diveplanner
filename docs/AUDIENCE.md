@@ -1,5 +1,8 @@
 # Who is looking at Juniper Breaks?
 
+**S2–S3 · Explore 1.** The person at the controls owns the simulated computer. Bubbles and Wink are visible companions. Their route and the professional’s proposal supply no readings. A guest can find an exit without knowing what the position chart does.
+
+
 A guide rehearses a sentence, turns the phone toward the group and takes it back to read a private cue. The phone and link stay the same. The audience changes twice.
 
 Start with the [visit](CONOPS.md). Use [Voice](VOICE.md) for what to put on screen or say aloud and [verification](VERIFICATION.md#review-findings) for the cases that still need a decision.
@@ -27,10 +30,10 @@ A prospective diver may be deciding whether to join a future dive. An invited gu
 | --- | --- | --- |
 | Adventure | I am the quiet third buddy. The black glove is mine. Bubbles and Wink speak. | The host addressing me about this outing |
 | Log or plain tour | I can read a buddy’s memory or inspect a place without the story. | A promise about conditions today |
-| Follow | I see a sample buddy’s clock and readings. | My equipment or the group’s actual limits |
-| Free swim | I move the camera and can find my way back to the V. | Moving the example diver or changing a personal plan |
+| Explore map | The divers on the map swim independently. The map shows their depth. | My own simulated swim |
+| Free swim | I steer, read my own simulated computer and can get back to the V. | The other divers’ readings or a real plan |
 
-Follow JB-009, JB-039–043, JB-045–046, JB-067, JB-118, JB-149–150, JB-153–157 and JB-L3.
+Follow JB-009, JB-039–043, JB-045–046, JB-067, JB-149–150, JB-153–170 and JB-L3.
 
 ## When the phone changes hands
 

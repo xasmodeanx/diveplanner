@@ -1,19 +1,19 @@
 # Juniper Breaks · Lake Pueblo
 
-[**Open release candidate 1**](https://xasmodeanx.github.io/diveplanner-beta/) · [Start the adventure](https://xasmodeanx.github.io/diveplanner-beta/#adventure) · [Local RC1 preview checks](tests/qa-browser/rc1/QA_PLAN.md) · [Current branch checks](docs/VERIFICATION.md#operational-review)
+[**Open the phone preview**](https://xasmodeanx.github.io/diveplanner-beta/) · [Start the adventure](https://xasmodeanx.github.io/diveplanner-beta/#adventure) · [Preview link checks](tests/qa-browser/rc1/QA_PLAN.md) · [Current branch checks](docs/VERIFICATION.md#explore-1-review)
 
-The first two links open the hosted RC1 preview. The [branch review](ROADMAP.md) distinguishes the preview from later work and open acceptance checks.
+Look for **Explore 1** on the welcome screen before reviewing this build. See the [branch review](ROADMAP.md) and [Explore checks](tests/qa-browser/explore/QA_PLAN.md).
 
 Meet Bubbles and Wink at the pullout, follow those red and white fins into the cove, then take the controls and look around for yourself. Sharing the cove with an Open Water class? Send everyone the same site address. Plan shows an example. For a particular outing, open the link your guide sent to review the details they included.
 
 | Where to go | What to try |
 | --- | --- |
 | Adventure | Join as the third diver. Exit at a landmark and come back to the story. |
-| Explore | Compare two legs, inspect a boat or follow the buddies through the three-minute stop. Tap their computer to see its assumptions. |
+| Explore | Open the Cove guide, measure a route or swim alongside Bubbles and Wink. In Free swim the computer follows you. |
 | Plan | Check the meeting, gear pickup, park access and proposal. Find emergency contacts and MySSI codes. |
 | Settings → Pro | Prepare a private draft, replay a swim, rehearse the briefing and preview the exact link you’ll send. |
 
-RC1 is open for testing. The original [public site](https://xasmodeanx.github.io/diveplanner/) stays on its existing version pending review. The target for earlier test links is the same candidate at the testing root. The model illustrates the site and sample dives. Field accuracy, operational calculations and briefing content still require qualified review.
+The original [public site](https://xasmodeanx.github.io/diveplanner/) stays on its existing version pending review. The target for earlier test links is the same candidate at the testing root. The model illustrates the site and sample dives. Field accuracy, operational calculations and briefing content still require qualified review.
 
 ## Before you share
 

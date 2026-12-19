@@ -2,13 +2,18 @@
 
 ## Unreleased
 
+- Choose Adventure or Explore at the welcome screen. Explore opens one Cove guide. Close it to see the whole map, measure or swim. Tap a dotted word for its meaning. Site info lives in Settings.
+- Bubbles and Wink swim their route as you explore. To swim after them, hold the view and drag to steer. Release to stop. Use the top bar to leave and View options to adjust the scene.
+- Free swim has its own simulated computer. A low gas alert appears at 500 psi underwater. At 200 psi an underwater swim ends on the map. Each new swim starts fresh.
+- Retired buddy playback and Share a view. Previously shared views can still open.
+
 - Outing details identify a shore walk, an undecided visit, an original plan and a cancellation. An undated plan no longer promises a meeting.
 - Guides can keep their place when a new link arrives during a rehearsal. Opening the link ends the rehearsal.
 - The [requirements register](docs/REQUIREMENTS.md) pairs each item with an explanation and its purpose. [Verification](docs/VERIFICATION.md) records the checks and the original walkthrough failures.
 
 ## RC1 · Candidate for phone and guide testing
 
-[Open the candidate](https://xasmodeanx.github.io/diveplanner-beta/) · [How to test](tests/qa-browser/rc1/QA_PLAN.md)
+[Current phone preview](https://xasmodeanx.github.io/diveplanner-beta/) · [Historical RC1 checks](tests/qa-browser/rc1/QA_PLAN.md)
 
 The guided Adventure, free exploration, guest Plan, private rehearsal and example calculators come together in one test build. The existing production site stays available during review.
 

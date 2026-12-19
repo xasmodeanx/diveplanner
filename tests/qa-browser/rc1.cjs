@@ -43,7 +43,7 @@ const message = encode({
       await p.goto(host + path, { waitUntil: 'commit' });
       await p.waitForURL(host, { waitUntil: 'domcontentloaded' });
       await p.waitForSelector(selector);
-      assert.equal(await p.textContent('#edition-label'), 'RC1');
+      assert.equal(await p.textContent('#edition-label'), 'Explore 1');
       assert.equal(await p.evaluate(() => document.referrer), '');
     }
     async function share() {
@@ -86,7 +86,7 @@ const message = encode({
       await p.waitForSelector('#cinema[open]');
       await p.goto(host + dir + 'compare.html?v=9.9', { waitUntil: 'commit' });
       await p.waitForURL(host + 'compare.html');
-      assert.match(await p.innerText('header'), /RC1/);
+      assert.match(await p.innerText('header'), /Explore 1/);
       await p.waitForSelector('#badge:has-text("Synthetic")', { state: 'attached' });
       assert.match(await p.textContent('#source'), /same equations/);
       assert.equal(await p.innerText('#clock'), '1:30');
@@ -102,7 +102,7 @@ const message = encode({
     await plain.close();
     assert.deepEqual(leaks, []);
     assert.deepEqual(errors, []);
-    console.log('PASS RC1 invitation, cancellation, privacy, recovery, adventure and comparison redirects');
+    console.log('PASS Explore 1 invitation, cancellation, privacy, recovery, adventure and comparison redirects');
   } finally {
     await browser.close();
   }

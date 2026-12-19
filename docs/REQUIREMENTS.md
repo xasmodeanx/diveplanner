@@ -1,6 +1,6 @@
-# Juniper Breaks requirements · RC1
+# Juniper Breaks requirements · Explore 1
 
-The guide has **167 current obligations** and **15 retired records**. Search for an ID here to find the rule and its purpose. Use the same ID in [verification](VERIFICATION.md#individual-checks) for the scenario, test and evidence limits. A requirement describes what people need. It does not certify a dive or demonstrate that the software passed a test.
+The guide has **179 current obligations** and **16 retired records**. Search for an ID here to find the rule and its purpose. Use the same ID in [verification](VERIFICATION.md#individual-checks) for the scenario, test and evidence limits. A requirement describes what people need. It does not certify a dive or demonstrate that the software passed a test.
 
 [Invitations and exploration](#invitations-and-exploration) · [Planning and presentation](#planning-and-presentation) · [Examples and comparison](#examples-and-comparison) · [Editing and delivery](#editing-and-delivery) · [Guest experience](#guest-experience) · [Lake and landmarks](#lake-and-landmarks) · [Group visits](#group-visits) · [Operational decisions](#operational-decisions) · [Retired requirements](#retired-requirements)
 
@@ -20,6 +20,8 @@ Twelve compound records have been split. Each retired row lists its successors. 
 
 ## Changes in authority and scope
 
+- Explore 1 · JB-158–170 follow the guest review at the RC1 boundary. One guide replaces three overlapping lists. Keep direct readers under JB-G7–8. New public view creation and the buddy player, scrubber and depth graph are retired. JB-067 keeps the Adventure stop. JB-154 keeps still inspection using ambient motion. JB-074 governs successive Pro examples, while JB-169 starts a separate guest simulation. Retain the prior wording and replay at 589ad3c.
+
 - At `3cf071f` JB-049 said only to rehearse a changed plan. Restore the group’s explanation from [the original decision](DESIGN.md#jb-049--return-and-reflection-s5-s6). Rehearse an early turn with or without a sweep. JB-128 covers what the guide asks after surfacing. This is a change to the dive, independent of how a professional sends a fresh link.
 - The [check crosswalk](VERIFICATION.md#reading-earlier-tests) separates independent outcomes formerly combined in JB-G9, JB-086, JB-044 and JB-G15. The old wording and exercises remain at `3cf071f`. The split preserves the controls and protections. No result transfers automatically.
 - JB-113 keeps the original calculation invariant. The seven-leg example in `3cf071f` is a design fixture for testing reuse. It creates no second-site workflow.
@@ -27,10 +29,10 @@ Twelve compound records have been split. Each retired row lists its successors. 
 - JB-123 supersedes JB-073’s parallel trial requirement. One actively maintained preview reduces version confusion. Keep compatibility entry points and the previous Git trees for rollback. Production remains separate.
 - JB-124 closes the difference between a generated staging page and branch-root hosting. The same public comparison must work when a maintainer serves the tracked root.
 - JB-002 and the writer side of JB-003 are retired. Guides handle changes and cancellations in messages. Retain historical notices. JB-050 and V50 are historical. JB-054 governs single-link entry and JB-027 and JB-056 govern copy ownership. JB-L5 supersedes file exchange, downloads, standalone offline packages and that portion of JB-G6. No migration of old local files.
-- For S4, JB-014 and JB-048, personal planning belongs in Pro. Guest Plan is a reference. For S6, JB-122 permits original plans without dates. JB-109 and JB-118 supersede the early JB-074 and JB-B6-5 exclusions for private Pro exposure review and the Follow example. The standalone comparison ships synthetic data. Raw recorded traces and the research lab remain local. No nitrogen calculation sets group limits or clears a diver. JB-021–023 remain open for operational use.
+- For S4, JB-014 and JB-048, personal planning belongs in Pro. Guest Plan is a reference. For S6, JB-122 permits original plans without dates. JB-109 and JB-166 supersede the early JB-074 and JB-B6-5 exclusions for private Pro exposure review and the Free swim example. The standalone comparison ships synthetic data. Raw recorded traces and the research lab remain local. No nitrogen calculation sets group limits or clears a diver. JB-021–023 remain open for operational use.
 - JB-L5 leaves JB-018, JB-028, JB-041 and JB-053 in effect for the loaded tab. Keep notes, story, interruption handling and test identity. A fresh visit still needs a connection. The old tester export and in-app personal log are retired. JB-130 and JB-137 keep external logging separate from rehearsal.
 - JB-148 keeps the selected group limits on the private cue. Keep personal alternatives and contacts off it. Show the group the map without proposal values or prompts. JB-G13 uses the selected objective on Get our bearings and The turn. Welcome is spoken.
-- JB-078 clarifies the full Pro example in JB-061 and JB-071. JB-079 extends JB-076 to route and gauges. JB-080 preserves JB-072 and JB-077 isolation. The fixed example includes surface transitions and one three-minute stop. JB-108 allows a different hold on an edited route. JB-118 starts submerged. See [architecture](ARCHITECTURE.md#which-clock-is-running).
+- JB-078 clarifies the full Pro example in JB-061 and JB-071. JB-079 extends JB-076 to route and gauges. JB-080 preserves JB-072 and JB-077 isolation. The fixed example includes surface transitions and one three-minute stop. JB-108 allows a different hold on an edited route. JB-166 follows the guest. See [architecture](ARCHITECTURE.md#which-clock-is-running).
 - The original JB-081 through JB-106 and their successors cover calculations and investigations. JB-083 and raw input under JB-087 belong in local research. Only synthetic comparisons ship. None establishes instrument equivalence.
 
 ## Invitations and exploration
@@ -78,7 +80,7 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-042 | Each copy shall distinguish supplied arrangements from open decisions. | Read the heading and details together. Keep historical notices distinguishable from current dives. | The recipient may have only one copy. |
 | JB-043 | A guest shall be able to enjoy two buddies reacting to one another at their own pace and follow the story with motion off or the illustration unavailable. | Enjoy the exchange at your pace, even without movement or a picture. | A reaction carries part of the joke. |
 | JB-153<br>From JB-044 | A guest shall be able to identify both buddies in motion. | Recognize Bubbles and Wink as they swim. | A gesture makes sense only if you know whose it is. |
-| JB-154<br>From JB-044 | A guest shall be able to pause to inspect the buddies and return to the same instant without changing personal work. | Take a closer look and pick up where you paused with your work intact. | An interruption should cost neither a discovery nor a draft. |
+| JB-154<br>From JB-044 | Guests shall be able to inspect the buddies with ambient motion paused without changing personal work. | Turn ambient motion off to look closer. | An interruption should cost neither a discovery nor a draft. |
 | JB-045 | Guests shall be able to experience a diver’s recollection of fading light, recover a clear view and distinguish that memory from the route and today’s conditions. | Experience the fading light, get a clear view back and recognize a memory as a memory. | One diver’s experience cannot describe today’s conditions. |
 | JB-046 | A guest shall be able to explore arrival, wildlife and the return at their own pace with or without a wreck sighting, then resume their original view. | Explore arrival, wildlife and return with or without finding the truck, then get the old view back. | A missed wreck can still make a good story. |
 | JB-047 | A diver shall be able to compare their own pressure entries in either display unit without sharing derived results or implying gas adequacy. | Compare personal pressure entries in either unit. Keep the result private and separate from gas adequacy. | A pressure difference alone cannot settle a dive decision. |
@@ -105,7 +107,7 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-064 | The professional shall be able to inspect the exact group copy before sharing. | Inspect the actual snapshot that would open for a guest. | Private fields and later edits do not belong in an earlier message. |
 | JB-065 | The guide shall be able to recover the private passage after an interruption to the same rehearsal. | Pause and return to your place. Never apply a bookmark to a different script. | The speaker can be interrupted halfway through a thought. |
 | JB-066 | The guide shall be able to show a chosen landmark without exposing the script. | Show the intended landmark without showing the script. | The same place may come up twice during a talk. |
-| JB-067 | Adventure and Follow shall each depict a three-minute safety stop at 15 ft on the return. | Recognize the example hold at 15 ft for three dive minutes in either view. | A shortened replay can make the stop easy to miss. |
+| JB-067 | Adventure shall depict a three-minute example stop at 15 ft on the return. | Recognize the pause on the way home. | The illustration needs an understandable time change. |
 | JB-068 | The example shall relate gas use and gauge pressure to the same elapsed time. | Relate elapsed time, gas used and gauge pressure on one example. | The same volume used can look different on two gauges. |
 | JB-069 | Worked examples shall remain distinguishable from the group proposal. | Keep worked examples separate from the group proposal. | An exercise could be mistaken for agreed limits. |
 | JB-070 | The guide shall be able to recover from a blocked unit change on a phone. | Find the entry preventing conversion on a phone, fix it and retry. | An off-screen error can leave people unsure which units apply. |
@@ -116,7 +118,7 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | --- | --- | --- | --- |
 | JB-071 | The guide shall be able to inspect both divers at a selected instant in the same example. | See both divers at the same chosen moment. | Comparing different times can suggest a false difference. |
 | JB-072 | Interrupting an example shall preserve private work. | Stop the example without disturbing private work. | A guide may pause to answer a question. |
-| JB-074 | Successive example dives shall account for prior nitrogen exposure. | Carry the effects of the earlier example dive into the next. | A surface interval changes what remains from the first dive. |
+| JB-074 | Successive Pro example dives shall account for prior nitrogen exposure. | Carry the effects of the earlier example dive into the next. | A surface interval changes what remains from the first dive. |
 | JB-075 | Each rate shall retain its original meaning for the specified cylinder and starting pressure. | Keep the original rate, tank and starting pressure together. | A different tank changes the meaning of a pressure rate. |
 | JB-076 | The comparison shall show every participant at the same elapsed time, including a diver who has run out of gas. | Compare everyone at the same instant, including anyone who ran out. | Hiding an empty cylinder would hide the shortfall. |
 | JB-077 | Team comparisons shall remain private through interruptions and sharing. | Keep team comparisons out of shared material even when interrupted. | Equipment and rates belong to individuals. |
@@ -166,7 +168,6 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-115 | A guide shall be able to compare a private freshwater AL80 starting ballast estimate based on body weight and exposure suit with a previous check in that kit. | Privately compare a first freshwater AL80 weight estimate for a body weight and suit with a previous check in that kit. Send neither. | An initial estimate and an actual check carry different weight. |
 | JB-116 | A diver shall be able to compare multiple measured legs and their reverse courses in either unit system. | Compare several measured segments and their reverse courses in either unit system. | An out-and-back comparison needs both directions. |
 | JB-117 | Only an explicit choice shall transfer a measured depth to the private limit. | Choose whether to use the measured depth as a personal limit. | Looking at the bottom must not edit a draft. |
-| JB-118 | Follow shall show the buddy’s exposure throughout the replay including stops. | Follow the example buddy’s readings through travel and stops. | Time passes even when the buddy stays in one place. |
 | JB-119 | Guests shall be able to discover stories about objects and terminology without precise tapping. | Learn about objects and terms without hitting a tiny target. | A moving object can be hard to select on a phone. |
 | JB-120 | A guide shall be able to rehearse the full spoken briefing through the return. | Keep the full talk available through the return. Passage recovery follows JB-065 and JB-111. | The return matters even after an interruption. |
 | JB-121 | Guests shall be able to find local emergency resources without opening Pro. | Find local emergency contacts directly from the guest experience. | A guest may never have opened the planning tools. |
@@ -217,7 +218,7 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-B6-2 | A timed invitation shall preserve one unambiguous local meeting time. | Keep one clear local time through sending and opening. | Clock changes can skip or repeat a time. |
 | JB-B6-3 | A presenter shall be able to show a location without revealing private prompts. | Show the location while keeping prompts hidden. | The phone may face the group. |
 | JB-B6-4 | Guests shall be able to examine the cove at their own pace. | Take time to look around the cove. | A guest may want to linger over one place. |
-| JB-B6-5 | The hosted guides shall exclude local research material and operational judgments outside the scoped illustrative examples in JB-109, JB-118 and the synthetic comparison. | Limit demonstrations to the agreed examples and private reviews. Keep the research lab local and give no operational verdict. | A worked example cannot clear a person to dive. |
+| JB-B6-5 | The hosted guides shall exclude local research material and operational judgments outside the scoped illustrative examples in JB-109, JB-166 and the synthetic comparison. | Limit demonstrations to the agreed examples and private reviews. Keep the research lab local and give no operational verdict. | A worked example cannot clear a person to dive. |
 
 ## Operational decisions
 
@@ -240,10 +241,30 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-139<br>From JB-052 | A service interruption notice shall leave the outing status unchanged. | A service problem says nothing about whether a trip will happen. | Only the professional communicates cancellation. |
 | JB-140<br>From JB-G12 | The group map shall exclude private prompts and proposal values. | Show the route without exposing the speaker’s card or numbers. | The phone may face guests during a briefing. |
 
+
+## Explore and Free swim
+
+| ID | Requirement | In plain English | Why it matters |
+| --- | --- | --- | --- |
+| JB-158 | A guest shall be able to start Adventure or Explore directly from the welcome. | One choice takes you there. | Repeating a choice obscures the destination. |
+| JB-159 | Explore shall open with one guide to the cove. | Start with places and discoveries together. | The former three lists repeated the same choices. |
+| JB-160 | A highlighted map tool shall correspond to the open tool. | Closed tools look available and unselected. | Free swim looked active in Overview. |
+| JB-161 | Guests shall be able to read unfamiliar terms where they occur. | A colored dotted underline opens a definition. | Repeated glossaries interrupt reading. |
+| JB-162 | A swimmer shall be able to leave directly for Adventure, the overhead Explore map or Plan. | Use the same destinations without a reload. | A guest mistook a position chart for the exit. |
+| JB-163 | Free swim shall advance in the direction the swimmer looks while they hold the scene. | Drag to steer horizontally and vertically. Hold to continue straight. | A swimmer needs to follow a subject without repeated strokes. |
+| JB-164 | Swimmer translation shall stop when the gesture ends or is interrupted. | Let go to stay put. | A missed release can strand a swimmer. |
+| JB-165 | Guests shall be able to encounter Bubbles and Wink on their route across Explore views. | Look for the pair from the map or swim after them yourself. | An independent swim does not need playback controls. |
+| JB-166 | Free swim shall show the swimmer’s own simulated exposure over active time. | The computer uses your depth history, including time at rest. | A fixed buddy profile describes a different dive. |
+| JB-167 | The simulation shall prompt a submerged swimmer to ascend at 500 psi remaining. | Watch for the low gas alert. | The guest needs time to surface within the simulation. |
+| JB-168 | The simulation shall return a submerged swimmer to the overhead map at 200 psi remaining. | The swim ends if you have yet to surface. | The guest needs a clear ending and way back. |
+| JB-169 | Every entry into Free swim shall start with fresh simulated gas and exposure. | Each swim starts independently. | The guest can explore again without changing a real plan. |
+| JB-170 | Swimmers shall be able to adjust the underwater view through the world controls. | Look for the same View options symbol on the map and underwater. | Scene settings belong with the scene. |
+
 ## Retired requirements
 
 | ID | Requirement | In plain English | Why it matters |
 | --- | --- | --- | --- |
+| JB-118<br>Retired | Follow showed the buddy’s fixed exposure during replay. | Follow playback retired after guest review. | JB-166 uses the guest’s own path instead. |
 | JB-002<br>Retired | Retired in 5.1. Guides handle changes directly. Previous checks distinguished revisions by code, status and issue time. | The app no longer tracks revisions by code or issue time. | The guide sends changes directly. JB-054 and JB-055 handle opening messages. |
 | JB-050<br>Retired | This iteration of JB-050 covered a guest opening a single message. Only the guide needs creation controls. | The file and separate export handoff has ended. One-tap opening continues under JB-054. | A separate copy could become stale. |
 | JB-073<br>Retired | Continue the original trial in parallel. | Parallel test sites ended with JB-123. | People were unsure which version to test. |

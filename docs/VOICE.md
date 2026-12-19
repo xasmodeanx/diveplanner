@@ -1,5 +1,8 @@
 # Voice and experience at Juniper Breaks
 
+**S2–S3 · Explore 1.** Offer each choice once. A tool looks selected only while active. Keep destinations recognizable across the map and swim. Mark unfamiliar terms with color and a dotted underline. Explain them on demand beside the task. Speak to the guest about their simulated swim. Keep the real plans separate.
+
+
 Use [Audience](AUDIENCE.md) to identify everyone who can see, hear or receive the result. Follow the same [scenario](CONOPS.md) across its transitions. Read the heading, first visible line and accessible name before the rest of the page.
 
 ## When the viewpoint changes
@@ -7,7 +10,7 @@ Use [Audience](AUDIENCE.md) to identify everyone who can see, hear or receive th
 | Scenario | Design choice | Try it in context |
 | --- | --- | --- |
 | S1 · A class or an invited group | On the ordinary address invite curiosity. In an outing, lead with the guide’s supplied details and leave open decisions open. | Read the heading by itself. Can a student tell whether anyone has arranged a dive? Can a guest distinguish lake parking from the meeting? |
-| S2–S3 · A guest explores | Let the gesture point to the discovery. When a visible reaction answers the guest’s gesture, keep that buddy in frame. Identify an off-screen speaker by name. In text, give the observation before the reveal. Identify whose gauge appears before the first number. | Switch from Adventure to Follow and Free swim. Ask whose hand, position and gas the visitor sees. Repeat without sound, motion or images. |
+| S2–S3 · A guest explores | Let the gesture point to the discovery. When a visible reaction answers the guest’s gesture, keep that buddy in frame. Identify an off-screen speaker by name. In text, give the observation before the reveal. Identify whose gauge appears before the first number. | Switch from Adventure to the map and Free swim. Ask whose hand, position and gas the visitor sees. Repeat without sound, motion or images. |
 | S4 · A draft changes | Name the source and consequence beside the control. Keep units beside the value. Make the selected fields visible before sharing. | During a delayed copy, switch to a guest screen. Check visible and announced feedback. The new audience has no use for the previous sender’s copy prompt. |
 | S5 · A screen turns outward | Use distinct visual treatments for lines to say, private directions and the group map. Describe what each choice keeps or ends. Keep incoming details off the cover. | Read through a pause with enlarged type. Face the phone outward, interrupt, then turn it back. Check focus, spoken labels and the next visible passage. |
 | S6 · Reception fails | Say what is still available. Keep the destination and call action explicit. | Read the loaded details without the map. Do not promise a reload or place a test call. |
@@ -18,7 +21,7 @@ These are design expectations. See [known differences](VERIFICATION.md#review-fi
 
 ## The guide and the people on shore
 
-Reserve personal memories for the buddy who lived them. A visiting guide can ask an honest question instead. When reading an old notice, preserve its meaning, including a cancellation or a historical walk. Keep this language out of new dive choices. Show Mountain time with a supplied hour. If the guide wrote “Picnic Road at 9 AM” in the meeting details, let those words stand. “No time listed” contradicts them. Never infer an appointment from an undated plan. In Follow, identify the sample before showing a clock that differs from the guest’s proposal.
+Reserve personal memories for the buddy who lived them. A visiting guide can ask an honest question instead. When reading an old notice, preserve its meaning, including a cancellation or a historical walk. Keep this language out of new dive choices. Show Mountain time with a supplied hour. If the guide wrote “Picnic Road at 9 AM” in the meeting details, let those words stand. “No time listed” contradicts them. Never infer an appointment from an undated plan. In Free swim, group the simulated depth, water temperature, elapsed time, gas and NDL under the guest’s own label.
 
 The guest is the quiet third diver. A black glove belongs to the guest. If Bubbles reacts to what the guest points out, show him in that shot. Describe an off-screen light without giving the guest dialogue. Keep what the guide says consistent with what this guest can see, including moonlight on the way up.
 
@@ -47,4 +50,4 @@ For the guest adventure, let Bubbles and Wink talk to the guest as their third b
 
 Keep the swim readouts short. Explain seasonal examples once in Site info. Distinguish what the guest sees from where the group is going. Put the source beside a proposal or open question, and name the contact fields a person will reveal before they open them.
 
-A guest chooses a message deliberately. A fresh link cannot declare another copy obsolete. The professional communicates changes and cancellations directly. Keep invitation copy instructions in Pro. A guest can share a public view separately. Name the example when a link fails, and let guests keep exploring. A historical cancellation must still be unmistakable.
+A guest chooses a message deliberately. A fresh link cannot declare another copy obsolete. The professional communicates changes and cancellations directly. Keep invitation copy instructions in Pro. An older public view can still open without an outing. Name the example when a link fails, and let guests keep exploring. A historical cancellation must still be unmistakable.
