@@ -1,6 +1,6 @@
 # Voice and experience at Juniper Breaks
 
-**S2–S3 · Explore 2.** Pair “Adventure with Bubbles” with “Explore on my own” in the guest’s voice. Let the whole map introduce the cove. Offer the guide as a choice. Exit means a clean overview. Keep the underwater surface legible through motion, reflected color and light, including a still view for reduced motion. A tool looks selected only while active. Keep destinations recognizable across the map and swim. Mark unfamiliar terms with color and a dotted underline. Explain them on demand beside the task. Speak to the guest about their simulated swim. Keep the real plans separate.
+**S2–S3 · Explore 3.** Start each choice with its destination. Use “Adventure with Bubbles”, “Explore on my own” and “Plan my visit”. In the Cove guide use specific subject names, a short factual description and consistent icons. Put personal memories in the dive log and storytelling in Adventure. Let the whole map introduce the cove. Offer the guide as a choice. Exit means a clean overview. Keep the underwater surface legible through motion, reflected color and light, including a still view for reduced motion. A tool looks selected only while active. Keep destinations recognizable across the map and swim. Mark unfamiliar terms with color and a dotted underline. Explain them on demand beside the task. Use “My dive” on the computer. Explain the simulation in About. Keep the real plans separate.
 
 
 Use [Audience](AUDIENCE.md) to identify everyone who can see, hear or receive the result. Follow the same [scenario](CONOPS.md) across its transitions. Read the heading, first visible line and accessible name before the rest of the page.
@@ -48,6 +48,6 @@ Check the smallest supported screen, missing artwork, missing 3D and keyboard ac
 
 For the guest adventure, let Bubbles and Wink talk to the guest as their third buddy. Save the parking joke for the first full view of the truck. Give the guest time to look around it in silence. When a still replaces motion, name what the next tap can actually show. In the text version let the guest hear the observation before naming the animal.
 
-Keep the swim readouts short. Explain seasonal examples once in Site info. Distinguish what the guest sees from where the group is going. Put the source beside a proposal or open question, and name the contact fields a person will reveal before they open them.
+Keep the swim readouts short. Name the November fallback in View options. Explain the temperature evidence in About and the thermocline entry. Distinguish what the guest sees from where the group is going. Put the source beside a proposal or open question, and name the contact fields a person will reveal before they open them.
 
 A guest chooses a message deliberately. A fresh link cannot declare another copy obsolete. The professional communicates changes and cancellations directly. Keep invitation copy instructions in Pro. An older public view can still open without an outing. Name the example when a link fails, and let guests keep exploring. A historical cancellation must still be unmistakable.

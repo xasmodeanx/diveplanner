@@ -116,6 +116,13 @@ async function open(
   };
   return p;
 }
+async function nextWater(p) {
+  if (await p.isHidden('#options')) await p.click('#layers');
+  await p.click('#water-tab');
+  const index = await p.locator('#water').evaluate((e) => (e.selectedIndex + 1) % e.length);
+  await p.selectOption('#water', { index });
+  await p.click('#close-options');
+}
 async function guideHome(p) {
   for (const id of ['#shelf', '#back']) if (await p.isVisible(id)) await p.click(id);
 }
@@ -300,9 +307,9 @@ test('V06 V08–11 V17 V20 pause, inspect, change views, resume and lose context
   await switchTo(p, 'explore');
   await openSection(p, 'places');
   await p.click('#stops button:nth-child(5)');
-  assert.match(await p.innerText('#place'), /There she is/);
+  assert.match(await p.innerText('#place'), /Pickup and trailer/);
   await p.click('#fold');
-  await p.click('#water');
+  await nextWater(p);
   await p.click('#night');
   await p.click('#dive');
   await p.waitForSelector('#computer');
@@ -422,7 +429,7 @@ test('V11–14 V19 plan integrity, processing order and reload', async (t) => {
   assert.equal(await p.inputValue('#altitude'), '0');
   await p.selectOption('#goal', { index: 1 });
   await p.click('#findGoal');
-  assert.match(await p.innerText('#place'), /There she is/);
+  assert.match(await p.innerText('#place'), /Pickup and trailer/);
   p.once('dialog', (d) => d.accept());
   await p.reload();
   await p.waitForSelector('#welcome[open]');
@@ -532,15 +539,15 @@ test('V09–11 V25–26 scene changes, theme isolation and exact reset', async (
   await p.snap('night');
   await p.click('#night');
   assert.ok(original.equals(await sampleFrame(p)));
-  await p.click('#water');
+  await nextWater(p);
   const hazy = await sampleFrame(p);
   assert.ok(!original.equals(hazy));
   await p.snap('lake');
-  await p.click('#water');
+  await nextWater(p);
   const cutaway = await sampleFrame(p);
   assert.ok(!hazy.equals(cutaway) && !original.equals(cutaway));
   await p.snap('cutaway');
-  await p.click('#water');
+  await nextWater(p);
   assert.ok(original.equals(await sampleFrame(p)));
   await p.click('#layers');
   await p.click('#map-tab');
@@ -622,7 +629,7 @@ test('V20 short landscape controls remain reachable', async (t) => {
       'overlap at ' + width,
     );
 
-    for (const id of ['overview', 'water', 'night', 'north', 'layers', 'expand', 'closer', 'farther']) {
+    for (const id of ['overview', 'night', 'north', 'layers', 'expand', 'closer', 'farther']) {
       const accessible = await p.locator('#' + id).evaluate((e) => {
         const b = e.getBoundingClientRect();
         return e.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2));
@@ -630,6 +637,7 @@ test('V20 short landscape controls remain reachable', async (t) => {
       assert.ok(accessible, id + ' at ' + width);
     }
     await p.click('#layers');
+    assert.ok(await p.isVisible('#water'));
     await p.locator('#pool').press('End');
     assert.ok(
       await p.evaluate(
@@ -731,7 +739,7 @@ test('V32 V33 rock garden wildlife and underwater motion on a reduced-motion pho
   const clear = await sampleFrame(p);
   const profile = await p.getAttribute('#profile', 'd');
   await p.snap('phone-clear');
-  await p.click('#water');
+  await nextWater(p);
   const lake = await sampleFrame(p);
   await p.snap('phone-lake');
   assert.ok(!clear.equals(lake));
@@ -741,8 +749,8 @@ test('V32 V33 rock garden wildlife and underwater motion on a reduced-motion pho
   assert.ok(!moving.equals(await sampleFrame(p)));
   await layer('motion', false);
   assert.ok(lake.equals(await sampleFrame(p)));
-  await p.click('#water');
-  await p.click('#water');
+  await nextWater(p);
+  await nextWater(p);
   assert.ok(clear.equals(await sampleFrame(p)));
   assert.equal(await p.inputValue('#progress'), '535');
   assert.equal(await p.getAttribute('#profile', 'd'), profile);
@@ -1153,7 +1161,7 @@ test('V36 spotter on a phone changes the rendered view and preserves the rehears
   await p.tap('#earlier');
   assert.equal(await changedPixels(p, pickup, await sampleFrame(p)), 0);
   let clues = 0;
-  for (const term of [/pickup/, /Whiskers/, /walleye/, /crayfish/, /moving V/, /Picnic Road/, /marker/]) {
+  for (const term of [/pickup/, /Catfish/, /walleye/, /crayfish/, /moving V/, /Picnic Road/, /marker/]) {
     assert.match(await p.innerText('#subject'), term);
     if (await p.isVisible('#bonus')) {
       assert.ok(!(await p.isVisible('#bonus p')));
@@ -1198,10 +1206,15 @@ test('V37 keyboard stories work without 3D and pause on interaction, interruptio
   await switchTo(p, 'plan');
   await p.clock.fastForward(21000);
   await switchTo(p, 'explore');
+  // JB-171. The paused page stays put until the guest chooses the book again.
+  assert.match(await p.textContent('#subject'), /Water/);
+  assert.match(await p.textContent('#story-play'), /Play/);
+  assert.ok(await p.isHidden('#journal'));
+  await p.locator('#tales').press('Enter');
+  await p.click('#later');
   assert.match(await p.innerText('#subject'), /Water/);
-  assert.match(await p.innerText('#story-play'), /Play/);
   await p.click('#story-play');
-  for (const part of [/Before/, /wheel/, /bubbles/, /road/]) {
+  for (const part of [/Before/, /pickup/, /Boat traffic/, /drive home/]) {
     await p.clock.fastForward(21000);
     assert.match(await p.innerText('#subject'), part);
     assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
@@ -1476,7 +1489,7 @@ test('V39 Bubbles on a phone, first-person account, artwork and neutral return',
   await p.tap('#bonus summary');
   assert.ok(await p.isVisible('#bonus p'));
   await onScreen(p, '#bonus p');
-  await onScreen(p, '#water');
+  await onScreen(p, '#layers');
   await p.evaluate(
     () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))),
   );
@@ -1888,12 +1901,12 @@ test('V44 phone buddy view shares playback, pauses and yields to cancellation', 
   await p.click('#profile-toggle summary');
   const deep = await sampleFrame(p);
   await p.snap('deep');
-  await p.tap('#water');
+  await nextWater(p);
   const fade = await sampleFrame(p);
   await p.snap('fade');
   assert.ok((await brightness(p, fade)) < (await brightness(p, deep)) * 0.4);
-  await p.tap('#water');
-  await p.tap('#water');
+  await nextWater(p);
+  await nextWater(p);
   assert.ok(deep.equals(await sampleFrame(p)));
   await openSection(p, 'extras');
   await p.tap('#crew-view');
@@ -1920,7 +1933,7 @@ test('V44 submerged camera follows lake elevation and returns to clear at the sa
   await dismiss(p);
   await p.waitForSelector('body.ready');
   await starter(p);
-  await p.tap('#water');
+  await nextWater(p);
   const shallow = await brightness(p, await sampleFrame(p));
   // The rebuilt circuit reaches the low side of the pickup around 37.8%.
   await openSection(p, 'profile-toggle');
@@ -1942,8 +1955,8 @@ test('V44 submerged camera follows lake elevation and returns to clear at the sa
   await p.tap('#night');
   assert.ok((await brightness(p, await sampleFrame(p))) > high + 5);
   await p.tap('#night');
-  await p.tap('#water');
-  await p.tap('#water');
+  await nextWater(p);
+  await nextWater(p);
   await p.snap('diver-reset');
   assert.ok((await brightness(p, await sampleFrame(p))) > high + 25);
   assert.equal(await p.inputValue('#progress'), '378');
@@ -2621,7 +2634,7 @@ test('V53 candidate identity, retired feedback and cancellation stay separate', 
       missing: 'webgl',
       url: canceled ? oldLinks.canceled : '',
     });
-    assert.match(await p.innerText('#welcome'), /Explore 2\b/i);
+    assert.match(await p.innerText('#welcome'), /Explore 3\b/i);
     assert.doesNotMatch(await p.innerText('#welcome'), /fictional details|truck|feedback/i);
     await p.snap(canceled ? 'beta-canceled' : 'beta-arrival');
     if (canceled) assert.match(await p.innerText('#arrival'), /practice outing is canceled/);
@@ -2629,7 +2642,7 @@ test('V53 candidate identity, retired feedback and cancellation stay separate', 
     await switchTo(p, 'brief');
     await p.fill('#before', 'PRIVATE');
     await menu(p, '#help');
-    assert.match(await p.innerText('#title'), /Explore 2\b/);
+    assert.match(await p.innerText('#title'), /Explore 3\b/);
     assert.equal(await p.locator('#feedback').count(), 0);
     await p.click('#close');
     assert.equal(await p.inputValue('#before'), 'PRIVATE');
@@ -2684,11 +2697,11 @@ test('JB-G1 G2 G3 adventure, reveal and exact reduced-motion detour on a phone',
     assert.equal(await p.isVisible('#instruments'), i >= 8 && i <= 35, 'display at ' + i);
     if (i < 22) assert.doesNotMatch(instrument || '', /wreck|pickup|truck/i);
     if (i === 22) assert.match(instrument, /wreck/);
-    if (i === 8) assert.match(instrument, /View SE, about 0 ft deep, water 42°F/);
-    if (i === 9) assert.match(instrument, /View SE, about 5 ft deep, water 42°F/);
-    if (i === 12) assert.match(instrument, /View E, about 26 ft deep, water 41°F, East wall/);
-    if (i === 19) assert.match(instrument, /41°F/);
-    if (i === 34) assert.match(instrument, /View NW, about 0 ft deep, water 42°F, The V/);
+    if (i === 8) assert.match(instrument, /View SE, about 0 ft deep, water 61°F/);
+    if (i === 9) assert.match(instrument, /View SE, about 5 ft deep, water 61°F/);
+    if (i === 12) assert.match(instrument, /View E, about 26 ft deep, water 61°F, East wall/);
+    if (i === 19) assert.match(instrument, /61°F/);
+    if (i === 34) assert.match(instrument, /View NW, about 0 ft deep, water 61°F, The V/);
     if (i === 8) assert.doesNotMatch(await p.innerText('#instruments'), /sim/i);
     const line = await p.innerText('#lines');
     if (i < 21) assert.doesNotMatch(line, /truck|trailer|tire|wreck/i);
@@ -2796,6 +2809,7 @@ test('JB-G7 a new guest gets the wreck close-up without the overview swim path',
   await q.waitForSelector('#story');
   assert.equal(await q.innerText('#step'), 'THE WRECK');
   const after = await sampleFrame(q);
+  assert.equal((await q.innerText('#story')).match(/Pickup and trailer/g)?.length, 1);
   await q.snap('received-wreck');
   // Camera coordinates round to 0.01 ft. A segment of the route would mask the bed.
   const fraction = await changedPixels(q, before, after);
@@ -2873,7 +2887,7 @@ test('JB-G8 interrupted lens leaves reading, preferences and briefing usable', a
   await dismiss(p);
   await cleanMap(p);
   await p.click('#night');
-  await p.click('#water');
+  await nextWater(p);
   await p.click('#adventure-tab');
   await p.waitForSelector('#vista canvas');
   await p.evaluate(() => {
@@ -4160,7 +4174,8 @@ test('JB-L1 seasonal water changes in place, keeps the invitation and resets on 
   await p.selectOption('#swim-season', '1');
   await p.click('#resume-swim');
   const temp = (s) => p.waitForFunction((s) => document.querySelector('#water-temp').textContent === s, s);
-  await temp('42°F');
+  await temp('61°F');
+  assert.match(await p.textContent('#swim-band'), /November/);
   const frame = () => p.locator('#vista canvas').screenshot();
   const cold = await frame();
   await p.snap('winter');
@@ -5825,9 +5840,9 @@ test('JB-119 JB-120 JB-121 JB-122 original link, notes, script and help on a nar
   assert.equal(await p.innerText('#title'), 'Original plan');
   assert.doesNotMatch(await p.innerText('#edition-text'), /Meeting details to come/);
   await p.click('#close');
-  await p.locator('#finds button').first().click();
-  assert.match(await p.innerText('#content'), /fins/);
-  await p.click('#close');
+  await openSection(p, 'places');
+  await p.locator('#stops button').first().click();
+  assert.match(await p.innerText('#finds'), /uphill/);
   await p.click('[data-tab=dossier]');
   assert.match(await p.innerText('#itinerary'), /13.716 m/);
   await p.context().setOffline(true);
@@ -5889,7 +5904,7 @@ test('JB-117 JB-119 a boat tap, hidden boat, interrupted hold and discarded pick
   await p.snap('boat');
   await p.mouse.click(225, 552);
   await p.waitForSelector('#modal[open]', { timeout: 4000 });
-  assert.match(await p.innerText('#title'), /Crossing wakes/);
+  assert.match(await p.innerText('#title'), /Boat traffic/);
   await p.snap('boat-read');
   await p.click('#close');
   await p.click('#layers');
@@ -5951,7 +5966,7 @@ test('JB-120 a guide changes a populated draft to a shore invitation', async (t)
   assert.doesNotMatch(await guest.innerText('#itinerary'), /Our dive|51 ft|tanks|Proposed dive/);
 });
 
-test('Explore 2 JB-158–162 and JB-170 one choice, tools and exits', async (t) => {
+test('Explore 3 JB-158–162 and JB-170 one choice, tools and exits', async (t) => {
   const p = await open(t, { phone: true });
   p.setDefaultTimeout(45000);
   await p.setViewportSize({ width: 320, height: 568 });
@@ -5966,10 +5981,10 @@ test('Explore 2 JB-158–162 and JB-170 one choice, tools and exits', async (t) 
   assert.equal(await p.getAttribute('#book', 'aria-expanded'), 'true');
   assert.equal(await p.locator('#follow,#terms,#send-view,#player,#own,#swim-pair').count(), 0);
   await p.snap('guide-list');
-  await p.locator('#field .term').press('Enter');
-  assert.match(await p.innerText('#meaning'), /temperature/);
+  await p.locator('#thermal').press('Enter');
+  assert.match(await p.innerText('#content'), /temperature drops quickly/);
   await p.keyboard.press('Escape');
-  assert.ok(await p.isVisible('#field .term:focus'));
+  await p.waitForSelector('#thermal:focus');
   await p.tap('#fold');
   assert.equal(await p.getAttribute('#book', 'aria-expanded'), 'false');
   assert.equal(await p.locator('.dock [aria-pressed=true]').count(), 0);
@@ -5979,7 +5994,7 @@ test('Explore 2 JB-158–162 and JB-170 one choice, tools and exits', async (t) 
   assert.equal(new Set(fills).size, 1);
   await p.snap('idle-map');
   await menu(p, '#help');
-  assert.match(await p.innerText('#title'), /Site info/);
+  assert.match(await p.innerText('#title'), /About Juniper Breaks/);
   await p.tap('#close');
   await p.tap('#dive');
   await p.waitForSelector('#gas-left:not(:empty)');
@@ -6003,7 +6018,7 @@ test('Explore 2 JB-158–162 and JB-170 one choice, tools and exits', async (t) 
   assert.ok(await p.isHidden('#cinema'));
 });
 
-test('Explore 2 JB-163 JB-164 real touch steering, release, cancellation and keyboard', async (t) => {
+test('Explore 3 JB-163 JB-164 real touch steering, release, cancellation and keyboard', async (t) => {
   const p = await open(t, { phone: true });
   p.setDefaultTimeout(45000);
   await dismiss(p);
@@ -6046,7 +6061,7 @@ test('Explore 2 JB-163 JB-164 real touch steering, release, cancellation and key
 });
 
 for (const units of ['US', 'SI']) {
-  test('Explore 2 JB-166–169 changing time only drives warning, return and reentry in ' + units, async (t) => {
+  test('Explore 3 JB-166–169 changing time only drives warning, return and reentry in ' + units, async (t) => {
     const metric = units === 'SI';
     const p = await open(t, { phone: true, missing: metric ? 'src/compass.js' : '' });
     p.setDefaultTimeout(45000);
@@ -6098,7 +6113,7 @@ for (const units of ['US', 'SI']) {
   });
 }
 
-test('Explore 2 JB-166 missing instrument keeps other destinations available', async (t) => {
+test('Explore 3 JB-166 missing instrument keeps other destinations available', async (t) => {
   const p = await open(t, { phone: true, missing: 'src/instrument.js' });
   await dismiss(p);
   await p.waitForSelector('body.ready');
@@ -6109,7 +6124,7 @@ test('Explore 2 JB-166 missing instrument keeps other destinations available', a
   await p.waitForSelector('#advance');
 });
 
-test('Explore 2 JB-165 the pair keeps swimming across map, Free swim and map', async (t) => {
+test('Explore 3 JB-165 the pair keeps swimming across map, Free swim and map', async (t) => {
   const p = await open(t, { phone: true, hold: 'src/scene.js' });
   p.setDefaultTimeout(60000);
   await p.setViewportSize({ width: 320, height: 568 });
@@ -6149,7 +6164,7 @@ test('Explore 2 JB-165 the pair keeps swimming across map, Free swim and map', a
   assert.ok(map.at(-1) <= swim[0] && swim.at(-1) <= back[0]);
 });
 
-test('Explore 2 JB-171 Exit clears the landmark and camera while Resume keeps the story', async (t) => {
+test('Explore 3 JB-171 Exit clears the landmark and camera while Resume keeps the story', async (t) => {
   const p = await open(t, { phone: true });
   p.setDefaultTimeout(50000);
   await dismiss(p);
@@ -6176,7 +6191,7 @@ test('Explore 2 JB-171 Exit clears the landmark and camera while Resume keeps th
   }
 });
 
-test('Explore 2 JB-172 looking up through clear and seasonal water by day and night', async (t) => {
+test('Explore 3 JB-172 looking up through clear and seasonal water by day and night', async (t) => {
   const p = await open(t, { phone: true });
   p.setDefaultTimeout(60000);
   await dismiss(p);
@@ -6256,4 +6271,99 @@ test('Explore 2 JB-172 looking up through clear and seasonal water by day and ni
     await p.tap('#leave-swim');
     await cleanMap(p);
   }
+});
+
+test('Explore 3 JB-173 direct guest Plan with and without graphics', async (t) => {
+  for (const missing of [undefined, 'webgl']) {
+    const p = await open(t, { phone: true, missing });
+    await p.setViewportSize({ width: 320, height: 568 });
+    await p.waitForSelector('#visit');
+    await p.snap(missing ? 'fallback-entry' : 'choices');
+    for (const id of ['#walk', '#enter', '#visit']) await onScreen(p, id);
+    await p.tap('#visit');
+    await p.waitForSelector('#dossier');
+    assert.ok(await p.isHidden('#plan'));
+    assert.equal(await p.getAttribute('nav [data-tab=dossier]', 'aria-pressed'), 'true');
+    for (const selector of ['#help', '#settings > summary']) {
+      const rect = await p.locator(selector).boundingBox();
+      assert.ok(rect && rect.x >= 0 && rect.x + rect.width <= 320 && rect.y >= 0 && rect.y + rect.height <= 568);
+    }
+    assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await p.snap('guest-plan');
+  }
+  const guest = await open(t, { phone: true, url: hash });
+  await guest.waitForSelector('#visit');
+  await guest.tap('#visit');
+  assert.match(await guest.innerText('#itinerary'), /Bay A/);
+  assert.ok(await guest.isHidden('#sample-label'));
+  assert.ok(await guest.isHidden('#plan'));
+});
+
+test('Explore 3 JB-174–177 map, guide, About and winter computer', async (t) => {
+  const p = await open(t, { phone: true, localDate: '2027-01-10T12:00:00Z' });
+  p.setDefaultTimeout(45000);
+  await p.setViewportSize({ width: 390, height: 844 });
+  await p.waitForSelector('#visit');
+  await p.snap('welcome');
+  await p.tap('#enter');
+  await p.waitForSelector('#gauge');
+  await p.snap('map');
+  assert.ok(await p.isHidden('#water'));
+  assert.ok(await p.isVisible('#overview svg'));
+  const inset = (id, anchor) => p.evaluate(([id, anchor]) => {
+    const box = document.querySelector(id).getBoundingClientRect();
+    const area = document.querySelector(anchor).getBoundingClientRect();
+    return [area.right - box.right, box.top - area.top];
+  }, [id, anchor]);
+  const map = await inset('#layers', '#stage');
+  await p.tap('#layers');
+  assert.equal(await p.inputValue('#water'), 'Clear water');
+  await p.selectOption('#water', 'Lake water');
+  await p.snap('views');
+  await p.selectOption('#water', 'Cutaway');
+  await p.selectOption('#water', 'Clear water');
+  await p.tap('#close-options');
+  await p.tap('#book');
+  await p.snap('places');
+  const rows = p.locator('#explore button:visible:not(#fold)');
+  assert.ok(await rows.count() >= 10);
+  for (const button of await rows.all()) {
+    assert.ok(await button.locator('.medal svg').count(), await button.innerText());
+    assert.ok(await button.locator('em').count());
+  }
+  assert.equal(await p.locator('#explore a:visible').count(), 0);
+  await p.locator('#dive-log').scrollIntoViewIfNeeded();
+  await p.snap('topics');
+  await p.locator('#stops button').nth(1).click();
+  assert.match(await p.innerText('#finds'), /Boat traffic/);
+  await p.click('#back');
+  await p.locator('#stops button').nth(3).click();
+  assert.match(await p.innerText('#finds'), /Crayfish/);
+  await p.click('#back');
+  await p.tap('#thermal');
+  assert.match(await p.innerText('#content'), /November/);
+  assert.match(await p.innerText('.temperatures'), /61°F/);
+  assert.deepEqual(await p.locator('.transition-band').allTextContents(), ['74°F', '69°F']);
+  await p.snap('thermal');
+  await p.tap('#close');
+  await p.tap('#fold');
+  await p.tap('#overview');
+  await cleanMap(p);
+  await p.tap('#help');
+  assert.match(await p.innerText('#content'), /101,745/);
+  await p.snap('about');
+  await p.tap('#close');
+  await p.tap('#dive');
+  await p.waitForSelector('#gas-left:not(:empty)');
+  assert.equal(await p.innerText('#water-temp'), '61°F');
+  assert.doesNotMatch(await p.innerText('#computer'), /simulat/i);
+  await p.snap('swim');
+  const swim = await inset('#pocket', '#swim-nav');
+  const height = (await p.locator('#swim-nav').boundingBox()).height;
+  assert.ok(Math.abs(swim[0] - map[0]) < 1 && Math.abs(swim[1] - height - map[1]) < 1);
+  await p.tap('#pocket');
+  await p.selectOption('#swim-season', '7');
+  await p.tap('#resume-swim');
+  await p.waitForFunction(() => document.querySelector('#water-temp').textContent === '76°F');
+  await p.tap('#leave-swim');
 });

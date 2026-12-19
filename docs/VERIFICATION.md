@@ -1,12 +1,22 @@
-# Explore 2 verification strategy
+# Explore 3 verification strategy
 
 Start with [the scenarios](CONOPS.md) and [requirements](REQUIREMENTS.md). For each change record the revision, package digest, test name, platform, expected observation, actual result and remaining gaps. Match an isolated candidate to the final diff before carrying evidence forward. A package match establishes delivery only.
 
 [Individual checks](#individual-checks) · [Review findings](#review-findings) · [Evidence boundaries](#evidence-boundaries)
 
+## Explore 3 review
+
+Use the [current replay][explore-plan] for Explore 3. The 9f941ad build had two welcome destinations, loose guide links, Site info inside Settings and an unsupported winter temperature curve. Keep those inputs for comparison.
+
+### Local Explore 3 results · 2026-12-18
+
+The changes from 9f941ad passed 118 Node checks on Linux. The preview manifest SHA-256 starts with 818dbb066147ae66. Twelve distinct targeted Chromium 159 cases passed across development runs. Coverage included the three destinations, invitations, cancellation, missing graphics, the Adventure detour, field guide and landmark navigation, Measure, winter and summer temperatures, metric display, View options and About. The mobile checks used browser viewports, including 320 × 568. Independent terrain review confirmed the count after overlap removal.
+
+Two assertions failed during review. V37 attempted to play a hidden story after returning to Explore. The revised exercise verifies the paused text, a closed journal and explicit reopening under JB-171. The Plan exercise initially checked header controls against the area below the header. It now verifies their screen bounds and the page width. Both passed on replay. Check unaided guest understanding, the fallback temperature label and physical phone layout separately. Full regression remains open.
+
 ## Explore 2 review
 
-Use the [current replay][explore-plan] for Explore 2. The previous phone preview at 8adbcfd opened a panel by default and aimed the map at the last Adventure shot. Retain the former checks in that revision. The guest now wants to choose when to open the guide. Keep directed place and camera links distinct.
+See the checks at 9f941ad. The previous phone preview at 8adbcfd opened a panel by default and aimed the map at the last Adventure shot. Retain the former checks in that revision. The guest now wants to choose when to open the guide. Keep directed place and camera links distinct.
 
 ### Local Explore 2 results · 2026-12-18
 
@@ -406,7 +416,7 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 
 | ID | Scenario and origin | Acceptance exercise | Owner | Evidence |
 | --- | --- | --- | --- | --- |
-| JB-158 | S2/S3 · Explore review | Open the ordinary address twice. Choose each path in one action. Repeat without graphics. Preserve the notice on a canceled invitation. | Guest experience | Exercise |
+| JB-158 | S2/S3 · Explore review | Open the ordinary address three times. Choose each path in one action. Repeat without graphics. Preserve the notice on a canceled invitation. | Guest experience | Exercise |
 | JB-159 | S2/S3 · Explore review | Choose Explore on my own. Verify the whole map with no panel or selected tool. Open the guide, find the wreck, buddy memory, wildlife and shoreline changes, close and reopen. Repeat entry from Plan. | Guest experience | Exercise |
 | JB-160 | S2/S3 · Explore review | Close the guide. Compare the distinct idle controls with open Guide and Measure. Confirm visible focus separately. | Guest experience | Exercise |
 | JB-161 | S2/S3 · Explore review | Open and dismiss a marked term by touch and keyboard. Check focus, contrast, wrapping and absence of the repeated glossary. | Guest experience | Exercise |
@@ -418,9 +428,14 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 | JB-167 | S2/S3 · Explore review | Cross 500 psi from above in both unit systems. Check one announcement and a persistent warning while submerged. Surface and check that the ascent prompt clears. | Guest experience | Exercise |
 | JB-168 | S2/S3 · Explore review | Cross 200 psi underwater, at the surface and on descent afterward. Check the reason, no reload and no automatic new swim. | Guest experience | Exercise |
 | JB-169 | S2/S3 · Explore review | Reenter after voluntary and forced exits. Compare initial gauge, time and tissue state with a new session. Check that Pro history stays separate. | Guest experience | Exercise |
-| JB-170 | S2/S3 · Explore review | Find light, water and season without opening application Settings. Toggle each option and compare the visible scene with the indicated state. Locate Site info in Settings and verify the position chart and V return. | Guest experience | Exercise |
+| JB-170 | S2/S3 · Explore review | Find light, water and season without opening application Settings. Toggle each option and compare the visible scene with the indicated state. Locate About beside Settings and verify the position chart and V return. | Guest experience | Exercise |
 | JB-171 | S2/S3 · Phone review | Exit at the pullout, underwater and on completion. Compare framing with a fresh overview and check tools. Repeat with Escape. Resume a paused shot and compare speech and view. Preserve directed links. | Guest experience | Exercise |
 | JB-172 | S2/S3 · Phone review | Look straight up and obliquely through clear and seasonal water. Compare day, night and the lamp, motion and stillness. Cross the surface at several pool levels. Check cutaway separately and inspect depth readings. | Scene | Exercise |
+| JB-173 | S2 · Phone review | Choose Plan my visit on a fresh visit, then with a dated message. Compare Plan in the header. Check missing graphics, direct links and cancellation separately. | Guest experience | Exercise |
+| JB-174 | S3 · Phone review | Check the house after focusing a place. Compare the right and top offsets from each scene. Try Clear water, Lake water and Cutaway under View options. | Scene and map | Exercise |
+| JB-175 | S3 · Phone review | Compare December, January and February with November at all band centers in both units. Check summer cooling separately. Confirm source notes and different winter haze. | Guest guide | Exercise |
+| JB-176 | S3 · Phone review | Check every guide entry for an icon, description and working destination. Find boat traffic at the V, a crayfish in Rock garden and summer temperatures under Thermocline. Repeat by keyboard. | Guest guide | Exercise |
+| JB-177 | S2/S3 · Phone review | Open About next to Settings. Recount survey positions from both crops excluding overlap. Check resources, limits and the My dive display. | Guest guide | Exercise |
 
 ## Retired requirements
 

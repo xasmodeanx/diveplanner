@@ -165,7 +165,7 @@ test('V17 static assets and scripts are local and parse independently', () => {
   for (const [, file] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (file.startsWith('#')) assert.ok(html.includes(' id="' + file.slice(1) + '"'));
     else if (file.startsWith('tel:')) assert.ok(['tel:911', 'tel:+19196849111', 'tel:+17195619320'].includes(file));
-    else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=Explore2$/, '')));
+    else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=Explore3$/, '')));
   }
   for (const file of [
     'src/app.js',
@@ -759,7 +759,7 @@ test('JB-G11 camera headings use true north and seasonal readings follow the sel
   assert.equal(view(0, -1).feet, 0);
   assert.equal(view(0, 4.7).feet, 5);
   const profiles = [
-    [42, 41, 40, 40],
+    [61, 61, 61, 61],
     [59, 57, 55, 52],
     [76, 74, 68, 64],
     [66, 66, 66, 66],
@@ -871,10 +871,10 @@ test('JB-054 JB-055 accept old links, reject damaged copies, omit workflow and p
 test('V17 changed release resources carry the displayed edition through scene imports', () => {
   const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   const html = read('index.html');
-  assert.match(html, /id="edition-label">Explore 2</);
-  const edition = 'Explore2';
-  assert.ok(html.includes('compare.html?v=Explore2'));
-  assert.ok(read('compare.html').includes('class="gold">Explore 2<'));
+  assert.match(html, /id="edition-label">Explore 3</);
+  const edition = 'Explore3';
+  assert.ok(html.includes('compare.html?v=Explore3'));
+  assert.ok(read('compare.html').includes('class="gold">Explore 3<'));
   for (const file of [
     'style.css',
     'assets/buddies.webp',
@@ -1071,4 +1071,17 @@ test('JB-067 slow rendering does not extend the stop clock or jump the camera', 
   assert.ok(resumed.t > stop && resumed.t - stop <= 0.18 / 55 + 1e-12);
   assert.equal(resumed.elapsed, 180);
   assert.equal(Site.advanceSwim(0, 0, 10, null).t, 0.18 / 55);
+});
+
+test('JB-175 winter borrows late fall at every depth without borrowing its visibility', () => {
+  for (const month of [11, 0, 1]) {
+    for (const depth of [0, 5, 15, 25, 30, 35, 45, 55, 65, 80]) {
+      assert.equal(CoveWater.temperature(depth, month), 61);
+      assert.equal(CoveWater.temperature(depth, month, true), 16);
+      assert.equal(CoveWater.temperature(depth, month), CoveWater.temperature(depth, 10));
+    }
+    assert.notEqual(CoveWater.sample(20, month).haze, CoveWater.sample(20, 10).haze);
+    assert.deepEqual(CoveWater.thermoclines(month), []);
+  }
+  assert.deepEqual([5, 25, 35, 65].map(ft => CoveWater.temperature(ft, 6)), [76, 74, 69, 64]);
 });

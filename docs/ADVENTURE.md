@@ -1,6 +1,6 @@
 # A guest’s first dive into the cove
 
-## Explore 2 · The guest’s point of view
+## Explore 3 · The guest’s point of view
 
 The guest is the third diver. A guide’s greeting belongs to the invitation, while Bubbles and Wink tell the story. The black glove belongs to the guest. Keep the speaking buddy visible when a gesture could confuse their roles. Free swim gives the guest a separate simulated computer. Check the [guest flow](GUIDE.md), [voice](VOICE.md) and [requirements](REQUIREMENTS.md) before changing a shot.
 
@@ -78,7 +78,7 @@ JB-058 overlays the level pose’s original pocket tiles on the four intermediat
 
 The gold index follows the view, including the camera’s turn around the pickup. It appears when the group floats in the V and leaves as the view lifts out of the water. Depth follows the camera and can jump across a cinematic cut. The outing month takes priority over the local month captured at page load. Explore and Free swim share a temporary preview that resets on a new arrival. Adventure keeps the outing month.
 
-The [seasonal examples](../src/conditions.js) interpolate °F at 5, 15, …, 65 ft, hold the ends and round after unit conversion. They draw on local observations in April, July, August, October and November. Values between seasons or beyond sampled depths are illustrative. Winter is imagined. Summer shows an estimated 25–35 ft transition. A depth range summarizes the steepest part of that example. It cannot distinguish separate layers in any one dive. Late fall illustrates nearly uniform water. Haze is an independent artistic choice. The guide receives no live measurements.
+The [seasonal examples](../src/conditions.js) interpolate °F at 5, 15, …, 65 ft, hold the ends and round after unit conversion. They draw on local observations in April, July, August, October and November. Values between seasons or beyond sampled depths are illustrative. December through February use the November temperature profile until local winter readings are available. The winter scene keeps its own color and visibility. Summer shows an estimated 25–35 ft transition. A depth range summarizes the steepest part of that example. It cannot distinguish separate layers in any one dive. Late fall illustrates nearly uniform water. Haze is an independent artistic choice. The guide receives no live measurements.
 
 A light crosses the guest’s beam and circles twice. The visible caption stays in place when the motion finishes or the guest returns. Turning reveals both guides beside a loose tire on the slope. The mounted wheel and the loose tire are separate objects. The light movement recalls a particular encounter. It teaches no signal. All three divers start with a light underwater. Free swim lets the guest switch their own light off.
 

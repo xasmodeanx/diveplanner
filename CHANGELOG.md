@@ -2,7 +2,11 @@
 
 ## Unreleased
 
-- Choose Adventure with Bubbles or Explore on my own. Explore and Adventure Exit open the whole map. The Cove guide opens on request. Tap a dotted word for its meaning. Site info lives in Settings.
+- Plan my visit opens the guest plan directly. About explains how the cove was built and lists sources.
+- Use the house to reset the map. View options sit at the upper right of both the map and Free swim. Find Clear water under Water.
+- Compare temperatures by depth under Thermocline in the Cove guide. The winter view now uses November temperatures. Find observations with the landmarks they describe.
+
+- Choose Adventure with Bubbles, Explore on my own or Plan my visit. Explore and Adventure Exit open the whole map. The Cove guide opens on request. Tap a dotted word for its meaning.
 - Look up underwater to see ripples, the sky and reflected light through clear or seasonal water. The light changes at night.
 - Bubbles and Wink swim their route as you explore. To swim after them, hold the view and drag to steer. Release to stop. Use the top bar to leave and View options to adjust the scene.
 - Free swim has its own simulated computer. A low gas alert appears at 500 psi underwater. At 200 psi an underwater swim ends on the map. Each new swim starts fresh.

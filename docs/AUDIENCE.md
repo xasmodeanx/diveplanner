@@ -1,6 +1,6 @@
 # Who is looking at Juniper Breaks?
 
-**S2–S3 · Explore 2.** A guest choosing their own path gets the whole cove first. A returning storyteller can resume without preserving the last landmark on the map. The person at the controls owns the simulated computer. Bubbles and Wink are visible companions. Their route and the professional’s proposal supply no readings. A guest can find an exit without knowing what the position chart does.
+**S2–S3 · Explore 3.** Plan my visit takes a guest to the same Plan they would see from the header. Keep the example and received invitation distinguishable. Visitors can use About to check sources. A guest choosing Explore gets the whole cove first. A returning storyteller can resume without preserving the last landmark on the map. The person at the controls owns the simulated computer. Bubbles and Wink are visible companions. Their route and the professional’s proposal supply no readings. A guest can find an exit without knowing what the position chart does.
 
 
 A guide rehearses a sentence, turns the phone toward the group and takes it back to read a private cue. The phone and link stay the same. The audience changes twice.

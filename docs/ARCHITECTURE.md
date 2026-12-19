@@ -1,4 +1,6 @@
-# Juniper Breaks architecture · Explore 2
+# Juniper Breaks architecture · Explore 3
+
+**Explore 3 · S2–S3 · JB-173–177.** The welcome and swim shortcuts share the guest Plan action. The header retains the example or active invitation. Water selection and legacy views use the same scene setter. View options share an inset from the upper right of each scene. The house resets the overview. The conditions module supplies the same November curve to winter displays without copying its haze. The guide reads depth bands and temperatures from this module. Each entry uses the landmark row. Map discoveries and place pages share one description per object. About owns the reference list, model limits and [terrain count](TERRAIN.md).
 
 **Explore 2 · S2–S3 · JB-159, JB-171.** The app routes a fresh visit, header Explore and Adventure Exit to one immediate overview with the guide closed. Explicit places and saved links retain their target. Adventure owns a separate shot bookmark. Resume alone restores the camera. Missing graphics leave the text guide available.
 

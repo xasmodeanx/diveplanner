@@ -20,6 +20,7 @@ Twelve compound records have been split. Each retired row lists its successors. 
 
 ## Changes in authority and scope
 
+- Explore 3 · Guest feedback on 9f941ad extends JB-158 with JB-173. JB-174 clarifies JB-170. JB-175 replaces imagined winter readings under JB-L1 and JB-G11. JB-176 groups JB-119 material by place and topic. JB-177 moves Site info from Settings to About.
 - Explore 2 · Guest feedback on 8adbcfd revises JB-159. Keep one guide available on request. JB-171 separates map framing from the JB-046 bookmark. JB-172 applies to views from underwater.
 - Explore 1 · JB-158–170 follow the guest review at the RC1 boundary. One guide replaces three overlapping lists. Keep direct readers under JB-G7–8. New public view creation and the buddy player, scrubber and depth graph are retired. JB-067 keeps the Adventure stop. JB-154 keeps still inspection using ambient motion. JB-074 governs successive Pro examples, while JB-169 starts a separate guest simulation. Retain the prior wording and replay at 589ad3c.
 
@@ -247,7 +248,7 @@ Twelve compound records have been split. Each retired row lists its successors. 
 
 | ID | Requirement | In plain English | Why it matters |
 | --- | --- | --- | --- |
-| JB-158 | A guest shall be able to start Adventure or Explore directly from the welcome. | One choice takes you there. | Repeating a choice obscures the destination. |
+| JB-158 | A guest shall be able to start Adventure, Explore or Plan directly from the ordinary welcome. | One choice takes you there. | Repeating a choice obscures the destination. |
 | JB-159 | A fresh Explore visit shall show the whole cove with the guide closed. | Open the single Cove guide when you need it. | A panel at entry covered the area the guest wanted to explore. |
 | JB-160 | A highlighted map tool shall correspond to the open tool. | Closed tools look available and unselected. | Free swim looked active in Overview. |
 | JB-161 | Guests shall be able to read unfamiliar terms where they occur. | A colored dotted underline opens a definition. | Repeated glossaries interrupt reading. |
@@ -262,6 +263,11 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-170 | Swimmers shall be able to adjust the underwater view through the world controls. | Look for the same View options symbol on the map and underwater. | Scene settings belong with the scene. |
 | JB-171 | Leaving Adventure shall return the guest to the full Explore overview. | Leave the story at any point and see the whole cove with no panel selected. | A close-up of the last scene made the guest lose their bearings. |
 | JB-172 | A submerged guest shall be able to recognize the water surface when looking up in clear and lake water. | Light ripples and reflections change with viewpoint, visibility and time of day. | A featureless background gave no sense of the surface above. |
+| JB-173 | A guest choosing Plan on arrival shall see the active outing or the labeled example. | Plan my visit opens the guest view. | Guests need the day’s details without entering the editor. |
+| JB-174 | A guest shall find view controls in the same corner on the map and in Free swim. | Use the house to reset the map and View options to change the water. | A control that moves can be hard to find. |
+| JB-175 | Seasonal temperature estimates shall use locally supported profiles, with late fall standing in for winter until winter readings exist. | Winter uses November readings. | The earlier cold curve lacked local evidence. |
+| JB-176 | Each guide subject shall have an illustrated entry with a clear description. | Find observations under places and compare temperatures by depth under Thermocline. | Loose links and unrelated notes obscured the guide. |
+| JB-177 | A guest shall be able to find map sources and model limits separately from the swim readings. | Open About next to Settings. | Source notes interrupted the dive and crowded the guide. |
 
 ## Retired requirements
 

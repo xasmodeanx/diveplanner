@@ -26,7 +26,7 @@ The crop starts at zero-based column 9989 and row 4956. There are 221 columns an
 
 ### Surrounding terrain
 
-The outer crop starts at column 9529 and row 4656 of the same DEM. Every fourth sample gives 286 × 222 heights spaced 20 ft apart across 5,700 × 4,420 ft. The 2,632 points shared with the detailed grid have the same heights. The mesh uses the original cove vertices at the join. Water and curtains extend to the new perimeter. The opening and overview cameras check their corners against the outer bounds. Panning and zooming can still reveal the limits. Measurements and the small atlas retain the detailed cove extent.
+The outer crop starts at column 9529 and row 4656 of the same DEM. Every fourth sample gives 286 × 222 heights spaced 20 ft apart across 5,700 × 4,420 ft. The 2,632 points shared with the detailed grid have the same heights. About counts 40,885 detailed positions plus 63,492 outer positions minus 2,632 shared positions. The 101,745 distinct elevation points include land and lakebed. This count excludes interpolated vertices. The mesh uses the original cove vertices at the join. Water and curtains extend to the new perimeter. The opening and overview cameras check their corners against the outer bounds. Panning and zooming can still reveal the limits. Measurements and the small atlas retain the detailed cove extent.
 
 ## Fixed landmarks and changing shore
 
