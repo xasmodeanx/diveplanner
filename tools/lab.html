@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  />
+  <title>Juniper Breaks · Nitrogen lab 9.3</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      color-scheme: dark;
+      --a: #68ebe0;
+      --gold: #ffcf81;
+      --soft: #b2cbd7;
+      --ink: #091c30;
+    }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 76% 0%, #114454, transparent 55%), #061322;
+      color: #eef8fe;
+      font:
+        1rem/1.42 system-ui,
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+      min-height: 100vh;
+    }
+    main {
+      max-width: 66rem;
+      margin: auto;
+      padding: clamp(0.75rem, 3vw, 2.5rem);
+    }
+    h1 {
+      font:
+        700 clamp(2rem, 5vw, 3.2rem) Georgia,
+        serif;
+      margin: 0.4rem 0;
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .kicker {
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--a);
+      font-weight: 800;
+      font-size: 0.76rem;
+    }
+    small,
+    p,
+    label {
+      color: var(--soft);
+    }
+    p {
+      margin: 0.45rem 0;
+      font-size: 0.92rem;
+    }
+    .grid,
+    .controls,
+    .pair {
+      display: grid;
+      gap: 0.8rem;
+      align-items: start;
+    }
+    .grid {
+      grid-template-columns: 1.2fr 1fr;
+    }
+    .controls {
+      grid-template-columns: repeat(3, 1fr);
+      margin: 1.1rem 0;
+    }
+    .grid > *,
+    label,
+    .pair > * {
+      min-width: 0;
+    }
+    label {
+      font-size: 0.85rem;
+      font-weight: 650;
+    }
+    select,
+    button {
+      display: block;
+      width: 100%;
+      font: inherit;
+      font-size: 0.96rem;
+      min-height: 44px;
+      margin-top: 0.25rem;
+      padding: 0.45rem;
+      border: 1px solid #386075;
+      border-radius: 0.6rem;
+      background: #102943;
+      color: white;
+    }
+    button {
+      cursor: pointer;
+      background: var(--a);
+      color: var(--ink);
+      font-weight: 750;
+      border: none;
+    }
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+    article,
+    details {
+      background: var(--ink);
+      padding: clamp(0.75rem, 2vw, 1.25rem);
+      border: 1px solid #254355;
+      border-radius: 1.15rem;
+    }
+    strong {
+      font-weight: 750;
+    }
+    h2 {
+      font-size: 1.1rem;
+      margin: 0;
+    }
+    .reading {
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      display: block;
+      line-height: 1.2;
+      margin: 0.3rem 0;
+      font-weight: 750;
+    }
+    .amber {
+      color: var(--gold);
+    }
+    .pair {
+      grid-template-columns: 1fr 1fr;
+      margin: 0.7rem 0;
+    }
+    .cell {
+      background: #103447;
+      border-radius: 0.75rem;
+      padding: 0.7rem;
+    }
+    .cell b {
+      display: block;
+      font-size: 1.12rem;
+    }
+    svg {
+      width: 100%;
+      display: block;
+      margin-top: 0.8rem;
+      background: linear-gradient(#195167, #0a2536);
+      border-radius: 0.6rem;
+    }
+    input {
+      width: 100%;
+      height: 40px;
+      accent-color: var(--gold);
+      margin: 0;
+    }
+    #rows {
+      display: grid;
+      gap: 0.25rem;
+      margin: 0.8rem 0;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 2.2rem 1fr 4.8rem;
+      gap: 0.55rem;
+      align-items: center;
+      text-align: right;
+      font-size: 0.86rem;
+      min-height: 1.25rem;
+    }
+    .track {
+      background: #18334b;
+      height: 0.8rem;
+      border-radius: 0.18rem;
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+      background: linear-gradient(90deg, #1c98a5, var(--a));
+    }
+    .lead {
+      color: var(--gold);
+      font-weight: 800;
+    }
+    .lead .fill {
+      background: var(--gold);
+    }
+    #limit {
+      font-weight: 800;
+      font-size: 1.42rem;
+      line-height: 1.25;
+    }
+    .rule {
+      border-top: 1px solid #355465;
+      margin: 0.9rem 0;
+      padding-top: 0.8rem;
+    }
+    details {
+      margin-top: 0.9rem;
+    }
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+    @media (max-width: 750px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      .controls {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 390px) {
+      .controls {
+        grid-template-columns: 1fr;
+      }
+      .cell b {
+        font-size: 0.97rem;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <span class="kicker">Juniper Breaks · Local lab</span
+      ><span class="amber">Synthetic dives · Research only</span>
+    </header>
+    <h1>What changes on dive two?</h1>
+    <p>
+      Pause the swim. Change the surface interval to see how much nitrogen carries over from the first dive.
+    </p>
+    <div class="controls">
+      <label
+        >Profile<select id="route">
+          <option value="cove">Cove · 30 min</option>
+          <option value="bench">Deep test · 25 min</option>
+        </select></label
+      >
+      <label
+        >Surface interval<select id="gap">
+          <option value="0">First dive</option>
+          <option value="30">After 30 min</option>
+          <option value="60" selected>After 1 hour</option>
+          <option value="180">After 3 hours</option>
+        </select></label
+      >
+      <label
+        >Surface pressure<select id="station">
+          <option value="0.85">0.85 bar · Altitude</option>
+          <option value="1.01325">1 atm · Sea level</option>
+        </select></label
+      >
+      <label
+        >Current gas<select id="mix">
+          <option value="21">Air</option>
+          <option value="32">EAN32</option>
+        </select></label
+      >
+      <label
+        >Fixed GF high<select id="gf">
+          <option>70</option>
+          <option selected>85</option>
+          <option>100</option>
+        </select></label
+      >
+      <label
+        >Depth units<select id="units">
+          <option>ft</option>
+          <option>m</option>
+        </select></label
+      >
+    </div>
+    <div class="grid">
+      <article>
+        <header>
+          <h2 id="phase"></h2>
+          <strong id="clock"></strong>
+        </header>
+        <p id="prior"></p>
+        <div class="pair">
+          <div><small>Depth</small><b class="reading" id="depth"></b></div>
+          <div><small>Absolute pressure</small><b class="reading" id="pressure"></b></div>
+        </div>
+        <svg viewBox="0 0 360 106" aria-hidden="true">
+          <path d="M0 31H360 M0 55H360 M0 79H360" stroke="#b9faff" opacity=".17" />
+          <path id="curve" stroke="#64efe1" fill="none" stroke-width="3" />
+          <path id="cursor" stroke="#fff4ca" stroke-width="1.5" />
+          <circle id="point" r="5" fill="#ffcf81" stroke="#061322" stroke-width="2" />
+        </svg>
+        <input aria-label="Elapsed dive time" type="range" min="0" step="1" id="elapsed" value="20" />
+        <button id="play">Play · 30×</button>
+        <div class="rule" role="status" aria-atomic="true" id="result">
+          <small>NDL experiment · Additional time at this depth</small>
+          <div id="limit" class="amber"></div>
+          <p id="meaning"></p>
+          <small>Research only · Excludes gas supply and oxygen exposure.</small>
+        </div>
+        <p>
+          Assumes a direct ascent at 9 m/min (30 ft/min) using GF high. The rest of the plotted swim and its
+          stops are excluded.
+        </p>
+        <div class="pair">
+          <div class="cell"><small>Current gradient</small><b id="current"></b></div>
+          <div class="cell"><small>Instant surface</small><b id="surface"></b></div>
+        </div>
+        <p>
+          Each percentage shows the highest gradient as a share of that tissue’s limit at GF 100. Below zero,
+          nitrogen tension is lower than the surrounding pressure.
+        </p>
+      </article>
+      <article>
+        <header>
+          <h2>Nitrogen tension</h2>
+          <small>bar · 0 to 3.5</small>
+        </header>
+        <p id="key"></p>
+        <p id="delta"></p>
+        <div id="rows"></div>
+        <div class="rule"><strong>Fixed-factor ceiling comparison</strong></div>
+        <div class="pair">
+          <div class="cell"><small>GF 50</small><b id="low"></b></div>
+          <div class="cell"><small id="highLabel"></small><b id="high"></b></div>
+        </div>
+        <p>Each column holds one factor constant. No staged ascent or stop schedule is calculated.</p>
+      </article>
+    </div>
+    <details>
+      <summary>Inside the experiment</summary>
+      <p>
+        Both traces are synthetic. The deep test deliberately challenges the model. Its plotted ascent can
+        exceed the model limit. Neither trace prescribes a dive.
+      </p>
+      <p>
+        Bühlmann ZH-L16C nitrogen, 4-minute first compartment. Air equilibrium at the selected station before
+        the first dive. Fresh water, constant surface pressure, water vapour 0.0627 bar. The interval uses
+        air. Changing pressure recomputes the whole history.
+      </p>
+      <p>
+        The gradient compares each nitrogen tension above ambient with its unmodified M-value margin. A
+        negative number means all compartments are below ambient. Instant surface uses the same tissues at
+        surface pressure with no travel time.
+      </p>
+      <p>
+        The clock samples the model every 30 seconds. At each sample the no-stop experiment checks consecutive
+        whole minutes of added exposure from zero through 99. For each hold it checks the entire direct
+        ascent. It does not account for gas supply, exertion or oxygen exposure.
+      </p>
+    </details>
+  </main>
+  <script>
+    'use strict';
+    const lab = 'RESEARCH_FIXTURES';
+    if (typeof lab === 'string') {
+      document.querySelector('main').textContent =
+        'Build the lab with node tools/lab.cjs and open the generated HTML.';
+    } else {
+      const get = (id) => document.getElementById(id);
+      const elapsed = get('elapsed'),
+        play = get('play');
+      let frames,
+        fresh,
+        timer = null;
+      const bars = lab.halfMinutes.map((half, i) => {
+        const row = document.createElement('div');
+        row.className = 'row';
+        row.innerHTML = '<span></span><div class="track"><div class="fill"></div></div><span></span>';
+        row.firstChild.textContent = 'T' + (i + 1);
+        row.title = half + ' min half-time';
+        get('rows').append(row);
+        return row;
+      });
+      const clock = (m) => Math.floor(m) + (m % 1 ? ':30' : ':00');
+      const depth = (m) =>
+        (get('units').value === 'ft' ? m / 0.3048 : m).toFixed(1) + ' ' + get('units').value;
+      function pause() {
+        clearInterval(timer);
+        timer = null;
+        get('result').setAttribute('aria-live', 'polite');
+        play.textContent = elapsed.value === elapsed.max ? 'Replay · 30×' : 'Play · 30×';
+      }
+      function draw() {
+        const f = frames[+elapsed.value];
+        get('clock').textContent = clock(f.min) + ' / ' + clock(frames.at(-1).min);
+        elapsed.setAttribute('aria-valuetext', clock(f.min) + ' elapsed at ' + depth(f.metres));
+        get('depth').textContent = depth(f.metres);
+        get('pressure').textContent = f.ambient.toFixed(2) + ' bar';
+        get('phase').textContent =
+          (+get('gap').value ? 'Dive 2' : 'Dive 1') +
+          ' · ' +
+          (get('route').value === 'cove' ? 'Cove' : 'Deep test');
+        get('prior').textContent = +get('gap').value
+          ? 'Earlier dive · 30 min in the cove on air, then ' + get('gap').value + ' min at the surface.'
+          : 'Starts in air equilibrium at this station.';
+        const x = 8 + (344 * f.min) / frames.at(-1).min;
+        get('cursor').setAttribute('d', 'M' + x + ' 0 V106');
+        get('point').setAttribute('cx', x);
+        get('point').setAttribute('cy', 8 + 3 * f.metres);
+        const message = {
+          surface: ['At the surface', 'No underwater hold to project.'],
+          outside: [
+            'Direct ascent exceeds limit',
+            'The model crosses its limit even with no extra time here.',
+          ],
+          capped: ['No crossing through 99 min', 'The search stops at 99 minutes.'],
+          boundary: [
+            f.minutes + ' min',
+            'The first whole minute beyond the model limit is ' + (f.minutes + 1) + '.',
+          ],
+        }[f.status];
+        get('limit').textContent = message[0];
+        get('meaning').textContent = message[1];
+        for (const key of ['current', 'surface'])
+          get(key).textContent =
+            (100 * f[key]).toFixed(1) + '% · T' + (key === 'current' ? f.lead : f.surfaceLead);
+        const differences = f.tissues.map((value, i) => value - fresh[+elapsed.value].tissues[i]);
+        const most = Math.max(...differences);
+        get('delta').textContent =
+          frames === fresh
+            ? 'First dive selected. Try a surface interval to compare a second dive.'
+            : 'Largest difference from doing this swim first · T' +
+              (differences.indexOf(most) + 1) +
+              ' carries ' +
+              most.toFixed(3) +
+              ' bar more nitrogen at this point.';
+        get('key').textContent =
+          'Gold · T' +
+          f.lead +
+          ' has the highest current gradient. Half-time ' +
+          lab.halfMinutes[f.lead - 1] +
+          ' min.';
+        f.tissues.forEach((value, i) => {
+          const row = bars[i];
+          row.classList.toggle('lead', i + 1 === f.lead);
+          row.querySelector('.fill').style.width = (100 * value) / 3.5 + '%';
+          row.lastChild.textContent = value.toFixed(3);
+          row.setAttribute('aria-label', row.title + ', ' + value.toFixed(3) + ' bar');
+        });
+        get('highLabel').textContent = 'GF ' + get('gf').value;
+        get('high').textContent = depth(f.high);
+        get('low').textContent = depth(f.low);
+        if (timer === null || elapsed.value === elapsed.max) pause();
+      }
+      function select(event) {
+        pause();
+        const key = ['route', 'station', 'mix', 'gap', 'gf'].map((id) => get(id).value).join('/');
+        frames = lab.frames[key];
+        const parts = key.split('/');
+        parts[3] = '0';
+        fresh = lab.frames[parts.join('/')];
+        if (!frames || !fresh) {
+          document.querySelector('main').textContent = 'Example unavailable. Rebuild the lab from source.';
+          return;
+        }
+        elapsed.max = frames.length - 1;
+        if (event?.target === get('route')) elapsed.value = 20;
+        get('curve').setAttribute(
+          'd',
+          'M' + frames.map((f) => [8 + (344 * f.min) / frames.at(-1).min, 8 + 3 * f.metres]).join('L'),
+        );
+        draw();
+      }
+      for (const s of document.querySelectorAll('select')) s.onchange = select;
+      elapsed.oninput = () => {
+        pause();
+        draw();
+      };
+      play.onclick = () => {
+        if (timer !== null) return pause();
+        if (elapsed.value === elapsed.max) {
+          elapsed.value = 0;
+          draw();
+        }
+        play.textContent = 'Pause';
+        get('result').setAttribute('aria-live', 'off');
+        timer = setInterval(() => {
+          elapsed.stepUp();
+          draw();
+        }, 1000);
+      };
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) pause();
+      });
+      window.addEventListener('pagehide', pause);
+      select();
+    }
+  </script>
+</html>

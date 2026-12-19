@@ -1,0 +1,3 @@
+# Production Pages builds from main at the repository root. Ship the app only.
+include: [vendor]
+exclude: [tools, tests, docs, README.md, ROADMAP.md, HANDOFF.md, AGENTS.md, CHANGELOG.md]
