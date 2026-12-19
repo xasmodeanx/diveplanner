@@ -5,7 +5,7 @@ There is one [test site](https://xasmodeanx.github.io/diveplanner-beta/). The [p
 | Repository | Pages source | Intended contents |
 | --- | --- | --- |
 | xasmodeanx/diveplanner-beta | main, root | Exact preview site subtree including .nojekyll |
-| xasmodeanx/diveplanner | main, root | Tracked application including the generated comparison. The Pages build uses [_config.yml](../_config.yml) to exclude development files. |
+| xasmodeanx/diveplanner | main, root | Tracked application including the generated comparison. The Pages build uses [_config.yml](../_config.yml) to exclude development files and disable the default theme. Without `theme: null`, Pages adds an unused `assets/css/style.css` outside the manifest. |
 
 ## Build a candidate
 
@@ -28,7 +28,9 @@ When intentionally regenerating after an edit, inspect the difference, copy the 
 
 ## Identify the build under test
 
-The phone preview uses *Plan 4* and asset key *Plan4*. Previous preview Plan 3 used source `913d9be` and beta `278de18`.
+The approved release uses *Plan 4* and asset key *Plan4*. The owner authorized [PR #1](https://github.com/xasmodeanx/diveplanner/pull/1) on 19 December 2026. See [the reviewed source, preview and manifest](VERIFICATION.md#plan-4-review). Preserve the existing indexing policy. For this promotion the rollback reference is main `9f97ccaa758f990cc02738069677ff44100d2b2a` with homepage SHA-256 `ef451d0d68b4b6ea4ba21522d71d71db3233d1432c2e5ae0d466ee830b461092`.
+
+Record the merge revision, Pages build status, observed public file hashes and invitation result together. The [production deployment history](https://github.com/xasmodeanx/diveplanner/deployments/github-pages) identifies the published revision. Check that the deployed tree matches the tested merge before closing the release.
 
 For an exact RC1 replay keep its literal expectations. Before testing a successor for release, reconcile the chosen label and asset keys with `index.html`, the comparison generator, the generated page and the assertions in `tests/qa-browser/delivery.cjs`, `compare.cjs` and `outing.cjs` in that directory. Check the exact expected label and standalone comparison URL on the staged site, including after a warm reload. A generic match for any edition would miss a stale page. Keep the current-link and privacy exercises for every candidate.
 
@@ -46,7 +48,7 @@ Older trial paths including `beta9/`, `beta10/` and `offline.html` are retired. 
 
 ## Before promoting the source PR
 
-- Verify the actual merge candidate against current main. Repeat full regression, resolve the [open gates](../ROADMAP.md) and obtain a separate production decision. A branch update changes the PR head and reopens affected evidence.
+- Verify the actual merge candidate against current main. Repeat full regression, resolve the [release decisions](../ROADMAP.md) and obtain a separate production decision. A branch update changes the PR head and reopens affected evidence.
 - Rehearse the production Pages build with compatible Jekyll and GitHub Pages settings. Confirm that application files match the release manifest apart from the packaging-only .nojekyll marker. Check the vendor directory, comparison, license and absence of tools, tests and engineering docs. A static preview cannot prove this build. Investigate unexpected generated pages. Confirm search indexing policy before changing the candidate’s noindex setting.
 - After an approved merge verify the deployed commit, production path and invitation writer against the production URL. Reopen a current synthetic invitation there. Never redirect production visitors to the test host.
 

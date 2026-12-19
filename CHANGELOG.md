@@ -4,7 +4,9 @@
 
 Create a dive one section at a time. Preview each section and review the full guest copy before sharing. Check the actual depth, NDL, turn and reserve with private equipment inputs. Tools stands alone. Two private SSI briefing decks replace note taking, alternate scenarios and showing the group a map. About credits the software, restores the original disclaimer and distinguishes model agreement from the logged instrument readings.
 
-## Unreleased
+The owner accepted Plan 4 for operations, confirmed the dive review and authorized production on 19 December. See [verification](docs/VERIFICATION.md#plan-4-review) for the reviewed build.
+
+## Earlier previews
 
 ### Plan 3
 

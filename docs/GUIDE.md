@@ -1,6 +1,6 @@
 # Visiting Juniper Breaks · Plan 4
 
-Look for Plan 4 on the [phone preview](https://xasmodeanx.github.io/diveplanner-beta/).
+Look for Plan 4 on the [welcome screen](https://xasmodeanx.github.io/diveplanner/).
 
 ## Show your class the cove
 
@@ -12,7 +12,7 @@ Start with your guide’s latest message. Check the host, date and meeting if su
 
 ## Join the dive
 
-Choose **Adventure with Bubbles** or open [the adventure](https://xasmodeanx.github.io/diveplanner-beta/#adventure) to meet Wink. Advance at your own pace. Back revisits the previous scene. Exit opens the whole map. Choose Adventure again to pick up where you left off. On the return, stay with Wink and Bubbles for the safety stop. Advance three minutes with one tap. On a first visit sound starts off. The browser can remember that choice, and you can adjust music and effects in Settings. Reduced motion uses still views.
+Choose **Adventure with Bubbles** or open [the adventure](https://xasmodeanx.github.io/diveplanner/#adventure) to meet Wink. Advance at your own pace. Back revisits the previous scene. Exit opens the whole map. Choose Adventure again to pick up where you left off. On the return, stay with Wink and Bubbles for the safety stop. Advance three minutes with one tap. On a first visit sound starts off. The browser can remember that choice, and you can adjust music and effects in Settings. Reduced motion uses still views.
 
 - **Season** under View options → Water or View options in Free swim previews a different time of year. Try summer and late fall in Lake water. Look for the temperature change as you descend. Auto uses the outing date or the month when you opened the guide.
 - **Read the plan** opens the example or the details your guide supplied. Scroll through the cards in order. Tap a dive type to learn what it means. Switch between Imperial and Metric under **Proposed dive**. This changes your view and leaves the shared plan intact.

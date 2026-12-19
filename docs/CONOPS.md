@@ -1,6 +1,8 @@
 # Diving Juniper Breaks
 
-**S2–S5 · Plan 3.** A diver shows the site code from the header and can switch modes from the water. During a daytime swim the diver can surface under a clear Colorado sky. The guide edits the meeting, route, proposed dive and optional logbook identity in the order guests encounter them. With permission the guide can read a buddy code from a local photo or enter it by hand. After checking the dive and any optional identity details, the guide reads the full guest Plan, corrects it and shares a link. Fixed site guidance appears in that preview. The briefing and personal prep stay separate.
+**Plan 4 · Accepted for operations on 19 December 2026.** The owner reviewed the dive and approved the guest and professional journeys. See the [scope of the evidence](VERIFICATION.md#plan-4-review).
+
+**S2–S5 · At the cove.** A diver shows the site code from the header and can switch modes from the water. During a daytime swim the diver can surface under a clear Colorado sky. The guide edits the meeting, route, proposed dive and optional logbook identity in the order guests encounter them. With permission the guide can read a buddy code from a local photo or enter it by hand. After checking the dive and any optional identity details, the guide reads the full guest Plan, corrects it and shares a link. Fixed site guidance appears in that preview. The briefing and personal prep stay separate.
 
 **S2, S6 · Guest Plan.** A diver can show the site code on arrival without opening an outing. A guest reading Plan checks gear, rentals and park entry, then finds the lake parking pin beside the group’s actual meeting. Those can be different places. The guest looks up unfamiliar dive types, checks limits and elapsed times in familiar units, then opens MySSI QR codes on return. Someone seeking help opens Emergency Information from the final card. The numbers remain available in a loaded tab without graphics or data service.
 

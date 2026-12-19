@@ -1,6 +1,6 @@
 # Maintaining Juniper Breaks
 
-**Plan 4.** Recheck JB-196–204 when the writer, equipment, parameters, training edition or credits change. Preserve separate tests for the current writer and the more permissive reader. Recount the documented aggregate inputs before changing comparison claims. Run the standalone synthetic comparison without publishing personal traces.
+**Plan 4.** Start with the [accepted baseline](VERIFICATION.md#plan-4-review). Record actual device, code recognition and guide observations separately as they arrive. Keep [production and beta](RELEASE.md) distinct. Recheck JB-196–204 when the writer, equipment, parameters, training edition or credits change. Preserve separate tests for the current writer and the more permissive reader. Recount the documented aggregate inputs before changing comparison claims. Run the standalone synthetic comparison without publishing personal traces.
 
 The maintainer owns build integrity, privacy, regression tests and rollback. A local guide owns field observations, access and the spoken briefing. A qualified reviewer owns acceptance of operational claims. The repository owner decides whether a tested candidate reaches production.
 

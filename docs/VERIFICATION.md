@@ -6,7 +6,13 @@ Start with [the scenarios](CONOPS.md) and [requirements](REQUIREMENTS.md). For e
 
 ## Plan 4 review
 
-19 December 2026 · Candidate after 913d9be. See the [phone sequence][explore-plan]. Use the Plan 4 filter and `tests/clearance.test.cjs`. The staged workshop covers timing transfer, interruption, independent guest decoding and private team isolation. Delivery exercises replacement, rejected fragments and the single beta root. Comparison uses the standalone synthetic page.
+19 December 2026 · The owner accepted Plan 4 for operations, confirmed review of all aspects of the dive and authorized merge and production deployment. The reviewed application was source `fd44761` on beta `d394269`. The release documentation changes leave the application intact.
+
+The preview and release packages share manifest SHA-256 `b8d989ea218715f761984741d4d741f23e15d491c58f66698a9864de4e01a90e`. The Plan 4 review covered 124 passing Node tests, 35 selected Chromium cases across runs, workshop, delivery, research and the standalone comparison. Beta matched all 67 public files across 122 requests, including checks of versioned URLs. Fresh and returning visits exercised Plan, Adventure, Free swim, Pro and About. These results describe the reviewed build. Use the Pages build for the actual merge and repeat delivery checks on production.
+
+**JB-137 · MySSI.** On 19 December the owner tested the codes in the SSI app and confirmed they worked. This confirms recognition for the codes tried. The device, app version and other identities were unspecified. Independent instrument certification and a scored instructor evaluation are outside this evidence. Track follow-up observations in the maintenance record.
+
+See the [phone sequence][explore-plan]. Use the Plan 4 filter and `tests/clearance.test.cjs`. The staged workshop covers timing transfer, interruption, independent guest decoding and private team isolation. Delivery exercises replacement, rejected fragments and the single beta root. Comparison uses the standalone synthetic page.
 
 The 2017 SSI dive briefing and dive guiding evaluation criteria used in the course govern the private prompts. Briefing requires 32/48 and guiding 30/45 with four critical criteria each. A score of 0 or 1 on any critical item fails that evaluation. Guiding spans the outing. No separate debrief score. Recheck against the applicable class edition before grading. References include [SSI briefing criteria][criteria0], [guiding criteria][criteria1] and [DAN on gas planning][criteria2].
 
