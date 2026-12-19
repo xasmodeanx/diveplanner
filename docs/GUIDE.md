@@ -1,6 +1,6 @@
-# Visiting Juniper Breaks · Explore 1
+# Visiting Juniper Breaks · Explore 2
 
-Open the [phone preview](https://xasmodeanx.github.io/diveplanner-beta/) and look for **Explore 1** on the welcome screen.
+Look for Explore 2 on the [phone preview](https://xasmodeanx.github.io/diveplanner-beta/).
 
 ## Show your class the cove
 
@@ -12,16 +12,16 @@ Start with your guide’s latest message. Check the host, date and meeting if su
 
 ## Join the dive
 
-Choose **Adventure with Bubbles** or open [the adventure](https://xasmodeanx.github.io/diveplanner-beta/#adventure) to meet Wink. Advance at your own pace. Back revisits the previous scene. Exit opens the clear map near the current scene. Resume returns to the story on this page. On the return, stay with Wink and Bubbles for the safety stop. Advance three minutes with one tap. On a first visit sound starts off. The browser can remember that choice, and you can adjust music and effects in Settings. Reduced motion uses still views.
+Choose **Adventure with Bubbles** or open [the adventure](https://xasmodeanx.github.io/diveplanner-beta/#adventure) to meet Wink. Advance at your own pace. Back revisits the previous scene. Exit opens the whole map. Choose Adventure again to pick up where you left off. On the return, stay with Wink and Bubbles for the safety stop. Advance three minutes with one tap. On a first visit sound starts off. The browser can remember that choice, and you can adjust music and effects in Settings. Reduced motion uses still views.
 
 - **Season** under View options → Water or View options in Free swim previews a different time of year. Try summer and late fall in Lake water. Look for the temperature change as you descend. Auto uses the outing date or the month when you opened the guide. The winter scene is imagined.
 - **Plan** shows the example or the details your guide supplied. Jump to **Gear & park** for the rental shop, directions and pass information or **Dive** for the route, proposal, landmarks and team checks. The unit button changes only your view.
-- **Explore the cove** opens the Cove guide. Pick a place, meet Wink, try the wreck hunt or look through the wildlife and stories. Close the guide with the X to see the full map. Try Picnic Road and **Show restroom**. Tap a car, flag or tree to hear its story. Hold a spot on the lake bed to inspect its depth.
+- **Explore on my own** opens the whole map. Choose **Cove guide** for a closer look. Pick a place, meet Wink, try the wreck hunt or look through the wildlife and stories. Close the guide with the X to see the full map. Try Picnic Road and **Show restroom**. Tap a car, flag or tree to hear its story. Hold a spot on the lake bed to inspect its depth.
 - **Settings → Site info** has local information and sources. Tap a word with a dotted underline to find out what it means. Existing links to a view or landmark still open.
 
 In Measure, each pair makes a leg. Use Legs to compare a course and its reverse or adjust your kick calibration. A long press or right-click inspects one point. A leg is a straight line between endpoints. Its endpoint depth tells you nothing about the deepest place in between.
 
-In **Free swim**, hold the water to swim and drag to steer. Aim up or down to change depth. Release to stop moving. With a keyboard use the arrows to steer and W to swim. Bubbles and Wink follow their route. You can swim after them or go your own way.
+In **Free swim**, hold the water to swim and drag to steer. Aim up or down to change depth. Release to stop moving. With a keyboard use the arrows to steer and W to swim. Look up to see light ripple through the surface. Bubbles and Wink follow their route. You can swim after them or go your own way.
 
 The computer follows **your simulated dive**. Time and gas use continue at rest. The simulation prompts you to ascend at 500 psi and returns you to the overhead map if you are underwater at 200 psi. These thresholds belong only to the simulation. Every entry starts fresh.
 

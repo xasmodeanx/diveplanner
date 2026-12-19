@@ -1,6 +1,6 @@
 # Voice and experience at Juniper Breaks
 
-**S2–S3 · Explore 1.** Offer each choice once. A tool looks selected only while active. Keep destinations recognizable across the map and swim. Mark unfamiliar terms with color and a dotted underline. Explain them on demand beside the task. Speak to the guest about their simulated swim. Keep the real plans separate.
+**S2–S3 · Explore 2.** Pair “Adventure with Bubbles” with “Explore on my own” in the guest’s voice. Let the whole map introduce the cove. Offer the guide as a choice. Exit means a clean overview. Keep the underwater surface legible through motion, reflected color and light, including a still view for reduced motion. A tool looks selected only while active. Keep destinations recognizable across the map and swim. Mark unfamiliar terms with color and a dotted underline. Explain them on demand beside the task. Speak to the guest about their simulated swim. Keep the real plans separate.
 
 
 Use [Audience](AUDIENCE.md) to identify everyone who can see, hear or receive the result. Follow the same [scenario](CONOPS.md) across its transitions. Read the heading, first visible line and accessible name before the rest of the page.

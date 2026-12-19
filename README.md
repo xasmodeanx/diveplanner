@@ -1,15 +1,15 @@
 # Juniper Breaks · Lake Pueblo
 
-[**Open the phone preview**](https://xasmodeanx.github.io/diveplanner-beta/) · [Start the adventure](https://xasmodeanx.github.io/diveplanner-beta/#adventure) · [Preview link checks](tests/qa-browser/rc1/QA_PLAN.md) · [Current branch checks](docs/VERIFICATION.md#explore-1-review)
+[**Open the phone preview**](https://xasmodeanx.github.io/diveplanner-beta/) · [Start the adventure](https://xasmodeanx.github.io/diveplanner-beta/#adventure) · [Preview link checks](tests/qa-browser/rc1/QA_PLAN.md) · [Current branch checks](docs/VERIFICATION.md#explore-2-review)
 
-Look for **Explore 1** on the welcome screen before reviewing this build. See the [branch review](ROADMAP.md) and [Explore checks](tests/qa-browser/explore/QA_PLAN.md).
+Look for **Explore 2** on the welcome screen. See the [branch review](ROADMAP.md) and [Explore checks](tests/qa-browser/explore/QA_PLAN.md).
 
 Meet Bubbles and Wink at the pullout, follow those red and white fins into the cove, then take the controls and look around for yourself. Sharing the cove with an Open Water class? Send everyone the same site address. Plan shows an example. For a particular outing, open the link your guide sent to review the details they included.
 
 | Where to go | What to try |
 | --- | --- |
-| Adventure | Join as the third diver. Exit at a landmark and come back to the story. |
-| Explore | Open the Cove guide, measure a route or swim alongside Bubbles and Wink. In Free swim the computer follows you. |
+| Adventure | Join as the third diver. Exit to the whole map and resume at the same moment. |
+| Explore | Start with the whole map. Open the Cove guide, measure a route or swim alongside Bubbles and Wink. In Free swim the computer follows you. |
 | Plan | Check the meeting, gear pickup, park access and proposal. Find emergency contacts and MySSI codes. |
 | Settings → Pro | Prepare a private draft, replay a swim, rehearse the briefing and preview the exact link you’ll send. |
 

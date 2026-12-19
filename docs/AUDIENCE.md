@@ -1,6 +1,6 @@
 # Who is looking at Juniper Breaks?
 
-**S2–S3 · Explore 1.** The person at the controls owns the simulated computer. Bubbles and Wink are visible companions. Their route and the professional’s proposal supply no readings. A guest can find an exit without knowing what the position chart does.
+**S2–S3 · Explore 2.** A guest choosing their own path gets the whole cove first. A returning storyteller can resume without preserving the last landmark on the map. The person at the controls owns the simulated computer. Bubbles and Wink are visible companions. Their route and the professional’s proposal supply no readings. A guest can find an exit without knowing what the position chart does.
 
 
 A guide rehearses a sentence, turns the phone toward the group and takes it back to read a private cue. The phone and link stay the same. The audience changes twice.
@@ -33,7 +33,7 @@ A prospective diver may be deciding whether to join a future dive. An invited gu
 | Explore map | The divers on the map swim independently. The map shows their depth. | My own simulated swim |
 | Free swim | I steer, read my own simulated computer and can get back to the V. | The other divers’ readings or a real plan |
 
-Follow JB-009, JB-039–043, JB-045–046, JB-067, JB-149–150, JB-153–170 and JB-L3.
+Follow JB-009, JB-039–043, JB-045–046, JB-067, JB-149–150, JB-153–172 and JB-L3.
 
 ## When the phone changes hands
 

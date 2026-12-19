@@ -1,6 +1,6 @@
 # Operating constraints
 
-**JB-C8 · S2–S3 · JB-158–170.** The guest review established one choice per destination, consistent tools and an independent simulated swim. The 500 psi prompt and 200 psi underwater exit govern the simulation alone. Reset on entry never applies to Pro or real diving. Revisit if the audience, input gesture or model changes.
+**JB-C8 · S2–S3 · JB-158–172.** Fresh Explore and Adventure Exit start with an unobstructed overview. Keep directed links and the no-graphics guide usable. Water effects are illustrative. They must leave measured positions, visibility assumptions and depth inputs alone. The guest review established one choice per destination, consistent tools and an independent simulated swim. The 500 psi prompt and 200 psi underwater exit govern the simulation alone. Reset on entry never applies to Pro or real diving. Revisit if the audience, input gesture or model changes.
 
 
 These limits apply to the [visit](CONOPS.md). The product decisions below record the operator’s direction as of 18 December 2026. [Requirements](REQUIREMENTS.md) own the outcomes and [architecture](ARCHITECTURE.md) owns the mechanisms. A gap between the agreed use and the current build belongs in [verification](VERIFICATION.md#operational-review).

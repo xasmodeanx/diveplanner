@@ -1,12 +1,22 @@
-# Explore 1 verification strategy
+# Explore 2 verification strategy
 
 Start with [the scenarios](CONOPS.md) and [requirements](REQUIREMENTS.md). For each change record the revision, package digest, test name, platform, expected observation, actual result and remaining gaps. Match an isolated candidate to the final diff before carrying evidence forward. A package match establishes delivery only.
 
 [Individual checks](#individual-checks) · [Review findings](#review-findings) · [Evidence boundaries](#evidence-boundaries)
 
+## Explore 2 review
+
+Use the [current replay][explore-plan] for Explore 2. The previous phone preview at 8adbcfd opened a panel by default and aimed the map at the last Adventure shot. Retain the former checks in that revision. The guest now wants to choose when to open the guide. Keep directed place and camera links distinct.
+
+### Local Explore 2 results · 2026-12-18
+
+On Linux, 117 Node checks passed for the changes from 8adbcfd. The local static package matched its manifest (SHA-256 prefix 001775a91bf9d48a). Fourteen distinct targeted Chromium 159 cases passed across development runs. The first group was interrupted after five cases. Four passes in that group covered links, the wreck, missing Adventure and the compass before the final tap styling. The Adventure detour exposed a lingering touch highlight. After scoping touch feedback to the press, the reduced-motion frames before leaving and after resuming matched byte for byte.
+
+The other runs covered the welcome choices and guide, overview framing on entry and exit, missing graphics and compass, Measure, narrow screens, steering, surfacing and the view from below. The first water comparison included a ticking clock. Comparing the water region alone confirmed stillness with reduced motion and movement at constant depth with motion enabled. Inspect the guest's whole view separately. Clear and summer lake views were checked in daylight and at night. The previous underside was flat. The new surface approximates light and reflections. Actual phone rendering, performance, guest judgment and full regression remain open.
+
 ## Explore 1 review
 
-Use the [Explore replay][explore-plan] for the current controls. At 589ad3c the hidden player caused the Free swim action to use the selected color over the overhead map. The guest could not find the exit and reloaded. Compare all three idle buttons and leave by the visible destinations without losing the received copy or draft. The earlier JB-118 and V44 cases document retired playback. Their names confer no coverage on guest exposure. Keep original exercises at the earlier revision, including the public view writer and older guide transitions. Unmigrated selectors in older browser tests remain regression debt.
+At 589ad3c the hidden player caused the Free swim action to use the selected color over the overhead map. The guest could not find the exit and reloaded. Compare all three idle buttons and leave by the visible destinations without losing the received copy or draft. The earlier JB-118 and V44 cases document retired playback. Their names confer no coverage on guest exposure. Keep original exercises at the earlier revision, including the public view writer and older guide transitions. Unmigrated selectors in older browser tests remain regression debt.
 
 ### Local results · 2026-12-18
 
@@ -397,7 +407,7 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 | ID | Scenario and origin | Acceptance exercise | Owner | Evidence |
 | --- | --- | --- | --- | --- |
 | JB-158 | S2/S3 · Explore review | Open the ordinary address twice. Choose each path in one action. Repeat without graphics. Preserve the notice on a canceled invitation. | Guest experience | Exercise |
-| JB-159 | S2/S3 · Explore review | Open Explore. Find the wreck, a buddy memory, wildlife and shoreline changes from one list. Close to the map and reopen. | Guest experience | Exercise |
+| JB-159 | S2/S3 · Explore review | Choose Explore on my own. Verify the whole map with no panel or selected tool. Open the guide, find the wreck, buddy memory, wildlife and shoreline changes, close and reopen. Repeat entry from Plan. | Guest experience | Exercise |
 | JB-160 | S2/S3 · Explore review | Close the guide. Compare the distinct idle controls with open Guide and Measure. Confirm visible focus separately. | Guest experience | Exercise |
 | JB-161 | S2/S3 · Explore review | Open and dismiss a marked term by touch and keyboard. Check focus, contrast, wrapping and absence of the repeated glossary. | Guest experience | Exercise |
 | JB-162 | S2/S3 · Explore review | Try all three destinations from separate swims. Check bookmark, private draft, invitation and map recovery. | Guest experience | Exercise |
@@ -409,6 +419,8 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 | JB-168 | S2/S3 · Explore review | Cross 200 psi underwater, at the surface and on descent afterward. Check the reason, no reload and no automatic new swim. | Guest experience | Exercise |
 | JB-169 | S2/S3 · Explore review | Reenter after voluntary and forced exits. Compare initial gauge, time and tissue state with a new session. Check that Pro history stays separate. | Guest experience | Exercise |
 | JB-170 | S2/S3 · Explore review | Find light, water and season without opening application Settings. Toggle each option and compare the visible scene with the indicated state. Locate Site info in Settings and verify the position chart and V return. | Guest experience | Exercise |
+| JB-171 | S2/S3 · Phone review | Exit at the pullout, underwater and on completion. Compare framing with a fresh overview and check tools. Repeat with Escape. Resume a paused shot and compare speech and view. Preserve directed links. | Guest experience | Exercise |
+| JB-172 | S2/S3 · Phone review | Look straight up and obliquely through clear and seasonal water. Compare day, night and the lamp, motion and stillness. Cross the surface at several pool levels. Check cutaway separately and inspect depth readings. | Scene | Exercise |
 
 ## Retired requirements
 

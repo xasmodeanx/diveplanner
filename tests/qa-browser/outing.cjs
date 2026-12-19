@@ -163,6 +163,14 @@ async function switchTo(p, name) {
   }
   await p.click('nav [data-tab="' + name + '"]');
 }
+// JB-159, JB-171. An available action must not claim to be the current tool.
+async function cleanMap(p) {
+  await p.waitForSelector('#book');
+  assert.equal(await p.getAttribute('#book', 'aria-expanded'), 'false');
+  assert.ok(await p.isHidden('#fold'));
+  assert.ok(await p.isHidden('#options'));
+  assert.equal(await p.locator('#pins .active,.dock [aria-pressed=true]').count(), 0);
+}
 async function dismiss(p) {
   await p.click('#enter');
   await p.waitForSelector('#welcome', { state: 'hidden' });
@@ -265,7 +273,7 @@ test('V06 V08–11 V17 V20 pause, inspect, change views, resume and lose context
   }
   await p.keyboard.press('Enter');
   await p.waitForSelector('#welcome', { state: 'hidden' });
-  await p.click('#fold');
+  await cleanMap(p);
   await p.snap('overview');
   await p.setViewportSize({ width: 1280, height: 720 });
   await p.click('#overview');
@@ -317,7 +325,7 @@ test('V06 V08 V20 phone walkthrough and briefing at narrow widths', async (t) =>
   const p = await open(t, { phone: true });
   await p.waitForSelector('body.ready');
   await p.tap('#enter');
-  await p.tap('#fold');
+  await cleanMap(p);
   await p.waitForTimeout(400);
   assert.ok(await p.isVisible('#pins button:nth-child(5)'), 'wreck pin in portrait');
   await orderedLandmarks(p);
@@ -586,7 +594,7 @@ test('V20 short landscape controls remain reachable', async (t) => {
   const p = await open(t);
   await dismiss(p);
   await p.waitForSelector('body.ready');
-  await p.click('#fold');
+  await cleanMap(p);
   for (const [width, height] of [
     [844, 390],
     [915, 412],
@@ -2187,7 +2195,7 @@ test('V46 inspect Wink at a fixed lens and return to a zoomed map after a short 
   await dismiss(p);
   await p.waitForSelector('body.ready');
   await p.setViewportSize({ width: 320, height: 568 });
-  await p.tap('#fold');
+  await cleanMap(p);
   await p.locator('#map canvas').scrollIntoViewIfNeeded();
   const initial = await sampleFrame(p);
   await p.locator('#map canvas').dispatchEvent('wheel', { deltaY: -140, cancelable: true });
@@ -2613,7 +2621,7 @@ test('V53 candidate identity, retired feedback and cancellation stay separate', 
       missing: 'webgl',
       url: canceled ? oldLinks.canceled : '',
     });
-    assert.match(await p.innerText('#welcome'), /Explore 1\b/i);
+    assert.match(await p.innerText('#welcome'), /Explore 2\b/i);
     assert.doesNotMatch(await p.innerText('#welcome'), /fictional details|truck|feedback/i);
     await p.snap(canceled ? 'beta-canceled' : 'beta-arrival');
     if (canceled) assert.match(await p.innerText('#arrival'), /practice outing is canceled/);
@@ -2621,7 +2629,7 @@ test('V53 candidate identity, retired feedback and cancellation stay separate', 
     await switchTo(p, 'brief');
     await p.fill('#before', 'PRIVATE');
     await menu(p, '#help');
-    assert.match(await p.innerText('#title'), /Explore 1\b/);
+    assert.match(await p.innerText('#title'), /Explore 2\b/);
     assert.equal(await p.locator('#feedback').count(), 0);
     await p.click('#close');
     assert.equal(await p.inputValue('#before'), 'PRIVATE');
@@ -2692,7 +2700,7 @@ test('JB-G1 G2 G3 adventure, reveal and exact reduced-motion detour on a phone',
       await p.snap('before-return');
       const image = await view.screenshot();
       await p.tap('#exit-beat');
-      assert.equal(await p.innerText('#step'), 'ROCK GARDEN');
+      await cleanMap(p);
       await p.tap('#adventure-tab');
       assert.equal(await p.innerText('#lines'), line);
       await p.waitForTimeout(360);
@@ -2723,6 +2731,7 @@ test('JB-G1 G2 G3 adventure, reveal and exact reduced-motion detour on a phone',
   }
   assert.ok(await p.isHidden('#cinema'));
   assert.match(await p.getAttribute('#adventure-tab', 'aria-label'), /Replay/);
+  await cleanMap(p);
   await openSection(p, 'places');
   await p.tap('#stops button:first-child');
   assert.match(await p.getAttribute('#directions', 'href'), /destination=38\.2714019,-104\.7580870$/);
@@ -2779,7 +2788,7 @@ test('JB-G7 public entry links, cancellation and free movement', async (t) => {
 test('JB-G7 a new guest gets the wreck close-up without the overview swim path', async (t) => {
   const p = await open(t, { phone: true });
   await dismiss(p);
-  await p.tap('#fold');
+  await cleanMap(p);
   await p.tap('#pins button:nth-child(5)');
   const before = await sampleFrame(p);
   const q = await open(t, { phone: true, url: legacyWreck });
@@ -2854,7 +2863,7 @@ test('JB-G8 missing adventure leaves invitation, worksheet and map usable', asyn
   await dismiss(p);
   assert.ok(await p.isVisible('#received'));
   assert.ok(await p.isHidden('#walk'));
-  await p.click('#fold');
+  await cleanMap(p);
   await openSection(p, 'places');
   await switchTo(p, 'plan');
   await p.fill('#depth', '32');
@@ -2862,7 +2871,7 @@ test('JB-G8 missing adventure leaves invitation, worksheet and map usable', asyn
 test('JB-G8 interrupted lens leaves reading, preferences and briefing usable', async (t) => {
   const p = await open(t, { missing: 'src/journey.js' });
   await dismiss(p);
-  await p.click('#fold');
+  await cleanMap(p);
   await p.click('#night');
   await p.click('#water');
   await p.click('#adventure-tab');
@@ -3776,7 +3785,7 @@ test('JB-G13 personal walkthrough and group cards follow their own objectives, e
 test('JB-G13 lake level comparison is reversible and changes real shore pixels', async (t) => {
   const p = await open(t, { phone: true });
   await dismiss(p);
-  await p.tap('#fold');
+  await cleanMap(p);
   await openSection(p, 'extras');
   await p.click('#levels');
   const c = p.locator('#content canvas');
@@ -3865,7 +3874,7 @@ test('JB-G15 find the V, surface, descend and jump to different finds', async (t
   const p = await open(t, { phone: true, localDate: '2026-02-15T19:00:00Z' });
   await p.setViewportSize({ width: 320, height: 568 });
   await dismiss(p);
-  await p.tap('#fold');
+  await cleanMap(p);
   await p.tap('#dive');
   const reading = () => p.getAttribute('#instruments', 'aria-label');
   await p.waitForSelector('#instruments');
@@ -3970,7 +3979,7 @@ test('JB-056 two tabs never race a newer clipboard write against a delayed one',
 test('JB-G15 a swimmer can recover without the atlas or visible buddies', async (t) => {
   const p = await open(t, { phone: true, missing: 'src/atlas.js' });
   await dismiss(p);
-  await p.tap('#fold');
+  await cleanMap(p);
   await menu(p, '#settings .storyteller-switch');
   await p.tap('#dive');
   await p.tap('#pocket');
@@ -4100,7 +4109,7 @@ test('JB-B6-3 historical conflicts, cancellation and private handoff', async (t)
 test('JB-B6-4 hosted scene, units, two bed taps, Free swim and Pro-free QR', async (t) => {
   const p = await open(t, { phone: true });
   await dismiss(p);
-  await p.click('#fold');
+  await cleanMap(p);
   await p.waitForSelector('#gauge');
   assert.match(await p.innerText('#gauge'), /ft.*°F/);
   await p.click('#settings>summary');
@@ -4130,7 +4139,7 @@ test('JB-L1 seasonal water changes in place, keeps the invitation and resets on 
   const p = await open(t, { phone: true, url: hash, localDate: '2026-12-01T12:00:00Z' });
   await p.setViewportSize({ width: 320, height: 568 });
   await dismiss(p);
-  await p.click('#fold');
+  await cleanMap(p);
   const gauge = (value) =>
     p.waitForFunction((s) => document.querySelector('#gauge').textContent.includes(s), value);
   await gauge('76°F');
@@ -4352,7 +4361,7 @@ test('JB-L2 the moving light crosses a fixed beam and draws two visible circles'
 test('JB-L3 current log and actual map textures use the approved cels through Follow', async (t) => {
   const p = await open(t, { phone: true });
   await dismiss(p);
-  await p.click('#fold');
+  await cleanMap(p);
   await p.waitForSelector('#follow');
   await p.evaluate(() => {
     const proto = THREE.Scene.prototype,
@@ -4419,7 +4428,7 @@ test('JB-L3 current log and actual map textures use the approved cels through Fo
 test('JB-L1 local month and metric layer values survive changes of preview', async (t) => {
   const p = await open(t, { phone: true, localDate: '2026-07-31T12:00:00Z' });
   await dismiss(p);
-  await p.click('#fold');
+  await cleanMap(p);
   await p.waitForSelector('#gauge');
   await p.click('#settings > summary');
   await p.selectOption('#display-units', 'SI');
@@ -4937,7 +4946,7 @@ test('JB-067 pause with the pair, stay at fifteen and continue the same swim', a
   p.setDefaultTimeout(60000);
   await p.setViewportSize({ width: 320, height: 568 });
   await dismiss(p);
-  await p.click('#fold');
+  await cleanMap(p);
   await p.waitForSelector('#gauge');
   await p.click('#follow');
   await p.click('#profile-toggle summary');
@@ -5761,7 +5770,7 @@ test('JB-116 JB-117 JB-166 phone ruler, Pro handoff and guest exposure', async (
   p.setDefaultTimeout(40000);
   await p.setViewportSize({ width: 320, height: 568 });
   await dismiss(p);
-  await p.click('#fold');
+  await cleanMap(p);
   await p.waitForSelector('#gauge');
   await p.snap('a');
   await p.click('#measure');
@@ -5871,7 +5880,7 @@ test('JB-117 JB-119 a boat tap, hidden boat, interrupted hold and discarded pick
   const p = await open(t, { phone: true });
   p.setDefaultTimeout(25000);
   await dismiss(p);
-  await p.click('#fold');
+  await cleanMap(p);
   await p.waitForSelector('#gauge');
   await p.click('#layers');
   await p.click('#map-tab');
@@ -5942,14 +5951,17 @@ test('JB-120 a guide changes a populated draft to a shore invitation', async (t)
   assert.doesNotMatch(await guest.innerText('#itinerary'), /Our dive|51 ft|tanks|Proposed dive/);
 });
 
-test('Explore 1 JB-158–162 and JB-170 one choice, tools and exits', async (t) => {
+test('Explore 2 JB-158–162 and JB-170 one choice, tools and exits', async (t) => {
   const p = await open(t, { phone: true });
   p.setDefaultTimeout(45000);
   await p.setViewportSize({ width: 320, height: 568 });
   await p.waitForSelector('#walk');
   for (const id of ['#walk', '#enter']) await onScreen(p, id);
+  assert.equal(await p.innerText('#enter'), 'Explore on my own');
   await p.snap('entry');
   await p.tap('#enter');
+  await cleanMap(p);
+  await p.tap('#book');
   await p.waitForSelector('#fold');
   assert.equal(await p.getAttribute('#book', 'aria-expanded'), 'true');
   assert.equal(await p.locator('#follow,#terms,#send-view,#player,#own,#swim-pair').count(), 0);
@@ -5983,7 +5995,7 @@ test('Explore 1 JB-158–162 and JB-170 one choice, tools and exits', async (t) 
   await p.tap('#swim-plan');
   await p.waitForSelector('#dossier');
   await p.tap('#open-world');
-  await p.tap('#fold');
+  await cleanMap(p);
   await p.tap('#dive');
   await p.tap('#swim-adventure');
   await p.waitForSelector('#advance');
@@ -5991,11 +6003,11 @@ test('Explore 1 JB-158–162 and JB-170 one choice, tools and exits', async (t) 
   assert.ok(await p.isHidden('#cinema'));
 });
 
-test('Explore 1 JB-163 JB-164 real touch steering, release, cancellation and keyboard', async (t) => {
+test('Explore 2 JB-163 JB-164 real touch steering, release, cancellation and keyboard', async (t) => {
   const p = await open(t, { phone: true });
   p.setDefaultTimeout(45000);
   await dismiss(p);
-  await p.tap('#fold');
+  await cleanMap(p);
   await p.tap('#dive');
   await p.waitForSelector('#instruments');
   const cdp = await p.context().newCDPSession(p);
@@ -6034,7 +6046,7 @@ test('Explore 1 JB-163 JB-164 real touch steering, release, cancellation and key
 });
 
 for (const units of ['US', 'SI']) {
-  test('Explore 1 JB-166–169 changing time only drives warning, return and reentry in ' + units, async (t) => {
+  test('Explore 2 JB-166–169 changing time only drives warning, return and reentry in ' + units, async (t) => {
     const metric = units === 'SI';
     const p = await open(t, { phone: true, missing: metric ? 'src/compass.js' : '' });
     p.setDefaultTimeout(45000);
@@ -6045,7 +6057,7 @@ for (const units of ['US', 'SI']) {
       window.requestAnimationFrame = (fn) => request((ms) => fn(ms + window.extra));
     });
     await dismiss(p);
-    await p.tap('#fold');
+    await cleanMap(p);
     if (metric) {
       await p.tap('#settings>summary');
       await p.selectOption('#display-units', 'SI');
@@ -6086,18 +6098,18 @@ for (const units of ['US', 'SI']) {
   });
 }
 
-test('Explore 1 JB-166 missing instrument keeps other destinations available', async (t) => {
+test('Explore 2 JB-166 missing instrument keeps other destinations available', async (t) => {
   const p = await open(t, { phone: true, missing: 'src/instrument.js' });
   await dismiss(p);
   await p.waitForSelector('body.ready');
-  await p.tap('#fold');
+  await cleanMap(p);
   assert.ok(await p.isHidden('#dive'));
   assert.ok(await p.isVisible('#measure'));
   await p.tap('#adventure-tab');
   await p.waitForSelector('#advance');
 });
 
-test('Explore 1 JB-165 the pair keeps swimming across map, Free swim and map', async (t) => {
+test('Explore 2 JB-165 the pair keeps swimming across map, Free swim and map', async (t) => {
   const p = await open(t, { phone: true, hold: 'src/scene.js' });
   p.setDefaultTimeout(60000);
   await p.setViewportSize({ width: 320, height: 568 });
@@ -6120,7 +6132,7 @@ test('Explore 1 JB-165 the pair keeps swimming across map, Free swim and map', a
   });
   p.release();
   await dismiss(p);
-  await p.tap('#fold');
+  await cleanMap(p);
   const observe = async () => {
     const count = await p.evaluate(() => window.samples.length);
     await p.waitForFunction((n) => window.samples.length >= n + 4, count);
@@ -6135,4 +6147,113 @@ test('Explore 1 JB-165 the pair keeps swimming across map, Free swim and map', a
   await p.tap('#leave-swim');
   const back = await observe();
   assert.ok(map.at(-1) <= swim[0] && swim.at(-1) <= back[0]);
+});
+
+test('Explore 2 JB-171 Exit clears the landmark and camera while Resume keeps the story', async (t) => {
+  const p = await open(t, { phone: true });
+  p.setDefaultTimeout(50000);
+  await dismiss(p);
+  await cleanMap(p);
+  const overview = await sampleFrame(p);
+  await p.tap('#book');
+  await p.tap('#stops button:nth-child(5)');
+  assert.ok((await changedPixels(p, overview, await sampleFrame(p))) > 5000);
+  await p.tap('#open-world');
+  await cleanMap(p);
+  assert.equal(await changedPixels(p, overview, await sampleFrame(p)), 0);
+  for (const exit of ['button', 'Escape']) {
+    await p.tap('#adventure-tab');
+    await p.tap('#advance');
+    const speech = await p.innerText('#speech');
+    if (exit === 'button') await p.tap('#exit-beat');
+    else await p.keyboard.press('Escape');
+    await cleanMap(p);
+    assert.equal(await changedPixels(p, overview, await sampleFrame(p)), 0);
+    await p.tap('#adventure-tab');
+    assert.equal(await p.innerText('#speech'), speech);
+    await p.tap('#exit-beat');
+    await cleanMap(p);
+  }
+});
+
+test('Explore 2 JB-172 looking up through clear and seasonal water by day and night', async (t) => {
+  const p = await open(t, { phone: true });
+  p.setDefaultTimeout(60000);
+  await dismiss(p);
+  await cleanMap(p);
+  // Observe pitch only. Actual keys turn the camera and the controls set water and time.
+  await p.evaluate(() => {
+    const proto = THREE.PerspectiveCamera.prototype;
+    const update = proto.updateMatrixWorld;
+    proto.updateMatrixWorld = function (...args) {
+      const result = update.apply(this, args);
+      if (this.near < 0.1) window.up = -this.matrixWorld.elements[9];
+      return result;
+    };
+  });
+  async function turn(to) {
+    await p.keyboard.down('ArrowUp');
+    await p.waitForFunction((limit) => window.up >= limit, to);
+    await p.keyboard.up('ArrowUp');
+  }
+  // Compare the water alone. The computer keeps counting at rest even in reduced motion.
+  const frame = () => p.screenshot({ clip: { x: 20, y: 185, width: 350, height: 350 } });
+  async function texture(png) {
+    // The old flat background had a vignette, a lamp and sparse particles.
+    // Check for short-range variation over a substantial part of the sky.
+    const fraction = await p.evaluate(async (data) => {
+      const image = new Image();
+      image.src = 'data:image/png;base64,' + data;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(image, 0, 0);
+      const pixels = ctx.getImageData(0, 0, image.width, image.height).data;
+      let varied = 0, total = 0;
+      for (let y = 0; y < image.height; y += 3) {
+        for (let x = 0; x < image.width - 6; x += 3) {
+          const i = (y * image.width + x) * 4 + 1;
+          if (Math.abs(pixels[i] - pixels[i + 24]) > 6) varied++;
+          total++;
+        }
+      }
+      return varied / total;
+    }, png.toString('base64'));
+    assert.ok(fraction > 0.05, 'Ripple coverage ' + fraction);
+  }
+  for (const light of ['day', 'night']) {
+    if (light === 'night') await p.tap('#night');
+    await p.tap('#dive');
+    await p.waitForSelector('#gas-left:not(:empty)');
+    assert.equal(await p.getAttribute('#wet', 'aria-pressed'), 'false');
+    await turn(0.6);
+    await p.snap(light + '-oblique');
+    await turn(0.985);
+    const clear = await frame();
+    await p.snap(light + '-clear');
+    if (light === 'day') await texture(clear);
+    assert.equal(await changedPixels(p, clear, await frame()), 0);
+    await p.tap('#pocket');
+    await p.tap('#wet');
+    await p.selectOption('#swim-season', '7');
+    await p.tap('#resume-swim');
+    await p.waitForFunction(() => document.querySelector('#water-temp').textContent === '76°F');
+    await p.snap(light + '-lake');
+    const seasonal = await frame();
+    if (light === 'day') await texture(seasonal);
+    assert.ok((await changedPixels(p, clear, seasonal)) > 10000);
+    if (light === 'day') {
+      const depth = await p.innerText('#view-depth');
+      await p.emulateMedia({ reducedMotion: 'no-preference' });
+      await p.waitForTimeout(800);
+      const moving = await frame();
+      await p.emulateMedia({ reducedMotion: 'reduce' });
+      assert.ok((await changedPixels(p, seasonal, moving)) > 10000);
+      assert.equal(await p.innerText('#view-depth'), depth);
+    }
+    await p.tap('#leave-swim');
+    await cleanMap(p);
+  }
 });

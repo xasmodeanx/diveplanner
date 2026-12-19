@@ -1,6 +1,6 @@
 # Diving Juniper Breaks
 
-Choose Adventure or Explore once at welcome. Explore opens the Cove guide. Close it to roam the map or enter Free swim. Drag to steer, hold to swim and release to stop. Bubbles and Wink swim their own route. The guest can follow them by hand. Adventure, Explore and Plan remain reachable. A fresh swim starts over. Only the simulation uses the low gas prompt and underwater return.
+Choose Adventure with Bubbles or Explore on my own. Start Explore with the whole map. Open the Cove guide when you want it. Exit from Adventure returns to this overview. Resume restores the story. Look up in the water to see where light enters the cove. Drag to steer, hold to swim and release to stop. Bubbles and Wink swim their own route. The guest can follow them by hand. Adventure, Explore and Plan remain reachable. A fresh swim starts over. Only the simulation uses the low gas prompt and underwater return.
 
 
 An instructor finishes an Open Water class and sends everyone the same site address. Someone who has never dived Pueblo follows Wink’s fins into the murk. Someone else goes straight to the map. Either can see what a dive here could feel like before deciding whether to join one.

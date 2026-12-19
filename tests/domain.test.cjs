@@ -165,7 +165,7 @@ test('V17 static assets and scripts are local and parse independently', () => {
   for (const [, file] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (file.startsWith('#')) assert.ok(html.includes(' id="' + file.slice(1) + '"'));
     else if (file.startsWith('tel:')) assert.ok(['tel:911', 'tel:+19196849111', 'tel:+17195619320'].includes(file));
-    else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=Explore1$/, '')));
+    else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=Explore2$/, '')));
   }
   for (const file of [
     'src/app.js',
@@ -352,6 +352,31 @@ test('V33 suspended particles require submerged lake viewing and respect the cur
           lake.update(0, level - Site.level.origin + offset);
           assert.equal(dust.visible, mode === 1 && (first || close) && offset < 0);
         }
+      }
+    }
+  }
+});
+
+test('JB-172 the reverse water surface follows pool level without covering cutaway or surface views', () => {
+  const T = require('../vendor/three.min.js');
+  const scene = new T.Scene();
+  const lake = createLake(T, scene, terrain, Site, basin);
+  const below = scene.getObjectByName('Water from below');
+  assert.equal(below.material.side, T.BackSide);
+  for (const level of [Site.level.min, Site.level.reference, Site.level.max]) {
+    lake.pool(level);
+    const y = level - Site.level.origin;
+    for (const mode of [0, 1, 2]) {
+      for (const dark of [false, true]) {
+        lake.light(mode, !dark, true, false, true, dark);
+        lake.update(1, y - 5);
+        assert.equal(below.visible, mode !== 2);
+        if (below.visible) assert.equal(below.position.y, y);
+        assert.equal(below.material.uniforms.dark.value, Number(dark));
+        lake.update(2, y);
+        assert.equal(below.visible, false);
+        lake.update(3, y + 2);
+        assert.equal(below.visible, false);
       }
     }
   }
@@ -846,10 +871,10 @@ test('JB-054 JB-055 accept old links, reject damaged copies, omit workflow and p
 test('V17 changed release resources carry the displayed edition through scene imports', () => {
   const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   const html = read('index.html');
-  assert.match(html, /id="edition-label">Explore 1</);
-  const edition = 'Explore1';
-  assert.ok(html.includes('compare.html?v=Explore1'));
-  assert.ok(read('compare.html').includes('class="gold">Explore 1<'));
+  assert.match(html, /id="edition-label">Explore 2</);
+  const edition = 'Explore2';
+  assert.ok(html.includes('compare.html?v=Explore2'));
+  assert.ok(read('compare.html').includes('class="gold">Explore 2<'));
   for (const file of [
     'style.css',
     'assets/buddies.webp',

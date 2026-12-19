@@ -1,6 +1,6 @@
 # A guest’s first dive into the cove
 
-## Explore 1 · The guest’s point of view
+## Explore 2 · The guest’s point of view
 
 The guest is the third diver. A guide’s greeting belongs to the invitation, while Bubbles and Wink tell the story. The black glove belongs to the guest. Keep the speaking buddy visible when a gesture could confuse their roles. Free swim gives the guest a separate simulated computer. Check the [guest flow](GUIDE.md), [voice](VOICE.md) and [requirements](REQUIREMENTS.md) before changing a shot.
 
@@ -12,7 +12,7 @@ Wink and Bubbles settle opposite one another on the return. The guest sees the d
 
 ## Entry points
 
-Adventure in the header resumes the story. Explore opens the Cove guide over the map. Free swim lets you steer alongside the pair. The measurement line belongs to the modeled bed. The night scene follows the meeting time when available. Temperature uses the month supplied in the invitation, falling back to the local browser month. The moon is part of the illustration. Pro actions are under Settings. Plan shows a guest reference with the two MySSI choices when a buddy is supplied. Adventure pacing and sound have separate checks under JB-149 and JB-150. Free swim uses JB-155 through JB-157 and JB-162 through JB-170. The [current checks](../tests/qa-browser/explore/QA_PLAN.md) cover the guest computer and the three exits. See [earlier test names](VERIFICATION.md#reading-earlier-tests).
+Adventure in the header resumes the story. Exit and Explore show the full map. Open the Cove guide from there. The underwater surface uses the same light and ripple treatment during Adventure and Free swim. Free swim lets you steer alongside the pair. The measurement line belongs to the modeled bed. The night scene follows the meeting time when available. Temperature uses the month supplied in the invitation, falling back to the local browser month. The moon is part of the illustration. Pro actions are under Settings. Plan shows a guest reference with the two MySSI choices when a buddy is supplied. Adventure pacing and sound have separate checks under JB-149 and JB-150. Free swim uses JB-155 through JB-157 and JB-162 through JB-170. The [current checks](../tests/qa-browser/explore/QA_PLAN.md) cover the guest computer and the three exits. See [earlier test names](VERIFICATION.md#reading-earlier-tests).
 
 ## Historical layouts and test names
 

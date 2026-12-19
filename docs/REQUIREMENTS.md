@@ -1,4 +1,4 @@
-# Juniper Breaks requirements · Explore 1
+# Juniper Breaks requirements · Explore 2
 
 The guide has **179 current obligations** and **16 retired records**. Search for an ID here to find the rule and its purpose. Use the same ID in [verification](VERIFICATION.md#individual-checks) for the scenario, test and evidence limits. A requirement describes what people need. It does not certify a dive or demonstrate that the software passed a test.
 
@@ -20,6 +20,7 @@ Twelve compound records have been split. Each retired row lists its successors. 
 
 ## Changes in authority and scope
 
+- Explore 2 · Guest feedback on 8adbcfd revises JB-159. Keep one guide available on request. JB-171 separates map framing from the JB-046 bookmark. JB-172 applies to views from underwater.
 - Explore 1 · JB-158–170 follow the guest review at the RC1 boundary. One guide replaces three overlapping lists. Keep direct readers under JB-G7–8. New public view creation and the buddy player, scrubber and depth graph are retired. JB-067 keeps the Adventure stop. JB-154 keeps still inspection using ambient motion. JB-074 governs successive Pro examples, while JB-169 starts a separate guest simulation. Retain the prior wording and replay at 589ad3c.
 
 - At `3cf071f` JB-049 said only to rehearse a changed plan. Restore the group’s explanation from [the original decision](DESIGN.md#jb-049--return-and-reflection-s5-s6). Rehearse an early turn with or without a sweep. JB-128 covers what the guide asks after surfacing. This is a change to the dive, independent of how a professional sends a fresh link.
@@ -247,7 +248,7 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | ID | Requirement | In plain English | Why it matters |
 | --- | --- | --- | --- |
 | JB-158 | A guest shall be able to start Adventure or Explore directly from the welcome. | One choice takes you there. | Repeating a choice obscures the destination. |
-| JB-159 | Explore shall open with one guide to the cove. | Start with places and discoveries together. | The former three lists repeated the same choices. |
+| JB-159 | A fresh Explore visit shall show the whole cove with the guide closed. | Open the single Cove guide when you need it. | A panel at entry covered the area the guest wanted to explore. |
 | JB-160 | A highlighted map tool shall correspond to the open tool. | Closed tools look available and unselected. | Free swim looked active in Overview. |
 | JB-161 | Guests shall be able to read unfamiliar terms where they occur. | A colored dotted underline opens a definition. | Repeated glossaries interrupt reading. |
 | JB-162 | A swimmer shall be able to leave directly for Adventure, the overhead Explore map or Plan. | Use the same destinations without a reload. | A guest mistook a position chart for the exit. |
@@ -259,6 +260,8 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-168 | The simulation shall return a submerged swimmer to the overhead map at 200 psi remaining. | The swim ends if you have yet to surface. | The guest needs a clear ending and way back. |
 | JB-169 | Every entry into Free swim shall start with fresh simulated gas and exposure. | Each swim starts independently. | The guest can explore again without changing a real plan. |
 | JB-170 | Swimmers shall be able to adjust the underwater view through the world controls. | Look for the same View options symbol on the map and underwater. | Scene settings belong with the scene. |
+| JB-171 | Leaving Adventure shall return the guest to the full Explore overview. | Leave the story at any point and see the whole cove with no panel selected. | A close-up of the last scene made the guest lose their bearings. |
+| JB-172 | A submerged guest shall be able to recognize the water surface when looking up in clear and lake water. | Light ripples and reflections change with viewpoint, visibility and time of day. | A featureless background gave no sense of the surface above. |
 
 ## Retired requirements
 

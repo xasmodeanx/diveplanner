@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- Choose Adventure or Explore at the welcome screen. Explore opens one Cove guide. Close it to see the whole map, measure or swim. Tap a dotted word for its meaning. Site info lives in Settings.
+- Choose Adventure with Bubbles or Explore on my own. Explore and Adventure Exit open the whole map. The Cove guide opens on request. Tap a dotted word for its meaning. Site info lives in Settings.
+- Look up underwater to see ripples, the sky and reflected light through clear or seasonal water. The light changes at night.
 - Bubbles and Wink swim their route as you explore. To swim after them, hold the view and drag to steer. Release to stop. Use the top bar to leave and View options to adjust the scene.
 - Free swim has its own simulated computer. A low gas alert appears at 500 psi underwater. At 200 psi an underwater swim ends on the map. Each new swim starts fresh.
 - Retired buddy playback and Share a view. Previously shared views can still open.

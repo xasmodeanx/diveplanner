@@ -28,11 +28,13 @@ When intentionally regenerating after an edit, inspect the difference, copy the 
 
 ## Identify the build under test
 
-Explore 1 uses the label *Explore 1* and asset key *Explore1*. Use the dedicated test site for phone review. Production remains on its existing version. The RC1 trial at `966b483` and the later branch are different inputs. The branch changed app, guide, outing and presenter scripts under the same RC1 asset keys. Never use the visible label alone to identify a test result. Record the source revision, package digest, host and observed label. A cache collision is a risk to check on a returning device.
+The phone preview for this revision uses the label *Explore 2* and asset key *Explore2*. The preceding preview was Explore 1 from source `8adbcfd` on beta commit `0a27830`. Use the dedicated test site for phone review. Production remains on its existing version. The RC1 trial at `966b483` and the later branch are different inputs. The branch changed app, guide, outing and presenter scripts under the same RC1 asset keys. Never use the visible label alone to identify a test result. Record the source revision, package digest, host and observed label. A cache collision is a risk to check on a returning device.
 
 For an exact RC1 replay keep its literal expectations. Before testing a successor for release, reconcile the chosen label and asset keys with `index.html`, the comparison generator, the generated page and the assertions in `tests/qa-browser/rc1.cjs`, `compare.cjs` and `outing.cjs` in that directory. Check the exact expected label and comparison URL on the staged site, including after a warm reload. A generic match for any edition would miss a stale page. Keep the redirect and privacy exercises for every candidate.
 
 ## Test and publish the preview
+
+For every working branch commit, push the checked revision and publish its preview to beta for phone review. Verify the live build before calling it ready. If the site files are identical, verify the existing deployment against the new package and record the matching source revision. Keep production promotion separate.
 
 Run the [current verification steps](VERIFICATION.md) and the [redirect and recovery trial](../tests/qa-browser/rc1/QA_PLAN.md) for the identified build. Inspect the exact staged tree, outgoing changes, licenses and private data exclusions. Refresh the preview checkout. Confirm the remote owner and expected parent again. Stop on divergence. Replace only the reviewed tracked site inventory with the contents of `trial/site`, including dotfiles. Exclude the manifest, holding page, test fixtures and tools. Review additions and deletions. Commit the verified tree with the source revision in its message. Push only the intended revision to the preview repository. Never rewrite shared history.
 
