@@ -1,8 +1,18 @@
-# Plan 2 verification strategy
+# Plan 3 verification strategy
 
 Start with [the scenarios](CONOPS.md) and [requirements](REQUIREMENTS.md). For each change record the revision, package digest, test name, platform, expected observation, actual result and remaining gaps. Match an isolated candidate to the final diff before carrying evidence forward. A package match establishes delivery only.
 
 [Individual checks](#individual-checks) · [Review findings](#review-findings) · [Evidence boundaries](#evidence-boundaries)
+
+## Plan 3 review
+
+19 December 2026 · After 90ba1fc. Linux, Node 24 and Chromium 159. Preview manifest SHA-256 999f61b206bb471550a5ccf7c035a3591067912c75eddc71dff1f8acdadb4c83. Only the trailing blank line of the bundled license changed after browser testing against 554215e458766e2db5735b0f821a25104e766c9e21f9e4cd96f2bb7f8166bd4b. Owner acceptance of Adventure and Explore operation and information applies to Plan 2. The new header and daylight changes require separate phone review.
+
+- 120 Node checks passed. Run the outing command below with `^Plan 3 JB-1(87|89|21|90|91|92|93|12|83|84|73|86)|^JB-060 |^JB-L5 one` and `^Plan 3 JB-1(58|63|66|71|72|74|85)` separately. The 19 focused cases passed, including offline retention, delayed copy, an independently opened guest link, a changed limit, a rejected site code and reversed photo completions. The initial narrow header test kept focus on the settings summary after closing it. Recheck movement from keyboard focus and the compass below the bar.
+- Both authorized MySSI screenshots produced identical professional data through local import. A plain scan initially missed the dots. The second pass recovered the payload and an independent read of each guest canvas matched the previously decoded reference. No personal images or payloads in fixtures. Physical MySSI recognition and field rehearsal remain open.
+- All nine additional swim and scene cases passed on the version preceding the final photo guard, including low gas and return in both unit systems, day and night views and Adventure exit. The focused run also reached the surface, turned toward the sun and returned to Plan. The clipboard tests check late results during Emergency Information and after leaving Pro.
+- The workshop passed after correcting stale test expectations. Expand the shared values, expect the briefing to follow the current plan and preserve a supplied maximum of 15.24 m. A screenshot reading recognized the omitted proposal but compared dates from two separate scenarios. The single-link browser exercise checked the complete guest text independently.
+- Review found that attempting preview during a pending or failed photo replacement could reuse old fields. Five affected Pro cases passed again on the final candidate, including attempts to preview before completion and after a failed replacement, reversed completion order and manual recovery. The first rerun set the date after opting in, correctly clearing consent. The corrected fixture sets the date first. Both supplied screenshots passed again offline. Staged workshop, delivery and comparison passed. The broader browser sweep preceded this last guard. Full regression, physical scanning, assistive technology and owner review of this build remain open.
 
 ## Plan 2 review
 
@@ -145,7 +155,7 @@ CAPTURES="$out/links" node tests/qa-browser/delivery.cjs
 CAPTURES="$out/workshop" node tests/qa-browser/workshop.cjs
 CAPTURES="$out/comparison" node tests/qa-browser/compare.cjs
 CAPTURES="$out/research" node tests/qa-browser/research.cjs
-CAPTURES="$out/outing" node --test --test-name-pattern='^Plan 2 |^JB-060 |^JB-L7|^V17 interrupted core|^V17 V20 scripts off|^JB-G13 lake|^V37 JB|^V46 JB' tests/qa-browser/outing.cjs
+CAPTURES="$out/outing" node --test --test-name-pattern='^Plan 3 |^JB-060 |^JB-L7|^V17 interrupted core|^V17 V20 scripts off|^JB-G13 lake|^V37 JB|^V46 JB' tests/qa-browser/outing.cjs
 ```
 
 The last command selects the full outing suite, including the historical and disputed assertions above. Record their results separately. Do not silently skip failures or count an obsolete positive case as acceptance. For a bounded change record the selected cases explicitly. The [10.4 selection][repo-tests-qa-browser-beta104-qa-plan-md] plus the RC1 checks cover the original test-root migration. If resources run short, partition by test name and confirm that the union of completed cases matches the selection. Keep interrupted and failed runs. A retry cannot explain a failure by itself.
@@ -313,7 +323,7 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 | JB-061 | S4 · Design 269 | Vary depth and duration independently. Missing bounds or invalid inputs remove the old graphic. Switching units preserves original values. Late terrain keeps the selected place. | Pro planner | Exercise |
 | JB-062 | S4 · Design 270 | Each rate keeps its own units. Pressure rates identify their original cylinder or an unknown source until cleared. Reset requires confirmation and preserves the briefing. | Pro planner | Exercise |
 | JB-063 | S4 · Design 271 | Compare the briefing before and after editing a previewed plan. Check the lighting cue on a late preview. | Pro planner | Exercise |
-| JB-064 | S4 · Design 272 | Confirm Copy is unavailable before Preview. Opt in, inspect the included fields, copy a single link and open it independently. The guest receives the snapshot without private prep or subsequent edits. | Pro planner | Exercise |
+| JB-064 | S4 · Plan 3 | Compare the entire proof to the copied link in a new browser. Verify all cards, welcome, meeting, limits, units and omitted sections. Copy becomes available only after proof. | Guest guide, shell and session | [Review](#plan-3-review) |
 | JB-065 | S5 · Design 255 | Pause mid-line, rotate the phone, show the group map and resume the same passage. Separately open another copy deliberately. Check that a bookmark cannot move to another script. Retain the current cover regression separately. Choose Keep my place, discard the pending link and resume the exact passage without showing notes to the group. | Guide and presenter | See review findings |
 | JB-066 | S5 · Design 256 | Keep the selected occurrence of a place through handoff. Hide private cues and require explicit return. While the tour is available, select outing A, then a public Adventure shortcut while the cards are open. The pending outing stays A. Test a second outing and a damaged invitation separately. | Guide and presenter | See review findings |
 | JB-067 | S3 · Adventure | Check the fixed return, interval and units with motion on and off. Follow playback retired. | Adventure | Exercise |
@@ -457,7 +467,7 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 | JB-159 | S2/S3 · Explore review | Choose Explore on my own. Verify the whole map with no panel or selected tool. Open the guide, find the wreck, buddy memory, wildlife and shoreline changes, close and reopen. Repeat entry from Plan. | Guest experience | Exercise |
 | JB-160 | S2/S3 · Explore review | Close the guide. Compare the distinct idle controls with open Guide and Measure. Confirm visible focus separately. | Guest experience | Exercise |
 | JB-161 | S2/S3 · Explore review | Open and dismiss a marked term by touch and keyboard. Check focus, contrast, wrapping and absence of the repeated glossary. | Guest experience | Exercise |
-| JB-162 | S2/S3 · Explore review | Try all three destinations from separate swims. Check bookmark, private draft, invitation and map recovery. | Guest experience | Exercise |
+| JB-162 | S2/S3 · Plan 3 | Try the three header destinations from separate swims. Check settings, compass, QR, View options, gas return and bookmarks. Resize in landscape. | Adventure and lens | [Review](#plan-3-review) |
 | JB-163 | S2/S3 · Explore review | Drag, hold still and release. Repeat up and down and check keyboard steering, waterline and terrain boundaries. | Guest experience | Exercise |
 | JB-164 | S2/S3 · Explore review | Release inside and outside. Cancel, lose capture, blur, open View options and hide the tab. Verify no drift on return. | Guest experience | Exercise |
 | JB-165 | S2/S3 · Explore review | With characters and motion on, check continuity into and out of Free swim. Inspect with motion off and verify the story retains its own pace. | Guest experience | Exercise |
@@ -479,7 +489,7 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 | JB-181 | S2/S3 · Phone review | Advance through eight stops. See one reveal at stop six without answering a question. Test both directions and exit. | Guest guide | Exercise |
 | JB-182 | S2/S3 · Phone review | Read all four slides, operate the light study and return to the original button. Check missing art, reduced motion and a narrow screen. | Guest guide | Exercise |
 | JB-183 | S2 · Explore 5 | Compare both lines with Voice. Hold startup and release it at 320 × 568. Check the image ratio before and after. | index.html and style.css | [Review](#explore-5-review) |
-| JB-184 | S2 · Plan 2 | Toggle settings twice. Enter Plan from the splash and Explore. Check flag, heading, author credit, date or example label on narrow screens. | Preferences and style | [Review](#plan-2-review) |
+| JB-184 | S2/S3 · Plan 3 | Switch both preferences. Compare header height, name, location, QR and date at phone width on the map, Plan and in Free swim. | Preferences and style | [Review](#plan-3-review) |
 | JB-185 | S3 · Explore 5 | Compare the same pickup at 2 and 20 ft. Restore seasonal visibility. Check Clear water, reentry and Adventure. | lens, lake and wreck | [Review](#explore-5-review) |
 | JB-186 | S2/S3 · Explore 5 | Switch both ways. Check the same lake elevation, guide, map, guest plan and swim readings. Preserve unfinished editor entries. | preferences, atlas, guide and app | [Review](#explore-5-review) |
 | JB-187 | S1/S4/S5 · Explore 5 | From a fresh tab enable Pro, open Tools, edit and rehearse. Preview, edit, disable Pro and re-enable. Resolve and reject delayed copy after leaving Pro. Check isolation and a fresh arrival. | app, session and outing | [Review](#explore-5-review) |
@@ -490,8 +500,12 @@ Use each ID to pair the exercise with the [requirement](REQUIREMENTS.md). Origin
 | ID | Scenario and origin | Acceptance exercise | Owner | Evidence |
 | --- | --- | --- | --- | --- |
 | JB-189 | S2 · Plan 2 | At 320 and 390 px check kit including snorkel and SMB, grouped exposure protection, shop and pass links before meeting. Check absence of section shortcuts and shop phone or street text. | Guest guide | [Review](#plan-2-review) |
-| JB-190 | S2 · Plan 2 | Decode both sizes of the site QR. Try a dated message and missing QR library. Close the enlarged view and choose Plan. Check all choices at 320 px. | Welcome and shell | [Review](#plan-2-review) |
+| JB-190 | S2/S3 · Plan 3 | Enlarge the site code from welcome, Plan and Free swim. Decode it. Close and verify focus and the previous task. Check missing QR support. | Shell | [Review](#plan-3-review) |
 | JB-191 | S2 · Plan 2 | Open each dive type on day and night proposals. Verify the Night tag agrees with the heading and never depends on screen theme. Check a shore visit separately. | Guest guide | [Review](#plan-2-review) |
+| JB-192 | S4 · Plan 3 | Enter a meeting and route. Check section labels against the proof. Change a depth after preview. Review should show the omitted proposal until selected again. Check briefing and tools separately. | Pro editor | [Review](#plan-3-review) |
+| JB-193 | S4 · Plan 3 | Use a local synthetic code and no external requests. Replace it with a non-buddy code. Attempt preview during a replacement and after failure. Verify neither exposes the previous identity. Try editing, unchecking, reversed completions and manual recovery. | Local reader | [Review](#plan-3-review) |
+| JB-194 | S4/S5 · Plan 3 | Compare the QR bytes for manual and imported contacts, with and without a professional ID. Check leading zeroes, malformed suffixes and the invitation reader. Check actual MySSI separately. | Outing and QR renderer | [Review](#plan-3-review) |
+| JB-195 | S2/S3 · Plan 3 | Surface in daylight and aim toward the sun. Inspect the sky, sparse clouds and disc. Compare night, clear and seasonal views from below. Inspect restored overhead map after exit. | Scene, lake and lens | [Review](#plan-3-review) |
 
 ## Retired requirements
 

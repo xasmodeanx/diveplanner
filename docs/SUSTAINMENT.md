@@ -18,6 +18,8 @@ The maintainer owns build integrity, privacy, regression tests and rollback. A l
 
 Check the [park](https://cpw.state.co.us/state-parks/lake-pueblo-state-park), [water activity rules](https://cpw.state.co.us/activities/water-activities), [shop](https://www.diventures.com/locations/colorado-springs/), [DAN](https://dan.org/health-medicine/medical-services/emergency-assistance/) and [hospital](https://www.uchealth.org/locations/uchealth-emergency-care-parkview-medical-center/). Record source, date, reviewer and unresolved conflicts. Inspect the site and professional MySSI codes in the receiving app with permission. Keep actual people’s identifiers out of issues, screenshots and sample fixtures.
 
+For JB-193, [jsQR 1.4.0](https://www.npmjs.com/package/jsqr/v/1.4.0) supplies local QR decoding on browsers without a built-in reader. The npm release archive was checked against its registry SHA-512 integrity value. The unmodified dist/jsQR.js has SHA-256 `bc40c8a15196236b2314db0856f72ca0b49980cd5413b8c852a7349f5fee0859`. Keep its [Apache 2.0 license](../vendor/jsQR-LICENSE.txt) with it. Check ordinary and dotted codes, malformed inputs, changed consent and manual fallback after upgrades. Keep real test images and identity details private.
+
 Inspect the staged manifest against [stage.py](../tools/stage.py). Runtime libraries are bundled under [vendor](../vendor) with notices. Record the upstream release, file hash, license, changes and reason for any upgrade. The test harness uses an external installation of Playwright and Chrome. The extract and research tools are separate from site serving. Never add a raw log, database, attachment, token, location history or private rendering to a public package.
 
 ## Receiving a defect

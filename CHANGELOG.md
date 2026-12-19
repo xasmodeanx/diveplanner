@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Plan 3
+
+- Use the same header, site QR and mode controls in Free swim. Surface under a bright Colorado sky.
+- Start with the meeting in Pro, then set the route and limits. Review what travels with the link and proofread the full guest page.
+- Read an optional MySSI buddy photo locally or enter the details manually. Check that the recreated code carries the original data.
+
 ### Plan 2
 
 - Enlarge the site QR from the welcome screen. Keep the dive flag visible on direct Plan entry.

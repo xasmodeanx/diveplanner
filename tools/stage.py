@@ -11,13 +11,13 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = (
     "index.html", "style.css", "LICENSE",
     *(f"src/{name}.js" for name in (
-        "adventure", "app", "preferences", "basin", "conditions", "juniper", "guide", "instrument", "world", "atlas", "compass", "lens", "pixels", "sound", "crew", "field", "geography", "grid", "habitat", "journey", "lake",
+        "adventure", "app", "buddy", "preferences", "basin", "conditions", "juniper", "guide", "instrument", "world", "atlas", "compass", "lens", "pixels", "sound", "crew", "field", "geography", "grid", "habitat", "journey", "lake",
         "estimates", "calculators", "nitrogen", "limits", "review", "itinerary", "legs", "budget", "scenario", "outing", "team", "profile", "cove", "replay", "gas", "comparison", "planner", "presenter", "scene", "scenery", "session", "shore", "site", "terrain",
         "wreck",
     )),
     "assets/divers.webp", "assets/buddies.webp", "assets/bubbles.webp", "assets/field.svg",
     "assets/flag.svg", "assets/lake.svg",
-    "vendor/qrcode.js", "vendor/qrcode-LICENSE.txt", "vendor/OrbitControls.js", "vendor/icons.js", "vendor/three.min.js",
+    "vendor/jsQR.js", "vendor/jsQR-LICENSE.txt", "vendor/qrcode.js", "vendor/qrcode-LICENSE.txt", "vendor/OrbitControls.js", "vendor/icons.js", "vendor/three.min.js",
     "vendor/three-LICENSE.txt", "vendor/lucide-LICENSE.txt",
 )
 

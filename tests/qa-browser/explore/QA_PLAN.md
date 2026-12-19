@@ -1,10 +1,10 @@
-# Plan 2 · One visit
+# Plan 3 · One visit
 
 Use the [local setup](../../../docs/VERIFICATION.md#reproduce) with a disposable checkout, synthetic links and a new captures folder. Use Chrome with WebGL. Run one browser suite at a time on software graphics. No live sharing, calls or real profiles.
 
 ```sh
 node --test tests/free-swim.test.cjs
-node --test --test-name-pattern='^Plan 2 |^JB-060 |^JB-L7|^V17 interrupted core|^V17 V20 scripts off|^JB-G13 lake|^V37 JB|^V46 JB' tests/qa-browser/outing.cjs
+node --test --test-name-pattern='^Plan 3 |^JB-060 |^JB-L7|^V17 interrupted core|^V17 V20 scripts off|^JB-G13 lake|^V37 JB|^V46 JB' tests/qa-browser/outing.cjs
 ```
 
 - JB-158–161. Start with the ordinary address. Try all three destinations, one action each. Expect the whole map when exploring. Confirm three separate idle actions. Open the guide, find a place, return to the item and use a dotted term by keyboard. Verify Measure still works and open About beside Settings.
@@ -31,3 +31,7 @@ node --test --test-name-pattern='^Plan 2 |^JB-060 |^JB-L7|^V17 interrupted core|
 - JB-121 and JB-137. Open MySSI QR codes, inspect both IDs and close. Tab to Emergency Information. Open it, inspect all three phone targets without calling and press Escape. Repeat on disconnected, damaged and shore visits.
 - JB-190 and JB-184. Enlarge the site QR, close and read Plan. Verify the flag. Decode privately and compare a synthetic buddy with the example. Keep captures out of both repositories.
 - JB-112 and JB-191. Read day and night proposals, open each type and change units twice. Compare the timed truck depth to the limit and verify elapsed times remain unchanged.
+
+- JB-162, JB-184, JB-190, JB-195. Compare the header and site QR across the map, guest and Pro Plan and Free swim. Test all three exits. Check View options, compass, a bright daytime surface, refracted light below and a night swim.
+- JB-064, JB-192. Prepare a meeting, route, dive and welcome. Review inclusion and proofread the actual Plan. Compare a new guest tab to that proof, then change one limit. Check inclusion again. Keep late copy feedback away from guest dialogs.
+- JB-193–194. Test a synthetic photo, manual identity, a site code, a failed replacement and out-of-order completions. Open the guest code and verify every field. Check recognition with MySSI separately and privately with permission.

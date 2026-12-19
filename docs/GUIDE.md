@@ -1,6 +1,6 @@
-# Visiting Juniper Breaks · Plan 2
+# Visiting Juniper Breaks · Plan 3
 
-Look for Plan 2 on the [phone preview](https://xasmodeanx.github.io/diveplanner-beta/).
+Look for Plan 3 on the [phone preview](https://xasmodeanx.github.io/diveplanner-beta/).
 
 ## Show your class the cove
 
@@ -31,7 +31,7 @@ Use **View options** in the upper right to check your position, return to the V,
 
 Start with the packing list and the Diventures link for rentals. Check the pass for your vehicle. **Meet the group** gives the meeting your guide chose and a separate link to Picnic Road parking. Continue to the route, proposed limits and team checks.
 
-- Tap the small QR beside **Juniper Breaks** to enlarge the dive site code. **Plan → MySSI QR codes** shows the site and any supplied buddy with their IDs. The example includes Jason’s professional code. An invitation without a buddy shows the site alone. A damaged link opens the example with a notice. Confirm any open limits with your guide. Recognition in MySSI needs physical testing. Log dives in your own app.
+- Tap the small QR beside **Juniper Breaks** on the welcome screen or in the header, including during Free swim, to enlarge the dive site code. **Plan → MySSI QR codes** shows the site and any supplied buddy with their IDs. The example includes Jason’s professional code. An invitation without a buddy shows the site alone. A damaged link opens the example with a notice. Confirm any open limits with your guide. Recognition in MySSI needs physical testing. Log dives in your own app.
 
 Under **In case of emergency** at the end of Plan, open **Emergency Information**. Call 911 first, then DAN. The park office is listed last. During testing, inspect links without placing calls.
 
@@ -45,7 +45,8 @@ Use fictional details for tests. Get permission before including a buddy’s nam
 
 **Take the phone back and stop screen sharing before opening another message.** A new tab can show details immediately. On the review branch, selecting another outing within the same loaded page while the cards are open brings up a cover. **Keep my place** puts you back on the pause screen. Return to your private briefing and resume. You can open the link later from the original message. **Open link** ends this rehearsal and opens the last pending outing link. A recognized public view shortcut does not replace that pending outing while the tour is available. Even a damaged link ends the rehearsal if you open it. Check which outing is showing before you speak.
 
-- **Invite** opens the meeting form. Include your plan values, greeting and buddy details only when intended. Choose **Preview** and read the guest copy before copying the link into a message. Later edits stay in the editor until you preview again. Anyone with the link can read, modify or forward it. For changes, send a fresh link.
+- Start with **Meet the group**. Set the date, meeting and optional welcome. Choose a route and fill out **Proposed dive**. Go to **Back on shore** to include an optional MySSI buddy. With permission, choose a QR screenshot or enter first and last name, diver ID, email and optional SSI Pro ID. Check the entries. A matching code means the app could reproduce its contents. If a replacement fails, retry, correct the fields or turn off buddy sharing before previewing.
+- Choose **Review** and select **Include the route and proposed dive** if you want those shared. Changing meeting details resets sharing choices. Editing limits requires including them again. Choose **Preview as guest** to proofread the whole page. Use **Edit plan** for corrections. When ready choose **Share link → Copy link**. Later edits stay here until you preview again. Anyone with a link can read, modify or forward it. Send a fresh link after changes.
 
 A measured point transfers only if you confirm the new plan limit. This detaches a timed swim. Recheck your proposal and choose whether to share it again.
 

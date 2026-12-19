@@ -161,7 +161,7 @@ test('V17 static assets and scripts are local and parse independently', () => {
   for (const [, file] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (file.startsWith('#')) assert.ok(html.includes(' id="' + file.slice(1) + '"'));
     else if (file.startsWith('tel:')) assert.ok(['tel:911', 'tel:+19196849111', 'tel:+17195619320'].includes(file));
-    else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=Plan2$/, '')));
+    else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=Plan3$/, '')));
   }
   for (const file of [
     'src/app.js',
@@ -169,6 +169,7 @@ test('V17 static assets and scripts are local and parse independently', () => {
     'src/crew.js',
     'src/journey.js',
     'src/site.js',
+    'src/buddy.js',
     'src/outing.js',
     'vendor/icons.js',
     'vendor/OrbitControls.js',
@@ -860,10 +861,10 @@ test('JB-054 JB-188 reject retired and damaged copies, omit workflow and private
 test('V17 changed release resources carry the displayed edition through scene imports', () => {
   const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   const html = read('index.html');
-  assert.match(html, /id="edition-label">Plan 2</);
-  const edition = 'Plan2';
-  assert.ok(html.includes('compare.html?v=Plan2'));
-  assert.ok(read('compare.html').includes('class="gold">Plan 2<'));
+  assert.match(html, /id="edition-label">Plan 3</);
+  const edition = 'Plan3';
+  assert.ok(html.includes('compare.html?v=Plan3'));
+  assert.ok(read('compare.html').includes('class="gold">Plan 3<'));
   for (const file of [
     'style.css',
     'assets/buddies.webp',
@@ -871,6 +872,7 @@ test('V17 changed release resources carry the displayed edition through scene im
     'src/pixels.js',
     'src/instrument.js',
     'src/preferences.js',
+    'src/buddy.js',
     'src/outing.js',
     'src/itinerary.js',
     'src/guide.js',
@@ -959,13 +961,19 @@ test('JB-L5 guests and guides never need file transfers', () => {
   const read = (name) => fs.readFileSync(path.join(__dirname, '..', name), 'utf8');
   assert.doesNotMatch(
     read('index.html')
+      .replace('<input id="buddy-photo" type="file" accept="image/jpeg,image/png,image/webp">', '')
       .match(/<[^>]+>/g)
       .filter((tag) => /\bdownload\b|\btype\s*=\s*["']?file\b|offline\.html|worksheet\.js/i.test(tag))
       .join('\n'),
     /./,
   );
   for (const file of fs.readdirSync(path.join(__dirname, '../src')).filter((name) => name.endsWith('.js'))) {
-    const transfer = read('src/' + file).match(
+    let source = read('src/' + file);
+    if (file === 'buddy.js') {
+      assert.doesNotMatch(source, /fetch\(|XMLHttpRequest|Storage|sendBeacon|console\./);
+      source = source.replace('picker.files[0]', '');
+    }
+    const transfer = source.match(
       /\b(?:FileReader|showOpenFilePicker|showSaveFilePicker|createObjectURL|FormData)\b|\.download\s*=|offline\.html|\.files\s*\[/i,
     );
     assert.equal(transfer?.[0], undefined, file + ' contains ' + transfer?.[0]);
@@ -1091,4 +1099,21 @@ test('JB-112 round only guest conversions and keep adjacent pressure limits dist
   assert.equal(O.guestValues({depth:['0.000001','ft']}, 'SI').depth, '≈ 0.0000003 m');
   const labels = O.guestValues({...profile, turn:['2999','psi']}, 'SI');
   assert.notEqual(labels.start, labels.turn);
+});
+
+test('JB-137 JB-194 preserve the exact buddy payload through every current invitation', () => {
+  const base = 'buddy;0001;firstName:Zoë;lastName:Lake;email:guide@example.invalid';
+  for (const payload of [base, base + ';leaderNr:00042']) {
+    const leader = O.readBuddy(payload);
+    for (const extra of [{}, {time:'21:15'}, {
+      swim:require('../src/itinerary.js').sample,
+      profile:{depth:['45','ft'], duration:['30','min'], oxygen:['21','%']},
+    }]) {
+      const decoded = O.decode(O.encode({...sample, leader, ...extra}));
+      assert.equal(O.buddyPayload(decoded.leader), payload);
+    }
+  }
+  for (const value of ['site;123',base+';',base+';leaderNr:A',base+';leaderNr:',base+';leaderNr:1;extra:2',
+    base+'\n',base.replace('firstName:', 'FirstName:'),base.replace('Zoë', '')])
+    assert.throws(() => O.readBuddy(value));
 });
