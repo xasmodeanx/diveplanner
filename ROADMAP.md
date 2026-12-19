@@ -4,11 +4,13 @@
 
 **Goal · A guest can picture the dive and arrive prepared. The professional can deliver the right briefing under pressure.** The current phase reconciles that journey with the release candidate. Exit requires a class visit without setup, an independently created outing that reads correctly, a guide rehearsal through return and the release checks below.
 
-**Now · Explore 5.** Phone review of arrival, the guide, Free swim visibility, units and the transition from guest Plan to Pro. Look for Explore 5 on the [phone preview](https://xasmodeanx.github.io/diveplanner-beta/). [Results and open checks](docs/VERIFICATION.md#explore-5-review) distinguish local coverage from acceptance. Next, review the guest Plan and Pro briefing together. Production remains on `9f97cca`.
+**Now · Plan 1.** The owner reviewed Explore 5 on a phone and reported no blocking issues in Adventure or Explore. Guest Plan review is underway on the [phone preview](https://xasmodeanx.github.io/diveplanner-beta/). Check packing, park access, the meeting and the emergency card. Next, continue through the guest proposal and Pro briefing. [Current checks](docs/VERIFICATION.md#plan-1-review) remain separate from production approval.
 
 **Earlier build evidence.** The earlier RC1 trial used source `966b483`. The branch at `7439966` improved headings and same-tab rehearsal recovery. [Operational checks](docs/VERIFICATION.md#operational-review) then found contradictions and six failing browser cases. Documentation through 589ad3c changed no runtime behavior. The [phone preview](https://xasmodeanx.github.io/diveplanner-beta/) went from Explore 1 at `8adbcfd` to Explore 2 at `9f941ad` with full overview entry and a rippled water surface.
 
 **Decisions.** One ordinary address serves a whole class. Professionals create independent links for outings and communicate changes or cancellations directly. No editing lifecycle, per-student setup or automatic transfer of past plans is required. Guests return at the V, the guide leads the debrief and personal logs stay external. See [the visit](docs/CONOPS.md) and [constraints](docs/CONSTRAINTS.md).
+
+**19 December · After Explore 5.** One continuous guest itinerary replaces section shortcuts. Put packing and park access before the meeting. Keep the organizer’s chosen meeting independent of directions. Move emergency information to a visible final card. The release review phase continues.
 
 **18 December · After Explore 4.** The owner confirmed there are no private drafts or old links to preserve. One editable Pro plan and an explicit preview replace parallel rehearsals. Retire previous readers and beta redirects. Keep the live site separate. This changes S1, S4 and S8 within the same review phase. The briefing review remains open.
 

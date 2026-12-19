@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Plan 1
+
+- Read the packing list and park entry guidance before the meeting. Open shop and parking directions separately. Find MySSI on return and emergency contacts in the final card. Removed the guest shortcut row.
+
 ### Explore 5
 
 - Restore Bubbles’ welcome and the artwork proportions. Keep the brand on Plan and put parking directions above Bubbles. Restroom and Picnic Road return to the same list.

@@ -1,10 +1,10 @@
-# Explore 5 · One visit
+# Plan 1 · One visit
 
 Use the [local setup](../../../docs/VERIFICATION.md#reproduce) with a disposable checkout, synthetic links and a new captures folder. Use Chrome with WebGL. Run one browser suite at a time on software graphics. No live sharing, calls or real profiles.
 
 ```sh
 node --test tests/free-swim.test.cjs
-node --test --test-name-pattern='^Explore 5 |^JB-L7|^V17 interrupted core|^V17 V20 scripts off|^JB-G13 lake|^V37 JB|^V46 JB' tests/qa-browser/outing.cjs
+node --test --test-name-pattern='^Plan 1 |^JB-060 |^JB-L7|^V17 interrupted core|^V17 V20 scripts off|^JB-G13 lake|^V37 JB|^V46 JB' tests/qa-browser/outing.cjs
 ```
 
 - JB-158–161. Start with the ordinary address. Try all three destinations, one action each. Expect the whole map when exploring. Confirm three separate idle actions. Open the guide, find a place, return to the item and use a dotted term by keyboard. Verify Measure still works and open About beside Settings.
@@ -26,3 +26,6 @@ node --test --test-name-pattern='^Explore 5 |^JB-L7|^V17 interrupted core|^V17 V
 - JB-185–186. Hold the camera still over the pickup. Compare visibility at 2 and 20 ft. Restore seasonal visibility, switch to Clear water and reenter. Switch guest units and check elevation, guide, gauge and guest plan without changing coordinates or inputs.
 - JB-187. Enter Pro from Settings, edit, rehearse, preview and edit again. Check a late meeting. Disable Pro during both successful and failed pending writes. Confirm the guest copy stays fixed and the organizer can return to the edit.
 - JB-188. Run delivery.cjs against the stage with synthetic links. Exercise missing graphics and damaged input. Check warm reload and both hosts before announcing a beta. Prior selectors and old reader expectations are historical at 413fa58.
+
+- JB-060, JB-136, JB-189. Follow a guest from packing to rental pickup, vehicle pass and lake parking. Confirm the actual meeting below them. Check the gear and pass links and directions. Use a shop meeting and a delayed scene. The page should keep its place.
+- JB-121 and JB-137. Open the current MySSI code on return, then tab to the emergency card. Check visibility below the header and inspect phone targets without calling. Repeat with a disconnected loaded tab, missing graphics, a damaged link and a shore visit.

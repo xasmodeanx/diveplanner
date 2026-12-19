@@ -3148,7 +3148,7 @@ test('JB-059 return from a field page and a hidden landmark, then measure with k
   assert.ok(await p.isHidden('#measure-cursor'));
   assert.equal(await p.getAttribute('#measure', 'aria-pressed'), 'false');
 });
-test('JB-060 jump through a night invitation while the scene is late', async (t) => {
+test('JB-060 read a night invitation while the scene is late', async (t) => {
   const p = await open(t, {
     phone: true,
     hold: true,
@@ -3164,24 +3164,15 @@ test('JB-060 jump through a night invitation while the scene is late', async (t)
   await dismiss(p);
   await p.click('[data-tab=dossier]');
   const address = p.url();
-  assert.ok(await p.isVisible('#to-gear'));
+  assert.equal(await p.locator('#plan-jumps').count(), 0);
   assert.match(await p.innerText('#itinerary'), /MEET · JUN 15, 2027 · 10:15 PM MT/i);
   assert.match(await p.getAttribute('.plan-cover img', 'src'), /#moon/);
-  assert.match(await p.innerText('#itinerary article:first-of-type'), /North gate/);
-  assert.equal(await p.locator('#itinerary article:first-of-type a').count(), 0);
-  await p.click('#to-gear');
-  const links = p.locator('#itinerary a[href*="google.com/maps"]');
-  assert.match(
-    decodeURIComponent(await links.first().getAttribute('href')),
-    /Diventures Colorado Springs, 4940 Rusina/,
-  );
-  assert.match(await links.last().getAttribute('href'), /38.2714019%2C-104.758087/);
-  assert.equal(await p.getAttribute('#itinerary a[href^="tel:"]', 'href'), 'tel:+17195993483');
-  await p.click('#to-dive');
-  const jump = await p.locator('#plan-jumps').boundingBox();
-  const focus = await p.locator('#itinerary article:focus').boundingBox();
-  await p.snap('jump-current');
-  assert.ok(jump.y > 0 && focus.y >= jump.y + jump.height - 1 && focus.y < 320);
+  const stops = p.locator('#itinerary article');
+  assert.match(await stops.nth(2).innerText(), /North gate/);
+  assert.equal(await stops.nth(2).locator('a').count(), 0);
+  assert.match(decodeURIComponent(await stops.first().locator('a[href*="google.com"]').getAttribute('href')),
+    /Diventures Colorado Springs, 4940 Rusina/);
+  assert.match(await stops.nth(1).locator('a[href*="google.com"]').getAttribute('href'), /38.2714019%2C-104.758087/);
   const toggle = p.locator('#guest-units');
   await toggle.click();
   assert.match(await p.innerText('#itinerary dl'), /≈ 13.716 m/);
@@ -3191,7 +3182,7 @@ test('JB-060 jump through a night invitation while the scene is late', async (t)
   assert.match(await p.innerText('#itinerary dl'), /≈ 13.716 m/);
   await toggle.click();
   assert.match(await p.innerText('#itinerary dl'), /45 ft/);
-  await p.click('#to-meet');
+  await stops.nth(2).scrollIntoViewIfNeeded();
   assert.equal(p.url(), address);
   assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await p.snap('guest-night');
@@ -3225,7 +3216,6 @@ test('JB-060 a late survey repaints the same landmark without WebGL', async (t) 
   const p = await open(t, { phone: true, missing: 'vendor/three.min.js', hold: 'src/grid.js' });
   await dismiss(p);
   await p.click('[data-tab=dossier]');
-  await p.click('#to-dive');
   assert.ok(await p.isVisible('#sample-label'));
   await p.click('#guest-units');
   const next = '#itinerary .atlas-bar button:last-child';
@@ -4215,7 +4205,7 @@ test('JB-120 a guide changes a populated draft to a shore invitation', async (t)
   assert.doesNotMatch(await guest.innerText('#itinerary'), /Our dive|51 ft|tanks|Proposed dive/);
 });
 
-test('Explore 5 JB-158–162 and JB-170 one choice, tools and exits', async (t) => {
+test('Plan 1 JB-158–162 and JB-170 one choice, tools and exits', async (t) => {
   const p = await open(t, { phone: true });
   p.setDefaultTimeout(45000);
   await p.setViewportSize({ width: 320, height: 568 });
@@ -4267,7 +4257,7 @@ test('Explore 5 JB-158–162 and JB-170 one choice, tools and exits', async (t) 
   assert.ok(await p.isHidden('#cinema'));
 });
 
-test('Explore 5 JB-163 JB-164 real touch steering, release, cancellation and keyboard', async (t) => {
+test('Plan 1 JB-163 JB-164 real touch steering, release, cancellation and keyboard', async (t) => {
   const p = await open(t, { phone: true });
   p.setDefaultTimeout(45000);
   await dismiss(p);
@@ -4310,7 +4300,7 @@ test('Explore 5 JB-163 JB-164 real touch steering, release, cancellation and key
 });
 
 for (const units of ['US', 'SI']) {
-  test('Explore 5 JB-166–169 changing time only drives warning, return and reentry in ' + units, async (t) => {
+  test('Plan 1 JB-166–169 changing time only drives warning, return and reentry in ' + units, async (t) => {
     const metric = units === 'SI';
     const p = await open(t, { phone: true, missing: metric ? 'src/compass.js' : '' });
     p.setDefaultTimeout(45000);
@@ -4362,7 +4352,7 @@ for (const units of ['US', 'SI']) {
   });
 }
 
-test('Explore 5 JB-166 missing instrument keeps other destinations available', async (t) => {
+test('Plan 1 JB-166 missing instrument keeps other destinations available', async (t) => {
   const p = await open(t, { phone: true, missing: 'src/instrument.js' });
   await dismiss(p);
   await p.waitForSelector('body.ready');
@@ -4373,7 +4363,7 @@ test('Explore 5 JB-166 missing instrument keeps other destinations available', a
   await p.waitForSelector('#advance');
 });
 
-test('Explore 5 JB-165 the pair keeps swimming across map, Free swim and map', async (t) => {
+test('Plan 1 JB-165 the pair keeps swimming across map, Free swim and map', async (t) => {
   const p = await open(t, { phone: true, hold: 'src/scene.js' });
   p.setDefaultTimeout(60000);
   await p.setViewportSize({ width: 320, height: 568 });
@@ -4413,7 +4403,7 @@ test('Explore 5 JB-165 the pair keeps swimming across map, Free swim and map', a
   assert.ok(map.at(-1) <= swim[0] && swim.at(-1) <= back[0]);
 });
 
-test('Explore 5 JB-171 Exit clears the landmark and camera while Resume keeps the story', async (t) => {
+test('Plan 1 JB-171 Exit clears the landmark and camera while Resume keeps the story', async (t) => {
   const p = await open(t, { phone: true });
   p.setDefaultTimeout(50000);
   await dismiss(p);
@@ -4444,7 +4434,7 @@ test('Explore 5 JB-171 Exit clears the landmark and camera while Resume keeps th
   }
 });
 
-test('Explore 5 JB-172 looking up through clear and seasonal water by day and night', async (t) => {
+test('Plan 1 JB-172 looking up through clear and seasonal water by day and night', async (t) => {
   const p = await open(t, { phone: true });
   p.setDefaultTimeout(60000);
   await dismiss(p);
@@ -4526,7 +4516,7 @@ test('Explore 5 JB-172 looking up through clear and seasonal water by day and ni
   }
 });
 
-test('Explore 5 JB-173 direct guest Plan with and without graphics', async (t) => {
+test('Plan 1 JB-173 direct guest Plan with and without graphics', async (t) => {
   for (const missing of [undefined, 'webgl']) {
     const p = await open(t, { phone: true, missing });
     await p.setViewportSize({ width: 320, height: 568 });
@@ -4553,7 +4543,7 @@ test('Explore 5 JB-173 direct guest Plan with and without graphics', async (t) =
   assert.ok(await guest.isHidden('#plan'));
 });
 
-test('Explore 5 JB-174–177 map, guide, About and winter computer', async (t) => {
+test('Plan 1 JB-174–177 map, guide, About and winter computer', async (t) => {
   const p = await open(t, { phone: true, localDate: '2027-01-10T12:00:00Z' });
   p.setDefaultTimeout(45000);
   await p.setViewportSize({ width: 390, height: 844 });
@@ -4622,7 +4612,7 @@ test('Explore 5 JB-174–177 map, guide, About and winter computer', async (t) =
   await p.tap('#leave-swim');
 });
 
-test('Explore 5 JB-178–182 ordered places, buddy reader, visibility and temperature by depth', async (t) => {
+test('Plan 1 JB-178–182 ordered places, buddy reader, visibility and temperature by depth', async (t) => {
   const p = await open(t, { phone: true });
   p.setDefaultTimeout(40000);
   await p.setViewportSize({ width: 320, height: 568 });
@@ -4684,7 +4674,7 @@ test('Explore 5 JB-178–182 ordered places, buddy reader, visibility and temper
   assert.ok(await p.isVisible('#dive-log:focus'));
 });
 
-test('Explore 5 JB-179 missing water module keeps the guide usable', async (t) => {
+test('Plan 1 JB-179 missing water module keeps the guide usable', async (t) => {
   const p = await open(t, { missing: 'src/conditions.js', phone: true });
   await dismiss(p);
   await openSection(p, 'extras');
@@ -4694,7 +4684,7 @@ test('Explore 5 JB-179 missing water module keeps the guide usable', async (t) =
   assert.equal(await p.innerText('#guide-heading'), 'Cove history');
 });
 
-test('Explore 5 JB-183 JB-184 greeting, artwork and guest header', async (t) => {
+test('Plan 1 JB-183 JB-184 greeting, artwork and guest header', async (t) => {
   const p = await open(t, { phone: true, hold: 'src/app.js' });
   await p.setViewportSize({ width: 320, height: 568 });
   const art = p.locator('#welcome .panorama');
@@ -4732,7 +4722,7 @@ test('Explore 5 JB-183 JB-184 greeting, artwork and guest header', async (t) => 
   assert.equal(await p.getAttribute('html', 'data-theme'), 'night');
 });
 
-test('Explore 5 JB-186 metric units change display and preserve lake elevation', async (t) => {
+test('Plan 1 JB-186 metric units change display and preserve lake elevation', async (t) => {
   const p = await open(t, { phone: true });
   await dismiss(p);
   await menu(p, '#display-units');
@@ -4758,7 +4748,7 @@ test('Explore 5 JB-186 metric units change display and preserve lake elevation',
   assert.equal(await p.inputValue('#pool'), selected);
 });
 
-test('Explore 5 JB-185 Lake water visibility changes the same view in Free swim', async (t) => {
+test('Plan 1 JB-185 Lake water visibility changes the same view in Free swim', async (t) => {
   const p = await open(t, { phone: true });
   p.setDefaultTimeout(60000);
   await dismiss(p);
@@ -4794,7 +4784,7 @@ test('Explore 5 JB-185 Lake water visibility changes the same view in Free swim'
   assert.ok(await p.isHidden('#swim-range'));
 });
 
-test('Explore 5 JB-187 one editable plan, briefing, preview and guest return', async (t) => {
+test('Plan 1 JB-187 one editable plan, briefing, preview and guest return', async (t) => {
   const p = await open(t, { phone: true, missing: 'webgl' });
   await p.setViewportSize({ width: 320, height: 568 });
   await dismiss(p);
@@ -4833,7 +4823,7 @@ test('Explore 5 JB-187 one editable plan, briefing, preview and guest return', a
 });
 
 for (const failure of [false, true]) {
-  test('Explore 5 JB-187 delayed copy stays out of guest Plan ' + failure, async (t) => {
+  test('Plan 1 JB-187 delayed copy stays out of guest Plan ' + failure, async (t) => {
     const p = await open(t, { phone: true, missing: 'webgl' });
     await dismiss(p);
     await p.evaluate(() => {
@@ -4856,3 +4846,66 @@ for (const failure of [false, true]) {
     assert.match(await p.innerText('#compose-state'), failure ? /failed/ : /copied/);
   });
 }
+
+test('Plan 1 JB-189 JB-136 packing, park and meeting are distinct in reading order', async (t) => {
+  for (const [width, url] of [[320, ''], [390, O.encode({...received, meet: 'Meet at the shop'})]]) {
+    const p = await open(t, {phone: true, missing: 'webgl', url});
+    await p.setViewportSize({width, height: width === 320 ? 568 : 844});
+    await p.tap('#visit');
+    const cards = p.locator('#itinerary article');
+    const kit = cards.nth(0), park = cards.nth(1), meet = cards.nth(2);
+    assert.equal(await p.locator('#plan-jumps').count(), 0);
+    assert.equal(await kit.locator('h2').textContent(), 'Need gear or tanks?');
+    const gear = await kit.innerText();
+    for (const item of ['mask','fins','boots','regulators','BCD','weights','tank','7 mm','5 mm',
+      'drysuit','torch','fishing line','hood','gloves','winter','spring','midsummer'])
+      assert.ok(gear.toLowerCase().includes(item.toLowerCase()), item);
+    assert.doesNotMatch(gear, /Rusina|719-|4940/);
+    assert.equal(await kit.locator('a[href^="tel:"]').count(), 0);
+    const shop = kit.locator('p a');
+    assert.equal(await shop.getAttribute('href'), 'https://www.diventures.com/locations/colorado-springs/');
+    assert.equal(await shop.evaluate(a => getComputedStyle(a).display), 'inline');
+    assert.equal(await park.locator('h2').textContent(), 'Passes & parking');
+    assert.match(await park.innerText(), /Keep Colorado Wild Pass.*registration.*day pass/s);
+    assert.match(await park.locator('a[href*="google.com"]').getAttribute('href'), /38.2714019%2C-104.758087/);
+    assert.match(await meet.innerText(), url ? /Meet at the shop/ : /Picnic Road pullout/);
+    assert.equal(await meet.locator('a').count(), 0);
+    await p.snap('plan-' + width);
+    for (const [i, card] of [kit, park].entries()) {
+      await card.evaluate(e => e.scrollIntoView({block:'start'}));
+      await p.snap('plan-' + width + '-' + i);
+    }
+    assert.ok(await p.evaluate(() => document.querySelector('main').scrollWidth <= innerWidth));
+  }
+});
+
+test('Plan 1 JB-121 JB-137 emergency card is last and visible offline with current codes', async (t) => {
+  for (const url of ['', '#invite=bad', O.encode({...received, goal:'Shore orientation', profile:{}})]) {
+    const p = await open(t, {phone:true, missing:'webgl', url});
+    await p.tap('#visit');
+    if (!url) await p.setViewportSize({width:320, height:568});
+    await p.context().setOffline(true);
+    assert.equal(await p.locator('#codes').count(), 1);
+    await p.tap('#codes');
+    await p.waitForSelector('.code-tabs');
+    await p.tap('#close');
+    const emergency = p.locator('#dossier > article.stop-card:last-child');
+    assert.equal(await emergency.locator('h2').innerText(), 'Emergency contacts');
+    assert.equal(await emergency.locator('details,summary').count(), 0);
+    assert.match(await emergency.innerText(), /Picnic Road parking.*38\.271402/s);
+    const calls = emergency.locator('a[href^="tel:"]');
+    assert.deepEqual(await calls.evaluateAll(items => items.map(e => e.getAttribute('href'))),
+      ['tel:911', 'tel:+19196849111', 'tel:+17195619320']);
+    await p.focus('#codes');
+    await p.keyboard.press('Tab');
+    assert.ok(await calls.first().evaluate(e => e === document.activeElement));
+    const header = await p.locator('header').boundingBox();
+    const call = await calls.first().boundingBox();
+    assert.ok(call.y >= header.y + header.height && call.y + call.height <= p.viewportSize().height);
+    assert.equal(await p.evaluate(() => document.scrollingElement.scrollTop), 0);
+    await emergency.evaluate(e => e.scrollIntoView({block:'start'}));
+    assert.ok((await calls.first().boundingBox()).y >= header.y + header.height);
+    await p.snap('emergency-' + (!url ? 'example' : url === '#invite=bad' ? 'bad-link' : 'shore'));
+    assert.ok(await p.evaluate(() => document.querySelector('main').scrollWidth <= innerWidth));
+  }
+});

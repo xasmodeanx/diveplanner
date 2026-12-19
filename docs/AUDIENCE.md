@@ -1,5 +1,7 @@
 # Who is looking at Juniper Breaks?
 
+**Plan 1 · S2, S6.** A guest packing at home needs gear and rental details. A driver needs park access and a lake parking pin. Both need the organizer’s actual meeting separately. Someone borrowing a loaded phone can reach emergency contacts at the end without opening Pro or expanding a section.
+
 **S2–S3 · Explore 5.** Read the plan takes a guest to the same Plan they would see from the header. Keep the example and received invitation distinguishable. Guests arrive to picture the dive and understand the plan. They can find the restroom before reaching the water, compare conditions and read one story at a time. About tells them how the map was made. People reviewing model limits and gaps in the evidence use [operating constraints](CONSTRAINTS.md) outside the app. A guest choosing Explore gets the whole cove first. A returning storyteller can resume without preserving the last landmark on the map. The person at the controls owns the dive computer. Bubbles and Wink are visible companions. Their route and the professional’s proposal supply no readings. A guest can find an exit without knowing what the position chart does.
 
 
@@ -62,7 +64,7 @@ A screen cover protects a transition. A person holding an unlocked phone can sti
 
 The person carrying the phone may be a guest looking for parking, a guide recovering a note or a bystander looking for help. Distinguish details that already loaded from a fresh visit. An undated plan supplies no appointment. A contact listing cannot establish the caller’s location or confirm a call.
 
-Follow JB-017–018, JB-028, JB-121–122 and JB-L5.
+Follow JB-017–018, JB-028, JB-121 and JB-L5.
 
 ## When someone challenges the guide
 

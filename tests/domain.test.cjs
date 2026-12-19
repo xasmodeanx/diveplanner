@@ -161,7 +161,7 @@ test('V17 static assets and scripts are local and parse independently', () => {
   for (const [, file] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (file.startsWith('#')) assert.ok(html.includes(' id="' + file.slice(1) + '"'));
     else if (file.startsWith('tel:')) assert.ok(['tel:911', 'tel:+19196849111', 'tel:+17195619320'].includes(file));
-    else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=Explore5$/, '')));
+    else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=Plan1$/, '')));
   }
   for (const file of [
     'src/app.js',
@@ -860,10 +860,10 @@ test('JB-054 JB-188 reject retired and damaged copies, omit workflow and private
 test('V17 changed release resources carry the displayed edition through scene imports', () => {
   const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   const html = read('index.html');
-  assert.match(html, /id="edition-label">Explore 5</);
-  const edition = 'Explore5';
-  assert.ok(html.includes('compare.html?v=Explore5'));
-  assert.ok(read('compare.html').includes('class="gold">Explore 5<'));
+  assert.match(html, /id="edition-label">Plan 1</);
+  const edition = 'Plan1';
+  assert.ok(html.includes('compare.html?v=Plan1'));
+  assert.ok(read('compare.html').includes('class="gold">Plan 1<'));
   for (const file of [
     'style.css',
     'assets/buddies.webp',
@@ -871,6 +871,8 @@ test('V17 changed release resources carry the displayed edition through scene im
     'src/pixels.js',
     'src/instrument.js',
     'src/preferences.js',
+    'src/guide.js',
+    'src/juniper.js',
     'src/planner.js',
     'src/gas.js',
     'src/profile.js',

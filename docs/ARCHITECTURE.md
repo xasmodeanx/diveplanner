@@ -1,4 +1,6 @@
-# Juniper Breaks architecture · Explore 5
+# Juniper Breaks architecture · Plan 1
+
+**Plan 1 · JB-060, JB-121, JB-136–137, JB-189.** The guest renderer builds one ordered set of cards. The gear card uses the site adapter’s shop and maps destinations. The park card owns the lake pin. The meeting reads the selected snapshot. One MySSI button on the return card invokes the shell’s current outing handler directly. A static emergency article follows the rebuilt itinerary, including the shore path. Each card contains its positioning context so the hidden units announcement cannot create a second page scroll beneath the phone header. No new dependencies or changes to Pro navigation.
 
 ## Structure review
 

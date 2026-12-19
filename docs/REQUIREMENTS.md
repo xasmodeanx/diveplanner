@@ -1,6 +1,6 @@
-# Juniper Breaks requirements · Explore 5
+# Juniper Breaks requirements · Plan 1
 
-The guide has **193 current obligations** and **20 retired records**. Search for an ID here to find the rule and its purpose. Use the same ID in [verification](VERIFICATION.md#individual-checks) for the scenario, test and evidence limits. A requirement describes what people need. It does not certify a dive or demonstrate that the software passed a test.
+The guide has **194 current obligations** and **20 retired records**. Search for an ID here to find the rule and its purpose. Use the same ID in [verification](VERIFICATION.md#individual-checks) for the scenario, test and evidence limits. A requirement describes what people need. It does not certify a dive or demonstrate that the software passed a test.
 
 [Invitations and exploration](#invitations-and-exploration) · [Planning and presentation](#planning-and-presentation) · [Examples and comparison](#examples-and-comparison) · [Editing and delivery](#editing-and-delivery) · [Guest experience](#guest-experience) · [Lake and landmarks](#lake-and-landmarks) · [Group visits](#group-visits) · [Operational decisions](#operational-decisions) · [Retired requirements](#retired-requirements)
 
@@ -19,6 +19,8 @@ The earlier register and exercises remain in Git at `7439966`. JB-014 and JB-187
 Twelve compound records have been split. Each retired row lists its successors. The corresponding verification rows preserve the earlier exercises. Existing tests and source comments may still use the former ID. Follow each successor and inspect the actual assertions before assigning coverage. No capability or test was removed by splitting an ID. JB-074 also covers prior exposure and JB-151 owns synthetic-only publication.
 
 ## Changes in authority and scope
+
+- Plan 1 · Feedback on c7c0033 adds JB-189 and revises JB-121. Reading order replaces the sticky shortcuts. JB-060 still covers interrupted reading, JB-136 preserves lake directions and JB-137 retains codes at the return.
 
 - Explore 5 · Feedback on 413fa58 keeps the approved greeting and revises guest Plan (JB-173) and preview (JB-064). See JB-183–188 and the retirement notes below.
 - Explore 4 · Feedback on 8404013 revises JB-173, JB-175 and JB-177. JB-178–182 refine JB-037, JB-041, JB-043, JB-046, JB-119 and JB-176. Retire the field player, bonus disclosures, sighting prompts and expanding log. Keep manual pacing, camera travel, memory artwork and the light study.
@@ -172,7 +174,7 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-117 | Only an explicit choice shall transfer a measured depth to the private limit. | Choose whether to use the measured depth as a personal limit. | Looking at the bottom must not edit a draft. |
 | JB-119 | Guests shall be able to discover stories about objects and terminology without precise tapping. | Learn about objects and terms without hitting a tiny target. | A moving object can be hard to select on a phone. |
 | JB-120 | A guide shall be able to rehearse the full spoken briefing through the return. | Keep the full talk available through the return. Passage recovery follows JB-065 and JB-111. | The return matters even after an interruption. |
-| JB-121 | Guests shall be able to find local emergency resources without opening Pro. | Find local emergency contacts directly from the guest experience. | A guest may never have opened the planning tools. |
+| JB-121 | Guests shall be able to read emergency contacts at the end of Plan without opening Pro or expanding a control. | Scroll to the final card to see call and location details. | A person looking for help may have a loaded phone without mobile data. |
 | JB-124 | The candidate’s published comparison shall reproduce the reviewed synthetic example. | The hosted comparison must match the reviewed synthetic example when rebuilt. | Hosting the tracked root could otherwise serve an outdated illustration. |
 
 ## Guest experience
@@ -277,6 +279,12 @@ Twelve compound records have been split. Each retired row lists its successors. 
 | JB-186 | A guest’s unit choice shall apply throughout the visit without changing physical quantities. | Read the lake level, scene, computer and guest plan in the chosen system. | Changing labels alone can misstate a depth. |
 | JB-187 | Pro shall have one editable plan per loaded tab. | Edit, rehearse and review the outgoing copy. Later edits stay out of that copy. | Guests need the intended plan. Organizers need control over sharing. |
 | JB-188 | Guests shall be able to open invitations from the current writer at the current site address. | Use the root address and the current message. Unsupported input identifies a failed link. | The owner confirmed no previous URLs need migration. |
+
+## Preparing for the dive
+
+| ID | Requirement | In plain English | Why it matters |
+| --- | --- | --- | --- |
+| JB-189 | Guests shall be able to review diving equipment, rental pickup and park access in order before the meeting details. | Read the packing and pass guidance on the way to the meeting. | The guest may need to collect a tank or obtain a pass first. |
 
 ## Retired requirements
 
