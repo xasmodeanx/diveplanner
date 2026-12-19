@@ -1,0 +1,1795 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
+  />
+  <meta name="referrer" content="no-referrer" />
+  <title>Juniper Breaks · Compare readings</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    :root {
+      color-scheme: dark;
+      --a: #6dece1;
+      --b: #ffd089;
+      --muted: #b9d1dc;
+      --bg: #081926;
+    }
+    body {
+      margin: 0;
+      color: #f4fcff;
+      background: radial-gradient(ellipse at 85% -10%, #164651, transparent 65%), #051420;
+      min-height: 100vh;
+      font:
+        1rem/1.42 system-ui,
+        sans-serif;
+      font-variant-numeric: tabular-nums;
+    }
+    main {
+      max-width: 64rem;
+      margin: auto;
+      padding: clamp(0.75rem, 3vw, 2rem);
+    }
+    header,
+    .flex {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+    header {
+      font-weight: 750;
+      color: var(--a);
+      font-size: 0.82rem;
+      letter-spacing: 0.04em;
+    }
+    h1 {
+      font:
+        700 clamp(1.85rem, 4vw, 2.8rem) Georgia,
+        serif;
+      margin: 0.55rem 0;
+    }
+    p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin: 0.45rem 0;
+    }
+    section,
+    details {
+      padding: clamp(0.8rem, 2vw, 1.35rem);
+      border: 1px solid #294757;
+      background: #091f30;
+      border-radius: 1rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1.22fr 1fr;
+      gap: 0.85rem;
+      margin: 0.9rem 0;
+    }
+    section {
+      min-width: 0;
+    }
+    b {
+      color: var(--a);
+    }
+    strong,
+    .gold {
+      color: var(--b);
+    }
+    label,
+    small {
+      font-weight: 600;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    button,
+    select,
+    input {
+      font: inherit;
+      accent-color: var(--b);
+      min-height: 44px;
+      cursor: pointer;
+      margin: 0;
+    }
+    select,
+    button {
+      border: 1px solid #416477;
+      background: #10334a;
+      padding: 0.5rem 0.7rem;
+      color: white;
+      border-radius: 0.65rem;
+      font-weight: 680;
+      max-width: 100%;
+    }
+    :focus-visible {
+      outline: 3px solid var(--b);
+      outline-offset: 2px;
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    button[aria-pressed='true'],
+    #jump {
+      color: var(--bg);
+      background: var(--a);
+      border-color: var(--a);
+    }
+    .controls,
+    .pair,
+    .step {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin: 0.6rem 0;
+    }
+    .controls {
+      grid-template-columns: 1fr auto;
+    }
+    select {
+      display: block;
+      width: 100%;
+      margin-top: 0.2rem;
+    }
+    .step {
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+    }
+    .step button {
+      padding: 0.4rem;
+    }
+    .pair > div {
+      background: #0d3144;
+      border-radius: 0.8rem;
+      padding: 0.65rem;
+      min-width: 0;
+    }
+    .pair b,
+    .pair strong {
+      font-size: clamp(1.24rem, 3vw, 1.8rem);
+      display: block;
+      line-height: 1.3;
+    }
+    #delta,
+    #clock {
+      font-weight: 780;
+      font-size: 1.2rem;
+    }
+    #seek {
+      width: 100%;
+    }
+    svg {
+      display: block;
+      width: 100%;
+      background: linear-gradient(#154956, #092534);
+      border-radius: 0.65rem;
+      margin-top: 0.7rem;
+    }
+    #tissues {
+      display: grid;
+      gap: 0.21rem;
+      margin: 0.7rem 0;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 2.2rem 1fr 4.2rem;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      text-align: right;
+    }
+    .track {
+      background: #173d51;
+      border-radius: 0.16rem;
+    }
+    .bar {
+      height: 0.69rem;
+      background: var(--a);
+      border-radius: 0.16rem;
+    }
+    .active {
+      color: var(--b);
+      font-weight: bold;
+    }
+    .active .bar {
+      background: var(--b);
+    }
+    summary {
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .rule {
+      border-top: 1px solid #315263;
+      margin-top: 0.85rem;
+      padding-top: 0.7rem;
+    }
+    #cap {
+      display: block;
+      margin-top: 0.65rem;
+      width: 100%;
+    }
+    #cap[hidden] {
+      display: none;
+    }
+    #context {
+      min-height: 2.85em;
+    }
+    @media (max-width: 730px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 420px) {
+      .controls {
+        grid-template-columns: minmax(0, 1fr) auto;
+      }
+      select,
+      button {
+        font-size: 0.89rem;
+        padding: 0.35rem;
+      }
+      .controls label {
+        min-width: 0;
+      }
+    }
+    @media (max-width: 340px) {
+      .controls {
+        grid-template-columns: 1fr;
+      }
+      .step {
+        grid-template-columns: 1fr 1fr;
+      }
+      .step #clock {
+        grid-row: 1;
+        grid-column: 1/3;
+        text-align: center;
+      }
+    }
+
+    #engines {
+      container-type: inline-size;
+      margin-bottom: 1rem;
+      overflow-wrap: anywhere;
+    }
+    #engines h2 {
+      font:
+        700 1.55rem Georgia,
+        serif;
+      margin: 0.4rem 0;
+    }
+    #engines table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 0.91rem;
+      margin: 0.7rem 0;
+    }
+    #engines th,
+    #engines td {
+      padding: 0.45rem 0.15rem;
+      text-align: center;
+      border-bottom: 1px solid #294757;
+    }
+    #engines th:first-child {
+      text-align: left;
+      color: var(--muted);
+    }
+    #engines thead {
+      color: var(--a);
+    }
+    #engine-limit tbody tr:first-child td {
+      font-weight: 800;
+      color: var(--b);
+      background: #13364a;
+    }
+    #engines summary {
+      padding: 0.4rem 0;
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--a);
+    }
+    #engines details {
+      padding: 0.5rem;
+    }
+    #engine-back {
+      margin-top: 0.8rem;
+      width: 100%;
+    }
+    #engine-case {
+      width: 100%;
+      display: block;
+    }
+    @container (max-width: 20em) {
+      #engines thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      #engines table,
+      #engines tbody,
+      #engines tr,
+      #engines th,
+      #engines td {
+        display: block;
+      }
+      #engines th:first-child {
+        color: var(--a);
+        padding-top: 0.75rem;
+      }
+      #engines td {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.2em;
+        flex-wrap: wrap;
+        white-space: nowrap;
+      }
+      #engines td:before {
+        content: attr(data-name);
+        color: var(--muted);
+        font-weight: 500;
+      }
+      #engines td {
+        font-size: 0.83rem;
+      }
+    }
+    #open-engines,
+    #open-matrix,
+    #open-shots {
+      width: 100%;
+      margin: 0.25rem 0 0.5rem;
+      color: var(--a);
+    }
+    #audit {
+      margin-bottom: 1rem;
+    }
+    #audit h2 {
+      font:
+        700 1.55rem Georgia,
+        serif;
+      margin: 0.35rem 0;
+    }
+    #audit .tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+      gap: 0.6rem;
+      margin: 0.75rem 0;
+    }
+    #audit .tiles div {
+      background: #103349;
+      padding: 0.75rem;
+      border-radius: 0.75rem;
+    }
+    #audit .tiles b,
+    #audit .tiles strong {
+      display: block;
+      font-size: 1.24rem;
+    }
+    #audit table {
+      border-collapse: collapse;
+      width: 100%;
+      font-size: 0.92rem;
+      text-align: right;
+    }
+    #audit th,
+    #audit td {
+      padding: 0.36rem 0.16rem;
+      border-bottom: 1px solid #254355;
+    }
+    #audit th:first-child {
+      text-align: left;
+    }
+    #audit caption {
+      text-align: left;
+      color: var(--muted);
+      padding: 0.4rem 0;
+    }
+    #audit tr.peak {
+      background: #214256;
+      color: var(--b);
+    }
+    #audit summary {
+      padding: 0.4rem 0;
+    }
+    #audit .sheet {
+      overflow: auto;
+    }
+    #audit details {
+      padding: 0.35rem 0.65rem;
+    }
+    #audit .flex > * {
+      min-width: 0;
+    }
+    #audit .flex label {
+      flex: 1 1 10rem;
+    }
+    #audit [hidden] {
+      display: none;
+    }
+
+    @media (max-width: 42rem) {
+      #audit table,
+      #audit caption,
+      #audit tbody,
+      #audit tr,
+      #audit th {
+        display: block;
+      }
+      #audit thead {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      #audit tr {
+        padding: 0.45rem 0.15rem;
+        border-bottom: 1px solid #315263;
+      }
+      #audit tbody th,
+      #audit td {
+        border: none;
+        padding: 0.12rem 0;
+      }
+      #audit td {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 0.1rem;
+      }
+      #audit td:before {
+        content: attr(data-label);
+        color: var(--muted);
+      }
+    }
+    #matrix {
+      margin-bottom: 1rem;
+    }
+    #matrix h2 {
+      font:
+        700 1.55rem Georgia,
+        serif;
+      margin: 0.4rem 0;
+    }
+    #matrix .cases {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+      gap: 0.7rem;
+      margin: 0.8rem 0;
+    }
+    #matrix article {
+      padding: 0.8rem;
+      background: #103349;
+      border-radius: 0.8rem;
+    }
+    #matrix h3 {
+      font-size: 1rem;
+      margin: 0 0 0.4rem;
+    }
+    #matrix dl {
+      margin: 0;
+    }
+    #matrix dl div {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.2rem;
+      flex-wrap: wrap;
+      border-top: 1px solid #285065;
+      padding: 0.35rem 0;
+    }
+    #matrix dt {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    #matrix dd {
+      margin: 0;
+      font-weight: 700;
+    }
+    #matrix .flex > * {
+      min-width: 0;
+      flex: 1 1 13rem;
+    }
+    #matrix summary {
+      padding: 0.55rem 0;
+    }
+    #matrix details {
+      padding: 0.25rem 0.75rem;
+    }
+    #gaps,
+    #rise,
+    #smooth,
+    #timing {
+      margin-top: 0.8rem;
+      padding: 0.15rem 0.7rem;
+      background: #061a29;
+      border-color: #356075;
+    }
+    #gaps summary,
+    #rise summary,
+    #smooth summary,
+    #timing summary {
+      color: var(--a);
+      padding: 0.65rem 0;
+      min-height: 44px;
+    }
+    #timing .pair {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.8rem), 1fr));
+    }
+    #timing small {
+      display: block;
+    }
+    #ticks {
+      display: flex;
+      gap: 0.2rem;
+      margin: 0.7rem 0 0.4rem;
+    }
+    #ticks span {
+      flex: 1;
+      background: #345267;
+      height: 0.42rem;
+      border-radius: 0.12rem;
+    }
+    #ticks .elapsed {
+      background: var(--b);
+    }
+    #ticks .now {
+      background: var(--a);
+    }
+    #age {
+      font-weight: 700;
+    }
+    #rise p,
+    #smooth p,
+    #timing p {
+      font-size: 0.89rem;
+    }
+    #rise .jumps,
+    #smooth .jumps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.7rem), 1fr));
+      gap: 0.35rem;
+      margin: 0.25rem 0 0.7rem;
+    }
+    #rise button,
+    #smooth button {
+      padding: 0.32rem 0.15rem;
+      font-size: 0.86rem;
+    }
+    #rise button small,
+    #smooth button small {
+      display: block;
+      color: inherit;
+    }
+    #rise h3,
+    #smooth h3 {
+      font-size: 1rem;
+      margin: 0.5rem 0;
+    }
+    #smooth-list {
+      margin: 0.45rem 0;
+      display: grid;
+      gap: 0.3rem;
+    }
+    #smooth-list div {
+      background: #103349;
+      border-radius: 0.55rem;
+      padding: 0.5rem 0.65rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.2rem 0.6rem;
+      align-items: baseline;
+    }
+    #smooth-list div:first-child {
+      background: #134650;
+    }
+    #smooth-list dt {
+      font-size: 0.88rem;
+      flex: 1 1 7rem;
+      font-weight: 650;
+    }
+    #smooth-list dd {
+      margin: 0;
+      white-space: nowrap;
+      font-size: 0.9rem;
+    }
+    #smooth-list dd:last-child {
+      font-weight: 750;
+      color: var(--b);
+    }
+    #smooth-list div:first-child dd:last-child {
+      color: var(--a);
+    }
+    #smooth-list:empty {
+      display: none;
+    }
+    #rise-list {
+      display: grid;
+      gap: 0.4rem;
+      margin: 0.6rem 0;
+    }
+    #rise-list div {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.7rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 0.6rem;
+      background: #103349;
+    }
+    #rise-list div:first-child {
+      background: #134650;
+    }
+    #rise-list dt {
+      flex: 1 1 8rem;
+      font-size: 0.93rem;
+      font-weight: 700;
+    }
+    #rise-list small {
+      display: block;
+      font-weight: 400;
+    }
+    #rise-list dd {
+      margin: 0;
+      font-weight: 700;
+      color: var(--a);
+    }
+    #rise-effect {
+      font-weight: 650;
+    }
+    #gaps {
+      margin-bottom: 0.7rem;
+    }
+    #gaps p {
+      font-size: 0.9rem;
+      margin: 0.6rem 0;
+    }
+    #gap-list article {
+      background: #103349;
+      border-radius: 0.65rem;
+      margin: 0.45rem 0;
+      padding: 0.6rem 0.7rem;
+    }
+    #gap-list h3 {
+      font-size: 1rem;
+      margin: 0;
+    }
+    #gap-list button {
+      text-wrap: balance;
+      background: #0b2535;
+      color: var(--a);
+      width: 100%;
+      font-size: 0.88rem;
+      margin-top: 0.5rem;
+    }
+    #gap-list small {
+      display: block;
+    }
+    #gap-list .strip {
+      display: flex;
+      overflow: hidden;
+      border-radius: 5px;
+      height: 0.5rem;
+      margin: 0.4rem 0;
+    }
+    .strip span:nth-child(1) {
+      background: #c2a0ff;
+    }
+    .strip span:nth-child(2) {
+      background: #55dfd1;
+    }
+    .strip span:nth-child(3) {
+      background: #ffce82;
+    }
+    #gap-list .numbers {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.3rem;
+      font-size: 0.86rem;
+    }
+    #reading {
+      scroll-margin-block: 0.75rem;
+    }
+  </style>
+  <main>
+    <header><span>JUNIPER BREAKS &nbsp; / &nbsp; PRO</span><span class="gold">Plan 4</span></header>
+    <h1>Where do the readings split?</h1>
+    <p id="intro"></p>
+    <div class="controls">
+      <label>Compare settings<select id="variant"></select></label>
+      <label
+        >Depth<select id="units">
+          <option>ft</option>
+          <option>m</option>
+        </select></label
+      >
+    </div>
+    <div class="grid">
+      <section aria-label="Compare readings">
+        <div class="flex"><small id="badge"></small></div>
+        <div class="pair">
+          <button id="ndl" aria-pressed="true">NDL</button
+          ><button id="gf" aria-pressed="false">Current GF</button>
+        </div>
+        <p id="assumptions"></p>
+        <div id="reading" tabindex="-1" role="status" aria-atomic="true">
+          <div class="pair">
+            <div><small id="ref"></small><strong id="left"></strong></div>
+            <div><small>Model</small><b id="right"></b></div>
+          </div>
+          <div id="delta"></div>
+          <p id="detail"></p>
+        </div>
+        <details id="gaps" hidden>
+          <summary>Where does NDL differ most?</summary>
+          <label
+            >Group readings by<select id="group-by">
+              <option value="legs">Dive phase</option>
+              <option value="tissues">Model tissue</option>
+            </select></label
+          >
+          <p id="gap-note" hidden>
+            Each T number marks the compartment furthest over its limit at the first extra whole minute the
+            model rules out.
+          </p>
+          <p id="gap-total" role="status" aria-atomic="true"></p>
+          <div id="gap-list"></div>
+          <small
+            >Lower and higher compare the model with the reference dive. Counts skip the surface and
+            readings of 99+ min. Ties go to the earliest gap.</small
+          >
+        </details>
+        <button id="open-matrix" hidden>Compare NDL predictions ↓</button>
+        <button id="open-engines" hidden>Compare two engines ↓</button>
+        <button id="open-shots" hidden>Tissue snapshots ↓</button>
+        <svg viewBox="0 0 340 115" aria-hidden="true">
+          <path id="water" fill="#176876" opacity=".47" />
+          <path id="curve" stroke="#65eadf" stroke-width="2.5" fill="none" />
+          <path id="marks" stroke="#ffce82" stroke-width="2.5" />
+          <path id="cursor" stroke="#fff" stroke-width="1.3" />
+          <circle id="point" r="4.5" fill="#fff" stroke="#051420" stroke-width="2" />
+        </svg>
+        <div class="flex">
+          <small id="begin">0:00</small><small>Depth · <span class="gold">gold = numeric gap</span></small
+          ><small id="end"></small>
+        </div>
+        <input type="range" min="0" step="1" id="seek" aria-label="Elapsed time" />
+        <div class="step">
+          <button id="back">−1 sec</button><span id="clock"></span><button id="next">+1 sec</button>
+        </div>
+        <div class="flex"><span id="depth"></span><span id="pressure"></span></div>
+        <details id="rise" hidden>
+          <summary>How much does the ascent change NDL?</summary>
+          <div class="jumps">
+            <button data-rise="90">Descent<small>1:30</small></button>
+            <button data-rise="130">Level<small>2:10</small></button>
+            <button data-rise="610">Ascent<small>10:10</small></button>
+          </div>
+          <div role="status" aria-atomic="true">
+            <h3 id="rise-time"></h3>
+            <small id="rise-context"></small>
+            <dl id="rise-list"></dl>
+            <p id="rise-effect"></p>
+          </div>
+          <p>
+            NDL counts extra whole minutes at this depth. The two ascents allow nitrogen to move in and out of
+            the tissues on the way up. The shortcut tests surface pressure without that gas exchange.
+          </p>
+        </details>
+        <details id="smooth" hidden>
+          <summary>What if we average the depth?</summary>
+          <small>Jump to a point on the example dive</small>
+          <div class="jumps">
+            <button data-second="90">Descent<small>1:30</small></button>
+            <button data-second="130">Level<small>2:10</small></button>
+            <button data-second="610">Ascent<small>10:10</small></button>
+          </div>
+          <div role="status" aria-atomic="true">
+            <h3 id="smooth-time"></h3>
+            <dl id="smooth-list"></dl>
+            <p id="smooth-effect"></p>
+          </div>
+          <p>
+            We use six depths taken two seconds apart. The simple average counts each equally. The weighted
+            average gives the newest depth six times the weight of the oldest.
+          </p>
+          <p>
+            Only the depth used to predict the hold and ascent changes. The dive so far and the model’s tissue
+            pressures stay the same.
+          </p>
+        </details>
+        <details id="timing" hidden>
+          <summary>Try a slower NDL display</summary>
+          <label>Refresh the display every<select id="refresh"></select></label>
+          <div id="timing-values" role="status" aria-atomic="true">
+            <div class="pair">
+              <div>
+                <small id="then-time"></small><strong id="then-ndl"></strong><small id="then-tissue"></small>
+              </div>
+              <div><small id="now-time"></small><b id="now-ndl"></b><small id="now-tissue"></small></div>
+            </div>
+            <div id="ticks" aria-hidden="true"></div>
+            <div id="age"></div>
+            <p id="timing-gap"></p>
+          </div>
+          <p>
+            Compare the same dive at different update intervals. The display holds the last result between updates. Step one
+            second at a time above to see when it catches up.
+          </p>
+          <p>
+            T marks the compartment furthest over the limit at the first failed minute. The reference above
+            keeps its own clock.
+          </p>
+        </details>
+        <div class="rule">
+          <div class="pair">
+            <button id="jump">First numeric gap</button><button id="largest">Largest numeric gap</button>
+          </div>
+          <p id="context" role="status"></p>
+          <small id="count"></small><button id="cap" hidden></button>
+        </div>
+      </section>
+      <section aria-label="Modeled tissues">
+        <div class="flex"><b>Modeled nitrogen</b><small>bar · 0 to 3.5</small></div>
+        <p id="lead"></p>
+        <div id="tissues"></div>
+        <div class="rule">
+          <b>At this second</b>
+          <p id="gfhere"></p>
+          <p id="instant"></p>
+          <p id="surface"></p>
+          <p id="ceilings"></p>
+          <p>
+            Compare the ceiling at GF low with the direct ascent at GF high.
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <section id="engines" hidden aria-labelledby="engines-title">
+      <header>
+        <span>Fixed examples · Separate from the replay</span>
+      </header>
+      <h2 id="engines-title" tabindex="-1">Do the engines agree?</h2>
+      <p>
+        Juniper and DecoTengu each calculated the same nine example dives. Both use Bühlmann ZH-L16C. Compare the no-stop time and tissue pressures side by side.
+      </p>
+      <label
+        >Example<select id="engine-case">
+          <option>Mountain lake</option>
+          <option>Sea level</option>
+          <option>EAN32</option>
+          <option>Lower GF high</option>
+          <option>8 min hold</option>
+          <option>30 min hold</option>
+          <option>At the limit</option>
+          <option>Past the limit</option>
+          <option>Shallow water</option>
+        </select></label
+      >
+      <p id="engine-profile"></p>
+      <p id="engine-answer" role="status" aria-atomic="true"></p>
+      <table id="engine-limit" aria-label="Extra time at depth in whole minutes">
+        <thead>
+          <tr>
+            <th scope="col">No-stop time</th>
+            <th scope="col">Juniper</th>
+            <th scope="col">DecoTengu</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <details>
+        <summary>Pressure and tissue loading</summary>
+        <p id="engine-method"></p>
+        <p>
+          Juniper checks the entire ascent. DecoTengu 0.14.1 checks the surface after ascent. Both use GF high
+          for this test.
+        </p>
+        <p>
+          Before ascent, the leading tissue sets the highest required pressure. The ceiling is the depth at
+          that pressure. It reads zero when surface pressure is enough. Tissue pressures can change on the way
+          up.
+        </p>
+        <table id="engine-load" aria-label="At depth before ascent">
+          <thead>
+            <tr>
+              <th scope="col">At depth</th>
+              <th scope="col">Juniper</th>
+              <th scope="col">DecoTengu</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <small>T1 through T16 show nitrogen pressure in each model tissue. All pressures are absolute.</small>
+      </details>
+      <button id="engine-back">Back to the replay ↑</button>
+    </section>
+    <section id="matrix" aria-labelledby="matrix-title" hidden>
+      <header><span>Example dive</span></header>
+      <h2 id="matrix-title" tabindex="-1">What changes the no-stop time?</h2>
+      <div class="flex">
+        <label
+          >Example<select id="example">
+            <option value="trace">Trace cursor</option>
+            <option value="deep">Deep example</option>
+          </select></label
+        >
+        <label
+          >Show time as<select id="round">
+            <option value="whole">Whole minutes</option>
+            <option value="nearest">Nearest minute</option>
+          </select></label
+        >
+      </div>
+      <p id="scenario" role="status" aria-atomic="true"></p>
+      <p id="interpret"></p>
+      <p>
+        Times count extra minutes here. They exclude the descent. “First over” shows the first extra whole
+        minute beyond the limit and the tissue furthest over it.
+      </p>
+      <div class="cases" id="cases"></div>
+      <details>
+        <summary>What changes between tests?</summary>
+        <p>
+          All four start in air equilibrium. T1 is the fastest nitrogen compartment. T2 is the next fastest.
+          T1’s half-time and pressure limits change together for the entire dive. The other 15 stay the same.
+        </p>
+        <p>
+          Direct ascent tracks nitrogen all the way up. The surface check compares the tissues with surface
+          pressure immediately, without modeling the trip up. Both use a constant GF high.
+        </p>
+      </details>
+      <button class="rule" id="matrix-back">Back to trace ↑</button>
+    </section>
+    <section id="audit" aria-labelledby="shot-title" hidden>
+      <header><span id="origin"></span></header>
+      <h2 id="shot-title" tabindex="-1">Inside the tissues</h2>
+      <p id="experiment"></p>
+      <div class="flex">
+        <label>Snapshot time<select id="shot"></select></label><button id="return">Back to trace ↑</button>
+      </div>
+      <p id="moment" role="status" aria-atomic="true"></p>
+      <div id="sample">
+        <div class="tiles">
+          <div><small>T1 · Snapshot</small><strong id="saved"></strong></div>
+          <div><small>T1 · Replay (4 min)</small><b id="four"></b></div>
+          <div><small>T1 · Trial (5 min)</small><b id="five"></b></div>
+        </div>
+        <p id="peak"></p>
+        <details id="all-tissues">
+          <summary>Compare all 16 compartments</summary>
+          <div class="sheet" tabindex="0" role="region" aria-label="Nitrogen pressures">
+            <table>
+              <caption>
+                Nitrogen in bar · Δ is replay minus snapshot
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Snapshot</th>
+                  <th scope="col">Replay</th>
+                  <th scope="col">Δ</th>
+                </tr>
+              </thead>
+              <tbody id="values"></tbody>
+            </table>
+          </div>
+        </details>
+        <div class="rule">
+          <b>Does the no-stop time change?</b>
+          <p id="conditions"></p>
+          <div class="tiles">
+            <div><small>Air equilibrium start</small><b id="air-hold"></b></div>
+            <div><small>First snapshot start</small><b id="initial-hold"></b></div>
+            <div><small>Use this snapshot</small><strong id="local-hold"></strong></div>
+          </div>
+          <p id="local-reference"></p>
+          <p>
+            Each NDL estimate counts additional whole minutes at this depth before a direct ascent. We use the
+            same ascent test with three sets of nitrogen pressures. A 99+ result means at least 99 minutes.
+          </p>
+        </div>
+      </div>
+    </section>
+    <details>
+      <summary>How to read this comparison</summary>
+      <p id="source"></p>
+      <p id="limits"></p>
+      <p>
+        NDL shows extra whole minutes at the current depth before a direct ascent. Zero means no extra
+        whole minutes remain. “Outside” means the direct ascent already exceeds the no-stop limit.
+      </p>
+      <p>
+        Current GF compares nitrogen tension above ambient pressure with the compartment’s full Bühlmann
+        gradient. We round the highest signed gradient to the nearest percentage point. A negative value means
+        all modeled tissues are below ambient pressure.
+      </p>
+      <p>
+        Gold marks unequal pairs. Jump to the first difference to compare the readings at that depth.
+      </p>
+    </details>
+    <noscript>Enable JavaScript to compare the two traces.</noscript>
+  </main>
+  <script>
+    'use strict';
+    const data = 'TRACE_DATA';
+    if (typeof data === 'string') {
+      document.querySelector('main').textContent =
+        'Build the comparison with node tools/compare.cjs and open the generated page.';
+    } else {
+      const { recorded, rows, runs, stationBar, high, low, oxygen } = data;
+      const get = (id) => document.getElementById(id);
+      const put = (id, t) => (get(id).textContent = t);
+      const sel = get('variant'),
+        seek = get('seek'),
+        units = get('units');
+      const name = recorded ? 'Log' : 'Reference';
+      const clock = (t) => Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0');
+      const end = rows.at(-1)[0],
+        max = Math.max(1, ...rows.map((r) => r[1]));
+      const x = (t) => 6 + (328 * t) / end,
+        y = (d) => 7 + (100 * d) / max;
+      const m = (d) => (units.value === 'ft' ? d / 0.3048 : d).toFixed(1) + ' ' + units.value;
+      const fmt = (v, metric) =>
+        v === null
+          ? '—'
+          : typeof v === 'number'
+            ? v + (metric === 'ndl' ? ' min' : '%')
+            : { capped: '99+ min', surface: 'Surface', outside: 'Outside' }[v];
+      let metric = 'ndl',
+        run;
+      put(
+        'intro',
+        recorded
+          ? 'Logged GF ' +
+              low +
+              '/' +
+              high +
+              '. Compare the recorded readings with an air-equilibrium replay.'
+          : 'Reference · 0.85 bar, 10 m/min ascent, GF 50/85. Change one setting at a time.',
+      );
+      put('ref', name);
+      if (recorded) put('gf', 'GF99 · provisional');
+      put('badge', recorded ? 'Private log · Shearwater' : 'Example dive · Same equations');
+      put(
+        'source',
+        (recorded
+          ? 'Log readings at two-second intervals. Time starts at the first sample. The main trace assumes air equilibrium.'
+          : 'The reference uses a 10 m/min ascent. Both traces use the same equations.') +
+          ' Reference pressure ' +
+          stationBar +
+          ' bar, ' +
+          oxygen +
+          '% oxygen, GF high ' +
+          high +
+          '.',
+      );
+      put(
+        'limits',
+        recorded
+          ? 'NDL starts at 10 seconds. The snapshot panel also replays from the first stored state.'
+          : 'Both dives start at the surface. Compare readings every two seconds.',
+      );
+      put('end', clock(end));
+      runs.forEach((r, i) => {
+        const label =
+          r.limit !== high
+            ? 'GF high ' + r.limit
+            : r.station !== stationBar
+              ? 'Sea level'
+              : r.rate !== 10
+                ? 'Ascent ' + r.rate + ' m/min'
+                : recorded
+                  ? 'Logged settings'
+                  : 'Match reference';
+        sel.add(new Option(label, i));
+      });
+      if (!recorded) sel.value = '1';
+      seek.max = end;
+      const bars = Array.from({ length: 16 }, (_, i) => {
+        const row = document.createElement('div');
+        row.className = 'row';
+        row.innerHTML = '<span></span><div class="track"><div class="bar"></div></div><span></span>';
+        row.firstChild.textContent = 'T' + (i + 1);
+        get('tissues').append(row);
+        return row;
+      });
+
+      // JB-092. Keep the independent deeper example out of the trace clock.
+      const example = get('example'),
+        rounding = get('round');
+      function showMatrix(t) {
+        if (!run.predictions || get('matrix').hidden) return;
+        const deep = example.value === 'deep',
+          nearest = rounding.value === 'nearest';
+        const rowsHere = deep ? run.predictions.deep : run.predictions.trace[t];
+        const where = deep
+          ? 'Separate descent from the surface to ' + m(30) + ' in 2:00'
+          : clock(t) + ' into the trace · ' + m(run.frames[t].depth) + (t % 2 ? ' (interpolated)' : '');
+        put(
+          'scenario',
+          where +
+            ' · Air · ' +
+            run.station +
+            ' bar · GF high ' +
+            run.limit +
+            '% · ' +
+            rounding.selectedOptions[0].textContent,
+        );
+        put(
+          'interpret',
+          nearest
+            ? 'Rounding can show the first minute over the limit. Only the display changes.'
+            : 'Whole minutes show the time remaining before the no-stop limit.',
+        );
+        get('cases').replaceChildren(
+          ...rowsHere.map((q) => {
+            const card = document.createElement('article'),
+              title = document.createElement('h3'),
+              list = document.createElement('dl');
+            title.textContent =
+              (q.rule === 'instant' ? 'Surface check' : 'Direct ascent · ' + q.rule + ' m/min') +
+              ' · T1 ' +
+              q.t1 +
+              ' min';
+            card.append(title, list);
+            const item = (key, value) => {
+              const div = document.createElement('div'),
+                dt = document.createElement('dt'),
+                dd = document.createElement('dd');
+              dt.textContent = key;
+              dd.textContent = value;
+              div.append(dt, dd);
+              list.append(div);
+            };
+            const failed = q.fail === 0 ? 'Now' : q.fail + ' min';
+            item(
+              nearest ? 'Rounded NDL' : 'Whole minutes',
+              fmt(nearest ? (q.nearest ?? q.value) : q.value, 'ndl'),
+            );
+            item(
+              'First over',
+              q.fail !== null
+                ? failed + ' · T' + q.tissue
+                : q.value === 'surface'
+                  ? 'At surface'
+                  : 'None through 99 min',
+            );
+            list.querySelector('dd').style.color = 'var(--a)';
+            return card;
+          }),
+        );
+      }
+      // JB-106. Fixed comparisons have no replay clock or selectable model settings.
+      const engineCase = get('engine-case');
+      function showEngines() {
+        if (get('engines').hidden) return;
+        const {
+          input: [station, gas, gf, depth, time],
+          juniper,
+          tengu,
+        } = data.engineCheck[engineCase.selectedIndex];
+        put(
+          'engine-profile',
+          station +
+            ' bar at the surface · ' +
+            (gas === 21 ? 'Air' : 'EAN' + gas) +
+            ' · GF high ' +
+            gf +
+            '% · 2 min down to ' +
+            m(depth) +
+            (time ? ' + ' + time + ' min there' : ' · Just arrived'),
+        );
+        put(
+          'engine-method',
+          'Both dives start in fresh water and ascend at ' +
+            m(10) +
+            '/min.',
+        );
+        const h = juniper.hold;
+        put(
+          'engine-answer',
+          h !== tengu.hold
+            ? 'The engines differ on extra time.'
+            : h === 'outside'
+              ? 'Even an immediate ascent falls outside both no-stop limits.'
+              : h === 'capped'
+                ? 'Neither model exceeds its limit in the 99 extra minutes tested.'
+                : h === 0
+                  ? 'Both models show a no-stop ascent now. One more minute puts this example over both limits.'
+                  : 'Both models estimate ' +
+                    h +
+                    ' more ' +
+                    (h === 1 ? 'minute' : 'minutes') +
+                    ' at this depth in the example.',
+        );
+        function fill(id, lines) {
+          const body = get(id).tBodies[0];
+          body.replaceChildren();
+          for (const [label, value] of lines) {
+            const row = body.insertRow();
+            const head = document.createElement('th');
+            head.scope = 'row';
+            head.textContent = label;
+            row.append(head);
+            for (const result of [juniper, tengu]) {
+              const cell = row.insertCell();
+              cell.dataset.name = get(id).tHead.rows[0].cells[cell.cellIndex].textContent;
+              cell.textContent = value(result);
+            }
+          }
+        }
+        fill('engine-limit', [
+          [
+            'Extra time',
+            (r) =>
+              r.hold === 'outside' ? 'Over limit' : r.hold === 'capped' ? '≥99 min' : fmt(r.hold, 'ndl'),
+          ],
+          [
+            'First minute over',
+            (r) => (r.hold === 'outside' ? 'Now' : r.hold === 'capped' ? 'Not reached' : r.hold + 1 + ' min'),
+          ],
+        ]);
+        const bar = (value) => value.toFixed(5) + ' bar';
+        fill('engine-load', [
+          ['Ambient', (r) => bar(r.pressure)],
+          ['Required', (r) => bar(r.required)],
+          ['Ceiling', (r) => m(r.ceiling)],
+          ['Leading tissue', (r) => 'T' + r.lead],
+          ...juniper.n2.map((_, i) => ['T' + (i + 1), (r) => bar(r.n2[i])]),
+        ]);
+      }
+      if (!recorded && data.engineCheck) {
+        get('open-engines').hidden = false;
+        engineCase.onchange = showEngines;
+        get('open-engines').onclick = () => {
+          get('engines').hidden = false;
+          showEngines();
+          get('engines-title').focus({ preventScroll: true });
+          get('engines').scrollIntoView({ block: 'start' });
+        };
+        get('engine-back').onclick = () => {
+          get('engines').hidden = true;
+          get('open-engines').focus();
+        };
+        units.addEventListener('change', showEngines);
+      }
+      if (!recorded && runs.every((r) => r.predictions)) {
+        get('open-matrix').hidden = false;
+        get('open-matrix').onclick = () => {
+          example.value = 'trace';
+          get('matrix').hidden = false;
+          showMatrix(+seek.value);
+          get('matrix-title').focus({ preventScroll: true });
+          get('matrix').scrollIntoView({ block: 'start' });
+        };
+        example.onchange = rounding.onchange = () => showMatrix(+seek.value);
+        get('matrix-back').onclick = () => {
+          get('matrix').hidden = true;
+          get('open-matrix').focus();
+        };
+      }
+      const choices = get('shot');
+      const snapshots = runs[0].snapshots;
+      if (snapshots?.length) {
+        get('open-shots').hidden = false;
+        put('origin', recorded ? 'Private · Decoded log' : 'Example dive · Loading experiment');
+        put(
+          'experiment',
+          recorded
+            ? 'These are stored model estimates. Times use an estimated offset from the first depth sample. The replay models nitrogen only.'
+            : 'We gave the first compartment (T1) a five-minute half-time in these snapshots. The replay uses four minutes. The original NDL reference stays fixed.',
+        );
+        choices.add(new Option('Choose a snapshot', ''));
+        snapshots.forEach(({ sec }, i) => choices.add(new Option(clock(sec) + (i ? '' : ' · Start'), sec)));
+        choices.onchange = () => {
+          if (choices.value === '') return showShot(+seek.value);
+          draw(+choices.value);
+        };
+        get('open-shots').onclick = () => {
+          get('audit').hidden = false;
+          const t = +seek.value;
+          draw((snapshots.find((s) => s.sec >= t) ?? snapshots.at(-1)).sec);
+          get('shot-title').focus({ preventScroll: true });
+          get('audit').scrollIntoView({ block: 'start' });
+        };
+        get('return').onclick = () => {
+          seek.focus({ preventScroll: true });
+          get('reading').scrollIntoView({ block: 'start' });
+        };
+      }
+      function showShot(t) {
+        if (!snapshots) return;
+        const destination = snapshots.find((x) => x.sec >= t) ?? snapshots.at(-1);
+        put('open-shots', 'Tissue snapshots · ' + clock(destination.sec) + ' ↓');
+        const s = run.snapshots.find((x) => x.sec === t);
+        choices.value = s ? String(t) : '';
+        get('sample').hidden = !s;
+        get('values').replaceChildren();
+        if (!s) {
+          for (const id of [
+            'saved',
+            'four',
+            'five',
+            'peak',
+            'air-hold',
+            'initial-hold',
+            'local-hold',
+            'conditions',
+            'local-reference',
+          ])
+            put(id, '');
+          put('moment', clock(t) + ' · No snapshot at this second. Choose a snapshot time.');
+          return;
+        }
+        const f = run.frames[t],
+          bar = (x) => x.toFixed(4) + ' bar';
+        put(
+          'moment',
+          clock(t) +
+            ' from the first depth sample · ' +
+            m(f.depth) +
+            (t % 2 ? ' (interpolated)' : '') +
+            (s.initial ? ' · Starting values only.' : ' · Replay starts at ' + clock(snapshots[0].sec) + '.'),
+        );
+        put('saved', bar(s.n2[0]));
+        put('four', bar(s.seeded[0]));
+        put('five', bar(s.slow));
+        const signed = (x) => (x >= 0.00005 ? '+' : '') + (Math.abs(x) < 0.00005 ? 0 : x).toFixed(4);
+        put(
+          'peak',
+          s.initial
+            ? 'This snapshot starts the replay. Agreement here is automatic.'
+            : Math.abs(s.delta[s.largest - 1]) < 0.00005
+              ? 'All compartments match at this precision.'
+              : 'Largest difference · T' +
+                s.largest +
+                ' at ' +
+                signed(s.delta[s.largest - 1]) +
+                ' bar (replay minus snapshot).',
+        );
+        s.n2.forEach((v, i) => {
+          const row = get('values').insertRow();
+          if (s.largest === i + 1 && Math.abs(s.delta[i]) >= 0.00005) row.className = 'peak';
+          const label = document.createElement('th');
+          label.scope = 'row';
+          label.textContent = 'T' + (i + 1);
+          row.append(label);
+          for (const text of [v.toFixed(4), s.seeded[i].toFixed(4), s.initial ? '—' : signed(s.delta[i])])
+            row.insertCell().textContent = text;
+        });
+        get('values')
+          .querySelectorAll('td')
+          .forEach((cell, i) => (cell.dataset.label = ['Snapshot', 'Replay', 'Δ'][i % 3]));
+        put('conditions', get('assumptions').textContent + ' · ' + oxygen + '% oxygen');
+        put('air-hold', fmt(f.ndl, 'ndl'));
+        put('initial-hold', fmt(s.seededHold, 'ndl'));
+        put('local-hold', fmt(s.snapshotHold, 'ndl'));
+        const n = t % 2 ? null : rows[t / 2][2];
+        put(
+          'local-reference',
+          n === null
+            ? 'No paired NDL reading at this second.'
+            : name + ' NDL · ' + (n === 99 ? '99 min cut-off' : n + ' min'),
+        );
+      }
+      // JB-093/094. Only the staged demo has a display clock. Keep it
+      // separate from reference observations and the deeper matrix example.
+      const timing = get('timing'),
+        refresh = get('refresh');
+      if (!recorded && data.schedules) {
+        for (const { period } of data.schedules)
+          refresh.add(new Option(period + (period === 1 ? ' second' : ' seconds'), period));
+        refresh.value = '4';
+        refresh.onchange = () => showTiming(+seek.value);
+      }
+      function showTiming(t) {
+        timing.hidden = recorded || metric !== 'ndl' || !data.schedules;
+        if (timing.hidden) return;
+        const schedule = data.schedules.find((s) => s.period === +refresh.value);
+        const source = schedule?.at[t];
+        const past = run.predictions.trace[source]?.[0],
+          now = run.predictions.trace[t]?.[0];
+        const ticks = get('ticks');
+        ticks.replaceChildren();
+        if (!past || !now || source > t) {
+          for (const prefix of ['then', 'now'])
+            for (const key of ['time', 'ndl', 'tissue']) put(prefix + '-' + key, '');
+          put('age', 'No timing comparison');
+          put('timing-gap', 'Choose a refresh interval.');
+          return;
+        }
+        const age = t - source;
+        for (const [key, label, second, q] of [
+          ['then', 'Display', source, past],
+          ['now', 'Model', t, now],
+        ]) {
+          put(key + '-time', label + ' · ' + clock(second));
+          put(key + '-ndl', fmt(q.value, 'ndl'));
+          put(key + '-tissue', q.tissue === null ? '' : 'T' + q.tissue + ' furthest over');
+        }
+        for (let i = 0; i < schedule.period; i++) {
+          const tick = document.createElement('span');
+          tick.className = i === age ? 'now' : i < age ? 'elapsed' : '';
+          ticks.append(tick);
+        }
+        put('age', age ? 'Display is ' + age + ' s old' : 'Display just refreshed');
+        const gap =
+          typeof past.value === 'number' && typeof now.value === 'number' ? past.value - now.value : null;
+        put(
+          'timing-gap',
+          gap === null
+            ? 'No exact gap at this point.'
+            : gap === 0
+              ? age
+                ? 'Same whole minutes at two different times.'
+                : 'Both show the current result.'
+              : 'Display reads ' +
+                Math.abs(gap) +
+                ' min ' +
+                (gap > 0 ? 'higher' : 'lower') +
+                ' than the current model.',
+        );
+      }
+      // JB-099/100. All differences use the local 10 m/min case.
+      // The reference at the top may have a different station or GF.
+      const rise = get('rise');
+      const jumps = rise.querySelectorAll('button');
+      for (const button of jumps) button.onclick = () => draw(Number(button.dataset.rise));
+      function showAscent(t) {
+        const list = get('rise-list');
+        list.replaceChildren();
+        rise.hidden = recorded || metric !== 'ndl' || !run.ascentTrials;
+        if (rise.hidden) return;
+        for (const button of jumps) button.setAttribute('aria-pressed', Number(button.dataset.rise) === t);
+        const { depth } = run.frames[t];
+        const values = run.ascentTrials[t];
+        put('rise-time', 'Dive time ' + clock(t) + ' · ' + m(depth) + (t % 2 ? ' · Interpolated' : ''));
+        put(
+          'rise-context',
+          'Example · ' + run.station + ' bar · ' + oxygen + '% O₂ · GF high ' + run.limit,
+        );
+        if (!depth) {
+          put('rise-effect', 'At the surface. Choose a point underwater.');
+          return;
+        }
+        const rateLabel = (rate) =>
+          units.value === 'ft' ? (rate / 0.3048).toFixed(1) + ' ft/min' : rate + ' m/min';
+        for (const rate of [10, 9, 'surface']) {
+          const row = document.createElement('div'),
+            label = document.createElement('dt'),
+            time = document.createElement('small'),
+            hold = document.createElement('dd');
+          const val = values[rate];
+          label.textContent = rate === 'surface' ? 'Model shortcut' : rateLabel(rate);
+          time.textContent =
+            rate === 'surface'
+              ? 'Skips travel to the surface'
+              : clock(Math.round((60 * depth) / rate)) + ' travel (min:sec)';
+          label.append(time);
+          hold.textContent = val === 'outside' ? 'Fails at once' : 'NDL ' + fmt(val, 'ndl');
+          row.append(label, hold);
+          list.append(row);
+        }
+        function describe(label, value) {
+          if (typeof value !== 'number') return '';
+          const d = value - values[10];
+          return (
+            label +
+            (d === 0
+              ? ' gives the same whole minutes.'
+              : ' gives ' + Math.abs(d) + ' min ' + (d > 0 ? 'more.' : 'less.'))
+          );
+        }
+        const differences =
+          typeof values[10] === 'number'
+            ? [describe('The slower ascent', values[9]), describe('The shortcut', values.surface)].filter(
+                Boolean,
+              )
+            : [];
+        if (differences.length) differences.unshift('Baseline · ' + rateLabel(10) + ' ·');
+        if (Object.values(values).includes('capped')) differences.push('At least one reading is 99+ min.');
+        put('rise-effect', differences.join(' '));
+      }
+      // JB-095–097. Compare projection depths at one sampled instant.
+      // Independent of the display clock and the deep example.
+      const smooth = get('smooth');
+      for (const jump of smooth.querySelectorAll('button')) {
+        jump.onclick = () => draw(Number(jump.dataset.second));
+      }
+      function showDepths(t) {
+        const list = get('smooth-list');
+        list.replaceChildren();
+        smooth.hidden = recorded || metric !== 'ndl' || !run.depthTrials;
+        if (smooth.hidden) return;
+        for (const jump of smooth.querySelectorAll('button')) {
+          jump.setAttribute('aria-pressed', Number(jump.dataset.second) === t);
+        }
+        const frame = run.frames[t];
+        put('smooth-time', clock(t) + ' · No-stop time');
+        const trial = t % 2 === 0 ? run.depthTrials[t / 2] : null;
+        if (!trial) {
+          put(
+            'smooth-effect',
+            !frame.depth
+              ? 'At the surface.'
+              : t < 10
+                ? 'The first full comparison is at 0:10.'
+                : t % 2
+                  ? 'Between depth samples. Step one second either way.'
+                  : 'No complete window here.',
+          );
+          return;
+        }
+        for (const [label, q] of [
+          ['Depth now', { depth: frame.depth, value: frame.ndl }],
+          ['Simple average', trial.mean],
+          ['Weighted average', trial.recent],
+        ]) {
+          const row = document.createElement('div');
+          for (const [tag, txt] of [
+            ['dt', label],
+            ['dd', m(q.depth)],
+            ['dd', fmt(q.value, 'ndl')],
+          ]) {
+            const cell = document.createElement(tag);
+            cell.textContent = txt;
+            row.append(cell);
+          }
+          list.append(row);
+        }
+        const diff =
+          typeof frame.ndl === 'number' && typeof trial.mean.value === 'number'
+            ? trial.mean.value - frame.ndl
+            : null;
+        put(
+          'smooth-effect',
+          diff === null
+            ? 'No exact difference for the simple average.'
+            : diff === 0
+              ? 'The simple average gives the same whole minutes as the current depth.'
+              : 'The simple average gives ' +
+                Math.abs(diff) +
+                ' min ' +
+                (diff > 0 ? 'more' : 'less') +
+                ' than the current depth.',
+        );
+      }
+      function draw(t) {
+        showAscent(t);
+        showDepths(t);
+        showTiming(t);
+        seek.value = t;
+        showShot(t);
+        showMatrix(t);
+        const f = run.frames[t],
+          raw = t % 2 ? null : rows[t / 2][metric === 'ndl' ? 2 : 3];
+        const a = metric === 'ndl' && raw === 99 ? 'capped' : raw;
+        const b = metric === 'ndl' ? f.ndl : Math.round(f.gf);
+        const unit = metric === 'ndl' ? 'min' : 'percentage points';
+        const gap = typeof a === 'number' && typeof b === 'number' ? b - a : null;
+        put('left', fmt(a, metric));
+        put('right', fmt(b, metric));
+        put(
+          'delta',
+          gap === null
+            ? metric === 'ndl'
+              ? 'No paired NDL'
+              : 'No paired gradient'
+            : gap === 0
+              ? 'Same displayed value'
+              : 'Model ' +
+                Math.abs(gap) +
+                ' ' +
+                (unit === 'percentage points' && Math.abs(gap) === 1 ? 'percentage point' : unit) +
+                (gap > 0 ? ' higher' : ' lower'),
+        );
+        put(
+          'detail',
+          clock(t) +
+            ' · ' +
+            (t % 2
+              ? 'Between samples. Depth interpolated.'
+              : raw === null
+                ? 'No usable reference reading.'
+                : gap === null
+                  ? a === 'capped' || b === 'capped'
+                    ? '99 is the cut-off. The exact gap is unknown.'
+                    : 'Outside the numerical comparison.'
+                  : metric === 'ndl'
+                    ? 'Extra minutes at this depth.'
+                    : recorded
+                      ? 'Raw GF99 field versus rounded gradient.'
+                      : 'Rounded current gradients.'),
+        );
+        if (run[metric].first?.sec === t)
+          put(
+            'detail',
+            clock(t) +
+              ' · First comparable difference' +
+              (metric === 'ndl'
+                ? ' in extra time at depth.'
+                : recorded
+                  ? ' in provisional GF99.'
+                  : ' in current GF.'),
+          );
+        put('clock', clock(t));
+        seek.setAttribute('aria-valuetext', clock(t) + ' elapsed, ' + m(f.depth));
+        put('depth', m(f.depth) + (t % 2 ? ' · interpolated' : ''));
+        put('pressure', f.pressure.toFixed(3) + ' bar absolute');
+        get('back').disabled = !t;
+        get('next').disabled = t === end;
+        get('cursor').setAttribute('d', 'M' + x(t) + ' 0V115');
+        get('point').setAttribute('cx', x(t));
+        get('point').setAttribute('cy', y(f.depth));
+        put('lead', 'T' + f.lead + ' has the highest current gradient at ' + clock(t) + '.');
+        put('instant', 'Instant surface gradient ' + f.surface.toFixed(1) + '% · T' + f.surfaceLead);
+        put(
+          'ceilings',
+          'Fixed ceilings · GF ' +
+            low +
+            ' at ' +
+            m(f.lowCeiling) +
+            ' · GF ' +
+            run.limit +
+            ' at ' +
+            m(f.ceiling),
+        );
+        put('gfhere', 'Current gradient ' + f.gf.toFixed(1) + '% · T' + f.lead);
+        put(
+          'surface',
+          'Surface pressure ' + run.station + ' bar · ascent ' + run.rate + ' m/min · GF high ' + run.limit,
+        );
+        bars.forEach((r, i) => {
+          r.classList.toggle('active', i + 1 === f.lead);
+          r.querySelector('.bar').style.width = (100 * f.n2[i]) / 3.5 + '%';
+          r.lastChild.textContent = f.n2[i].toFixed(3);
+        });
+      }
+      // JB-101–103. Summaries follow model changes, never the cursor.
+      const grouping = get('group-by');
+      function showGaps() {
+        const box = get('gaps'),
+          list = get('gap-list');
+        list.replaceChildren();
+        box.hidden = recorded || metric !== 'ndl' || !run.gaps;
+        if (box.hidden) return;
+        const byLeg = grouping.value === 'legs';
+        get('gap-note').hidden = byLeg;
+        const names = ['Descent', 'Level', 'Ascent', 'Stop to surface'];
+        const { count, matches } = run.ndl;
+        put(
+          'gap-total',
+          count -
+            matches +
+            ' of ' +
+            count +
+            ' pairs differ · ' +
+            run.gaps.capped +
+            ' capped · ' +
+            (rows.length - count - run.gaps.capped) +
+            ' at the surface',
+        );
+        for (const [i, g] of run.gaps[grouping.value].entries()) {
+          const card = document.createElement('article');
+          list.append(card);
+          const append = (tag, text = '') => {
+            const element = document.createElement(tag);
+            element.textContent = text;
+            card.append(element);
+            return element;
+          };
+          const title = byLeg ? names[i] + ' · ' + clock(g.key) : 'T' + g.key;
+          append('h3', title);
+          if (byLeg) append('small', g.skipped + ' skipped');
+          if (!g.higher && !g.same && !g.lower) {
+            append('small', 'No comparable readings');
+            continue;
+          }
+          const strip = append('div'),
+            numbers = append('div');
+          strip.className = 'strip';
+          strip.setAttribute('aria-hidden', 'true');
+          numbers.className = 'numbers';
+          for (const label of ['lower', 'same', 'higher']) {
+            const part = document.createElement('span'),
+              value = document.createElement('span');
+            part.style.flex = String(g[label]) + ' 0 0';
+            strip.append(part);
+            value.textContent = g[label] + ' ' + label;
+            numbers.append(value);
+          }
+          if (!g.peak) continue;
+          const { sec, delta } = g.peak;
+          const jump = append(
+            'button',
+            'Largest gap at ' +
+              clock(sec) +
+              ' · Model ' +
+              Math.abs(delta) +
+              ' min ' +
+              (delta > 0 ? 'higher' : 'lower'),
+          );
+          jump.setAttribute('aria-label', jump.textContent + ' in ' + title);
+          jump.onclick = () => {
+            draw(sec);
+            const reading = get('reading');
+            reading.focus({ preventScroll: true });
+            reading.scrollIntoView({ block: 'center' });
+          };
+        }
+      }
+      grouping.onchange = showGaps;
+      function change(keepTime = false) {
+        run = runs[+sel.value];
+        showGaps();
+        put(
+          'assumptions',
+          'Model · ' + run.station + ' bar · ' + run.rate + ' m/min · GF ' + low + '/' + run.limit,
+        );
+        const { first, largest, count, matches } = run[metric];
+        for (const id of ['ndl', 'gf']) get(id).setAttribute('aria-pressed', id === metric);
+        put(
+          'context',
+          first
+            ? 'First numeric gap at ' +
+                clock(first.sec) +
+                '. ' +
+                (first.prior === null
+                  ? 'No earlier comparable pair.'
+                  : 'Last match at ' + clock(first.prior) + '.')
+            : count
+              ? 'All comparable readings match.'
+              : 'No comparable readings.',
+        );
+        put(
+          'count',
+          matches + ' matches across ' + count + ' comparable pairs · ' + (rows.length - count) + ' excluded',
+        );
+        get('jump').disabled = get('largest').disabled = !first;
+        const split = run[metric].capSplit;
+        get('cap').hidden = split === null;
+        if (split !== null) put('cap', 'First one-sided cap · ' + clock(split) + ' →');
+        const curve = 'M' + rows.map(([t, d]) => x(t) + ' ' + y(d)).join('L');
+        get('curve').setAttribute('d', curve);
+        get('water').setAttribute('d', curve + 'L334 115H6Z');
+        get('marks').setAttribute(
+          'd',
+          rows
+            .filter(([t, d, n, g]) => {
+              const v = metric === 'ndl' ? n : g,
+                f = run.frames[t],
+                w = metric === 'ndl' ? f.ndl : Math.round(f.gf);
+              return v !== null && typeof w === 'number' && !(metric === 'ndl' && v === 99) && w !== v;
+            })
+            .map((r) => 'M' + x(r[0]) + ' 1v6')
+            .join(''),
+        );
+        draw(keepTime ? +seek.value : (first?.sec ?? Math.min(120, end)));
+      }
+      get('cap').onclick = () => draw(run[metric].capSplit);
+      get('jump').onclick = () => draw(run[metric].first.sec);
+      get('largest').onclick = () => draw(run[metric].largest.sec);
+      get('next').onclick = () => draw(+seek.value + 1);
+      get('back').onclick = () => draw(+seek.value - 1);
+      seek.oninput = () => draw(+seek.value);
+      units.onchange = () => draw(+seek.value);
+      sel.onchange = () => change(true);
+      for (const id of ['ndl', 'gf'])
+        get(id).onclick = () => {
+          metric = id;
+          change(true);
+        };
+      change();
+    }
+  </script>
+</html>

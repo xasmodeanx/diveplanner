@@ -1,0 +1,4 @@
+# Local inputs and browser captures
+/.codex-attachments/
+/node_modules/
+__pycache__/

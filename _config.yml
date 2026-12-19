@@ -1,0 +1,5 @@
+# Production Pages builds from main at the repository root. Ship the app only.
+# Prevent the default Pages theme from adding an unused assets/css/style.css.
+theme: null
+include: [vendor]
+exclude: [tools, tests, docs, README.md, ROADMAP.md, HANDOFF.md, AGENTS.md, CHANGELOG.md]
