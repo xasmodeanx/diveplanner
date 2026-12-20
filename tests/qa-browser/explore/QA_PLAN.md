@@ -1,9 +1,10 @@
-# Plan 4 · One visit
+# Plan 4a · One visit
 
-Use the [local setup](../../../docs/VERIFICATION.md#reproduce) with a disposable checkout, synthetic links and a new captures folder. Use Chrome with WebGL. Run one browser suite at a time on software graphics. No live sharing, calls or real profiles.
+Use the [local setup](../../../docs/engineering/VERIFICATION.md#browser-replay) with a disposable checkout, synthetic links and a new captures folder. Use Chrome with WebGL. Run one browser suite at a time on software graphics. No live sharing, calls or real profiles.
 
 ```sh
-node --test tests/free-swim.test.cjs
+node --test tests/free-swim.test.cjs tests/limits-display.test.cjs
+node --test tests/qa-browser/critical.cjs
 node --test --test-name-pattern='^Plan 4 |^JB-060 |^V17 interrupted core|^V17 V20 scripts off' tests/qa-browser/outing.cjs
 ```
 
@@ -21,7 +22,7 @@ node --test --test-name-pattern='^Plan 4 |^JB-060 |^V17 interrupted core|^V17 V2
 - JB-176–177. Open guide entries with keyboard and touch. Verify the author, disclaimer and inline sources in About. No simulation disclaimer in the guest journeys.
 
 - JB-178–179. Pick the second place and return to it. Verify Restroom, the west bend and the return focus. At 320 × 568 compare five profiles across seven depths. Change visibility from 2 through 20 ft with a finger and keyboard. Expect the fish, buddy and wheel in order. Repeat in SI. Change lake elevation beside the text and reset it.
-- JB-180–182. Read each book by keyboard and touch. Verify titles, inline history links, the pickup mystery and no extra commentary or autoplay. Advance through one wreck reveal without a question. In Meet Wink and Bubbles read four slides and adjust twilight, then return to the entry. Repeat with graphics unavailable. Check About, the computer, help and comparison copy against the [voice guide](../../../docs/VOICE.md).
+- JB-180–182. Read each book by keyboard and touch. Verify titles, inline history links, the pickup mystery and no extra commentary or autoplay. Advance through one wreck reveal without a question. In Meet Wink and Bubbles read four slides and adjust twilight, then return to the entry. Repeat with graphics unavailable. Check About, the computer, help and comparison copy against the [voice guide](../../../docs/engineering/VOICE.md).
 - JB-183–184. Hold app startup, compare image proportions on release, check the exact greeting and exercise Settings and Plan at 320 × 568. Expect both the brand and plan identity.
 - JB-185–186. Hold the camera still over the pickup. Compare visibility at 2 and 20 ft. Restore seasonal visibility, switch to Clear water and reenter. Switch guest units and check elevation, guide, gauge and guest plan without changing coordinates or inputs.
 - JB-188. Run delivery.cjs against the stage with synthetic links. Exercise missing graphics and damaged input. Check warm reload and both hosts before announcing a beta. Prior selectors and old reader expectations are historical at 413fa58.
@@ -37,3 +38,8 @@ node --test --test-name-pattern='^Plan 4 |^JB-060 |^V17 interrupted core|^V17 V2
 - JB-187, JB-192–194, JB-196–201. At 320 × 568 enter Pro. Compare Edit and Guest view for each step. Change a meeting, try a pending or rejected replacement photo and check consent. Try missing time and pressures, both sides of 60 ft, a no-stop failure, too little gas at the turn and a second diver short of reserve. Confirm Review, Briefing and copy cannot bypass corrections. Compare the corrected guest copy in another tab. Interrupt copy and disable Pro.
 - JB-201–203. Try the untouched example. Open Post-Dive first. Identify grading cues by label and read only spoken lines aloud. Rehearse Pre-Dive through the in-water reminder. Pause mid-card with enlarged text. Confirm the vehicle kit, actual turn and surface limits, roles and critical scoring rules. Verify with a guide and instructor.
 - JB-204. Open About in each theme. Check the warning against production, confirm the two comparison populations, open source credits and license. Inspect the public manifest for private material.
+
+
+## Additional Plan 4 checks
+
+Use [the counterexamples](../../../docs/engineering/VERIFICATION.md#replay-notes) with synthetic data. Compare each surviving diver number to its own pressure after a deletion. Run [the precision cases](../../../docs/engineering/VERIFICATION.md#numeric-replay) in both units. With two live pages connected to one fake clipboard, delay the first write and inspect the final pasted meeting after both settle. Check visible and announced feedback, repeat after denial and retry. Never send the message. Preserve observed failures separately from [earlier results](https://github.com/xasmodeanx/diveplanner/blob/0d0a64ac2109ad5566da63f70adcd6a43be1460c/docs/VERIFICATION.md#plan-4-review).

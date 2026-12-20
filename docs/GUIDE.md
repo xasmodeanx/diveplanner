@@ -1,6 +1,6 @@
-# Visiting Juniper Breaks · Plan 4
+# Visiting Juniper Breaks · Plan 4a
 
-Look for Plan 4 on the [welcome screen](https://xasmodeanx.github.io/diveplanner/).
+Look for Plan 4a on the [welcome screen](https://xasmodeanx.github.io/diveplanner/).
 
 ## Show your class the cove
 
@@ -31,21 +31,23 @@ Use **View options** in the upper right to check your position, return to the V,
 
 Start with the packing list and the Diventures link for rentals. Check the pass for your vehicle. **Meet the group** gives the meeting your guide chose and a separate link to Picnic Road parking. Continue to the route, proposed limits and team checks.
 
-- Tap the small QR beside **Juniper Breaks** on the welcome screen or in the header, including during Free swim, to enlarge the dive site code. **Plan → MySSI QR codes** shows the site and any supplied buddy with their IDs. The example includes Jason’s professional code. An invitation without a buddy shows the site alone. A damaged link opens the example with a notice. Confirm any open limits with your guide. Recognition in MySSI needs physical testing. Log dives in your own app.
+- Tap the small QR beside **Juniper Breaks** on the welcome screen or in the header, including during Free swim, to enlarge the dive site code. **Plan → MySSI QR codes** shows the site and any supplied buddy with their IDs. The example includes Jason’s professional code. An invitation without a buddy shows the site alone. A damaged link opens the example with a notice. Confirm any open limits with your guide. The owner tried the codes in MySSI successfully. Check that the scanned record is the one you expect. Log dives in your own app.
 
 Under **In case of emergency** at the end of Plan, open **Emergency Information**. Call 911 first, then DAN. The park office is listed last. During testing, inspect links without placing calls.
 
 ## Prepare as a guide
 
-**Settings → Enable Pro Mode** opens Create Plan. Closing or reloading clears the editable plan. Use fictional details for tests.
+**Settings → Enable Pro Mode** opens Create Plan. Keep the tab private. A new message can hide your edits, but anyone who turns Pro back on in this tab can see them. Closing the tab or reloading clears the editable plan. Use fictional details for tests.
 
-1. **Meet the group.** Set the date, Mountain time and meeting place. Add a name and welcome if needed. Changing the meeting clears sharing permissions.
+**Check the diver number.** Removing a diver leaves the other numbers in place. Match each turn and surface reading to the same row. If a field needs attention, correct it and check the result again. Keep [qualified review](engineering/CONSTRAINTS.md#constraints) in place for calculations and spoken guidance.
+
+1. **Meet the group.** Set the date, Mountain time and meeting place. Add a name and welcome if needed. Changing the date, time or meeting place unchecks the welcome and buddy options. Review the retained entries and confirm permission again before including them.
 2. **Route.** Choose a dive objective. You can bring in a received proposal and check the values again.
-3. **Proposed dive.** Set maximum depth, total minutes from descent to surfacing, breathing gas and start, turn and reserve pressures. Add each diver’s cylinder, fill and surface rate. Enter the fill in its original units. For a pressure rate, select its reference pressure and use the cylinder it came from. Clear a rate before changing its units. An ordinary plan budgets all minutes at maximum depth and turns halfway. For a timed swim, check the equipment first and apply the route. An accepted measured depth or edit to duration, depth, gas or route removes attached timing.
+3. **Proposed dive.** Set maximum depth, total minutes from descent to surfacing, breathing gas and start, turn and reserve pressures. Add each diver’s cylinder, fill and surface rate. Enter the fill in its original units. For a pressure rate, select its reference pressure and use the cylinder it came from. Clear a rate before changing its units. The ordinary gas check assumes all minutes at maximum depth and a halfway turn. The briefing uses the planned turn time or turn pressure, whichever comes first. For a timed swim, check the equipment first and apply the route. An accepted measured depth or edit to duration, depth, gas or route removes attached timing.
 4. **MySSI QR codes.** Site information is automatic. With permission, include a buddy’s name, diver ID, email and optional Pro ID. Enter details by hand or choose a photo on this device. Check that the decoded information belongs to the right person.
 
-A red star marks each empty required field. **Guest view** shows the current section. **Back** lets you revise earlier work. **Tools** opens separate calculators and replay. **Review** displays the complete guest itinerary. Select **Share link** only after proofreading. Anyone with the link can read and forward the shared fields. For changes, send a fresh link and communicate directly. Old messages do not update.
+A red star marks each empty required field. **Guest view** shows the current section. **Back** lets you revise earlier work. **Tools** opens separate calculators and replay. **Review** displays the complete guest itinerary. After proofreading, select **Share link** to open **Share guest plan**. Use **Copy link**. If the address is selected for you, copy it manually. If another copy is in progress, wait and try again. Copy from one tab at a time. Paste into an unsent message. Open the pasted address in a fresh tab to check the meeting and organizer before sending. Anyone with the link can read and forward the shared fields. For changes, send a fresh link and communicate directly. Old messages do not update.
 
-Choose **Briefing** for the original example or your checked dive. Keep the phone with you. Pre-Dive ends with the in-water checks. Post-Dive covers the actual return. Closing a deck saves your place in this tab until you edit. Before entry, confirm the emergency action plan and working oxygen in the vehicle at the pullout.
+Choose **Briefing** on an untouched visit without an invitation for the original example. Otherwise complete and check your own dive first. You can brief without sharing. Keep the phone with you. Pre-Dive ends with the in-water checks. Post-Dive covers the actual return. Close and reopen the same deck to resume. Edits, a new invitation or a reload can clear your place. Before entry, confirm the emergency action plan and working oxygen in the vehicle at the pullout.
 
-Use **About** for the calculator, the comparison with logged data, the original disclaimer, authorship and license.
+Open **Tools** for calculators. **About** explains the calculations and comparison with logged data and includes the original disclaimer, authorship and license.

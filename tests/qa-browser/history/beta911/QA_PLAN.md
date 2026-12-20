@@ -1,5 +1,0 @@
-# Beta 9.11 · Two no-stop calculations
-
-1. **JB-104** Reproduce the [fixed rows](../../../../docs/VERIFICATION.md) offline. Run the unit tests with LF, CRLF and a changed value. Reject altered data. Build a fresh stage with tools/stage.py.
-2. **JB-105** Run tests/qa-browser/compare.cjs with STAGE pointing at the staged site, CHROME_PATH and Playwright available. From Settings → Pro → Compare readings, open Compare two engines. In order expect 31, 36, 53, 23, 23, 1 and 0 extra minutes with the next minute over, then an immediate violation and a search through 99. Inspect all 16 tissue rows. For the 30 min hold verify T3 and 0.3 m at display precision.
-3. **JB-106** Switch between metres and feet, enlarge text to 150% at 320 pixels and read pressures without broken digits. Return by keyboard. Check focus, 1:30 and 63 min. Confirm no engine controls in recorded mode. Verify warm reload, direct link and cold entry from Pro. A fresh reader should explain zero, outside and the search cap. Test spoken labels and physical touch separately.

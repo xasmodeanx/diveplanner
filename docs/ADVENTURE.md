@@ -2,23 +2,23 @@
 
 ## Explore 5 · The guest’s point of view
 
-Bubbles stays part of the welcome and the guide. Use the [approved greeting](VOICE.md). Lake water in Free swim has its own visibility setting. The guide example, Explore water selection and Adventure keep their separate controls.
+Bubbles stays part of the welcome and the guide. Use the [approved greeting](engineering/VOICE.md). Lake water in Free swim has its own visibility setting. The guide example, Explore water selection and Adventure keep their separate controls.
 
-The guest is the third diver. A guide’s greeting belongs to the invitation, while Bubbles and Wink tell the story. The black glove belongs to the guest. Keep the speaking buddy visible when a gesture could confuse their roles. Free swim gives the guest a separate simulated computer. Check the [guest flow](GUIDE.md), [voice](VOICE.md) and [requirements](REQUIREMENTS.md) before changing a shot.
+The guest is the third diver. A guide’s greeting belongs to the invitation, while Bubbles and Wink tell the story. The black glove belongs to the guest. Keep the speaking buddy visible when a gesture could confuse their roles. Free swim gives the guest a separate simulated computer. Check the [guest flow](GUIDE.md), [voice](engineering/VOICE.md) and [requirements](engineering/REQUIREMENTS.md) before changing a shot.
 
 ## A pause on the way up
 
 Wink and Bubbles settle opposite one another on the return. The guest sees the depth, the three-minute interval and the time jump before the last OK exchange. Removing characters keeps the stop in the plain tour. Free swim stays under the guest’s control.
 
-[JB-067](../tests/qa-browser/history/beta81/QA_PLAN.md) uses the [DAN example of a recreational safety stop](https://dan.org/alert-diver/article/boat-collision-and-propeller-safety/). This is a story choice. It cannot set an outing’s ascent plan or determine decompression obligations.
+[JB-067](https://github.com/xasmodeanx/diveplanner/blob/0d0a64ac2109ad5566da63f70adcd6a43be1460c/tests/qa-browser/history/beta81/QA_PLAN.md) uses the [DAN example of a recreational safety stop](https://dan.org/alert-diver/article/boat-collision-and-propeller-safety/). This is a story choice. It cannot set an outing’s ascent plan or determine decompression obligations.
 
 ## Entry points
 
-Adventure in the header resumes the story. Exit and Explore show the full map. Open the Cove guide from there. The underwater surface uses the same light and ripple treatment during Adventure and Free swim. Free swim lets you steer alongside the pair. The measurement line belongs to the modeled bed. The night scene follows the meeting time when available. Temperature uses the month supplied in the invitation, falling back to the local browser month. The moon is part of the illustration. Pro actions are under Settings. Plan shows a guest reference with the two MySSI choices when a buddy is supplied. Adventure pacing and sound have separate checks under JB-149 and JB-150. Free swim uses JB-155 through JB-157 and JB-162 through JB-170. The [current checks](../tests/qa-browser/explore/QA_PLAN.md) cover the guest computer and the three exits. See [earlier test names](VERIFICATION.md#reading-earlier-tests).
+Adventure in the header resumes the story. Exit and Explore show the full map. Open the Cove guide from there. The underwater surface uses the same light and ripple treatment during Adventure and Free swim. Free swim lets you steer alongside the pair. The measurement line belongs to the modeled bed. The night scene follows the meeting time when available. Temperature uses the month supplied in the invitation, falling back to the local browser month. The moon is part of the illustration. Pro actions are under Settings. Plan shows a guest reference with the two MySSI choices when a buddy is supplied. Adventure pacing and sound have separate checks under JB-149 and JB-150. Free swim uses JB-155 through JB-157 and JB-162 through JB-170. The [current checks](../tests/qa-browser/explore/QA_PLAN.md) cover the guest computer and the three exits. See [earlier test names](https://github.com/xasmodeanx/diveplanner/blob/0d0a64ac2109ad5566da63f70adcd6a43be1460c/docs/VERIFICATION.md#reading-earlier-tests).
 
 ## Historical layouts and test names
 
-The following records describe prior iterations. Today a valid copy can omit the host, meeting or proposal. The professional communicates changes directly. Use the [current register](REQUIREMENTS.md) for acceptance.
+The following records describe prior iterations. Today a valid copy can omit the host, meeting or proposal. The professional communicates changes directly. Use the [current register](engineering/REQUIREMENTS.md) for acceptance.
 
 A dive professional shares one link. A guest opening it on a phone should recognize who invited them, what changed and where to meet. Someone arriving without a link should be able to meet both guides and discover the truck just as easily. This is a preview for human testing. Operational planning remains a separate review.
 
@@ -80,7 +80,7 @@ JB-058 overlays the level pose’s original pocket tiles on the four intermediat
 
 The gold index follows the view, including the camera’s turn around the pickup. It appears when the group floats in the V and leaves as the view lifts out of the water. Depth follows the camera and can jump across a cinematic cut. The outing month takes priority over the local month captured at page load. Explore and Free swim share a temporary preview that resets on a new arrival. Adventure keeps the outing month.
 
-The [seasonal examples](../src/conditions.js) interpolate °F at 5, 15, …, 65 ft, hold the ends and round after unit conversion. They draw on local observations in April, July, August, October and November. Values between seasons or beyond sampled depths are illustrative. December through February use 59°F throughout the water column under [JB-C8](CONSTRAINTS.md). The winter scene keeps its own color and visibility. Summer shows an estimated 25–35 ft transition. A depth range summarizes the steepest part of that example. It cannot distinguish separate layers in any one dive. Late fall illustrates nearly uniform water. Haze is an independent artistic choice. The guide receives no live measurements.
+The [seasonal examples](../src/conditions.js) interpolate °F at 5, 15, …, 65 ft, hold the ends and round after unit conversion. They draw on local observations in April, July, August, October and November. Values between seasons or beyond sampled depths are illustrative. December through February use 59°F throughout the water column under [JB-C8](engineering/CONSTRAINTS.md). The winter scene keeps its own color and visibility. Summer shows an estimated 25–35 ft transition. A depth range summarizes the steepest part of that example. It cannot distinguish separate layers in any one dive. Late fall illustrates nearly uniform water. Haze is an independent artistic choice. The guide receives no live measurements.
 
 A light crosses the guest’s beam and circles twice. The visible caption stays in place when the motion finishes or the guest returns. Turning reveals both guides beside a loose tire on the slope. The mounted wheel and the loose tire are separate objects. The light movement recalls a particular encounter. It teaches no signal. All three divers start with a light underwater. Free swim lets the guest switch their own light off.
 
