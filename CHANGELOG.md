@@ -1,10 +1,14 @@
 # Juniper Breaks release notes
 
+## Plan 4a · 19 December 2026
+
+Keep each diver’s number with their pressures and field errors after removing a row. Preserve the order of close limits and timed depths. Use manual selection when the browser cannot coordinate copies across tabs. Reopen the pasted link before sending. The equations, invitation format and [qualified review holds](docs/engineering/CONSTRAINTS.md#constraints) remain unchanged.
+
 ## Plan 4 · 19 December 2026
 
 Create a dive one section at a time. Preview each section and review the full guest copy before sharing. Check the actual depth, NDL, turn and reserve with private equipment inputs. Tools stands alone. Two private SSI briefing decks replace note taking, alternate scenarios and showing the group a map. About credits the software, restores the original disclaimer and distinguishes model agreement from the logged instrument readings.
 
-The owner accepted Plan 4 for operations, confirmed the dive review and authorized production on 19 December. See [verification](docs/VERIFICATION.md#plan-4-review) for the reviewed build.
+The owner accepted Plan 4 for operations, confirmed the dive review and authorized production on 19 December. See [verification](docs/engineering/VERIFICATION.md#owner-acceptance) for the reviewed build.
 
 ## Earlier previews
 
@@ -45,11 +49,11 @@ The owner accepted Plan 4 for operations, confirmed the dive review and authoriz
 
 - Outing details identify a shore walk, an undecided visit, an original plan and a cancellation. An undated plan no longer promises a meeting.
 - Guides can keep their place when a new link arrives during a rehearsal. Opening the link ends the rehearsal.
-- The [requirements register](docs/REQUIREMENTS.md) pairs each item with an explanation and its purpose. [Verification](docs/VERIFICATION.md) records the checks and the original walkthrough failures.
+- The [requirements register](docs/engineering/REQUIREMENTS.md) pairs each item with an explanation and its purpose. [Verification](docs/engineering/VERIFICATION.md) records the checks and the original walkthrough failures.
 
 ## RC1 · Candidate for phone and guide testing
 
-[Current phone preview](https://xasmodeanx.github.io/diveplanner-beta/) · [Historical RC1 checks](tests/qa-browser/history/rc1/QA_PLAN.md)
+[Current phone preview](https://xasmodeanx.github.io/diveplanner-beta/) · [Historical RC1 checks](https://github.com/xasmodeanx/diveplanner/blob/0d0a64ac2109ad5566da63f70adcd6a43be1460c/tests/qa-browser/history/rc1/QA_PLAN.md)
 
 The guided Adventure, free exploration, guest Plan, private rehearsal and example calculators come together in one test build. The existing production site stays available during review.
 
@@ -64,4 +68,4 @@ The guided Adventure, free exploration, guest Plan, private rehearsal and exampl
 
 Reopen the message to reload its details. Original-format plans have no meeting date. Historical cancellation notices still open as cancellations. The guide sends changes directly. File transfer, online trip management and logging remain outside the app.
 
-Read the [acceptance gates](ROADMAP.md) before promotion. Earlier engineering decisions remain in the [design record](docs/DESIGN.md).
+Read the [acceptance gates](docs/engineering/ROADMAP.md) before promotion. Earlier engineering decisions remain in the [design record](docs/DESIGN.md).

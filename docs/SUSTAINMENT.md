@@ -1,8 +1,12 @@
 # Maintaining Juniper Breaks
 
-**Plan 4.** Start with the [accepted baseline](VERIFICATION.md#plan-4-review). Record actual device, code recognition and guide observations separately as they arrive. Keep [production and beta](RELEASE.md) distinct. Recheck JB-196–204 when the writer, equipment, parameters, training edition or credits change. Preserve separate tests for the current writer and the more permissive reader. Recount the documented aggregate inputs before changing comparison claims. Run the standalone synthetic comparison without publishing personal traces.
+**Plan 4a.** Start with the [accepted baseline](engineering/VERIFICATION.md#owner-acceptance). Record actual device, code recognition and guide observations separately as they arrive. Keep [production and beta](RELEASE.md) distinct. Recheck JB-196–204 when the writer, equipment, parameters, training edition or credits change. Preserve separate tests for the current writer and the more permissive reader. Recount the documented aggregate inputs before changing comparison claims. Run the standalone synthetic comparison without publishing personal traces.
 
 The maintainer owns build integrity, privacy, regression tests and rollback. A local guide owns field observations, access and the spoken briefing. A qualified reviewer owns acceptance of operational claims. The repository owner decides whether a tested candidate reaches production.
+
+## Current findings
+
+Read [the findings and retests](engineering/VERIFICATION.md#findings-and-gaps) before relying on a historical pass. Review changes to the form, speaker, unit display and guest copy together. Match every retained diver after removal and every threshold in its original units. Inspect the final clipboard destination across tabs.
 
 ## Change impact
 
@@ -12,7 +16,7 @@ The maintainer owns build integrity, privacy, regression tests and rollback. A l
 | Change to a label, voice or camera | Speaker, audience, visible gesture, reduced motion, text fallback and direct entry | First interpretation and next tap on a narrow phone. Include missing imagery and a guest using enlarged text. |
 | New map crop, level or landmark | Registration, imagery alignment, north correction, bed selection, terrain patch, compass and atlas | Recreate the grids, compare shared vertices and repeated control points, inspect all default views and test transfer exclusions. |
 | New environmental observations | Observation date, computer clock, salinity setting, pressure reference, depth and seasonal assumptions | Retain provenance privately. Publish reviewed aggregates only. A temperature profile cannot establish visibility or wreck coordinates. |
-| Gas, pressure, units or exposure changes | Shared numerical core, private tools, Follow, comparison generator and every formatter | Independent reference, edge cases, caps, SI/US round trip, uncertainty and qualified domain review. Preserve contrary results. |
+| Gas, pressure, units or exposure changes | Shared numerical core, private tools, Free swim, comparison generator and every formatter | Independent reference, edge cases, caps, SI/US round trip, uncertainty and qualified domain review. Preserve contrary results. |
 | Contact, road, access or pass change | Site data, guest directions, emergency panel, speaking cues and external links | Compare with the provider, record check date and ask a local guide to confirm physical access. Never place test emergency calls. |
 | Browser or dependency update | Shader support, classic and dynamic imports, sprite rendering, QR generation, sound and clipboard | Record provenance and license, compare bytes and test a warm reload, keyboard, real devices, no WebGL and failure recovery. |
 
@@ -33,4 +37,4 @@ Inspect the staged manifest against [stage.py](../tools/stage.py). Runtime libra
 
 ## Recover on a new machine
 
-Clone the source repository, inspect the PR and its exact head, then follow the [local setup](../README.md). A clean checkout is sufficient to rebuild the public candidate. Private evidence is unnecessary for the shipped examples. For a fresh terrain extraction, follow the [data procedure](TERRAIN.md). Reconstruct no personal history from URLs or old browser tabs. Use [the backlog](../ROADMAP.md) to resume work.
+Clone the source repository, inspect the PR and its exact head, then follow the [local setup](../README.md). A clean checkout is sufficient to rebuild the public candidate. Private evidence is unnecessary for the shipped examples. For a fresh terrain extraction, follow the [data procedure](TERRAIN.md). Reconstruct no personal history from URLs or old browser tabs. Use [the backlog](engineering/ROADMAP.md) to resume work.

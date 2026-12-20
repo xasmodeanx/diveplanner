@@ -43,7 +43,7 @@ const message = encode({
       await p.goto(host + 'index.html' + path, { waitUntil: 'commit' });
       await p.waitForURL(host + 'index.html', { waitUntil: 'domcontentloaded' });
       await p.waitForSelector(selector);
-      assert.equal(await p.textContent('#edition-label'), 'Plan 4');
+      assert.equal(await p.textContent('#edition-label'), 'Plan 4a');
       assert.equal(await p.evaluate(() => document.referrer), '');
     }
     async function share() {
@@ -93,14 +93,14 @@ const message = encode({
     await visit('#adventure', '#enter:enabled');
     await p.click('#enter');
     await p.waitForSelector('#cinema[open]');
-    await p.goto(host + 'compare.html?v=Plan4');
-    assert.match(await p.innerText('header'), /Plan 4/);
+    await p.goto(host + 'compare.html?v=Plan4a');
+    assert.match(await p.innerText('header'), /Plan 4a/);
     await p.waitForSelector('#badge:has-text("Example dive")', { state: 'attached' });
     assert.match(await p.textContent('#source'), /same equations/);
     assert.equal(await p.innerText('#clock'), '1:30');
     assert.deepEqual(leaks, []);
     assert.deepEqual(errors, []);
-    console.log('PASS Plan 4 invitation, privacy, retired links, adventure and comparison');
+    console.log('PASS Plan 4a invitation, privacy, retired links, adventure and comparison');
   } finally {
     await browser.close();
   }
