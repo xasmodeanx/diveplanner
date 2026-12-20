@@ -26,6 +26,7 @@ An invitation is a snapshot. Anyone who receives the link can read it, make a ch
 Use a clean checkout with Node.js 24 and Python 3. The site has no package install or runtime server dependency. From the repository root on Linux or macOS, run
 
 ```sh
+set -eu
 node --test tests/*.test.cjs
 out=$(mktemp -d)
 python3 tools/stage.py "$out/build"

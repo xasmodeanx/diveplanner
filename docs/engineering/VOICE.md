@@ -16,7 +16,7 @@
 | S5 | Guide and private card prompts | Listening divers and guide respectively | Pre-Dive, underwater reminder or Post-Dive | Separate spoken facts, private actions, points and critical criteria. Talk about actual events after return. | Say / Check | Read aloud with an interruption. Keep scoring and contact fields out of speech. |
 | S6 | Page status | Current reader or originating organizer | Failed invitation or delayed clipboard operation | Identify the fallback and available action. Keep prior copy notices away from a guest. | This link didn’t open. You’re viewing the example dive. | Check announcement, visible text and focus after role changes and denial. |
 | S7 | About and comparison | Visitor or reviewer | Someone asks how a reading was obtained | Use About for methods, credits and aggregate evidence. Keep technical assumptions and evidence gaps in engineering. Distinguish estimates from logged observations. | Example dive | Trace labels back to units, elapsed time, source and data population. |
-| S8 | Release guide | Tester | A delivery is in doubt | Use the precise edition and address. Avoid claiming acceptance from load success. | Plan 4 | Compare welcome, comparison, current link and bare address on cold and warm loads. |
+| S8 | Release guide | Tester | A delivery is in doubt | Use the precise edition and address. Avoid claiming acceptance from load success. | Plan 4a | Compare welcome, comparison, current link and bare address on cold and warm loads. |
 
 ### Protected welcome and story
 
