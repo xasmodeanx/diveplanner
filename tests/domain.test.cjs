@@ -161,7 +161,7 @@ test('V17 static assets and scripts are local and parse independently', () => {
   for (const [, file] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (file.startsWith('#')) assert.ok(html.includes(' id="' + file.slice(1) + '"'));
     else if (file.startsWith('tel:')) assert.ok(['tel:911', 'tel:+19196849111', 'tel:+17195619320'].includes(file));
-    else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=Plan4$/, '')));
+    else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=Plan4a$/, '')));
   }
   for (const file of [
     'src/app.js',
@@ -859,10 +859,10 @@ test('JB-054 JB-188 reject retired and damaged copies, omit workflow and private
 test('V17 changed release resources carry the displayed edition through scene imports', () => {
   const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   const html = read('index.html');
-  assert.match(html, /id="edition-label">Plan 4</);
-  const edition = 'Plan4';
+  assert.match(html, /id="edition-label">Plan 4a</);
+  const edition = 'Plan4a';
   assert.ok(!html.includes('compare-readings'));
-  assert.ok(read('compare.html').includes('class="gold">Plan 4<'));
+  assert.ok(read('compare.html').includes('class="gold">Plan 4a<'));
   for (const file of [
     'style.css',
     'assets/buddies.webp',

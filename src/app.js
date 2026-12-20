@@ -70,6 +70,16 @@
   let system = standard.system,
     profile = structuredClone(standard.profile),
     selected = -1;
+  // Retain the shared alert even if a diver is removed while it is active.
+  const editorError = $('editor-error');
+  function clearEditorError() {
+    const field = document.querySelector('#divers [aria-describedby="editor-error"]');
+    field?.removeAttribute('aria-describedby');
+    field?.removeAttribute('aria-invalid');
+    editorError.hidden = true;
+    if (editorError.parentElement !== $('compose-state').parentElement)
+      $('compose-state').after(editorError);
+  }
   function changed() {
     dirty = true;
     reviewed = null;
@@ -85,7 +95,7 @@
   document.addEventListener('input', (e) => {
     if (!e.target.closest('#plan') || e.target.closest('#dossier')) return;
     changed();
-    show('editor-error', false);
+    clearEditorError();
     if (e.target.closest('.limits-card,#gas-panel') && e.target.id !== 'units') origin('Edited plan');
     if (step === 2 && e.target.closest('#divers')) gasSummary();
   });
@@ -175,7 +185,11 @@
     disposeReplay = null;
   }
   $('modal').addEventListener('close', () => {
-    if (!$('modal').open) stopReplay();
+    if (!$('modal').open) {
+      stopReplay();
+      resetManual();
+      $('copy-state').textContent = '';
+    }
   });
   function modal(title) {
     stopReplay();
@@ -365,8 +379,21 @@
     input.addEventListener('input', () => {
       if (['duration', 'depth', 'oxygen'].includes(key)) detach();
       const raw = input.value;
-      if (raw) profile[key] = Outing.quantity(key, raw, system, sources[key]);
-      else delete profile[key];
+      const pressure = Outing.fields[key][1] === 'pressure';
+      const shown = pressure && (Outing.pressureLabels(profile, system)?.[key] ??
+        Outing.display(profile[key], Outing.unit(key, system)));
+      if (!raw) delete profile[key];
+      else if (shown !== raw)
+        profile[key] = Outing.quantity(key, raw, system, pressure ? undefined : sources[key]);
+      if (pressure) {
+        // A new adjacent limit can require more places on a converted peer.
+        const labels = Outing.pressureLabels(profile, system);
+        for (const peer of ['start', 'turn', 'reserve']) {
+          const target = Outing.unit(peer, system);
+          if (peer !== key && profile[peer] && profile[peer][1] !== target)
+            inputs[peer].input.value = labels?.[peer] ?? Outing.display(profile[peer], target);
+        }
+      }
       validate();
     });
     caption.id = key + '-label';
@@ -588,6 +615,7 @@
     show('percent-help', $('blend').value === 'custom');
     inputs.oxygen.input.parentElement.hidden = $('blend').value !== 'custom';
     sources = { ...profile };
+    const pressures = Outing.pressureLabels(profile, system);
     for (const [key, { caption, input, name }] of Object.entries(inputs)) {
       const unit = Outing.unit(key, system);
       caption.textContent =
@@ -595,7 +623,7 @@
         ' (' +
         unit +
         ')';
-      input.value = Outing.display(profile[key], unit);
+      input.value = pressures?.[key] ?? Outing.display(profile[key], unit);
     }
     validate();
   }
@@ -635,6 +663,7 @@
       )
     )
       return;
+    clearEditorError();
     changed();
     planner?.reset();
     attached = undefined;
@@ -668,8 +697,7 @@
     restoreGuest();
     show('dossier', !!preview);
     show('step-guest', !!preview);
-    show('editor-error', false);
-    $('compose-state').after($('editor-error'));
+    clearEditorError();
     $('step-title').textContent = steps[step];
     const index = step + 1;
     $('step-count').textContent = 'Step ' + index + ' of 4';
@@ -702,8 +730,11 @@
     const target = typeof field === 'string' ? $(field) : field;
     const focus = target?.getClientRects().length ? target : $('editor-error');
     const label = focus.closest('label');
-    if (label?.closest('#divers')) $('divers').after($('editor-error'));
-    else if (label && label.closest('#plan')) label.after($('editor-error'));
+    if (label?.closest('#divers')) {
+      label.after(editorError);
+      focus.setAttribute('aria-invalid', 'true');
+      focus.setAttribute('aria-describedby', editorError.id);
+    } else if (label && label.closest('#plan')) label.after(editorError);
     else $('compose-state').after($('editor-error'));
     focus.focus({preventScroll:true});
     focus.scrollIntoView({block:'center'});
@@ -719,9 +750,10 @@
       const result = PlanLimits.check(candidate, swim, []);
       if (result.key !== 'add-diver') return result;
       return {key: all('#divers fieldset')[bad].querySelector('[data-gear="' + field + '"]'),
-        message: 'Diver ' + (bad + 1) + ' · ' + message};
+        message};
     }
-    return PlanLimits.check(candidate, swim, team);
+    const result = PlanLimits.check(candidate, swim, team);
+    return { ...result, team };
   }
   function gasSummary() {
     const result = limits();
@@ -734,11 +766,25 @@
       return;
     }
     const unit = system === 'SI' ? 'bar' : 'psi';
-    const pressure = bar => Math.floor(bar / (unit === 'psi' ? DiveProfile.psiBar : 1) * 10) / 10 + ' ' + unit;
+    // Keep the conservative tenth unless it would contradict a passing check.
+    function pressure(bar, key) {
+      const value = bar / (unit === 'psi' ? DiveProfile.psiBar : 1);
+      const limit = inputs[key].input.value;
+      for (let places = 1; places <= 8; places++) {
+        const scale = 10 ** places;
+        const lower = Math.floor(value * scale) / scale;
+        if (lower >= +limit) return lower + ' ' + unit;
+      }
+      // Conversion can place the displayed boundary just above the raw value.
+      return '≥ ' + profile[key].join(' ');
+    }
     box.replaceChildren();
     el('strong', 'Within the depth, NDL and gas limits', box);
-    for (const [i, end] of result.ends.entries())
-      el('div', 'Diver ' + (i + 1) + ' · Turn ' + pressure(result.turns[i]) + ' · Surface ' + pressure(end), box);
+    for (const [i, end] of result.ends.entries()) {
+      const label = result.team[i].serial;
+      el('div', label + ' · Turn ' + pressure(result.turns[i], 'turn') +
+        ' · Surface ' + pressure(end, 'reserve'), box);
+    }
   }
   function snapshot(last) {
     required();
@@ -747,6 +793,8 @@
         return fail(3, 'buddy-photo', 'Check the buddy photo or enter the details by hand.');
       for (const part of parts[pos]) {
         for (const field of $(part).querySelectorAll('[required]')) {
+          // TeamPrep supplies the row identity and focuses the first bad field.
+          if (field.closest('#divers')) continue;
           if (!field.value.trim() || !field.validity.valid) {
             const label = field.closest('label').firstChild.textContent.trim() || field.id;
             return fail(pos, field, 'Check the required field · ' + label);
@@ -897,21 +945,20 @@
   function copyNotice(message = earlierNotice) {
     const pending = session.pending;
     $('copyLink').disabled = !!pending;
-    const visible = pending ? 'Copy in progress. Wait before copying another link.' : message;
-    for (const [id, pro] of [
-      ['copy-state', !!$('copyLink').onclick],
-      ['compose-state', true],
-    ]) {
-      $(id).textContent = pro ? visible : '';
-      show(id, pro && !!visible);
+    // Selection and confirmation belong to the current dialog alone.
+    for (const id of ['copy-state', 'compose-state']) {
+      const text = pending ? 'Copy in progress. Wait before copying another link.'
+        : id === 'compose-state' ? earlierNotice : message;
+      $(id).textContent = id === 'copy-state' && !$('copyLink').onclick ? '' : text;
+      show(id, !!$(id).textContent);
     }
   }
-  // JB-056. Take a non-queuing lock across same-origin tabs when supported.
-  // Only a real clipboard failure in the originating preview may select a URL.
+  // JB-056. Without cross-tab exclusion, offer selection in this preview.
+  // Never start an automatic write that could finish after another tab’s copy.
   async function writeLink(link, current) {
     if (!navigator.clipboard?.writeText) throw Error('Clipboard unavailable');
     const write = () => navigator.clipboard.writeText(link);
-    if (!navigator.locks) return write();
+    if (!navigator.locks?.request) throw Error('Clipboard coordination unavailable');
     return navigator.locks.request('juniper-copy', { ifAvailable: true }, (lock) => {
       if (!lock) return 'busy';
       if (!current()) throw Error('Preview closed');
@@ -1066,9 +1113,9 @@
         return;
       }
       if (result === 'copied') {
-        copyNotice('Link copied. Paste it into your email or message.');
+        copyNotice('Link copied. Check the outing after pasting.');
       } else {
-        copyNotice('Automatic copy failed. Copy the selected link manually.');
+        copyNotice('Copy the selected link, then check the outing after pasting.');
         show('manual', true);
         $('url').value = link;
         $('url').focus();
@@ -1885,7 +1932,7 @@
   }
   // Do not make the tour or invitation wait for optional reading.
   async function fieldGuide() {
-    if (typeof createFieldGuide === 'undefined') await script('src/field.js?v=Plan4');
+    if (typeof createFieldGuide === 'undefined') await script('src/field.js?v=Plan4a');
     journal = createFieldGuide(
       $,
       (index, title) => {
@@ -1906,7 +1953,7 @@
   // a device cannot start WebGL.
   const terrainNames = ['grid', 'terrain', 'geography'];
   const moduleFile = (name) =>
-    location.protocol === 'file:' ? script('src/' + name + '.js') : import('./' + name + '.js?v=Plan4');
+    location.protocol === 'file:' ? script('src/' + name + '.js') : import('./' + name + '.js?v=Plan4a');
   const geography = (
     typeof createScene === 'undefined' ? Promise.all(terrainNames.map(moduleFile)) : Promise.resolve()
   ).then(
