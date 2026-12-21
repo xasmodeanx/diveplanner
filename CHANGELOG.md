@@ -1,10 +1,12 @@
 # Juniper Breaks release notes
 
-## Shore 1 · Beta review
+## Shore 1 · 20 December 2026
 
-Look ashore from the surface over the illustrated pickup. Compare the pullout, V, point and underwater wall from [five new angles](docs/GUIDE.md#compare-the-shoreline). Try the December level and toggle the reconstructed stone. Measure reveals the original bed. Free swim respects the new shelves. The November example, survey, proposed wreck position, invitations and production site stay unchanged. See [what the visit can establish](docs/TERRAIN.md#december-shoreline).
+Look ashore from the surface over the illustrated pickup. Compare the pullout, V, point and underwater wall from [five new angles](docs/GUIDE.md#compare-the-shoreline). Try the December level and toggle the reconstructed stone. Measure reveals the original bed. Free swim respects the new shelves. The November example, survey, estimated wreck position and invitation format stay unchanged. See [what the visit can establish](docs/TERRAIN.md#december-shoreline).
 
 An older page can load alongside newer files. On an ordinary connected visit the guide can retry once before opening a message. **Update needed** leaves the written guide available if the files still disagree.
+
+The owner [accepted Shore 1 for operations](docs/engineering/VERIFICATION.md#owner-acceptance) and authorized [PR #3](https://github.com/xasmodeanx/diveplanner/pull/3) for production. The example map uses each visitor’s local water level and display units. See [how to check an invitation](docs/GUIDE.md#prepare-as-a-guide).
 
 ## Plan 4a · 19 December 2026
 

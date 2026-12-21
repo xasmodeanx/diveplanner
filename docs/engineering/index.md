@@ -1,6 +1,6 @@
 # Juniper Breaks · Engineering guide
 
-- **Scope** Shore 1 · Static browser guide, local tools and beta review. Production stays on Plan 4a.
+- **Scope** Shore 1 · Static browser guide, local tools and production delivery.
 - **Status** current
 - **Basis** [Owner decisions](ROADMAP.md) and [verification](VERIFICATION.md).
 - **Format** 1
@@ -18,7 +18,7 @@
 
 ### Before relying on a result
 
-Read the [assurance summary](VERIFICATION.md#assurance-by-obligation) and [open findings](VERIFICATION.md#findings-and-gaps) first. Compare Shore 1 with the [December observations](../TERRAIN.md#december-shoreline). Preserve [JB-C5 and JB-C6](CONSTRAINTS.md#constraints). Earlier acceptance applies to its own edition. See [the visitor guide](../GUIDE.md) and [decision history](../HISTORY.md).
+Read the [assurance summary](VERIFICATION.md#assurance-by-obligation) and [open findings](VERIFICATION.md#findings-and-gaps) first. Compare Shore 1 with the [December observations](../TERRAIN.md#december-shoreline). Preserve [JB-C5 and JB-C6](CONSTRAINTS.md#constraints). Read the [Shore 1 decision](VERIFICATION.md#owner-acceptance) separately from the [delivery evidence](VERIFICATION.md#shore-1-delivery). See [the visitor guide](../GUIDE.md) and [decision history](../HISTORY.md).
 
 ## Commands
 
@@ -47,5 +47,6 @@ Start with a scenario. Compare the actor’s observable result with the obligati
 | Open item | Impact | Next check |
 | --- | --- | --- |
 | [Gas and unit labels](VERIFICATION.md#correction-replay) | A guide must match each diver to the right result. | Check row removal and recovery on a real phone with an assistive reader. |
+| [Example map in a proof](VERIFICATION.md#shore-1-delivery) | The sender and guest can see different water levels. | Compare the received plan in a separate profile and check the map settings. |
 | [Copy interruption](VERIFICATION.md#correction-replay) | An external clipboard can change after a browser tab closes. | Check the pasted invitation in a fresh tab before sending. |
 | [Operating and field limits](ROADMAP.md#open-work) | A successful build cannot verify a location, equipment model or a person's comprehension. | Obtain separate qualified and field observations. |

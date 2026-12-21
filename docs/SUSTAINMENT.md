@@ -1,12 +1,12 @@
 # Maintaining Juniper Breaks
 
-**Shore 1 beta and Plan 4a production.** Start with the [accepted baseline](engineering/VERIFICATION.md#owner-acceptance). Record actual device, code recognition and guide observations separately as they arrive. Keep [production and beta](RELEASE.md) distinct. Recheck JB-196–204 when the writer, equipment, parameters, training edition or credits change. Preserve separate tests for the current writer and the more permissive reader. Recount the documented aggregate inputs before changing comparison claims. Run the standalone synthetic comparison without publishing personal traces.
+**Shore 1 production.** Start with the [accepted baseline](engineering/VERIFICATION.md#owner-acceptance). Record actual device, code recognition and guide observations separately as they arrive. Keep [production and beta](RELEASE.md) distinct. Recheck JB-196–204 when the writer, equipment, parameters, training edition or credits change. Preserve separate tests for the current writer and the more permissive reader. Recount the documented aggregate inputs before changing comparison claims. Run the standalone synthetic comparison without publishing personal traces.
 
 The maintainer owns build integrity, privacy, regression tests and rollback. A local guide owns field observations, access and the spoken briefing. A qualified reviewer owns acceptance of operational claims. The repository owner decides whether a tested candidate reaches production.
 
 ## Current findings
 
-Read [the findings and retests](engineering/VERIFICATION.md#findings-and-gaps) before relying on a historical pass. Review changes to the form, speaker, unit display and guest copy together. Match every retained diver after removal and every threshold in its original units. Inspect the final clipboard destination across tabs.
+Read [the findings and retests](engineering/VERIFICATION.md#findings-and-gaps) before relying on a historical pass. Review changes to the form, speaker, unit display and guest copy together. Match every retained diver after removal and every threshold in its original units. Inspect the final clipboard destination across tabs. Repeat the [local map comparison](engineering/VERIFICATION.md#shore-1-delivery) with different water levels and units before closing F09.
 
 ## Change impact
 
