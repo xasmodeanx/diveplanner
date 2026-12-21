@@ -1,6 +1,6 @@
-# Visiting Juniper Breaks · Plan 4a
+# Visiting Juniper Breaks
 
-Look for Plan 4a on the [welcome screen](https://xasmodeanx.github.io/diveplanner/).
+Look for Plan 4a on the [class site](https://xasmodeanx.github.io/diveplanner/). The [Shore 1 beta](https://xasmodeanx.github.io/diveplanner-beta/) adds the shoreline views below.
 
 ## Show your class the cove
 
@@ -9,6 +9,24 @@ Send the ordinary site address to the whole class. You can go straight to the ad
 ## Open your message
 
 Start with your guide’s latest message. Check the host, date and meeting if supplied. If the time or meeting place is missing or conflicts with the message, check with your guide. The parking pin always points to the lake, even when the group meets at the shop. If the page identifies an example or you cannot tell which outing you received, confirm the details with your guide.
+
+If you see **Update needed**, no invitation has opened. You can still read the written guide. When connected, use **Reload this page** if offered or reopen the original message. Check the meeting again.
+
+## Compare the shoreline
+
+In **Shore 1**, choose **Explore on my own**. Open **View options** (stacked layers) and choose **Water → Dec 20, 2026** to compare that afternoon’s lake level. Close the options. Open **Cove guide** and pick a place. Use the button below the place heading to try a second angle.
+
+| Place | Try this view | Look for |
+| --- | --- | --- |
+| The wreck | Look ashore from the surface | A dark vertical split beside a broad pale ledge, north of the illustrated pickup. |
+| The cliff | See the point from the water | The projecting cap and the rusty patch under its lip, farther west. |
+| The V | Face the V from the water | A gravel fan between stepped banks with a forked tree to the right. |
+| Picnic Road | Look across the lot | Faded stripes, yellow wheel stops and low timber rails along the pullout. |
+| East wall | Look along the wall | Thin seams and broken shelves below the surface. |
+
+Drag to look around. Reopen **Cove guide** to return to the first angle or list. The house restores the overview. The depth and water temperature beside **Bubbles & Wink** follow the buddies. **My dive** follows you in Free swim.
+
+**Reset level** returns to the November example. High water can hide the split. Try **View options → Map layers → Illustrated shelves** to compare the rock with the underlying slope. Measure hides the shelves. If a shelf covers a spot, choose again on the exposed bed. The shapes, including the underwater texture, are interpretations. The reported view does not establish the wreck’s position. With graphics unavailable, read **Looking ashore** under **The wreck**.
 
 ## Join the dive
 

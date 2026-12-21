@@ -46,7 +46,7 @@ async function test() {
     assert.equal(await main.locator('#compare-readings').count(), 0);
     const popup = async () => {
       const p = await ctx.newPage();
-      await p.goto(base + 'compare.html?v=Plan4a');
+      await p.goto(base + 'compare.html?v=Shore1');
       return p;
     };
     const page = await popup();
@@ -55,7 +55,7 @@ async function test() {
       if (process.env.CAPTURES)
         await page.screenshot({ path: join(process.env.CAPTURES, name + '.png'), fullPage: true });
     };
-    assert.deepEqual(requests, [[base + 'compare.html?v=Plan4a', undefined]]);
+    assert.deepEqual(requests, [[base + 'compare.html?v=Shore1', undefined]]);
     assert.equal(
       await page.evaluate(() => window.opener === null && document.referrer === '' && location.hash === ''),
       true,
@@ -573,7 +573,7 @@ async function test() {
     const fail = await popup();
     assert.equal(await fail.innerText('body'), 'missing');
     await fail.close();
-    assert.equal(await main.textContent('#edition-label'), 'Plan 4a');
+    assert.equal(await main.textContent('#edition-label'), 'Shore 1');
     assert.deepEqual(errors, []);
     console.log(
       'PASS standalone comparison, isolation, touch/keyboard, GF, pressure, units, caps, missing page, reflow, reload.',

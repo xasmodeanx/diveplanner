@@ -1,6 +1,6 @@
 # Juniper Breaks · Release decisions
 
-- **Scope** Plan 4a · Corrections following the owner-approved Plan 4 release.
+- **Scope** Shore 1 · Field observations for review on the beta site. Production stays on Plan 4a.
 - **Status** current
 - **Basis** [Previously accepted work](../HISTORY.md#roadmap) and [release evidence](VERIFICATION.md#owner-acceptance).
 - **Format** 1
@@ -9,7 +9,7 @@
 
 | Goal | Phase | Exit check | Evidence | Next action |
 | --- | --- | --- | --- | --- |
-| Guests can picture the dive and arrive prepared. Professionals can prepare, share and brief privately. | Sustainment · Plan 4a | Preserve the working controls, reconcile all original obligations, compare the reviewed merge with the public build and keep field holds explicit. | [Assurance by obligation](VERIFICATION.md#assurance-by-obligation) and [release procedure](../RELEASE.md) | Verify deployed identity against the merge and confirm the invitation in a clean and returning tab. Resolve the qualified review separately. |
+| A guest can recognize the pullout, V and point from land and water, then explore the submerged wall. | Shoreline review · Shore 1 | Compare fixed landmarks at the example and December levels, check the split from the surface above the illustrated pickup and preserve survey measurements. Verify the single beta address on a phone-sized screen. | [Terrain evidence](../TERRAIN.md), [JB-205 and related checks](VERIFICATION.md#shore-review), [existing limits](CONSTRAINTS.md) and [preview procedure](../RELEASE.md) | Ask visitors and a local observer to compare the views on a phone in V3 and V7. Keep production on Plan 4a. |
 
 ## Open work
 

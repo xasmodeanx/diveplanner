@@ -1,6 +1,6 @@
 # Juniper Breaks · Engineering guide
 
-- **Scope** Plan 4a · Static browser guide, local tools and release checks with Plan 4 as the comparison point.
+- **Scope** Shore 1 · Static browser guide, local tools and beta review. Production stays on Plan 4a.
 - **Status** current
 - **Basis** [Owner decisions](ROADMAP.md) and [verification](VERIFICATION.md).
 - **Format** 1
@@ -18,7 +18,7 @@
 
 ### Before relying on a result
 
-Read the [assurance summary](VERIFICATION.md#assurance-by-obligation) and [open findings](VERIFICATION.md#findings-and-gaps) first. Plan 4a corrects diver attribution, limit presentation and copy coordination. Preserve [JB-C6](CONSTRAINTS.md#constraints). The owner's Plan 4 acceptance applies to that edition. See [the visitor guide](../GUIDE.md) and [decision history](../HISTORY.md).
+Read the [assurance summary](VERIFICATION.md#assurance-by-obligation) and [open findings](VERIFICATION.md#findings-and-gaps) first. Compare Shore 1 with the [December observations](../TERRAIN.md#december-shoreline). Preserve [JB-C5 and JB-C6](CONSTRAINTS.md#constraints). Earlier acceptance applies to its own edition. See [the visitor guide](../GUIDE.md) and [decision history](../HISTORY.md).
 
 ## Commands
 
@@ -26,7 +26,7 @@ Read the [assurance summary](VERIFICATION.md#assurance-by-obligation) and [open 
 | --- | --- | --- | --- | --- |
 | Repository root | Clean tracked source, Node.js 24 and Python 3 | Run `node --test tests/*.test.cjs`. See [observations](VERIFICATION.md#results-and-evidence). | Read counts and individual assertions. The intake ran 124 tests. | Preserve a failure with its inputs before retrying. Do not infer browser coverage. |
 | Repository root | POSIX shell and fresh directory outside the project | Use [the local recipe](../../AGENTS.md#try-a-change-locally), including comparison generation, byte comparison, stage and check. | Two identical manifest hashes, then a loopback site with three choices. | If the tracked comparison differs, stop and follow [release and rollback](../RELEASE.md). Never overwrite a human edit. |
-| Repository root | Playwright and Chrome, synthetic data | Run [browser checks](VERIFICATION.md#browser-replay) and the [phone sequence](../../tests/qa-browser/explore/QA_PLAN.md). | Read actual guest output and observe recovery. Inspect every failure. | A fallback confirms only its path. Isolate and repeat an interrupted case, retaining both results. |
+| Repository root | Playwright and Chrome, synthetic data | Run [browser checks](VERIFICATION.md#browser-replay), [phone sequence](../../tests/qa-browser/explore/QA_PLAN.md) and [shore review](../../tests/qa-browser/shore/QA_PLAN.md). | Read actual guest output and observe recovery. Inspect every failure. | A fallback confirms only its path. Isolate and repeat an interrupted case, retaining both results. |
 | Repository root | Any text editor | Find a JB ID under [requirements](REQUIREMENTS.md), then its [matrix row](VERIFICATION.md#verification-matrix), case, result and findings. | One stable ID points to its purpose, component, procedure and limits. | For an old ID read [History](REQUIREMENTS.md#history) and check each successor individually. |
 
 ### Reading the records
