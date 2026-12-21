@@ -161,7 +161,7 @@ test('V17 static assets and scripts are local and parse independently', () => {
   for (const [, file] of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
     if (file.startsWith('#')) assert.ok(html.includes(' id="' + file.slice(1) + '"'));
     else if (file.startsWith('tel:')) assert.ok(['tel:911', 'tel:+19196849111', 'tel:+17195619320'].includes(file));
-    else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=Plan4a$/, '')));
+    else if (!file.startsWith('https:')) assert.ok(read(file.replace(/\?v=Shore1$/, '')));
   }
   for (const file of [
     'src/app.js',
@@ -859,10 +859,10 @@ test('JB-054 JB-188 reject retired and damaged copies, omit workflow and private
 test('V17 changed release resources carry the displayed edition through scene imports', () => {
   const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
   const html = read('index.html');
-  assert.match(html, /id="edition-label">Plan 4a</);
-  const edition = 'Plan4a';
+  assert.match(html, /id="edition-label">Shore 1</);
+  const edition = 'Shore1';
   assert.ok(!html.includes('compare-readings'));
-  assert.ok(read('compare.html').includes('class="gold">Plan 4a<'));
+  assert.ok(read('compare.html').includes('class="gold">Shore 1<'));
   for (const file of [
     'style.css',
     'assets/buddies.webp',
@@ -1011,7 +1011,7 @@ test('JB-L6 wider survey is checked, agrees with the cove and shares every seam 
 });
 
 test('JB-L7 the west bend is a dry, named destination outside the inner map', () => {
-  const T = require('../vendor/three.min.js');
+  const T = (global.THREE = require('../vendor/three.min.js'));
   const scene = new T.Scene();
   createShore(scene, terrain, geography, basin);
   const { restroom, parking } = geography.landmarks(terrain, Site, Site.level.max);
@@ -1026,13 +1026,20 @@ test('JB-L7 the west bend is a dry, named destination outside the inner map', ()
   );
   assert.equal(parse('#place-6'), null);
   assert.equal(parse('#place-6?host=test'), null);
-  for (const name of ['North Picnic Road', 'Access road', 'Access shoulders']) {
+  for (const name of ['North Picnic Road', 'Access road', 'Access shoulders', 'Parking bays']) {
     const mesh = scene.getObjectByName(name);
-    const { position, uv } = mesh.geometry.attributes;
+    const { position, uv, uv2 } = mesh.geometry.attributes;
     assert.ok(mesh.material.map.isDataTexture);
+    const period = name === 'Parking bays' ? 36 : 128;
     for (let i = 0; i < position.count; i++) {
       assert.ok(position.getZ(i) >= basin.z0 && Number.isFinite(position.getY(i)));
-      assert.ok(Math.abs(128 * uv.getX(i) - position.getX(i)) < 0.001);
+      assert.ok(Math.abs(period * uv.getX(i) - position.getX(i)) < 0.001, name + ' texture x');
+      assert.ok(Math.abs(period * uv.getY(i) - position.getZ(i)) < 0.001, name + ' texture z');
+      if (name !== 'Access shoulders') {
+        assert.ok(mesh.material.aoMap.isDataTexture);
+        assert.ok(Math.abs(87 * uv2.getX(i) - position.getX(i)) < 0.001, name + ' shading x');
+        assert.ok(Math.abs(87 * uv2.getY(i) - position.getZ(i)) < 0.001, name + ' shading z');
+      }
     }
   }
 });

@@ -1,6 +1,6 @@
 # Juniper Breaks · Requirements
 
-- **Scope** Plan 4a · 200 current obligations and 29 retained retirements. The requirement column governs.
+- **Scope** Shore 1 · 201 current obligations and 29 retained retirements. The requirement column governs.
 - **Status** current
 - **Basis** [prior requirements](../HISTORY.md#docs-requirements) at 4962817, [scenarios](CONOPS.md#scenarios) and [constraints](CONSTRAINTS.md).
 - **Format** 1
@@ -209,6 +209,7 @@
 | JB-202 | The guide shall be able to identify the full-credit and failure criteria for briefing and guiding. | Read scoring separately from what to say. | The two evaluations have different totals. |
 | JB-203 | Pre-Dive shall end with one reminder of the planned limits and in-water guiding checks. | Check the group and gas during the dive. | The guide needs a short final prompt. |
 | JB-204 | A visitor shall be able to inspect the authorship, modeling methods, comparison evidence, disclaimer and software license in About. | Understand the origin of the guide and its numbers. | Calculator agreement and logged measurements answer different questions. |
+| JB-205 | At the example water level, a guest shall be able to inspect the vertical split to the north from the surface above the modeled pickup. | Look ashore from above the pickup and find the dark seam in the pale rock. | A diver observed this alignment from the water. The nearby cliff point is a different landmark. |
 | JB-001<br>Retired | The professional shall be able to send an outing link without a proposed dive profile. | Plan 4 · Complete dive required under JB-197. | Previous version at 913d9be. |
 | JB-016<br>Retired | The guide shall be able to capture questions at each stage of the outing. | Plan 4 · Guide no longer takes notes. | Previous version at 913d9be. |
 | JB-029<br>Retired | Guests shall be able to distinguish a group briefing from a private rehearsal. | Plan 4 · Private cards replace screen handoffs under JB-201. | Previous version at 913d9be. |
@@ -249,6 +250,7 @@ Find the same ID in the [verification matrix](VERIFICATION.md#verification-matri
 
 | Revision | Affected ID | Previous wording | Change and reason | Source |
 | --- | --- | --- | --- | --- |
+| Shore 1 | JB-205 | New | Preserve the reported surface sightline without changing the estimated wreck position. | [December observations](../TERRAIN.md#december-shoreline) |
 | Retired by Plan 4 | JB-001 | The professional shall be able to send an outing link without a proposed dive profile. | Plan 4 · Complete dive required under JB-197. Previous version at 913d9be. | [Prior register](../HISTORY.md#docs-requirements-retired-requirements) |
 | Retired by Plan 4 | JB-016 | The guide shall be able to capture questions at each stage of the outing. | Plan 4 · Guide no longer takes notes. Previous version at 913d9be. | [Prior register](../HISTORY.md#docs-requirements-retired-requirements) |
 | Retired by Plan 4 | JB-029 | Guests shall be able to distinguish a group briefing from a private rehearsal. | Plan 4 · Private cards replace screen handoffs under JB-201. Previous version at 913d9be. | [Prior register](../HISTORY.md#docs-requirements-retired-requirements) |

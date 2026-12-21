@@ -1,12 +1,12 @@
 # Maintaining Juniper Breaks
 
-**Plan 4a.** Start with the [accepted baseline](engineering/VERIFICATION.md#owner-acceptance). Record actual device, code recognition and guide observations separately as they arrive. Keep [production and beta](RELEASE.md) distinct. Recheck JB-196–204 when the writer, equipment, parameters, training edition or credits change. Preserve separate tests for the current writer and the more permissive reader. Recount the documented aggregate inputs before changing comparison claims. Run the standalone synthetic comparison without publishing personal traces.
+**Shore 1 production.** Start with the [accepted baseline](engineering/VERIFICATION.md#owner-acceptance). Record actual device, code recognition and guide observations separately as they arrive. Keep [production and beta](RELEASE.md) distinct. Recheck JB-196–204 when the writer, equipment, parameters, training edition or credits change. Preserve separate tests for the current writer and the more permissive reader. Recount the documented aggregate inputs before changing comparison claims. Run the standalone synthetic comparison without publishing personal traces.
 
 The maintainer owns build integrity, privacy, regression tests and rollback. A local guide owns field observations, access and the spoken briefing. A qualified reviewer owns acceptance of operational claims. The repository owner decides whether a tested candidate reaches production.
 
 ## Current findings
 
-Read [the findings and retests](engineering/VERIFICATION.md#findings-and-gaps) before relying on a historical pass. Review changes to the form, speaker, unit display and guest copy together. Match every retained diver after removal and every threshold in its original units. Inspect the final clipboard destination across tabs.
+Read [the findings and retests](engineering/VERIFICATION.md#findings-and-gaps) before relying on a historical pass. Review changes to the form, speaker, unit display and guest copy together. Match every retained diver after removal and every threshold in its original units. Inspect the final clipboard destination across tabs. Repeat the [local map comparison](engineering/VERIFICATION.md#shore-1-delivery) with different water levels and units before closing F09.
 
 ## Change impact
 
@@ -15,6 +15,7 @@ Read [the findings and retests](engineering/VERIFICATION.md#findings-and-gaps) b
 | New invitation field or sender flow | Outing validation, preview, copy, Plan, cards, unit selection and Pro access | Current writer variants, malformed and mixed links, copied bytes, delayed writes, reload and fresh phone |
 | Change to a label, voice or camera | Speaker, audience, visible gesture, reduced motion, text fallback and direct entry | First interpretation and next tap on a narrow phone. Include missing imagery and a guest using enlarged text. |
 | New map crop, level or landmark | Registration, imagery alignment, north correction, bed selection, terrain patch, compass and atlas | Recreate the grids, compare shared vertices and repeated control points, inspect all default views and test transfer exclusions. |
+| Shoreline, rock or water preview | Field provenance, registration, dry clearance, waterline, visible labels and fallback | Repeat the [shore review](engineering/VERIFICATION.md#shore-review) including JB-205. Compare fixed and floating viewpoints at both dated levels and the extremes. Repeat the bed pick with shelves visible, then hidden. |
 | New environmental observations | Observation date, computer clock, salinity setting, pressure reference, depth and seasonal assumptions | Retain provenance privately. Publish reviewed aggregates only. A temperature profile cannot establish visibility or wreck coordinates. |
 | Gas, pressure, units or exposure changes | Shared numerical core, private tools, Free swim, comparison generator and every formatter | Independent reference, edge cases, caps, SI/US round trip, uncertainty and qualified domain review. Preserve contrary results. |
 | Contact, road, access or pass change | Site data, guest directions, emergency panel, speaking cues and external links | Compare with the provider, record check date and ask a local guide to confirm physical access. Never place test emergency calls. |

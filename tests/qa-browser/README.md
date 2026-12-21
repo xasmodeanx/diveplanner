@@ -1,6 +1,8 @@
 # Browser regression plans
 
-For Plan 4a run the [browser filter and current commands](../../docs/engineering/VERIFICATION.md#browser-replay). Use the Plan 4a exercise for current Pro behavior. Previous partial invitations, speaker handoffs, question notes and scenario selectors belong to historical checks. Use the current staged workshop and standalone comparison scripts.
+**[Shore 1 · From land and water](shore/QA_PLAN.md)** · Run [the staged browser checks](shore.cjs) and [terrain tests](../shore.test.cjs). Inspect all five viewpoints, turn the phone, measure, change the water level, interrupt graphics loading and check the recovery from an older page or invitation reader.
+
+For Shore 1 run the [browser filter and current commands](../../docs/engineering/VERIFICATION.md#browser-replay). Use the Plan 4a exercise for current Pro behavior. Previous partial invitations, speaker handoffs, question notes and scenario selectors belong to historical checks. Use the current staged workshop and standalone comparison scripts.
 
 **[Plan 4a · One visit](explore/QA_PLAN.md)** · The current phone sequence covers packing, park entry, emergency contacts, guest arrival, the cove, Free swim and one Pro plan. Run [delivery](delivery.cjs) against the staged root. Use `413fa58` for the prior draft, old URLs and earlier test selectors.
 

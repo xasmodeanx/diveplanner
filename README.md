@@ -2,7 +2,7 @@
 
 [**Open Juniper Breaks**](https://xasmodeanx.github.io/diveplanner/) · [Start the adventure](https://xasmodeanx.github.io/diveplanner/#adventure) · [Read the guide](docs/GUIDE.md)
 
-Look for **Plan 4a** on the welcome screen. See the [release decisions](docs/engineering/ROADMAP.md) and [Plan 4 checks](docs/engineering/VERIFICATION.md#owner-acceptance).
+Look for **Shore 1** on the welcome screen. Choose **Explore on my own → Cove guide → The wreck → Look ashore from the surface** to face the vertical split north of the illustrated pickup. Try [all five angles](docs/GUIDE.md#compare-the-shoreline) and the December water level. See [what the field observations establish](docs/TERRAIN.md#december-shoreline) and [how to identify the release](docs/RELEASE.md#identify-the-build-under-test).
 
 Meet Bubbles and Wink at the pullout, follow those red and white fins into the cove, then take the controls and look around for yourself. Sharing the cove with an Open Water class? Send everyone the same site address. Plan shows an example. For a particular outing, open the link your guide sent to review the details they included.
 
